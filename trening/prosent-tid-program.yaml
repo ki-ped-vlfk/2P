@@ -10,9 +10,9 @@ sett:
           alternativ:
             - tekst: 'Om lag $14\,775$ kr'
               rett: true
-            - tekst: '$14\,000$ kr'
+            - tekst: 'Om lag $14\,000$ kr'
               misoppfatning: 'At kontoen aukar med like mange kroner kvart år. $5\,\%$ av $10\,000$ er $500$ kr berre fyrste året, så auken blir større og større.'
-            - tekst: '$84\,000$ kr'
+            - tekst: 'Om lag $84\,000$ kr'
               misoppfatning: 'At ein kan gonge startverdien med $1{,}05 \cdot 8$. Talet på år står i eksponenten: $1{,}05^8$.'
           forklaring: '$10\,000 \cdot 1{,}05^8 \approx 14\,775$ kr.'
         - id: ft-eksponent-k2
@@ -28,11 +28,11 @@ sett:
       kvifor:
         stamme: 'Same konto og same rente. Kvifor er framgangsmåten ulik?'
         alternativ:
-          - tekst: 'I den andre står tida i eksponenten og er ukjend, så ein må prøve seg fram.'
+          - tekst: 'Tida står i eksponenten og er ukjend, så ein må prøve seg fram.'
             rett: true
           - tekst: 'Renta er ulik i dei to oppgåvene.'
             hint: 'Renta er $5\,\%$ begge gonger.'
-          - tekst: 'Den andre kan løysast ved å dele sluttverdien på startverdien.'
+          - tekst: 'Den andre kan løysast ved å dele sluttverdien på startverdien, og svaret er tida.'
             hint: 'Då får du $1{,}48$, og det er ikkje talet på år.'
     generalisering:
       leietekst: 'Tre situasjonar. Kor lang tid tek det?'
@@ -97,9 +97,9 @@ sett:
       kvifor:
         stamme: 'Begge dobla seg på $10$ månader. Kvifor er svara ulike?'
         alternativ:
-          - tekst: 'Eksponentiell vekst gir ei rot. Lineær vekst gir ei deling på $10$.'
+          - tekst: 'Eksponentiell vekst gir rot, lineær vekst gir deling på $10$.'
             rett: true
-          - tekst: 'Talet $10$ er ulikt i dei to oppgåvene.'
+          - tekst: 'Talet $10$ er ulikt i dei to oppgåvene, så ein må rekne med ulik tid.'
             hint: 'Det er $10$ månader begge gonger.'
           - tekst: 'Det eine svaret må vere rekna feil.'
             hint: 'Begge er rette. Sjå på kva slags vekst det er.'
@@ -176,9 +176,9 @@ sett:
       kvifor:
         stamme: 'Same tal og same løkke. Kvifor er utskrifta ulik?'
         alternativ:
-          - tekst: 'Plasseringa av `print`. Inne i løkka køyrer han kvar runde, etter løkka berre ein gong.'
+          - tekst: 'Plasseringa av `print`: i løkka kvar runde, etter løkka ein gong.'
             rett: true
-          - tekst: 'Startverdien til `b` er ulik.'
+          - tekst: 'Startverdien til `b` er ulik, så utskrifta blir ulik frå fyrste runde.'
             hint: 'Begge startar på $100$. Sjå på innrykket til `print`.'
           - tekst: 'Programma har ulikt tal rundar.'
             hint: 'Begge har `range(3)`.'

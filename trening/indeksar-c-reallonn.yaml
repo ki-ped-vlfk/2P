@@ -28,9 +28,9 @@ sett:
       kvifor:
         stamme: 'Lønna stig $4\,\%$ begge gonger. Kvifor er svaret ulikt?'
         alternativ:
-          - tekst: 'Prisauken er ulik, og reallønna stig berre når lønna stig meir enn prisane.'
+          - tekst: 'Prisauken er ulik. Reallønna stig berre når lønnsauken er større.'
             rett: true
-          - tekst: 'Lønnsauken på $4\,\%$ gir alltid høgare reallønn.'
+          - tekst: 'Lønnsauken på $4\,\%$ gir alltid høgare reallønn, same kva prisane gjer.'
             hint: 'Sjå på kva prisane gjorde.'
           - tekst: 'Det eine svaret må vere feil.'
             hint: 'Begge er rette. Samanlikn lønnsauken med prisauken.'
@@ -42,7 +42,7 @@ sett:
           alternativ:
             - tekst: 'Ho var uendra.'
               rett: true
-            - tekst: 'Ho gjekk opp.'
+            - tekst: 'Ho gjekk opp, fordi lønna steig.'
               misoppfatning: 'At høgare lønn alltid gir betre råd. Prisane steig like mykje.'
             - tekst: 'Ho gjekk ned.'
               misoppfatning: 'At prisauke alltid gir lågare reallønn. Lønna steig like mykje som prisane.'
@@ -97,9 +97,9 @@ sett:
       kvifor:
         stamme: 'Nominell lønn er $500\,000$ kr begge gonger. Kvifor er reallønna ulik?'
         alternativ:
-          - tekst: 'KPI er ulik. Ved låg KPI er kjøpekrafta større, og ved høg KPI er ho mindre.'
+          - tekst: 'KPI er ulik: låg KPI gir større kjøpekraft, høg KPI gir mindre.'
             rett: true
-          - tekst: 'Reallønna er alltid lik nominell lønn.'
+          - tekst: 'Reallønna er alltid lik nominell lønn, same kva KPI og basisår er.'
             hint: 'Sjå på kva KPI er i dei to oppgåvene.'
           - tekst: 'Høg KPI gir alltid høgare reallønn.'
             hint: 'Høg KPI betyr dyre varer. Kva gjer det med kjøpekrafta?'
@@ -166,9 +166,9 @@ sett:
       kvifor:
         stamme: 'Same tal og same KPI. Kvifor er svaret ulikt?'
         alternativ:
-          - tekst: 'Ein startar med ulike storleikar, så ein går motsett veg: del på KPI mot gonge med KPI.'
+          - tekst: 'Ein startar med ulike storleikar, så ein går motsett veg: del mot gonge.'
             rett: true
-          - tekst: 'KPI er ulik i dei to oppgåvene.'
+          - tekst: 'KPI er ulik i dei to oppgåvene, og det er årsaka til at svara blir ulike.'
             hint: 'Les begge stammene. Kva er likt?'
           - tekst: 'Begge oppgåvene gir same svar.'
             hint: 'Reknestykka er ikkje like. Sjå kva du er gitt i kvar oppgåve.'

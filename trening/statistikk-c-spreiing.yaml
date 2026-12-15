@@ -32,9 +32,9 @@ sett:
       kvifor:
         stamme: 'Same tal, men svara er $5$ og $12$. Kvifor?'
         alternativ:
-          - tekst: 'Kvar kvartil er medianen i si halvdel: nedre for $Q_1$, øvre for $Q_3$.'
+          - tekst: 'Kvartilane er medianen i kvar si halvdel: nedre og øvre.'
             rett: true
-          - tekst: 'Eit av svara må vere feil, for same tal gir same svar.'
+          - tekst: 'Eit av svara må vere feil, for same tal gir alltid same svar uansett kva kvartil ein spør etter.'
             hint: 'Begge er rette. Kva halvdel gjeld kvart spørsmål?'
           - tekst: 'Begge kvartilane er medianen av alle tala.'
             hint: 'Sjå på kva tal du tek medianen av.'
@@ -112,11 +112,11 @@ sett:
       kvifor:
         stamme: 'Kvartilbreidda er $7$ begge gonger. Kvifor endrar ho seg ikkje?'
         alternativ:
-          - tekst: 'Det største talet endrar ikkje medianen i øvre halvdel, så $Q_3$ er den same.'
+          - tekst: 'Det største talet flyttar ikkje medianen i øvre halvdel, så $Q_3$ er lik.'
             rett: true
           - tekst: 'Ei kvartilbreidd er alltid $7$.'
             hint: 'Ho er $Q_3 - Q_1$ og avheng av tala.'
-          - tekst: 'Det største talet er ikkje med i datasettet.'
+          - tekst: 'Det største talet er ikkje med i datasettet, så kvartilbreidda blir rekna utan det.'
             hint: 'Det er med, men det avgjer ikkje $Q_3$.'
     generalisering:
       leietekst: 'Tre ulike situasjonar. Kva er kvartilbreidda?'
@@ -188,9 +188,9 @@ sett:
       kvifor:
         stamme: 'Standardavviket blir $2$ i den eine og $4$ i den andre. Kvifor?'
         alternativ:
-          - tekst: 'Å leggje til flyttar alle tala likt. Å gonge strekkjer avstandane mellom dei.'
+          - tekst: 'Å leggje til flyttar alle tala likt. Å gonge strekkjer avstandane.'
             rett: true
-          - tekst: 'Store tal gir alltid stort standardavvik.'
+          - tekst: 'Store tal gir alltid stort standardavvik, for tala blir jo større i begge oppgåvene.'
             hint: 'Tala vart større i begge oppgåvene.'
           - tekst: 'Ei av utrekningane må vere feil.'
             hint: 'Begge er rette. Kva skjer med avstandane mellom tala?'
@@ -284,7 +284,7 @@ sett:
               rett: true
             - tekst: 'Gjennomsnitt'
               misoppfatning: 'At gjennomsnittet seier noko om spreiinga. Det seier kva som er typisk.'
-            - tekst: 'Maksimum'
+            - tekst: 'Maksimum, det største talet'
               misoppfatning: 'At det største talet åleine viser spreiinga. Ein treng òg det minste, og standardavviket er bygd for dette.'
             - tekst: 'n'
               misoppfatning: 'At talet på observasjonar seier noko om spreiinga. $40$ er kor mange som er med.'
@@ -292,9 +292,9 @@ sett:
       kvifor:
         stamme: 'Same utskrift, men to ulike svar. Kvifor?'
         alternativ:
-          - tekst: 'Eit sentralmål seier kva som er typisk, og eit spreiingsmål seier kor mykje tala varierer.'
+          - tekst: 'Eit sentralmål seier kva som er typisk, eit spreiingsmål kor mykje tala varierer.'
             rett: true
-          - tekst: 'Eitt av svara må vere feil, for same utskrift gir same svar.'
+          - tekst: 'Eitt av svara må vere feil, for same utskrift gir alltid same svar, uansett kva ein spør om.'
             hint: 'Begge er rette. Kva er det spurt om i kvar oppgåve?'
           - tekst: 'Standardavviket er alltid minst av dei to.'
             hint: 'Spørsmåla gjeld ulike ting. Kva?'
@@ -355,7 +355,7 @@ sett:
           alternativ:
             - tekst: 'Dagane ligg i snitt om lag $5$ mm frå gjennomsnittet.'
               rett: true
-            - tekst: 'Alle dagane har mellom $9$ og $19$ mm nedbør.'
+            - tekst: 'Alle dagane har mellom $9$ og $19$ mm nedbør, for standardavviket er ei fast grense.'
               misoppfatning: 'At standardavviket er ei fast grense. Nokre dagar ligg lenger unna.'
             - tekst: 'Det vanlegaste er $5$ mm nedbør.'
               misoppfatning: 'At standardavviket er typetalet. Det seier noko om spreiinga.'
@@ -387,9 +387,9 @@ sett:
       kvifor:
         stamme: 'Same tal, men ulike svar. Kvifor?'
         alternativ:
-          - tekst: 'Gjennomsnittet seier kor godt dei gjorde det, og standardavviket seier kor jamne dei er.'
+          - tekst: 'Gjennomsnittet seier kor godt dei gjorde det, standardavviket kor jamne dei er.'
             rett: true
-          - tekst: 'Standardavviket seier kor godt klassen gjorde det.'
+          - tekst: 'Standardavviket seier kor godt klassen gjorde det, og gjennomsnittet kor jamne dei er.'
             hint: 'Det er gjennomsnittet som seier noko om nivået.'
           - tekst: 'Eitt av svara må vere feil.'
             hint: 'Begge er rette. Sjå på kva spørsmåla gjeld.'
@@ -401,7 +401,7 @@ sett:
           alternativ:
             - tekst: 'Rute 1, fordi forseinkinga varierer minst.'
               rett: true
-            - tekst: 'Rute 2, fordi standardavviket er størst.'
+            - tekst: 'Rute 2, fordi standardavviket er størst, og då er ho mest påliteleg.'
               misoppfatning: 'At stort standardavvik betyr påliteleg. Stort standardavvik betyr stor spreiing.'
             - tekst: 'Begge like, fordi snittet er likt.'
               misoppfatning: 'At same gjennomsnitt gir like datasett. Spreiinga er ulik.'
@@ -577,9 +577,9 @@ fusjon:
     aspekt: [sam-begge, sp-same-snitt]
     stamme: 'To lag har fått poeng i tre kampar. Lag A: $4,\ 5,\ 6$. Lag B: $1,\ 5,\ 9$. Kva er rett?'
     alternativ:
-      - tekst: 'Same gjennomsnitt, men B har størst variasjonsbreidd.'
+      - tekst: 'Same snitt, men B har størst variasjonsbreidd.'
         rett: true
-      - tekst: 'B er best, fordi laget fekk $9$ poeng i ein kamp.'
+      - tekst: 'B er best, fordi laget fekk $9$ poeng i ein kamp, og det er det høgaste.'
         misoppfatning: 'At det største talet avgjer. Gjennomsnitta er like, og B har òg dei lågaste poenga.'
         aspekt: sam-begge
       - tekst: 'Laga er like, fordi gjennomsnittet er $5$ for begge.'

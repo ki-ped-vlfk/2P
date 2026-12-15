@@ -20,13 +20,13 @@ store:
           - {tekst: 'Kor mange søsken alle elevane har til saman', hint: 'Spørsmålet gjeld snittet per elev.'}
       greia:
         alternativ:
-          - {tekst: 'Gjennomsnitt frå tabell', rett: true}
-          - {tekst: 'Typetal', hint: 'Spørsmålet gjeld snittet, ikkje den vanlegaste verdien.'}
+          - {tekst: 'Snitt frå tabell', rett: true}
+          - {tekst: 'Typetal frå frekvenstabell', hint: 'Spørsmålet gjeld snittet, ikkje den vanlegaste verdien.'}
           - {tekst: 'Kvartilbreidd', hint: 'Her skal ein finne eit sentralmål, ikkje spreiing.'}
       plan:
         alternativ:
           - {tekst: '$(0 \cdot 2 + 1 \cdot 4 + 2 \cdot 3 + 3 \cdot 1) : 10$', rett: true}
-          - {tekst: '$(0 + 1 + 2 + 3) : 4$', hint: 'Kor mange elevar har kvar verdi?'}
+          - {tekst: '$(0 + 1 + 2 + 3) : 4$, fordi tabellen har fire rader', hint: 'Kor mange elevar har kvar verdi?'}
           - {tekst: '$(0 \cdot 2 + 1 \cdot 4 + 2 \cdot 3 + 3 \cdot 1) : 4$', hint: 'Kva skal ein dele på?'}
     svar:
       alternativ:
@@ -57,8 +57,8 @@ store:
     grep:
       sporsmal:
         alternativ:
-          - {tekst: 'Lønna i midten når lønnene er sorterte', rett: true}
-          - {tekst: 'Kor mykje lønnene er spreidde', hint: 'Spørsmålet gjeld midtverdien, ikkje spreiinga.'}
+          - {tekst: 'Midtlønna når lønnene er sorterte', rett: true}
+          - {tekst: 'Kor mykje lønnene er spreidde frå kvarandre', hint: 'Spørsmålet gjeld midtverdien, ikkje spreiinga.'}
           - {tekst: 'Snittlønna til dei tilsette', hint: 'Spørsmålet seier «median».'}
       greia:
         alternativ:
@@ -100,8 +100,8 @@ store:
     grep:
       sporsmal:
         alternativ:
-          - {tekst: 'Kva gruppe som har minst variasjon i reisetida', rett: true}
-          - {tekst: 'Kva gruppe som har kortast reisetid', hint: 'Jamn betyr lite variasjon, ikkje kort tid.'}
+          - {tekst: 'Kva gruppe som varierer minst i reisetid', rett: true}
+          - {tekst: 'Kva gruppe som har kortast gjennomsnittleg reisetid', hint: 'Jamn betyr lite variasjon, ikkje kort tid.'}
           - {tekst: 'Kva gruppe som har flest elevar', hint: 'Båe gruppene har like mange elevar.'}
       greia:
         alternativ:
@@ -152,8 +152,8 @@ store:
           - {tekst: 'Median', hint: 'Medianen er eit sentralmål, ikkje spreiing.'}
       plan:
         alternativ:
-          - {tekst: 'Finn medianen i kvar halvdel, og trekk $Q_1$ frå $Q_3$', rett: true}
-          - {tekst: 'Trekk den minste verdien frå den største', hint: 'Då får du variasjonsbreidda.'}
+          - {tekst: 'Finn $Q_1$ og $Q_3$ og trekk $Q_1$ frå $Q_3$', rett: true}
+          - {tekst: 'Trekk den minste verdien frå den største i heile datasettet', hint: 'Då får du variasjonsbreidda.'}
           - {tekst: 'Legg saman $Q_1$ og $Q_3$', hint: 'Kvartilbreidda er ein differanse.'}
     svar:
       alternativ:
@@ -184,12 +184,12 @@ store:
     grep:
       sporsmal:
         alternativ:
-          - {tekst: 'Gjennomsnittleg reisetid, som eit overslag', rett: true}
-          - {tekst: 'Kor mange elevar som har lengst reisetid', hint: 'Spørsmålet gjeld snittet, ikkje ei gruppe.'}
+          - {tekst: 'Omtrent gjennomsnittleg reisetid', rett: true}
+          - {tekst: 'Kor mange elevar som har lengst reisetid til skulen', hint: 'Spørsmålet gjeld snittet, ikkje ei gruppe.'}
           - {tekst: 'Kva reisetid som er vanlegast', hint: 'Spørsmålet gjeld snittet, ikkje typetalet.'}
       greia:
         alternativ:
-          - {tekst: 'Gjennomsnitt frå gruppert materiale', rett: true}
+          - {tekst: 'Gjennomsnitt frå klassar', rett: true}
           - {tekst: 'Median frå gruppert materiale', hint: 'Spørsmålet seier «gjennomsnittleg».'}
           - {tekst: 'Kvartilbreidd', hint: 'Her skal ein finne eit sentralmål, ikkje spreiing.'}
       plan:
@@ -226,8 +226,8 @@ store:
     grep:
       sporsmal:
         alternativ:
-          - {tekst: 'Omtrent kva leksetid som ligg i midten', rett: true}
-          - {tekst: 'Kor mange elevar som brukar mest tid', hint: 'Spørsmålet gjeld ein verdi i timar.'}
+          - {tekst: 'Omtrent midtverdien i leksetida', rett: true}
+          - {tekst: 'Kor mange elevar som brukar mest tid på leksene', hint: 'Spørsmålet gjeld ein verdi i timar.'}
           - {tekst: 'Kor mykje leksetida varierer', hint: 'Spørsmålet gjeld midtverdien, ikkje spreiing.'}
       greia:
         alternativ:
@@ -236,9 +236,9 @@ store:
           - {tekst: 'Standardavvik', hint: 'Standardavvik måler spreiing, ikkje midten.'}
       plan:
         alternativ:
-          - {tekst: 'Finn klassen der kumulativ frekvens passerer $30$, og rekn ut kor langt inn i klassen midten ligg', rett: true}
-          - {tekst: 'Bruk midtpunktet i klassen med høgast frekvens', hint: 'Midten av elevane er ikkje alltid i den største klassen.'}
-          - {tekst: 'Del $60$ på $2$, og bruk svaret som medianen', hint: 'Dette talet er plassen til medianen, ikkje verdien.'}
+          - {tekst: 'Finn klassen der kumulativ frekvens passerer $30$, og interpoler', rett: true}
+          - {tekst: 'Bruk midtpunktet i klassen med høgast frekvens, for der ligg midten av elevane', hint: 'Midten av elevane er ikkje alltid i den største klassen.'}
+          - {tekst: 'Del $60$ på $2$, og bruk svaret som medianen, for det er midtverdien', hint: 'Dette talet er plassen til medianen, ikkje verdien.'}
     svar:
       alternativ:
         - tekst: '$4{,}5$ timar'

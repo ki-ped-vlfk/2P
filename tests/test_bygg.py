@@ -52,6 +52,26 @@ class TestBygg(unittest.TestCase):
         _, errors, _ = bygg.build(KART, filer)
         self.assertTrue(any("nøyaktig eitt" in e for e in errors))
 
+    def test_longest_alternative_must_be_a_distractor(self):
+        errors = []
+        bygg.check_longest(errors, "x", [
+            {"tekst": "Fordi renta blir rekna av ein større saldo kvart år", "rett": True},
+            {"tekst": "Fordi renta aukar", "misoppfatning": "m"},
+        ])
+        self.assertTrue(any("mest tekst" in e for e in errors))
+
+    def test_longest_rule_ignores_latex_markup_and_pure_numbers(self):
+        errors = []
+        bygg.check_longest(errors, "x", [
+            {"tekst": "$\\frac{1}{2}$ av elevane", "rett": True},
+            {"tekst": "Halvparten av alle", "misoppfatning": "m"},
+        ])
+        bygg.check_longest(errors, "x", [
+            {"tekst": "$12\\,500$ kr", "rett": True},
+            {"tekst": "$900$ kr", "misoppfatning": "m"},
+        ])
+        self.assertEqual(errors, [])
+
     def test_unbalanced_dollars(self):
         filer = copy.deepcopy(FILER)
         filer[0]["sporsmal"][0]["stamme"] = "Kva er $5\\,\\% ?"

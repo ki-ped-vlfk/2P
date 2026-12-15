@@ -30,9 +30,9 @@ sett:
       kvifor:
         stamme: 'Same modell begge gonger. Kvifor er svara ulike?'
         alternativ:
-          - tekst: '$a$ er talet ved start, $b$ er faktoren det blir gonga med kvar månad.'
+          - tekst: '$a$ er startverdien, $b$ er faktoren per månad.'
             rett: true
-          - tekst: 'Begge tala er startverdien, men skrivne ulikt.'
+          - tekst: 'Begge tala er startverdien, men det eine er skrive som ein potens.'
             hint: 'Kva skjer med $1{,}04^x$ når $x = 0$?'
           - tekst: 'Det store talet er alltid vekstfaktoren.'
             hint: 'Vekstfaktoren er den som står i potensen.'
@@ -103,9 +103,9 @@ sett:
       kvifor:
         stamme: 'Berre vekstfaktoren er ulik. Kvifor går talet ulik veg?'
         alternativ:
-          - tekst: 'Over $1$ gir auke. Under $1$ gir nedgang, og $1 - b$ er prosenten som forsvinn.'
+          - tekst: 'Over $1$ gir auke, under $1$ gir nedgang på $1 - b$.'
             rett: true
-          - tekst: 'Begge gir auke, men $0{,}92$ aukar saktare.'
+          - tekst: 'Begge gir auke, men $0{,}92$ aukar saktare enn $1{,}08$.'
             hint: 'Kva skjer når du gongar med eit tal mindre enn $1$?'
           - tekst: 'Vekstfaktoren er prosenten, så det er $108\,\%$ og $92\,\%$.'
             hint: 'Sjå på kor mykje vekstfaktoren skil seg frå $1$.'

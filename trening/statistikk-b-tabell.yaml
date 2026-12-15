@@ -34,9 +34,9 @@ sett:
       kvifor:
         stamme: 'Same karakterar i begge tabellane. Kvifor er gjennomsnittet ulikt?'
         alternativ:
-          - tekst: 'Frekvensane er ulike, og verdiar med høg frekvens tel meir.'
+          - tekst: 'Frekvensane er ulike. Verdiar med høg frekvens tel meir.'
             rett: true
-          - tekst: 'Det er fleire elevar i den eine tabellen.'
+          - tekst: 'Det er fleire elevar i den eine tabellen, og då blir gjennomsnittet større.'
             hint: 'Tel opp frekvensane i begge tabellane.'
           - tekst: 'Karakterane er ulike i dei to tabellane.'
             hint: 'Sjå på kolonnen med karakterar.'
@@ -114,9 +114,9 @@ sett:
       kvifor:
         stamme: 'Same karakterar i begge tabellane. Kvifor er medianen ulik?'
         alternativ:
-          - tekst: 'Frekvensane er flytta, så observasjon nr. $8$ ligg ved ein annan karakter.'
+          - tekst: 'Frekvensane er flytta, så nr. $8$ ligg ved ein annan karakter.'
             rett: true
-          - tekst: 'Midten av karakterane $2$ til $6$ er ulik i dei to tabellane.'
+          - tekst: 'Midten av karakterane $2$ til $6$ er ulik i dei to tabellane, fordi dei ligg i ulik rekkjefølgje.'
             hint: 'Karakterane er dei same, så midten av dei er $4$ begge gonger.'
           - tekst: 'Det er ulikt kor mange elevar som har teke prøva.'
             hint: 'Tel opp frekvensane i begge tabellane.'
@@ -188,11 +188,11 @@ sett:
       kvifor:
         stamme: 'Fire av fem lønner er like i begge listene. Kvifor er gjennomsnittet ulikt?'
         alternativ:
-          - tekst: 'Den eine høge lønna dreg gjennomsnittet opp. Medianen blir ikkje flytta.'
+          - tekst: 'Den høge lønna dreg gjennomsnittet opp. Medianen blir ikkje flytta.'
             rett: true
           - tekst: 'Lista med den høge lønna har fleire tal.'
             hint: 'Tel tala i begge listene.'
-          - tekst: 'Gjennomsnittet endrar seg like mykje som medianen.'
+          - tekst: 'Gjennomsnittet endrar seg like mykje som medianen, fordi begge tel alle tala likt.'
             hint: 'Finn medianen i begge listene.'
     generalisering:
       leietekst: 'Tre ulike situasjonar med éin uvanleg verdi. Kva stemmer?'
@@ -215,9 +215,9 @@ sett:
           alternativ:
             - tekst: 'Gjennomsnittet søkk mykje, medianen litt.'
               rett: true
-            - tekst: 'Begge søkk like mykje.'
+            - tekst: 'Begge søkk like mykje, fordi ein tek vekk ein verdi frå begge.'
               misoppfatning: 'At gjennomsnitt og median reagerer likt på ein uteliggjar. Gjennomsnittet går frå $36$ til $23$, medianen frå $24$ til $23$.'
-            - tekst: 'Medianen søkk mest.'
+            - tekst: 'Medianen søkk mest, fordi han blir dratt mot den høge verdien.'
               misoppfatning: 'At medianen blir dratt mot uteliggjaren. Det er gjennomsnittet som blir dratt.'
           forklaring: 'Gjennomsnittet går frå $\frac{180}{5} = 36$ til $\frac{92}{4} = 23$. Medianen går frå $24$ til $23$.'
         - id: vs-uteliggjar-g3
@@ -257,9 +257,9 @@ sett:
       kvifor:
         stamme: 'Same tal i begge listene. Kvifor er svaret likt?'
         alternativ:
-          - tekst: 'Variasjonsbreidda er største minus minste verdi, uansett rekkjefølgje.'
+          - tekst: 'Breidda er største minus minste verdi, uansett rekkjefølgje.'
             rett: true
-          - tekst: 'Første og siste tal i lista gir alltid variasjonsbreidda.'
+          - tekst: 'Første og siste tal i lista gir alltid variasjonsbreidda, òg når lista er usortert.'
             hint: 'I den usorterte lista er første tal $12$ og siste er $7$.'
           - tekst: 'Det er tilfeldig at svara er like.'
             hint: 'Kva er største og minste verdi i begge listene?'
@@ -331,9 +331,9 @@ sett:
       kvifor:
         stamme: 'Begge listene har gjennomsnitt $20$. Kvifor er variasjonsbreidda ulik?'
         alternativ:
-          - tekst: 'Same gjennomsnitt seier ikkje kor langt frå kvarandre tala ligg.'
+          - tekst: 'Gjennomsnittet seier ikkje kor spreidde tala er.'
             rett: true
-          - tekst: 'Det er rekna feil i det eine gjennomsnittet.'
+          - tekst: 'Det er rekna feil i det eine gjennomsnittet, så dei må eigentleg ha ulikt snitt.'
             hint: 'Rekn ut gjennomsnittet i begge listene.'
           - tekst: 'Same gjennomsnitt gir same variasjonsbreidd.'
             hint: 'Samanlikn største og minste verdi i listene.'

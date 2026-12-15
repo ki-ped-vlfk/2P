@@ -28,9 +28,9 @@ sett:
       kvifor:
         stamme: 'Trekka er $12\,000$ kr begge gonger. Kvifor er rekninga ulik?'
         alternativ:
-          - tekst: 'Trekka går ut av bruttolønna for å gi netto, og kjem på att for å gi brutto.'
+          - tekst: 'Trekk går ut for å gi netto og kjem på att for å gi brutto.'
             rett: true
-          - tekst: 'Trekka skal alltid trekkjast frå.'
+          - tekst: 'Trekka skal alltid trekkjast frå, uansett om ein søkjer netto eller brutto.'
             hint: 'Spør deg kva for tal som er størst, brutto eller netto.'
           - tekst: 'Bruttolønna og nettolønna er same tal.'
             hint: 'Nettolønna er det som er att etter trekka.'
@@ -97,9 +97,9 @@ sett:
       kvifor:
         stamme: 'Årslønna er $468\,000$ kr begge gonger. Kvifor er svara ulike?'
         alternativ:
-          - tekst: 'Same lønn er delt på ulik tid: $12$ månader mot $1950$ timar.'
+          - tekst: 'Same lønn delt på ulik tid: $12$ månader mot $1950$ timar.'
             rett: true
-          - tekst: 'Lønna er ulik i dei to oppgåvene.'
+          - tekst: 'Lønna er ulik i dei to oppgåvene, og difor blir svara ulike.'
             hint: 'Sjå på kva årslønna er i begge oppgåvene.'
           - tekst: 'Det eine svaret må vere feil.'
             hint: 'Begge er rette. Kva delte du på?'
@@ -166,9 +166,9 @@ sett:
       kvifor:
         stamme: 'Lønna og skatteprosenten er like. Kvifor er skatten ulik?'
         alternativ:
-          - tekst: 'Kontingenten går ut først, så skatten blir rekna av ei mindre lønn.'
+          - tekst: 'Kontingenten går ut først, så skatten gjeld ei mindre lønn.'
             rett: true
-          - tekst: 'Skatteprosenten blir mindre når det er kontingent.'
+          - tekst: 'Skatteprosenten blir mindre når det er kontingent på lønnsslippen.'
             hint: 'Prosenten er $25\,\%$ i begge oppgåvene.'
           - tekst: 'Kontingenten er ein del av skatten.'
             hint: 'Kontingenten blir trekt før skatten blir rekna.'
@@ -235,11 +235,11 @@ sett:
       kvifor:
         stamme: 'Beløpet er $30\,000$ kr og skatten er $25\,\%$ begge gonger. Kvifor er rekninga ulik?'
         alternativ:
-          - tekst: 'Frå brutto gongar du med $0{,}75$, og frå netto deler du på $0{,}75$.'
+          - tekst: 'Frå brutto gongar du med $0{,}75$, frå netto deler du på $0{,}75$.'
             rett: true
           - tekst: 'Du gongar alltid med $0{,}75$.'
             hint: 'Bruttolønna må vere større enn nettolønna.'
-          - tekst: 'Du kan leggje $25\,\%$ til nettolønna.'
+          - tekst: 'Du kan leggje $25\,\%$ til nettolønna og dermed få bruttolønna.'
             hint: 'Skatten er $25\,\%$ av bruttolønna, ikkje av nettolønna.'
     generalisering:
       leietekst: 'Tre gonger netto. Kva var bruttolønna?'

@@ -1,0 +1,46 @@
+# Kritiske aspekt for Personleg økonomi. Dei same aspekta står som `kritisk_aspekt` i
+# sporsmal/personleg-okonomi.yaml.
+tema: personleg-okonomi
+aspekt:
+  - id: rf-les-formel
+    node: 2P/rekneark-formlar
+    tekst: 'Ein formel reknar med innhaldet i cellene han viser til.'
+  - id: br-overskot
+    node: 2P/budsjett-og-rekneskap
+    tekst: 'Overskotet er inntekter minus kostnader.'
+  - id: br-avvik
+    node: 2P/budsjett-og-rekneskap
+    tekst: 'Budsjettet er planen, rekneskapen er det som skjedde, og avviket er skilnaden.'
+  - id: sr-renters-rente
+    node: 2P/sparing-og-rente
+    tekst: 'Renta blir rekna av saldoen, så beløpet veks meir for kvart år.'
+  - id: si-rad
+    node: 2P/sparing-i-rekneark
+    tekst: 'Kvar rad tek saldoen frå året før, legg til innskotet og gongar med vekstfaktoren.'
+  - id: rl-restlan
+    node: 2P/rente-og-lan
+    tekst: 'Renta blir rekna av restlånet, og renta per månad er årsrenta delt på $12$.'
+  - id: tb-delar
+    node: 2P/terminbelop
+    tekst: 'Terminbeløpet er avdrag, renter og gebyr. Berre avdraget minkar lånet.'
+  - id: sl-fast-avdrag
+    node: 2P/serielan
+    tekst: 'I eit serielån er avdraget lånet delt på talet på terminar, og det er likt kvar gong.'
+  - id: sl-minkande
+    node: 2P/serielan
+    tekst: 'Renta blir rekna av restlånet, så terminbeløpet minkar for kvar termin.'
+  - id: al-fast-termin
+    node: 2P/annuitetslan
+    tekst: 'I eit annuitetslån er terminbeløpet likt. Rentedelen minkar, og avdragsdelen veks.'
+  - id: sma-samla
+    node: 2P/serie-mot-annuitet
+    tekst: 'Serielån har høgare første terminar, men mindre renter til saman.'
+  - id: sma-lengd
+    node: 2P/serie-mot-annuitet
+    tekst: 'Lågare terminbeløp over lengre tid gir større samla kostnad.'
+  - id: kk-effektiv
+    node: 2P/kredittkort
+    tekst: 'Effektiv rente per år er vekstfaktoren per månad opphøgd i $12$, ikkje $12$ gonger månadsrenta.'
+  - id: kk-kostnad
+    node: 2P/kredittkort
+    tekst: 'Kostnaden med eit lån er alt du betaler minus det du lånte.'

@@ -8,7 +8,7 @@ store:
       - {t: '$36\,000$ kr i bruttolønn per månad', rolle: fakta}
       - {t: '. Ho betaler '}
       - {t: '$1000$ kr i fagforeiningskontingent', rolle: fakta}
-      - {t: ', og skatteprosenten er '}
+      - {t: '. Skatten blir rekna av resten, og skatteprosenten er '}
       - {t: '$20\,\%$', rolle: fakta}
       - {t: '. '}
       - {t: 'Husleiga hennar er $9000$ kr. ', rolle: stoy}
@@ -27,8 +27,8 @@ store:
           - {tekst: 'Reallønn', hint: 'Ingen KPI er med i oppgåva.'}
       plan:
         alternativ:
-          - {tekst: '$36\,000 - 1000$, og så trekkje frå $20\,\%$ av resultatet', rett: true}
-          - {tekst: 'Trekk $20\,\%$ av $36\,000$, og så $1000$', hint: 'Skatten blir rekna av lønna etter kontingenten.'}
+          - {tekst: 'Trekk $1000$ frå $36\,000$, så $20\,\%$ av resten', rett: true}
+          - {tekst: 'Trekk $20\,\%$ av $36\,000$, og så $1000$ frå det som er att', hint: 'Skatten blir rekna av lønna etter kontingenten.'}
           - {tekst: 'Trekk berre $20\,\%$ av $36\,000$', hint: 'Kontingenten er òg eit trekk.'}
     svar:
       alternativ:
@@ -66,7 +66,7 @@ store:
       greia:
         alternativ:
           - {tekst: 'Rekne med indeks', rett: true}
-          - {tekst: 'Kroneverdi', hint: 'Spørsmålet gjeld prisen på ei vare, ikkje kva ei krone er verdt.'}
+          - {tekst: 'Kroneverdi og kjøpekraft', hint: 'Spørsmålet gjeld prisen på ei vare, ikkje kva ei krone er verdt.'}
           - {tekst: 'Nettolønn', hint: 'Her er det ingen lønn eller skatt.'}
       plan:
         alternativ:
@@ -102,7 +102,7 @@ store:
     grep:
       sporsmal:
         alternativ:
-          - {tekst: 'Kva ei krone er verdt i 2024 samanlikna med basisåret', rett: true}
+          - {tekst: 'Kva ei krone er verdt i 2024', rett: true}
           - {tekst: 'Kva ei krone var verdt i 2018', hint: 'Sjekk kva for eit år spørsmålet gjeld.'}
           - {tekst: 'Kor mykje prisane har auka frå 2018 til 2024', hint: 'Spørsmålet gjeld verdien av ei krone.'}
       greia:
@@ -158,9 +158,9 @@ store:
           - {tekst: 'Kroneverdi', hint: 'Spørsmålet gjeld lønna, ikkje kva ei krone er verdt.'}
       plan:
         alternativ:
-          - {tekst: 'Rekn $\frac{\text{lønn} \cdot 100}{\text{KPI}}$ for båe åra, og samanlikn', rett: true}
+          - {tekst: 'Rekn $\frac{\text{lønn} \cdot 100}{\text{KPI}}$ for båe åra', rett: true}
           - {tekst: 'Samanlikn lønnene i kroner', hint: 'Då ser ein bort frå prisane.'}
-          - {tekst: 'Rekn $\text{lønn} \cdot \text{KPI} : 100$ for båe åra', hint: 'Ein skal dele på KPI, ikkje gonge.'}
+          - {tekst: 'Rekn $\text{lønn} \cdot \text{KPI} : 100$ for båe åra, og samanlikn', hint: 'Ein skal dele på KPI, ikkje gonge.'}
     svar:
       alternativ:
         - tekst: '2019, fordi reallønna var $480\,000$ kr mot $463\,918$ kr i 2024'
@@ -196,8 +196,8 @@ store:
           - {tekst: 'Kor mykje ho kan spare per månad', hint: 'Spørsmålet gjeld bruttolønna.'}
       greia:
         alternativ:
-          - {tekst: 'Frå netto til brutto', rett: true}
-          - {tekst: 'Nettolønn', hint: 'Her er nettolønna kjend, og ein skal finne bruttolønna.'}
+          - {tekst: 'Netto til brutto', rett: true}
+          - {tekst: 'Nettolønn og skatteprosent', hint: 'Her er nettolønna kjend, og ein skal finne bruttolønna.'}
           - {tekst: 'Reallønn', hint: 'Ingen KPI er med i oppgåva.'}
       plan:
         alternativ:

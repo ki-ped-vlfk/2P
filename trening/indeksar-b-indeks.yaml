@@ -28,9 +28,9 @@ sett:
       kvifor:
         stamme: 'Same vare og same basisår. Kvifor blir svaret ulikt?'
         alternativ:
-          - tekst: 'Indeks over $100$ betyr dyrare enn i basisåret, og indeks under $100$ betyr billegare.'
+          - tekst: 'Over $100$ betyr dyrare enn i basisåret, og under $100$ betyr billegare.'
             rett: true
-          - tekst: 'Indeksen er prisen i prosent av basisåret, så auken er alltid like stor.'
+          - tekst: 'Indeksen er prisen i prosent av basisåret, så auken er alltid like stor i begge oppgåvene.'
             hint: 'Samanlikn kvar indeks med $100$.'
           - tekst: 'Basisåret er ulikt i dei to oppgåvene.'
             hint: 'Les stammene ein gong til. Kva står om basisåret?'
@@ -97,9 +97,9 @@ sett:
       kvifor:
         stamme: 'Auken er $20$ indekspoeng begge gonger. Kvifor er prosenten ulik?'
         alternativ:
-          - tekst: 'Prosenten blir rekna av startindeksen, og den er ulik: $100$ og $80$.'
+          - tekst: 'Prosenten blir rekna av startindeksen, som er ulik: $100$ og $80$.'
             rett: true
-          - tekst: 'Poeng og prosent er alltid det same tal.'
+          - tekst: 'Poeng og prosent er alltid det same tal, uansett kva startindeksen er.'
             hint: 'Det stemmer berre når startindeksen er $100$.'
           - tekst: 'Det eine svaret må vere feil.'
             hint: 'Begge er rette. Kva delte du på?'
@@ -166,9 +166,9 @@ sett:
       kvifor:
         stamme: 'Begge gonger er $\frac{500}{400} = \frac{125}{100}$. Kva er ulikt?'
         alternativ:
-          - tekst: 'Den ukjende: ein pris i den eine og ein indeks i den andre.'
+          - tekst: 'Den ukjende: ein pris i den eine, ein indeks i den andre.'
             rett: true
-          - tekst: 'Forholdet mellom prisane er ulikt.'
+          - tekst: 'Forholdet mellom prisane er ulikt, så oppgåvene må reknast ulikt.'
             hint: 'Rekn ut $\frac{500}{400}$ og $\frac{125}{100}$.'
           - tekst: 'Tala er ulike i dei to oppgåvene.'
             hint: 'Sjå på kva oppgåva spør etter.'
@@ -227,7 +227,7 @@ sett:
           alternativ:
             - tekst: 'Billegare enn prisnivået'
               rett: true
-            - tekst: 'Like dyr som prisnivået'
+            - tekst: 'Nøyaktig like dyr som prisnivået'
               misoppfatning: 'At KPI viser prisauken for alle varer. KPI er eit gjennomsnitt, og ei einskild vare kan stige mindre.'
             - tekst: 'Dyrare enn prisnivået'
               misoppfatning: 'At ei vare som stig i pris, blir dyrare. Ho må stige meir enn KPI for å bli dyrare enn prisnivået.'
@@ -235,9 +235,9 @@ sett:
       kvifor:
         stamme: 'KPI steig $10\,\%$ begge gonger. Kvifor blir svaret ulikt?'
         alternativ:
-          - tekst: 'Vara steig meir enn KPI i den eine og mindre enn KPI i den andre.'
+          - tekst: 'Vara steig meir enn KPI i den eine, mindre i den andre.'
             rett: true
-          - tekst: 'KPI er ulik i dei to oppgåvene.'
+          - tekst: 'KPI er ulik i dei to oppgåvene, og difor blir svaret ulikt for vara.'
             hint: 'Les kor mykje KPI steig i kvar oppgåve.'
           - tekst: 'Ei vare følgjer alltid KPI.'
             hint: 'KPI er eit gjennomsnitt av mange varer.'
@@ -272,7 +272,7 @@ sett:
           alternativ:
             - tekst: 'Billegare enn prisnivået'
               rett: true
-            - tekst: 'Like dyr som prisnivået'
+            - tekst: 'Nøyaktig like dyr som prisnivået'
               misoppfatning: 'At KPI-auken på $20$ poeng er $20\,\%$. Startverdien er $80$, så KPI steig $25\,\%$.'
             - tekst: 'Dyrare enn prisnivået'
               misoppfatning: 'At ei vare som stig i kroner, blir dyrare. Ho må stige meir enn KPI.'
@@ -304,9 +304,9 @@ sett:
       kvifor:
         stamme: 'Kvifor er kroneverdien ulik?'
         alternativ:
-          - tekst: 'KPI under $100$ gir kroneverdi over $1$, og KPI over $100$ gir kroneverdi under $1$.'
+          - tekst: 'KPI under $100$ gir kroneverdi over $1$, og KPI over $100$ gir under $1$.'
             rett: true
-          - tekst: 'Høgare KPI gir høgare kroneverdi.'
+          - tekst: 'Høgare KPI gir høgare kroneverdi, fordi kronene då er verd meir enn før.'
             hint: 'Når prisane stig, kan ei krone kjøpe mindre.'
           - tekst: 'Kroneverdien er alltid under $1$.'
             hint: 'Sjå på kroneverdien når KPI er $80$.'
@@ -435,7 +435,7 @@ fusjon:
     alternativ:
       - tekst: 'Billegare enn prisnivået'
         rett: true
-      - tekst: 'Like dyr som prisnivået'
+      - tekst: 'Nøyaktig like dyr som prisnivået'
         misoppfatning: 'At KPI-auken på $20$ poeng er $20\,\%$. Startverdien er $80$, så KPI steig $25\,\%$ og vara steig $20\,\%$.'
         aspekt: pi-poeng-prosent
       - tekst: 'Dyrare enn prisnivået'

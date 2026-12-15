@@ -30,7 +30,7 @@ sett:
         alternativ:
           - tekst: 'Gruppestorleiken er ulik: $6$ av $20$ og $6$ av $30$.'
             rett: true
-          - tekst: 'Ei større gruppe gir alltid større prosent.'
+          - tekst: 'Ei større gruppe gir alltid større prosent, fordi det er fleire elevar.'
             hint: 'Sjå på kva tal du delte på i kvar oppgåve.'
           - tekst: 'Det eine svaret må vere feil.'
             hint: 'Begge er rette. Kva delte du på?'
@@ -105,9 +105,9 @@ sett:
       kvifor:
         stamme: 'Tabellen er den same. Kvifor er svara ulike?'
         alternativ:
-          - tekst: 'Spørsmåla gjeld ulike delar av tabellen: berre $4$, eller $4$, $5$ og $6$ saman.'
+          - tekst: 'Spørsmåla gjeld ulike delar av tabellen: berre $4$, eller $4$ til $6$.'
             rett: true
-          - tekst: 'Tabellen blir endra når ein les han to gonger.'
+          - tekst: 'Tabellen blir endra når ein les han to gonger, så summen blir ulik frå gong til gong.'
             hint: 'Tabellen er lik. Sjå på kva rader du las av.'
           - tekst: 'Det eine svaret må vere feil.'
             hint: 'Begge er rette. Sjå på kva rader du summerte.'
@@ -191,9 +191,9 @@ sett:
       kvifor:
         stamme: 'Tabellen og karakteren er like. Kvifor er svara ulike?'
         alternativ:
-          - tekst: 'Frekvensen er dei som fekk $4$. Kumulativ frekvens er alle som fekk $4$ eller lågare.'
+          - tekst: 'Frekvens: dei som fekk $4$. Kumulativ frekvens: alle som fekk $4$ eller lågare.'
             rett: true
-          - tekst: 'Kumulativ frekvens er alltid den største frekvensen.'
+          - tekst: 'Kumulativ frekvens er alltid den største frekvensen i tabellen, fordi alle verdiane blir lagde saman.'
             hint: 'Sjå på kva du summerte.'
           - tekst: 'Det eine svaret må vere feil.'
             hint: 'Begge er rette. Dei måler ulike ting.'
@@ -336,9 +336,9 @@ sett:
       kvifor:
         stamme: 'Lista har eitt tal meir i den andre oppgåva. Kvifor gir det ein ny måte å finne medianen på?'
         alternativ:
-          - tekst: 'Med åtte tal finst det ingen midtverdi. Medianen er gjennomsnittet av dei to midtarste.'
+          - tekst: 'Med åtte tal er det ingen midtverdi. Medianen er gjennomsnittet av dei to midtarste.'
             rett: true
-          - tekst: 'Medianen er alltid den nedste av dei to midtarste.'
+          - tekst: 'Medianen er alltid den nedste av dei to midtarste, fordi ein vel verdien som kjem først i midten.'
             hint: 'Då blir medianen ulik frå kvar side. Prøv gjennomsnittet.'
           - tekst: 'Medianen er gjennomsnittet av alle tala.'
             hint: 'Det er gjennomsnittet, ikkje medianen.'
@@ -409,9 +409,9 @@ sett:
       kvifor:
         stamme: 'Tala er like. Kvifor er svara ulike?'
         alternativ:
-          - tekst: 'Det eine er sjølve verdien som er med flest gonger, det andre er kor mange gonger han er med.'
+          - tekst: 'Det eine er verdien som er mest vanleg, det andre er kor mange gonger han er med.'
             rett: true
-          - tekst: 'Tala blir endra når ein tel dei to gonger.'
+          - tekst: 'Tala blir endra når ein tel dei to gonger, fordi det andre svaret også må vere med i teljinga.'
             hint: 'Tala er like. Sjå på kva spørsmålet spør om.'
           - tekst: 'Det eine svaret må vere feil.'
             hint: 'Begge er rette, men spørsmåla er ulike.'

@@ -1,0 +1,428 @@
+# Trening: personleg økonomi, sparing og lån. Sjå trening/README.md for formatet.
+tema: personleg-okonomi
+sett:
+  - aspekt: sr-renters-rente
+    kontrast:
+      leietekst: 'Same innskot, same rente. Kva er ulikt?'
+      par:
+        - id: sr-renters-rente-k1
+          stamme: 'Du set inn $10\,000$ kr med $10\,\%$ rente per år. Kor mykje rente får du det første året?'
+          alternativ:
+            - tekst: '$1000$ kr'
+              rett: true
+            - tekst: '$11\,000$ kr'
+              misoppfatning: 'At saldoen er renta. Renta er $10\,\%$ av $10\,000$ kr, altså berre tillegget.'
+            - tekst: '$100$ kr'
+              misoppfatning: 'At ein berre deler innskotet på $100$. Ein må gange med $10$ for å få $10\,\%$.'
+          forklaring: '$10\,000 \cdot 0{,}10 = 1000$ kr.'
+        - id: sr-renters-rente-k2
+          stamme: 'Du set inn $10\,000$ kr med $10\,\%$ rente per år. Kor mykje rente får du det andre året?'
+          alternativ:
+            - tekst: '$1100$ kr'
+              rett: true
+            - tekst: '$1000$ kr'
+              misoppfatning: 'At renta er den same summen kvart år. Det andre året er renta av saldoen på $11\,000$ kr.'
+            - tekst: '$2100$ kr'
+              misoppfatning: 'At ein skal rekne all renta så langt. Spørsmålet gjeld berre det andre året.'
+          forklaring: 'Saldoen etter første år er $11\,000$ kr. $11\,000 \cdot 0{,}10 = 1100$ kr.'
+      kvifor:
+        stamme: 'Innskot og rente er like. Kvifor er renta ulik?'
+        alternativ:
+          - tekst: 'Renta det andre året blir rekna av saldoen med rente.'
+            rett: true
+          - tekst: 'Renteprosenten blir høgare det andre året fordi saldoen har vakse.'
+            hint: 'Sjå på kva beløp renta blir rekna av.'
+          - tekst: 'Det eine svaret må vere feil.'
+            hint: 'Begge er rette. Kva er renta rekna av?'
+    generalisering:
+      leietekst: 'Tre ulike situasjonar. Renta blir rekna av saldoen.'
+      oppgaver:
+        - id: sr-renters-rente-g1
+          stamme: 'Du set inn $20\,000$ kr med $5\,\%$ rente per år. Kor mykje står på kontoen etter $2$ år?'
+          alternativ:
+            - tekst: '$22\,050$ kr'
+              rett: true
+            - tekst: '$22\,000$ kr'
+              misoppfatning: 'At renta er $1000$ kr kvart år. Det andre året er renta av $21\,000$ kr, altså $1050$ kr.'
+            - tekst: '$21\,000$ kr'
+              misoppfatning: 'At det berre går eitt år. Her er det to år med rente.'
+          forklaring: '$20\,000 \cdot 1{,}05 = 21\,000$ og $21\,000 \cdot 1{,}05 = 22\,050$ kr.'
+        - id: sr-renters-rente-g2
+          stamme: 'Tabellen viser saldoen på ein sparekonto med $4\,\%$ rente per år. Kor mykje rente får du i år $2$?'
+          tabell:
+            hovud: ['År', 'Saldo']
+            rader: [['0', '$50\,000$ kr'], ['1', '$52\,000$ kr'], ['2', '$54\,080$ kr']]
+          alternativ:
+            - tekst: '$2080$ kr'
+              rett: true
+            - tekst: '$2000$ kr'
+              misoppfatning: 'At renta er den same kvart år. I år $2$ er renta av $52\,000$ kr.'
+            - tekst: '$4080$ kr'
+              misoppfatning: 'At ein skal rekne all renta så langt. Spørsmålet gjeld berre år $2$.'
+          forklaring: '$54\,080 - 52\,000 = 2080$ kr, eller $52\,000 \cdot 0{,}04 = 2080$ kr.'
+        - id: sr-renters-rente-g3
+          stamme: 'Du har $200\,000$ kr på ein konto med $2\,\%$ rente per år. Kor mykje rente får du til saman dei to første åra?'
+          alternativ:
+            - tekst: '$8080$ kr'
+              rett: true
+            - tekst: '$8000$ kr'
+              misoppfatning: 'At renta er $4000$ kr kvart år. Det andre året er renta av $204\,000$ kr.'
+            - tekst: '$4080$ kr'
+              misoppfatning: 'At berre renta det andre året tel. Spørsmålet gjeld begge åra.'
+          forklaring: 'Første år: $200\,000 \cdot 0{,}02 = 4000$ kr. Andre år: $204\,000 \cdot 0{,}02 = 4080$ kr. Til saman $8080$ kr.'
+  - aspekt: si-rad
+    kontrast:
+      leietekst: 'Same tal. Kva er ulikt?'
+      par:
+        - id: si-rad-k1
+          stamme: 'Du set inn $10\,000$ kr i starten. Renta er $10\,\%$ per år. Kva er saldoen etter $2$ år?'
+          alternativ:
+            - tekst: '$12\,100$ kr'
+              rett: true
+            - tekst: '$12\,000$ kr'
+              misoppfatning: 'At renta er $1000$ kr begge åra. Det andre året er renta av $11\,000$ kr.'
+            - tekst: '$11\,000$ kr'
+              misoppfatning: 'At det berre går eitt år. Her er det to år med rente.'
+          forklaring: '$10\,000 \cdot 1{,}1 = 11\,000$ og $11\,000 \cdot 1{,}1 = 12\,100$ kr.'
+        - id: si-rad-k2
+          stamme: 'Du set inn $10\,000$ kr i starten av kvart år. Renta er $10\,\%$ per år. Kva er saldoen etter $2$ år?'
+          alternativ:
+            - tekst: '$23\,100$ kr'
+              rett: true
+            - tekst: '$22\,100$ kr'
+              misoppfatning: 'At det nye innskotet ikkje får rente. Det står inne heile det andre året.'
+            - tekst: '$20\,000$ kr'
+              misoppfatning: 'At saldoen er innskot gonga med talet på år. Då blir renta gløymd.'
+          forklaring: 'Etter år $1$: $10\,000 \cdot 1{,}1 = 11\,000$ kr. Så $(11\,000 + 10\,000) \cdot 1{,}1 = 23\,100$ kr.'
+      kvifor:
+        stamme: 'Tala er like. Kvifor er saldoen så ulik?'
+        alternativ:
+          - tekst: 'Eit nytt innskot får rente det andre året.'
+            rett: true
+          - tekst: 'Renta er høgare når ein set inn oftare, så saldoen veks raskare.'
+            hint: 'Renta er $10\,\%$ begge gonger. Kva er ulikt i innskota?'
+          - tekst: 'Det eine svaret må vere feil.'
+            hint: 'Begge er rette. Kor mange innskot er det?'
+    generalisering:
+      leietekst: 'Tre rekneark. Kva viser den neste cella?'
+      oppgaver:
+        - id: si-rad-g1
+          stamme: 'Reknearket viser sparing med $10\,000$ kr i innskot og $10\,\%$ rente. Formelen i B4 er `=(B3+10000)*1,1`. Kva viser B4?'
+          tabell:
+            hovud: ['Rad', 'A', 'B']
+            rader: [['1', 'År', 'Saldo'], ['2', '1', '$11\,000$'], ['3', '2', '$23\,100$'], ['4', '3', '?']]
+          alternativ:
+            - tekst: '$36\,410$'
+              rett: true
+            - tekst: '$33\,100$'
+              misoppfatning: 'At formelen berre legg til innskotet. Summen skal òg gongast med $1{,}1$.'
+            - tekst: '$35\,410$'
+              misoppfatning: 'At innskotet kjem etter renta. Parentesen gjer at innskotet får rente.'
+          forklaring: '$(23\,100 + 10\,000) \cdot 1{,}1 = 33\,100 \cdot 1{,}1 = 36\,410$.'
+        - id: si-rad-g2
+          stamme: 'Cella B2 viser $10\,500$. I B3 står `=(B2+10000)*1,05`. Kva viser B3?'
+          tabell:
+            hovud: ['Rad', 'A', 'B']
+            rader: [['1', 'År', 'Saldo'], ['2', '1', '$10\,500$'], ['3', '2', '?']]
+          alternativ:
+            - tekst: '$21\,525$'
+              rett: true
+            - tekst: '$20\,500$'
+              misoppfatning: 'At formelen berre legg til innskotet. Summen skal òg gongast med $1{,}05$.'
+            - tekst: '$21\,025$'
+              misoppfatning: 'At berre $B2$ blir gonga med $1{,}05$. Parentesen gjer at heile summen blir gonga.'
+          forklaring: '$(10\,500 + 10\,000) \cdot 1{,}05 = 20\,500 \cdot 1{,}05 = 21\,525$.'
+        - id: si-rad-g3
+          stamme: 'Du sparer $2000$ kr i starten av kvart år, med $10\,\%$ rente. B2 viser $2200$, og i B3 står `=(B2+2000)*1,1`. Kva viser B3?'
+          alternativ:
+            - tekst: '$4620$'
+              rett: true
+            - tekst: '$4200$'
+              misoppfatning: 'At formelen berre legg til innskotet. Summen skal òg gongast med $1{,}1$.'
+            - tekst: '$4400$'
+              misoppfatning: 'At berre innskotet blir gonga med $1{,}1$. Parentesen gjer at heile summen blir gonga.'
+          forklaring: '$(2200 + 2000) \cdot 1{,}1 = 4200 \cdot 1{,}1 = 4620$.'
+  - aspekt: rl-restlan
+    kontrast:
+      leietekst: 'Same lån, same rente. Kva er ulikt?'
+      par:
+        - id: rl-restlan-k1
+          stamme: 'Du har eit lån på $200\,000$ kr med $6\,\%$ rente per år. Kor mykje er renta det første året?'
+          alternativ:
+            - tekst: '$12\,000$ kr'
+              rett: true
+            - tekst: '$1000$ kr'
+              misoppfatning: 'At ein deler årsrenta på $12$ òg for heile året. Det er berre for ein månad.'
+            - tekst: '$212\,000$ kr'
+              misoppfatning: 'At renta er det lånet blir til med renta. Renta er berre tillegget.'
+          forklaring: '$200\,000 \cdot 0{,}06 = 12\,000$ kr.'
+        - id: rl-restlan-k2
+          stamme: 'Du har eit lån på $200\,000$ kr med $6\,\%$ rente per år. Kor mykje er renta den første månaden?'
+          alternativ:
+            - tekst: '$1000$ kr'
+              rett: true
+            - tekst: '$12\,000$ kr'
+              misoppfatning: 'At årsrenta gjeld for ein månad. Renta per månad er årsrenta delt på $12$.'
+            - tekst: '$16\,667$ kr'
+              misoppfatning: 'At ein deler lånet på $12$ i staden for renta. Ein deler årsrenta på $12$.'
+          forklaring: 'Årsrenta er $12\,000$ kr. $12\,000 : 12 = 1000$ kr.'
+      kvifor:
+        stamme: 'Lån og årsrente er like. Kvifor er renta ulik?'
+        alternativ:
+          - tekst: 'Årsrenta gjeld eit år. For ein månad er ho delt på $12$.'
+            rett: true
+          - tekst: 'Renta er høgare når lånet er nytt, fordi ein då har meir att å betale.'
+            hint: 'Lånet er det same. Sjå på kor lang tid renta gjeld for.'
+          - tekst: 'Det eine svaret må vere feil.'
+            hint: 'Begge er rette. Kor lang tid gjeld renta?'
+    generalisering:
+      leietekst: 'Tre ulike lån. Kor stor er renta?'
+      oppgaver:
+        - id: rl-restlan-g1
+          stamme: 'Du lånte $100\,000$ kr og har betalt ned $40\,000$ kr i avdrag. Renta er $5\,\%$ per år. Kor mykje er renta det neste året?'
+          alternativ:
+            - tekst: '$3000$ kr'
+              rett: true
+            - tekst: '$5000$ kr'
+              misoppfatning: 'At renta framleis blir rekna av heile lånet. Ho blir rekna av restlånet på $60\,000$ kr.'
+            - tekst: '$2000$ kr'
+              misoppfatning: 'At renta blir rekna av det du har betalt ned. Ho blir rekna av det du skuldar.'
+          forklaring: 'Restlånet er $100\,000 - 40\,000 = 60\,000$ kr. $60\,000 \cdot 0{,}05 = 3000$ kr.'
+        - id: rl-restlan-g2
+          stamme: 'Tabellen viser eit lån. Kor mykje er renta den første månaden?'
+          tabell:
+            hovud: ['Lånebeløp', 'Rente per år']
+            rader: [['$120\,000$ kr', '$3\,\%$']]
+          alternativ:
+            - tekst: '$300$ kr'
+              rett: true
+            - tekst: '$3600$ kr'
+              misoppfatning: 'At årsrenta gjeld for ein månad. Renta per månad er årsrenta delt på $12$.'
+            - tekst: '$10\,000$ kr'
+              misoppfatning: 'At ein deler lånet på $12$ i staden for renta. Ein deler årsrenta på $12$.'
+          forklaring: 'Årsrenta er $120\,000 \cdot 0{,}03 = 3600$ kr. $3600 : 12 = 300$ kr.'
+        - id: rl-restlan-g3
+          stamme: 'Eit studielån er $240\,000$ kr med $2\,\%$ rente per år. Du betaler ingenting det første året. Kor mykje er lagt til lånet etter eitt år?'
+          alternativ:
+            - tekst: '$4800$ kr'
+              rett: true
+            - tekst: '$244\,800$ kr'
+              misoppfatning: 'At renta er det nye lånet. Renta er berre tillegget på $4800$ kr.'
+            - tekst: '$400$ kr'
+              misoppfatning: 'At renta for heile året er månadsrenta. Spørsmålet gjeld eitt år.'
+          forklaring: '$240\,000 \cdot 0{,}02 = 4800$ kr.'
+  - aspekt: tb-delar
+    kontrast:
+      leietekst: 'Same termin, same tal. Kva er ulikt?'
+      par:
+        - id: tb-delar-k1
+          stamme: 'Ein termin har avdrag på $5000$ kr, renter på $1000$ kr og gebyr på $100$ kr. Kor mykje betaler du denne terminen?'
+          alternativ:
+            - tekst: '$6100$ kr'
+              rett: true
+            - tekst: '$5000$ kr'
+              misoppfatning: 'At ein berre betaler avdraget. Renter og gebyr kjem i tillegg.'
+            - tekst: '$6000$ kr'
+              misoppfatning: 'At gebyret ikkje er med. Terminbeløpet er avdrag, renter og gebyr.'
+          forklaring: '$5000 + 1000 + 100 = 6100$ kr.'
+        - id: tb-delar-k2
+          stamme: 'Ein termin har avdrag på $5000$ kr, renter på $1000$ kr og gebyr på $100$ kr. Kor mykje minkar lånet denne terminen?'
+          alternativ:
+            - tekst: '$5000$ kr'
+              rett: true
+            - tekst: '$6100$ kr'
+              misoppfatning: 'At heile terminbeløpet betaler ned lånet. Renter og gebyr kjem først.'
+            - tekst: '$6000$ kr'
+              misoppfatning: 'At renta òg minkar lånet. Berre avdraget gjer det.'
+          forklaring: 'Berre avdraget minkar lånet: $5000$ kr.'
+      kvifor:
+        stamme: 'Terminen er den same. Kvifor er svara ulike?'
+        alternativ:
+          - tekst: 'Berre avdraget minkar lånet. Renter og gebyr er utgifter.'
+            rett: true
+          - tekst: 'Gebyret blir trekt frå lånet, så lånet minkar meir enn avdraget åleine.'
+            hint: 'Gebyret er ei utgift. Kva betaler ned lånet?'
+          - tekst: 'Det eine svaret må vere feil.'
+            hint: 'Begge er rette. Spør dei om det same?'
+    generalisering:
+      leietekst: 'Tre terminar. Kor mykje går til avdrag?'
+      oppgaver:
+        - id: tb-delar-g1
+          stamme: 'Terminbeløpet er $8000$ kr. Av dette er $600$ kr renter og $100$ kr gebyr. Kor mykje minkar lånet?'
+          alternativ:
+            - tekst: '$7300$ kr'
+              rett: true
+            - tekst: '$7400$ kr'
+              misoppfatning: 'At gebyret ikkje skal trekkjast frå. Gebyret minkar ikkje lånet.'
+            - tekst: '$8000$ kr'
+              misoppfatning: 'At heile terminbeløpet betaler ned lånet. Renter og gebyr kjem først.'
+          forklaring: '$8000 - 600 - 100 = 7300$ kr.'
+        - id: tb-delar-g2
+          stamme: 'Tabellen viser ein termin. Restlånet var $90\,000$ kr før terminen. Kva er restlånet etter terminen?'
+          tabell:
+            hovud: ['Terminbeløp', 'Renter', 'Gebyr']
+            rader: [['$5000$ kr', '$800$ kr', '$50$ kr']]
+          alternativ:
+            - tekst: '$85\,850$ kr'
+              rett: true
+            - tekst: '$85\,000$ kr'
+              misoppfatning: 'At heile terminbeløpet minkar lånet. Renter og gebyr kjem først.'
+            - tekst: '$85\,800$ kr'
+              misoppfatning: 'At gebyret ikkje er med. Gebyret minkar heller ikkje lånet.'
+          forklaring: 'Avdraget er $5000 - 800 - 50 = 4150$ kr. $90\,000 - 4150 = 85\,850$ kr.'
+        - id: tb-delar-g3
+          stamme: 'Ei avbetaling har terminbeløp på $1500$ kr, avdrag på $1200$ kr og gebyr på $50$ kr. Kor mykje er renta?'
+          alternativ:
+            - tekst: '$250$ kr'
+              rett: true
+            - tekst: '$300$ kr'
+              misoppfatning: 'At gebyret ikkje er med. Terminbeløpet er avdrag, renter og gebyr.'
+            - tekst: '$1450$ kr'
+              misoppfatning: 'At ein berre trekkjer frå gebyret. Avdraget skal òg trekkjast frå.'
+          forklaring: '$1500 - 1200 - 50 = 250$ kr.'
+fusjon:
+  - id: f-sr-1
+    node: 2P/sparing-og-rente
+    del: 1
+    aspekt: [sr-renters-rente]
+    stamme: 'Du set inn $50\,000$ kr med $10\,\%$ rente per år. Kor mykje rente får du dei to første åra til saman?'
+    alternativ:
+      - tekst: '$10\,500$ kr'
+        rett: true
+      - tekst: '$10\,000$ kr'
+        misoppfatning: 'At renta er $5000$ kr kvart år. Det andre året er renta av $55\,000$ kr.'
+        aspekt: sr-renters-rente
+      - tekst: '$60\,500$ kr'
+        misoppfatning: 'At saldoen er renta. Renta er saldoen minus innskotet.'
+    forklaring: 'Første år: $5000$ kr. Andre år: $55\,000 \cdot 0{,}10 = 5500$ kr. Til saman $10\,500$ kr.'
+  - id: f-sr-2
+    node: 2P/sparing-og-rente
+    del: 2
+    aspekt: [sr-renters-rente]
+    stamme: 'Du set inn $30\,000$ kr med $3{,}5\,\%$ rente per år. Kor mykje står på kontoen etter $4$ år?'
+    alternativ:
+      - tekst: '$34\,426$ kr'
+        rett: true
+      - tekst: '$34\,200$ kr'
+        misoppfatning: 'At renta er $1050$ kr kvart år. Renta blir rekna av saldoen, så ho veks.'
+        aspekt: sr-renters-rente
+      - tekst: '$33\,262$ kr'
+        misoppfatning: 'At det er tre år med rente. Her er det fire.'
+    forklaring: '$30\,000 \cdot 1{,}035^4 \approx 34\,426$ kr.'
+    sjekkliste:
+      - 'Vekstfaktoren $1{,}035$ står på papiret'
+      - 'Du har brukt $4$ som eksponent'
+      - 'Svaret har eining og svarsetning'
+  - id: f-si-1
+    node: 2P/sparing-i-rekneark
+    del: 1
+    aspekt: [si-rad, sr-renters-rente]
+    stamme: 'Reknearket viser sparing med $5000$ kr i innskot og $10\,\%$ rente. Formelen i B3 er `=(B2+5000)*1,1`. Kva viser B3?'
+    tabell:
+      hovud: ['Rad', 'A', 'B']
+      rader: [['1', 'År', 'Saldo'], ['2', '1', '$5500$'], ['3', '2', '?']]
+    alternativ:
+      - tekst: '$11\,550$'
+        rett: true
+      - tekst: '$10\,500$'
+        misoppfatning: 'At formelen berre legg til innskotet. Summen skal òg gongast med $1{,}1$.'
+        aspekt: si-rad
+      - tekst: '$11\,050$'
+        misoppfatning: 'At innskotet kjem etter renta. Parentesen gjer at innskotet får rente.'
+        aspekt: si-rad
+      - tekst: '$6050$'
+        misoppfatning: 'At innskotet ikkje er med. Formelen legg til $5000$ før han gongar.'
+    forklaring: '$(5500 + 5000) \cdot 1{,}1 = 10\,500 \cdot 1{,}1 = 11\,550$.'
+  - id: f-si-2
+    node: 2P/sparing-i-rekneark
+    del: 2
+    aspekt: [si-rad, sr-renters-rente]
+    stamme: 'Reknearket viser sparing med $8000$ kr i innskot og $3{,}5\,\%$ rente. Formelen i B3 er `=(B2+8000)*1,035`, og er kopiert til B4. Kva viser B4?'
+    tabell:
+      hovud: ['Rad', 'A', 'B']
+      rader: [['1', 'År', 'Saldo'], ['2', '1', '$8280$'], ['3', '2', '?'], ['4', '3', '?']]
+    alternativ:
+      - tekst: '$25\,720$'
+        rett: true
+      - tekst: '$16\,850$'
+        misoppfatning: 'At B4 viser same tal som B3. Formelen i B4 tek saldoen frå B3.'
+        aspekt: si-rad
+      - tekst: '$25\,150$'
+        misoppfatning: 'At innskotet kjem etter renta. Parentesen gjer at innskotet får rente.'
+        aspekt: si-rad
+      - tekst: '$24\,000$'
+        misoppfatning: 'At saldoen er innskot gonga med talet på år. Då blir renta gløymd.'
+        aspekt: sr-renters-rente
+    forklaring: 'B3: $(8280 + 8000) \cdot 1{,}035 \approx 16\,850$. B4: $(16\,850 + 8000) \cdot 1{,}035 \approx 25\,720$.'
+    sjekkliste:
+      - 'B3 er rekna ut før B4'
+      - 'Parentesen er rekna først i kvar rad'
+      - 'Svaret har eining'
+  - id: f-rl-1
+    node: 2P/rente-og-lan
+    del: 1
+    aspekt: [rl-restlan, tb-delar]
+    stamme: 'Du lånte $120\,000$ kr med $5\,\%$ rente per år. Etter første året har du betalt ned $20\,000$ kr i avdrag. Kor stor er renta det andre året?'
+    alternativ:
+      - tekst: '$5000$ kr'
+        rett: true
+      - tekst: '$6000$ kr'
+        misoppfatning: 'At renta framleis blir rekna av heile lånet. Ho blir rekna av restlånet på $100\,000$ kr.'
+        aspekt: rl-restlan
+      - tekst: '$1000$ kr'
+        misoppfatning: 'At renta blir rekna av avdraget. Ho blir rekna av restlånet.'
+        aspekt: tb-delar
+    forklaring: 'Restlånet er $120\,000 - 20\,000 = 100\,000$ kr. $100\,000 \cdot 0{,}05 = 5000$ kr.'
+  - id: f-rl-2
+    node: 2P/rente-og-lan
+    del: 2
+    aspekt: [rl-restlan, tb-delar]
+    stamme: 'Du lånte $240\,000$ kr med $3{,}6\,\%$ rente per år og betaler kvar månad. Avdraget første månad er $2000$ kr. Kor stor er renta andre månad?'
+    alternativ:
+      - tekst: '$714$ kr'
+        rett: true
+      - tekst: '$720$ kr'
+        misoppfatning: 'At renta framleis blir rekna av heile lånet. Ho blir rekna av restlånet på $238\,000$ kr.'
+        aspekt: rl-restlan
+      - tekst: '$8568$ kr'
+        misoppfatning: 'At ein ikkje deler årsrenta på $12$. Renta per månad er årsrenta delt på $12$.'
+        aspekt: rl-restlan
+    forklaring: 'Restlånet er $240\,000 - 2000 = 238\,000$ kr. $238\,000 \cdot 0{,}036 : 12 = 714$ kr.'
+    sjekkliste:
+      - 'Restlånet står på papiret'
+      - 'Årsrenta er delt på $12$'
+      - 'Svaret har eining'
+  - id: f-tb-1
+    node: 2P/terminbelop
+    del: 1
+    aspekt: [tb-delar, rl-restlan]
+    stamme: 'Eit lån på $100\,000$ kr har $5\,\%$ rente per år og ein termin i året. Avdraget er $20\,000$ kr og gebyret er $100$ kr. Kor mykje betaler du første termin?'
+    alternativ:
+      - tekst: '$25\,100$ kr'
+        rett: true
+      - tekst: '$25\,000$ kr'
+        misoppfatning: 'At gebyret ikkje er med. Terminbeløpet er avdrag, renter og gebyr.'
+        aspekt: tb-delar
+      - tekst: '$20\,100$ kr'
+        misoppfatning: 'At renta ikkje er med. Første termin er renta av heile lånet, $5000$ kr.'
+        aspekt: tb-delar
+    forklaring: 'Renter: $100\,000 \cdot 0{,}05 = 5000$ kr. $20\,000 + 5000 + 100 = 25\,100$ kr.'
+  - id: f-tb-2
+    node: 2P/terminbelop
+    del: 2
+    aspekt: [tb-delar, rl-restlan]
+    stamme: 'Restlånet er $150\,000$ kr og renta er $1{,}5\,\%$ per månad. Terminbeløpet er $3200$ kr, med $50$ kr i gebyr. Kva er restlånet etter terminen?'
+    alternativ:
+      - tekst: '$149\,100$ kr'
+        rett: true
+      - tekst: '$146\,800$ kr'
+        misoppfatning: 'At heile terminbeløpet minkar lånet. Renter og gebyr kjem først.'
+        aspekt: tb-delar
+      - tekst: '$149\,050$ kr'
+        misoppfatning: 'At gebyret ikkje er med. Gebyret minkar heller ikkje lånet.'
+        aspekt: tb-delar
+    forklaring: 'Renter: $150\,000 \cdot 0{,}015 = 2250$ kr. Avdrag: $3200 - 2250 - 50 = 900$ kr. $150\,000 - 900 = 149\,100$ kr.'
+    sjekkliste:
+      - 'Renta er rekna av restlånet'
+      - 'Avdraget er terminbeløpet minus renter og gebyr'
+      - 'Svaret har eining'

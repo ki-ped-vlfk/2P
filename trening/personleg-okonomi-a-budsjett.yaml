@@ -1,0 +1,312 @@
+# Trening: rekneark-formlar og budsjett og rekneskap. Sjå trening/README.md for formatet.
+tema: personleg-okonomi
+sett:
+  - aspekt: rf-les-formel
+    kontrast:
+      leietekst: 'Same rekneark. Kva er ulikt?'
+      par:
+        - id: rf-les-formel-k1
+          stamme: 'Cella B4 har formelen `=B2-B3`. Kva tal viser cella?'
+          tabell:
+            hovud: ['Rad', 'A', 'B']
+            rader: [['1', 'Post', 'Beløp'], ['2', 'Lønn', '$20\,000$'], ['3', 'Husleige', '$8\,000$'], ['4', 'Resultat', '?']]
+          alternativ:
+            - tekst: '$12\,000$'
+              rett: true
+            - tekst: '$28\,000$'
+              misoppfatning: 'At formelen legg saman cellene. Minusteiknet trekkjer B3 frå B2.'
+            - tekst: '$8\,000$'
+              misoppfatning: 'At formelen viser berre den siste cella. Formelen reknar med begge cellene.'
+          forklaring: 'B2 er $20\,000$ og B3 er $8\,000$. $20\,000 - 8\,000 = 12\,000$.'
+        - id: rf-les-formel-k2
+          stamme: 'Cella B4 har formelen `=SUMMER(B2:B3)`. Kva tal viser cella?'
+          tabell:
+            hovud: ['Rad', 'A', 'B']
+            rader: [['1', 'Post', 'Beløp'], ['2', 'Lønn', '$20\,000$'], ['3', 'Husleige', '$8\,000$'], ['4', 'Resultat', '?']]
+          alternativ:
+            - tekst: '$28\,000$'
+              rett: true
+            - tekst: '$12\,000$'
+              misoppfatning: 'At SUMMER trekkjer frå. SUMMER legg saman alle cellene i området.'
+            - tekst: '$20\,000$'
+              misoppfatning: 'At området stoppar ved den første cella. B2:B3 går frå B2 til og med B3.'
+          forklaring: 'SUMMER(B2:B3) legg saman B2 og B3. $20\,000 + 8\,000 = 28\,000$.'
+      kvifor:
+        stamme: 'Cellene er like. Kvifor viser B4 ulike tal?'
+        alternativ:
+          - tekst: 'Formlane reknar ulikt: minus i den eine, sum i den andre.'
+            rett: true
+          - tekst: 'Cellene B2 og B3 har ulikt innhald i dei to oppgåvene, så summen blir ulik.'
+            hint: 'Sjå på tabellen. Er han lik i begge oppgåvene?'
+          - tekst: 'Eit rekneark viser alltid summen.'
+            hint: 'Les formelen i kvar oppgåve.'
+    generalisering:
+      leietekst: 'Tre rekneark. Kva tal viser cella?'
+      oppgaver:
+        - id: rf-les-formel-g1
+          stamme: 'I eit rekneark står $12$ i A1 og $3$ i A2. Cella A3 har formelen `=A1/A2`. Kva tal viser A3?'
+          alternativ:
+            - tekst: '$4$'
+              rett: true
+            - tekst: '$36$'
+              misoppfatning: 'At skråstreken betyr gonging. Skråstreken er deling.'
+            - tekst: '$9$'
+              misoppfatning: 'At formelen trekkjer frå. Skråstreken deler A1 på A2.'
+          forklaring: 'A1 er $12$ og A2 er $3$. $12 : 3 = 4$.'
+        - id: rf-les-formel-g2
+          stamme: 'Cella D2 har formelen `=B2*C2`. Kva tal viser D2?'
+          tabell:
+            hovud: ['Rad', 'A', 'B', 'C', 'D']
+            rader: [['1', 'Vare', 'Pris', 'Antal', 'Sum'], ['2', 'Brus', '$20$', '$5$', '?']]
+          alternativ:
+            - tekst: '$100$'
+              rett: true
+            - tekst: '$25$'
+              misoppfatning: 'At stjerna betyr pluss. Stjerna er gonging.'
+            - tekst: '$205$'
+              misoppfatning: 'At formelen set tala etter kvarandre. Formelen gonger verdiane i B2 og C2.'
+          forklaring: 'B2 er $20$ og C2 er $5$. $20 \cdot 5 = 100$.'
+        - id: rf-les-formel-g3
+          stamme: 'Cella D2 har formelen `=C2-B2`. Kva tal viser D2?'
+          tabell:
+            hovud: ['Rad', 'A', 'B', 'C', 'D']
+            rader: [['1', 'Dag', 'Morgon', 'Kveld', 'Endring'], ['2', 'Måndag', '$2$', '$9$', '?']]
+          alternativ:
+            - tekst: '$7$'
+              rett: true
+            - tekst: '$-7$'
+              misoppfatning: 'At rekkjefølgja ikkje betyr noko. C2-B2 er kveld minus morgon, ikkje motsett.'
+            - tekst: '$11$'
+              misoppfatning: 'At formelen legg saman cellene. Minusteiknet trekkjer B2 frå C2.'
+          forklaring: 'C2 er $9$ og B2 er $2$. $9 - 2 = 7$.'
+  - aspekt: br-overskot
+    kontrast:
+      leietekst: 'Same inntekt. Kva er ulikt?'
+      par:
+        - id: br-overskot-k1
+          stamme: 'Ein månad er inntektene $18\,000$ kr og kostnadene $15\,000$ kr. Kva er overskotet eller underskotet?'
+          alternativ:
+            - tekst: 'Overskot på $3\,000$ kr'
+              rett: true
+            - tekst: 'Underskot på $3\,000$ kr'
+              misoppfatning: 'At ein tek kostnader minus inntekter. Overskot er inntekter minus kostnader.'
+            - tekst: 'Overskot på $33\,000$ kr'
+              misoppfatning: 'At ein legg saman inntekter og kostnader. Ein trekkjer kostnadene frå.'
+          forklaring: '$18\,000 - 15\,000 = 3\,000$. Inntektene er større, så det er overskot.'
+        - id: br-overskot-k2
+          stamme: 'Ein månad er inntektene $18\,000$ kr og kostnadene $21\,000$ kr. Kva er overskotet eller underskotet?'
+          alternativ:
+            - tekst: 'Underskot på $3\,000$ kr'
+              rett: true
+            - tekst: 'Overskot på $3\,000$ kr'
+              misoppfatning: 'At ein ser vekk frå kva for tal som er størst. Kostnadene er større, så det er underskot.'
+            - tekst: 'Overskot på $39\,000$ kr'
+              misoppfatning: 'At ein legg saman inntekter og kostnader. Ein trekkjer kostnadene frå.'
+          forklaring: '$18\,000 - 21\,000 = -3\,000$. Kostnadene er større, så det er underskot.'
+      kvifor:
+        stamme: 'Inntektene er $18\,000$ kr begge gonger. Kvifor er svara ulike?'
+        alternativ:
+          - tekst: 'Kostnadene er under inntektene i den eine og over i den andre.'
+            rett: true
+          - tekst: 'Inntektene er ulike i dei to oppgåvene, og difor blir resultatet ulikt.'
+            hint: 'Sjå på inntektene i begge oppgåvene.'
+          - tekst: 'Overskot og underskot er det same.'
+            hint: 'Spør deg om det er att pengar eller om det manglar pengar.'
+    generalisering:
+      leietekst: 'Tre månadsbudsjett. Overskot eller underskot?'
+      oppgaver:
+        - id: br-overskot-g1
+          stamme: 'Lønna er $22\,000$ kr. Husleiga er $9\,000$ kr, mat er $5\,000$ kr og andre kostnader er $4\,000$ kr. Kva er overskotet eller underskotet?'
+          alternativ:
+            - tekst: 'Overskot på $4\,000$ kr'
+              rett: true
+            - tekst: 'Overskot på $8\,000$ kr'
+              misoppfatning: 'At ein gløymer ein av kostnadene. Dei andre kostnadene på $4\,000$ kr tel òg.'
+            - tekst: 'Overskot på $40\,000$ kr'
+              misoppfatning: 'At ein legg saman alle tala. Kostnadene skal trekkjast frå lønna.'
+          forklaring: 'Kostnadene er $9\,000 + 5\,000 + 4\,000 = 18\,000$ kr. $22\,000 - 18\,000 = 4\,000$ kr.'
+        - id: br-overskot-g2
+          stamme: 'Tabellen viser eit budsjett for ein månad. Kva er overskotet eller underskotet?'
+          tabell:
+            hovud: ['Post', 'Beløp']
+            rader: [['Lønn', '$14\,000$ kr'], ['Stipend', '$2\,000$ kr'], ['Husleige', '$10\,000$ kr'], ['Mat', '$4\,000$ kr'], ['Transport', '$3\,000$ kr']]
+          alternativ:
+            - tekst: 'Underskot på $1\,000$ kr'
+              rett: true
+            - tekst: 'Underskot på $3\,000$ kr'
+              misoppfatning: 'At stipendet ikkje er ei inntekt. Stipendet på $2\,000$ kr tel som inntekt.'
+            - tekst: 'Overskot på $1\,000$ kr'
+              misoppfatning: 'At ein ser vekk frå kva for tal som er størst. Kostnadene er størst, så det er underskot.'
+          forklaring: 'Inntektene er $14\,000 + 2\,000 = 16\,000$ kr. Kostnadene er $10\,000 + 4\,000 + 3\,000 = 17\,000$ kr. $16\,000 - 17\,000 = -1\,000$.'
+        - id: br-overskot-g3
+          stamme: 'Ein elev tener $4\,500$ kr i ein deltidsjobb og får $1\,500$ kr i støtte. Kostnadene er $5\,000$ kr. Kva er overskotet eller underskotet?'
+          alternativ:
+            - tekst: 'Overskot på $1\,000$ kr'
+              rett: true
+            - tekst: 'Underskot på $500$ kr'
+              misoppfatning: 'At støtta ikkje er ei inntekt. Støtta på $1\,500$ kr tel som inntekt.'
+            - tekst: 'Overskot på $11\,000$ kr'
+              misoppfatning: 'At ein legg saman inntekter og kostnader. Ein trekkjer kostnadene frå.'
+          forklaring: 'Inntektene er $4\,500 + 1\,500 = 6\,000$ kr. $6\,000 - 5\,000 = 1\,000$ kr.'
+  - aspekt: br-avvik
+    kontrast:
+      leietekst: 'Same tabell, same post. Kva blir spurt om?'
+      par:
+        - id: br-avvik-k1
+          stamme: 'Tabellen viser budsjett og rekneskap for ein månad. Kor mykje var budsjettert til mat?'
+          tabell:
+            hovud: ['Post', 'Budsjett', 'Rekneskap']
+            rader: [['Mat', '$3\,000$ kr', '$3\,600$ kr'], ['Transport', '$1\,500$ kr', '$1\,200$ kr'], ['Klede', '$1\,000$ kr', '$1\,400$ kr']]
+          alternativ:
+            - tekst: '$3\,000$ kr'
+              rett: true
+            - tekst: '$3\,600$ kr'
+              misoppfatning: 'At budsjettet er det som skjedde. Det er rekneskapen. Budsjettet er planen.'
+            - tekst: '$600$ kr'
+              misoppfatning: 'At budsjettet er skilnaden mellom plan og rekneskap. Den skilnaden er avviket.'
+          forklaring: 'Budsjettet er planen. Kolonnen «Budsjett» viser $3\,000$ kr for mat.'
+        - id: br-avvik-k2
+          stamme: 'Tabellen viser budsjett og rekneskap for ein månad. Kor stort var avviket for mat?'
+          tabell:
+            hovud: ['Post', 'Budsjett', 'Rekneskap']
+            rader: [['Mat', '$3\,000$ kr', '$3\,600$ kr'], ['Transport', '$1\,500$ kr', '$1\,200$ kr'], ['Klede', '$1\,000$ kr', '$1\,400$ kr']]
+          alternativ:
+            - tekst: '$600$ kr'
+              rett: true
+            - tekst: '$3\,000$ kr'
+              misoppfatning: 'At avviket er budsjettet. Avviket er skilnaden mellom rekneskap og budsjett.'
+            - tekst: '$3\,600$ kr'
+              misoppfatning: 'At avviket er rekneskapen. Avviket er skilnaden mellom rekneskap og budsjett.'
+          forklaring: 'Avvik er rekneskap minus budsjett. $3\,600 - 3\,000 = 600$ kr.'
+      kvifor:
+        stamme: 'Same post i same tabell. Kvifor er svara ulike?'
+        alternativ:
+          - tekst: 'Budsjettet er planen. Avviket er skilnaden frå rekneskapen.'
+            rett: true
+          - tekst: 'Tabellen har ulike tal for same post i dei to oppgåvene, så avviket endrar seg.'
+            hint: 'Sjå på tabellen. Er han lik i begge oppgåvene?'
+          - tekst: 'Budsjettet og avviket er det same.'
+            hint: 'Det eine er eit tal i ein kolonne, det andre må reknast ut.'
+    generalisering:
+      leietekst: 'Tre gonger plan mot utfall. Kva var avviket?'
+      oppgaver:
+        - id: br-avvik-g1
+          stamme: 'Du budsjetterte $2\,000$ kr til reise. Rekneskapen viser $2\,600$ kr. Kva var avviket?'
+          alternativ:
+            - tekst: 'Over budsjettet med $600$ kr'
+              rett: true
+            - tekst: 'Under budsjettet med $600$ kr'
+              misoppfatning: 'At avviket er budsjett minus rekneskap. Ein tek rekneskap minus budsjett.'
+            - tekst: 'Over budsjettet med $2\,600$ kr'
+              misoppfatning: 'At avviket er rekneskapen. Avviket er skilnaden mellom rekneskap og budsjett.'
+          forklaring: '$2\,600 - 2\,000 = 600$. Rekneskapen er større, så det er $600$ kr over budsjettet.'
+        - id: br-avvik-g2
+          stamme: 'Tabellen viser budsjett og rekneskap. Kva var avviket for mat?'
+          tabell:
+            hovud: ['Post', 'Budsjett', 'Rekneskap']
+            rader: [['Mat', '$4\,000$ kr', '$3\,500$ kr'], ['Klede', '$1\,000$ kr', '$1\,500$ kr'], ['Fritid', '$1\,500$ kr', '$1\,500$ kr']]
+          alternativ:
+            - tekst: 'Under budsjettet med $500$ kr'
+              rett: true
+            - tekst: 'Over budsjettet med $500$ kr'
+              misoppfatning: 'At ein kan ta skilnaden utan å sjå kva for tal som er størst. Rekneskapen er mindre enn budsjettet.'
+            - tekst: 'Under budsjettet med $4\,000$ kr'
+              misoppfatning: 'At avviket er budsjettet. Avviket er skilnaden mellom rekneskap og budsjett.'
+          forklaring: '$3\,500 - 4\,000 = -500$. Rekneskapen er mindre, så det er $500$ kr under budsjettet.'
+        - id: br-avvik-g3
+          stamme: 'Mobilabonnementet er budsjettert med $400$ kr per månad. Rekneskapen for heile året viser $5\,400$ kr. Kva var avviket for året?'
+          alternativ:
+            - tekst: 'Over budsjettet med $600$ kr'
+              rett: true
+            - tekst: 'Over budsjettet med $5\,000$ kr'
+              misoppfatning: 'At ein samanliknar årskostnaden med månadsbudsjettet. Budsjettet for året er $12 \cdot 400 = 4\,800$ kr.'
+            - tekst: 'Under budsjettet med $600$ kr'
+              misoppfatning: 'At avviket er budsjett minus rekneskap. Ein tek rekneskap minus budsjett.'
+          forklaring: 'Budsjettet for året er $12 \cdot 400 = 4\,800$ kr. $5\,400 - 4\,800 = 600$ kr over budsjettet.'
+fusjon:
+  - id: f-rf-1
+    node: 2P/rekneark-formlar
+    del: 1
+    aspekt: [rf-les-formel, br-overskot]
+    stamme: 'Cella B5 har formelen `=B2-B3-B4`. Kva tal viser B5?'
+    tabell:
+      hovud: ['Rad', 'A', 'B']
+      rader: [['1', 'Post', 'Beløp'], ['2', 'Lønn', '$24\,000$'], ['3', 'Husleige', '$9\,000$'], ['4', 'Mat', '$5\,000$'], ['5', 'Overskot', '?']]
+    alternativ:
+      - tekst: '$10\,000$'
+        rett: true
+      - tekst: '$15\,000$'
+        misoppfatning: 'At formelen stoppar etter B3. Formelen trekkjer òg frå B4.'
+        aspekt: rf-les-formel
+      - tekst: '$38\,000$'
+        misoppfatning: 'At formelen legg saman alle cellene. Minusteikna trekkjer B3 og B4 frå B2.'
+        aspekt: br-overskot
+    forklaring: 'B2 er $24\,000$, B3 er $9\,000$ og B4 er $5\,000$. $24\,000 - 9\,000 - 5\,000 = 10\,000$.'
+  - id: f-rf-2
+    node: 2P/rekneark-formlar
+    del: 2
+    aspekt: [rf-les-formel, br-overskot]
+    stamme: 'Tabellen viser eit rekneark. B6 har formelen `=SUMMER(B3:B5)`, B7 har `=B2-B6`, og B8 har `=HVIS(B7<0;0;B7/2)`. Kva tal viser B8?'
+    tabell:
+      hovud: ['Rad', 'A', 'B']
+      rader: [['1', 'Post', 'Beløp'], ['2', 'Inntekter', '$18\,600$'], ['3', 'Husleige', '$7\,800$'], ['4', 'Mat', '$4\,300$'], ['5', 'Fritid', '$3\,900$'], ['6', 'Kostnader', '?'], ['7', 'Overskot', '?'], ['8', 'Sparing', '?']]
+    alternativ:
+      - tekst: '$1\,300$'
+        rett: true
+      - tekst: '$2\,600$'
+        misoppfatning: 'At HVIS gir B7 uendra. Når vilkåret er usant, er svaret $B7/2$.'
+        aspekt: rf-les-formel
+      - tekst: '$0$'
+        misoppfatning: 'At vilkåret $B7<0$ er sant. B7 er $2\,600$, så vilkåret er usant.'
+        aspekt: rf-les-formel
+      - tekst: '$8\,000$'
+        misoppfatning: 'At HVIS les B6 i staden for B7. Kostnadene er ikkje overskotet.'
+        aspekt: br-overskot
+    forklaring: 'B6 er $7\,800 + 4\,300 + 3\,900 = 16\,000$. B7 er $18\,600 - 16\,000 = 2\,600$. Vilkåret $2\,600 < 0$ er usant, så B8 er $2\,600 / 2 = 1\,300$.'
+    sjekkliste:
+      - 'Verdiane i B6 og B7 står på papiret'
+      - 'Du har sett om vilkåret i HVIS er sant eller usant'
+      - 'Svaret er eit tal utan namn på cella'
+  - id: f-br-1
+    node: 2P/budsjett-og-rekneskap
+    del: 1
+    aspekt: [br-overskot, br-avvik]
+    stamme: 'Eit budsjett har inntekter på $20\,000$ kr og kostnader på $16\,000$ kr. Rekneskapen viser kostnader på $17\,500$ kr. Kva er overskotet i rekneskapen?'
+    alternativ:
+      - tekst: '$2\,500$ kr'
+        rett: true
+      - tekst: '$4\,000$ kr'
+        misoppfatning: 'At rekneskapen gir same overskot som budsjettet. Rekneskapen viser kostnadene som faktisk kom.'
+        aspekt: br-avvik
+      - tekst: '$1\,500$ kr'
+        misoppfatning: 'At avviket er overskotet. Avviket i kostnader er $1\,500$ kr. Overskotet er inntekter minus kostnader.'
+        aspekt: br-avvik
+      - tekst: '$37\,500$ kr'
+        misoppfatning: 'At ein legg saman inntekter og kostnader. Ein trekkjer kostnadene frå.'
+        aspekt: br-overskot
+    forklaring: 'Overskotet er inntekter minus kostnader i rekneskapen: $20\,000 - 17\,500 = 2\,500$ kr.'
+  - id: f-br-2
+    node: 2P/budsjett-og-rekneskap
+    del: 2
+    aspekt: [br-overskot, br-avvik]
+    stamme: 'Tabellen viser kostnadene i budsjettet og i rekneskapen for ein månad. Inntektene var $24\,300$ kr i begge. Kor stort er overskotet i rekneskapen?'
+    tabell:
+      hovud: ['Post', 'Budsjett', 'Rekneskap']
+      rader: [['Husleige', '$8\,400$ kr', '$8\,400$ kr'], ['Mat', '$4\,650$ kr', '$5\,120$ kr'], ['Transport', '$1\,980$ kr', '$2\,340$ kr'], ['Fritid', '$3\,200$ kr', '$3\,870$ kr']]
+    alternativ:
+      - tekst: '$4\,570$ kr'
+        rett: true
+      - tekst: '$6\,070$ kr'
+        misoppfatning: 'At overskotet er rekna av budsjettet. Rekneskapen viser kva som skjedde.'
+        aspekt: br-avvik
+      - tekst: '$1\,500$ kr'
+        misoppfatning: 'At avviket i kostnader er overskotet. Avviket er skilnaden mellom rekneskap og budsjett.'
+        aspekt: br-avvik
+      - tekst: '$44\,030$ kr'
+        misoppfatning: 'At ein legg saman inntekter og kostnader. Ein trekkjer kostnadene frå.'
+        aspekt: br-overskot
+    forklaring: 'Kostnadene i rekneskapen er $8\,400 + 5\,120 + 2\,340 + 3\,870 = 19\,730$ kr. $24\,300 - 19\,730 = 4\,570$ kr.'
+    sjekkliste:
+      - 'Kostnadene i rekneskapen er lagde saman'
+      - 'Overskotet er rekna som inntekter minus kostnader'
+      - 'Svaret har kroner og svarsetning'
