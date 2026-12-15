@@ -1,6 +1,7 @@
 import { createSession, next, answer, result, overlegg, currentTema, scope } from "./engine.js";
+import { IKON } from "./ikon.js";
 
-const VERSJON = "0.2.0";
+const VERSJON = "0.3.0";
 const LAGRING = "kartleggar-2P-status";
 const app = document.getElementById("app");
 
@@ -54,73 +55,150 @@ function samla() {
 
 // ---------- map (home) ----------
 
-function kartSkjerm() {
-  const r = result(samla());
-  const stopp = r.stopp.slice(0, 3).map((x) => x.node);
+// Clockwise slots around the centre of a 3×3 grid, so each topic group sits together.
+const RING = ["1/1", "1/2", "1/3", "2/3", "3/3", "3/2", "3/1", "2/1"];
+const FARGE = { havbla: "var(--t-havbla)", molte: "var(--t-molte-text)", lyng: "var(--t-lyng)", tare: "var(--t-tare)" };
+
+function klyngjer() {
+  return bank.kartgrupper.flatMap((g) => g.klyngjer.map((k) => ({ ...k, gruppe: g })));
+}
+
+function teljing(nodar) {
+  const t = { heilt: 0, delvis: 0, ikkje: 0, ukjend: 0 };
+  for (const n of nodar) t[lagra.status[n]?.verdi ?? "ukjend"]++;
+  return t;
+}
+
+function bar(t) {
+  const sum = t.heilt + t.delvis + t.ikkje + t.ukjend || 1;
+  return `<span class="minibar" aria-hidden="true">${["heilt", "delvis", "ikkje", "ukjend"]
+    .filter((k) => t[k])
+    .map((k) => `<span class="seg-${k}" style="flex:${t[k] / sum}"></span>`)
+    .join("")}</span>`;
+}
+
+function nodeKnapp(id, stopp = []) {
+  const st = lagra.status[id]?.verdi ?? "ukjend";
+  const her = stopp.includes(id) ? " start-her" : "";
+  return `<button class="node node-${st}${her}" data-node="${esc(id)}"><span class="prikk prikk-${st}" aria-hidden="true"></span>${esc(bank.nodar[id].namn)}<span class="sr">, ${ETIKETT[st]}</span></button>`;
+}
+
+function stoppunkt() {
+  return result(samla()).stopp.slice(0, 3).map((x) => x.node);
+}
+
+function route() {
+  const id = decodeURIComponent(location.hash.slice(1));
+  if (session) return;
+  if (klyngjer().some((k) => k.id === id)) klyngeSkjerm(id);
+  else oversikt();
+}
+
+function oversikt() {
+  const stopp = stoppunkt();
   const harResultat = Object.keys(lagra.status).length > 0;
-
-  const nodeKnapp = (id) => {
-    const st = lagra.status[id]?.verdi ?? "ukjend";
-    const her = stopp.includes(id) ? " start-her" : "";
-    return `<li><button class="node node-${st}${her}" data-node="${esc(id)}">
-      <span class="prikk prikk-${st}" aria-hidden="true"></span>${esc(bank.nodar[id].namn)}<span class="sr">, ${ETIKETT[st]}</span></button></li>`;
-  };
-
-  const grupper = bank.kartgrupper
-    .map(
-      (g) => `<section class="gruppe">
-      <h2>${esc(g.namn)}</h2>
-      ${g.klyngjer
-        .map((k) => {
-          const kan = k.nodar.filter((n) => lagra.status[n]?.verdi === "heilt").length;
-          const kartlagt = k.nodar.some((n) => lagra.status[n]);
-          return `<div class="klynge">
-            <div class="klynge-topp">
-              <h3>${esc(k.namn)}</h3>
-              ${kartlagt ? `<span class="meta">${kan} av ${k.nodar.length}</span>` : ""}
-              ${
-                k.kartlegg
-                  ? `<button class="sekundar liten" data-kartlegg="${esc(k.id)}">${kartlagt ? "Kartlegg på nytt" : "Kartlegg"}</button>`
-                  : `<span class="meta snart">Kartlegging kjem</span>`
-              }
-            </div>
-            <ol class="nodar">${k.nodar.map(nodeKnapp).join("")}</ol>
-          </div>`;
-        })
-        .join("")}
-    </section>`,
-    )
+  const boblar = klyngjer()
+    .map((k, i) => {
+      const t = teljing(k.nodar);
+      const kartlagt = t.ukjend < k.nodar.length;
+      return `<a class="boble" href="#${esc(k.id)}" style="grid-area:${RING[i]};--g:${FARGE[k.gruppe.farge] ?? "var(--t-accent)"}" data-boble>
+        <span class="ikon">${IKON[k.id] ?? ""}</span>
+        <span class="boble-namn">${esc(k.namn)}</span>
+        ${kartlagt ? bar(t) : `<span class="meta">${k.nodar.length} ting</span>`}
+      </a>`;
+    })
     .join("");
 
   const startHer = stopp.length
-    ? `<div class="start-her-band">
-        <h2>${nyttResultat ? "Ferdig. Start her" : "Start her"}</h2>
-        <ol class="nodar">${stopp.map(nodeKnapp).join("")}</ol>
-      </div>`
+    ? `<div class="start-her-band"><h2>${nyttResultat ? "Ferdig. Start her" : "Start her"}</h2>
+        <div class="nodar">${stopp.map((n) => nodeKnapp(n, stopp)).join("")}</div></div>`
     : nyttResultat
       ? `<div class="start-her-band"><h2>Ferdig. Du stoppa ikkje nokon stad</h2></div>`
       : "";
 
   show(
-    `
-    <div class="kart-topp">
-      <h1>Matematikk 2P</h1>
-      <p class="ingress">Det alle må kunne. Trykk på ein ting for å sjå kva det er.</p>
-      <div class="knapperad">
-        <button class="primar" data-kartlegg="alle">Kartlegg meg</button>
-        ${harResultat ? `<button class="sekundar" id="eksport">Til fagkartet</button>` : ""}
+    `<div class="tankekart">
+      <svg class="liner" aria-hidden="true"></svg>
+      <div class="hub" data-hub>
+        <span class="hub-tittel">2P</span>
+        <button class="primar liten" data-kartlegg="alle">Kartlegg meg</button>
       </div>
+      ${boblar}
+    </div>
+    ${startHer}
+    <div class="fot">
       <ul class="forklaring-fargar">${["heilt", "delvis", "ikkje", "ukjend"]
         .map((k) => `<li><span class="prikk prikk-${k}"></span>${ETIKETT[k]}</li>`)
         .join("")}</ul>
+      ${harResultat ? `<button class="lenkje" id="eksport">Til fagkartet</button>` : ""}
     </div>
-    ${startHer}
-    ${grupper}
+    <h1 class="sr">Matematikk 2P</h1>
     <dialog id="detalj"></dialog>`,
     nyttResultat,
   );
   nyttResultat = false;
+  bind(stopp);
+  teikn(() => {
+    const kart = app.querySelector(".tankekart");
+    const hub = kart.querySelector("[data-hub]");
+    return [...kart.querySelectorAll("[data-boble]")].map((b) => ({ fra: hub, til: b, farge: b.style.getPropertyValue("--g") }));
+  }, "rett");
+}
 
+// Layers by prerequisites inside the cluster: a node sits one layer below its deepest prerequisite.
+function lag(k) {
+  const inne = new Set(k.nodar);
+  const djupn = {};
+  const d = (n) => (djupn[n] ??= Math.max(0, ...bank.nodar[n].pre.filter((p) => inne.has(p)).map((p) => d(p) + 1)));
+  k.nodar.forEach(d);
+  const rader = [];
+  for (const n of k.nodar) (rader[djupn[n]] ??= []).push(n);
+  return rader;
+}
+
+// Prerequisite edges inside the cluster, without those implied by a longer chain.
+function reduserte(nodar) {
+  const inne = new Set(nodar);
+  const pre = (n) => bank.nodar[n].pre.filter((p) => inne.has(p));
+  const naar = (fra, mal, seen = new Set()) =>
+    pre(fra).some((p) => p === mal || (!seen.has(p) && (seen.add(p), naar(p, mal, seen))));
+  return nodar.flatMap((n) => pre(n).filter((p) => !pre(n).some((q) => q !== p && naar(q, p))).map((p) => [p, n]));
+}
+
+function klyngeSkjerm(id) {
+  const k = klyngjer().find((x) => x.id === id);
+  const stopp = stoppunkt();
+  const t = teljing(k.nodar);
+  const kartlagt = t.ukjend < k.nodar.length;
+  show(`
+    <a class="tilbake" href="#">← Heile kartet</a>
+    <div class="klynge-topp" style="--g:${FARGE[k.gruppe.farge] ?? "var(--t-accent)"}">
+      <span class="ikon">${IKON[k.id] ?? ""}</span>
+      <div><h1>${esc(k.namn)}</h1>
+      ${kartlagt ? `<span class="meta">${t.heilt} av ${k.nodar.length} kan du</span>` : `<span class="meta">${esc(k.gruppe.namn)}</span>`}</div>
+      ${
+        k.kartlegg
+          ? `<button class="${kartlagt ? "sekundar" : "primar"}" data-kartlegg="${esc(k.id)}">${kartlagt ? "Kartlegg på nytt" : "Kartlegg"}</button>`
+          : `<span class="meta snart">Kartlegging kjem</span>`
+      }
+    </div>
+    <div class="lagkart">
+      <svg class="liner" aria-hidden="true"></svg>
+      ${lag(k)
+        .map((rad) => `<div class="lagrad">${rad.map((n) => nodeKnapp(n, stopp)).join("")}</div>`)
+        .join("")}
+    </div>
+    <p class="meta hint">Pila viser kva som byggjer på kva.</p>
+    <dialog id="detalj"></dialog>`);
+  bind(stopp);
+  const kantar = reduserte(k.nodar);
+  teikn(() => {
+    const el = (n) => app.querySelector(`.lagkart [data-node="${CSS.escape(n)}"]`);
+    return kantar.map(([p, n]) => ({ fra: el(p), til: el(n) }));
+  }, "kurve");
+}
+
+function bind() {
   app.querySelectorAll("[data-node]").forEach((b) => (b.onclick = () => visNode(b.dataset.node)));
   app.querySelectorAll("[data-kartlegg]").forEach((b) => {
     b.onclick = () => {
@@ -130,6 +208,43 @@ function kartSkjerm() {
     };
   });
   document.getElementById("eksport")?.addEventListener("click", eksportDialog);
+}
+
+// Draw connector lines in the view's SVG layer, and redraw when the layout changes size.
+let teiknObs = null;
+function teikn(kantar, stil) {
+  teiknObs?.disconnect();
+  const flate = app.querySelector(".tankekart, .lagkart");
+  const svgEl = flate.querySelector("svg.liner");
+  const draw = () => {
+    if (!flate.isConnected) return teiknObs?.disconnect();
+    const r0 = flate.getBoundingClientRect();
+    svgEl.setAttribute("width", r0.width);
+    svgEl.setAttribute("height", r0.height);
+    const pos = (el) => {
+      const r = el.getBoundingClientRect();
+      return { x: r.left - r0.left + r.width / 2, y: r.top - r0.top + r.height / 2, top: r.top - r0.top, bot: r.bottom - r0.top };
+    };
+    svgEl.innerHTML =
+      `<defs><marker id="pil" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="var(--t-border-strong)"/></marker></defs>` +
+      kantar()
+        .filter((e) => e.fra && e.til)
+        .map((e) => {
+          const a = pos(e.fra);
+          const b = pos(e.til);
+          if (stil === "rett") return `<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="${e.farge || "var(--t-border-strong)"}" stroke-width="2" opacity=".55"/>`;
+          if (b.top < a.bot) return `<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="var(--t-border-strong)" stroke-width="1.5" stroke-dasharray="3 3"/>`;
+          const y1 = a.bot;
+          const y2 = b.top - 2;
+          const m = (y1 + y2) / 2;
+          return `<path d="M${a.x} ${y1} C${a.x} ${m} ${b.x} ${m} ${b.x} ${y2}" stroke="var(--t-border-strong)" stroke-width="1.5" fill="none" marker-end="url(#pil)"/>`;
+        })
+        .join("");
+  };
+  draw();
+  teiknObs = new ResizeObserver(draw);
+  teiknObs.observe(flate);
+  document.fonts?.ready.then(draw);
 }
 
 function lukkbar(d) {
@@ -256,7 +371,7 @@ function sporsmalSkjerm() {
   app.querySelectorAll("[data-sikker]").forEach((b) => (b.onclick = () => svar(Number(valt), b.dataset.sikker === "1")));
   document.getElementById("avbryt").onclick = () => {
     session = null;
-    kartSkjerm();
+    route();
   };
 }
 
@@ -274,7 +389,8 @@ function ferdig() {
   lagre();
   session = null;
   nyttResultat = true;
-  kartSkjerm();
+  if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+  oversikt();
 }
 
 // ---------- storage (this device only) ----------
@@ -304,7 +420,8 @@ fetch("data/kartleggar.json")
   .then((b) => {
     bank = b;
     lagra = les();
-    kartSkjerm();
+    window.addEventListener("hashchange", route);
+    route();
   })
   .catch(() => {
     app.innerHTML = `<section class="kort"><h1>Noko gjekk gale</h1><p>Fann ikkje innhaldet. Last sida på nytt.</p></section>`;
