@@ -73,3 +73,5 @@ Reglar:
 - Del 2 er utan datamaskin. Oppgåvene skal kunne løysast med kalkulator (funksjonsverdiar, $n$-te rot,
   systematisk prøving). Ingen GeoGebra, rekneark eller køyring av kode.
 - ID-ar blir aldri endra.
+
+Sjå `SKRIVEGUIDE.md` for arbeidsgang og sjekkliste når eit nytt tema blir skrive.

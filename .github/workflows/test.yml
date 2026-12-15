@@ -14,8 +14,6 @@ jobs:
         with: { node-version: "22" }
       - run: pip install pyyaml
       - run: python3 scripts/bygg.py
-      - run: git diff --exit-code site/data/kartleggar.json
       - run: python3 scripts/bygg_trening.py
-      - run: git diff --exit-code site/data/trening.json
       - run: python3 -m unittest discover -s tests
       - run: node --test

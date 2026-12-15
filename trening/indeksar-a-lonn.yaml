@@ -1,0 +1,360 @@
+# Trening: brutto- og nettolønn, skatt og trekk. Sjå trening/README.md for formatet.
+tema: indeksar
+sett:
+  - aspekt: bn-utbetalt
+    kontrast:
+      leietekst: 'Same trekk, same verb. Kva er gitt, og kva blir spurt om?'
+      par:
+        - id: bn-utbetalt-k1
+          stamme: 'Ein månad er bruttolønna $40\,000$ kr, og trekka er $12\,000$ kr. Kva er nettolønna?'
+          alternativ:
+            - tekst: '$28\,000$ kr'
+              rett: true
+            - tekst: '$52\,000$ kr'
+              misoppfatning: 'At trekka blir lagde til. Trekk går ut av bruttolønna.'
+            - tekst: '$12\,000$ kr'
+              misoppfatning: 'At nettolønna er det same som trekka. Nettolønna er det som er att etter trekka.'
+          forklaring: 'Netto er brutto minus trekk: $40\,000 - 12\,000 = 28\,000$ kr.'
+        - id: bn-utbetalt-k2
+          stamme: 'Ein månad er nettolønna $28\,000$ kr, og trekka er $12\,000$ kr. Kva er bruttolønna?'
+          alternativ:
+            - tekst: '$40\,000$ kr'
+              rett: true
+            - tekst: '$16\,000$ kr'
+              misoppfatning: 'At trekka skal trekkjast frå òg når ein søkjer bruttolønna. Brutto er netto pluss trekk.'
+            - tekst: '$28\,000$ kr'
+              misoppfatning: 'At bruttolønna er det same som nettolønna. Brutto er lønna før trekk.'
+          forklaring: 'Brutto er netto pluss trekk: $28\,000 + 12\,000 = 40\,000$ kr.'
+      kvifor:
+        stamme: 'Trekka er $12\,000$ kr begge gonger. Kvifor er rekninga ulik?'
+        alternativ:
+          - tekst: 'Trekka går ut av bruttolønna for å gi netto, og kjem på att for å gi brutto.'
+            rett: true
+          - tekst: 'Trekka skal alltid trekkjast frå.'
+            hint: 'Spør deg kva for tal som er størst, brutto eller netto.'
+          - tekst: 'Bruttolønna og nettolønna er same tal.'
+            hint: 'Nettolønna er det som er att etter trekka.'
+    generalisering:
+      leietekst: 'Tre lønnsopplysningar. Finn det som blir spurt om.'
+      oppgaver:
+        - id: bn-utbetalt-g1
+          stamme: 'Bruttolønna er $35\,000$ kr. Skattetrekket er $8\,750$ kr, og fagforeiningskontingenten er $500$ kr. Kor mykje blir utbetalt?'
+          alternativ:
+            - tekst: '$25\,750$ kr'
+              rett: true
+            - tekst: '$26\,250$ kr'
+              misoppfatning: 'At berre skatten blir trekt. Kontingenten på $500$ kr er òg eit trekk.'
+            - tekst: '$44\,250$ kr'
+              misoppfatning: 'At trekka blir lagde til bruttolønna. Dei går ut.'
+          forklaring: 'Trekka er $8\,750 + 500 = 9\,250$ kr. $35\,000 - 9\,250 = 25\,750$ kr.'
+        - id: bn-utbetalt-g2
+          stamme: 'Tabellen viser ei lønnsslipp. Kor mykje blir utbetalt?'
+          tabell:
+            hovud: ['Post', 'Beløp']
+            rader: [['Bruttolønn', '$30\,000$ kr'], ['Skattetrekk', '$7\,500$ kr'], ['Pensjon', '$900$ kr']]
+          alternativ:
+            - tekst: '$21\,600$ kr'
+              rett: true
+            - tekst: '$22\,500$ kr'
+              misoppfatning: 'At berre skattetrekket går ut. Pensjonen på $900$ kr er òg eit trekk.'
+            - tekst: '$38\,400$ kr'
+              misoppfatning: 'At trekka blir lagde til bruttolønna. Dei går ut.'
+          forklaring: 'Trekka er $7\,500 + 900 = 8\,400$ kr. $30\,000 - 8\,400 = 21\,600$ kr.'
+        - id: bn-utbetalt-g3
+          stamme: 'Ein månad blir $31\,500$ kr utbetalt. Skattetrekket var $9\,000$ kr, og kontingenten var $600$ kr. Kva var bruttolønna?'
+          alternativ:
+            - tekst: '$41\,100$ kr'
+              rett: true
+            - tekst: '$40\,500$ kr'
+              misoppfatning: 'At berre skatten skal leggjast til. Kontingenten på $600$ kr er òg trekt.'
+            - tekst: '$21\,900$ kr'
+              misoppfatning: 'At trekka skal trekkjast frå utbetalinga. Brutto er netto pluss trekk.'
+          forklaring: 'Trekka er $9\,000 + 600 = 9\,600$ kr. $31\,500 + 9\,600 = 41\,100$ kr.'
+  - aspekt: bn-periode
+    kontrast:
+      leietekst: 'Same årslønn. Kva er ulikt?'
+      par:
+        - id: bn-periode-k1
+          stamme: 'Årslønna er $468\,000$ kr. Kva er månadslønna?'
+          alternativ:
+            - tekst: '$39\,000$ kr'
+              rett: true
+            - tekst: '$240$ kr'
+              misoppfatning: 'At ein deler på $1950$ timar. Det gir timelønna, ikkje månadslønna.'
+            - tekst: '$9\,000$ kr'
+              misoppfatning: 'At ein deler på $52$ veker. Det gir vekelønna.'
+          forklaring: 'Det er $12$ månader i året. $\frac{468\,000}{12} = 39\,000$ kr.'
+        - id: bn-periode-k2
+          stamme: 'Årslønna er $468\,000$ kr. Kva er timelønna?'
+          alternativ:
+            - tekst: '$240$ kr'
+              rett: true
+            - tekst: '$39\,000$ kr'
+              misoppfatning: 'At ein deler på $12$ månader. Det gir månadslønna, ikkje timelønna.'
+            - tekst: '$1\,040$ kr'
+              misoppfatning: 'At ein kan gonge $37{,}5$ timar i veka med $12$ månader. Eit årsverk er $37{,}5 \cdot 52 = 1950$ timar.'
+          forklaring: 'Eit årsverk er $1950$ timar. $\frac{468\,000}{1950} = 240$ kr.'
+      kvifor:
+        stamme: 'Årslønna er $468\,000$ kr begge gonger. Kvifor er svara ulike?'
+        alternativ:
+          - tekst: 'Same lønn er delt på ulik tid: $12$ månader mot $1950$ timar.'
+            rett: true
+          - tekst: 'Lønna er ulik i dei to oppgåvene.'
+            hint: 'Sjå på kva årslønna er i begge oppgåvene.'
+          - tekst: 'Det eine svaret må vere feil.'
+            hint: 'Begge er rette. Kva delte du på?'
+    generalisering:
+      leietekst: 'Same lønn, ulik tid. Finn det som blir spurt om.'
+      oppgaver:
+        - id: bn-periode-g1
+          stamme: 'Årslønna er $390\,000$ kr. Kva er timelønna?'
+          alternativ:
+            - tekst: '$200$ kr'
+              rett: true
+            - tekst: '$32\,500$ kr'
+              misoppfatning: 'At ein deler på $12$ månader. Det gir månadslønna.'
+            - tekst: '$7\,500$ kr'
+              misoppfatning: 'At ein deler på $52$ veker. Det gir vekelønna.'
+          forklaring: '$\frac{390\,000}{1950} = 200$ kr.'
+        - id: bn-periode-g2
+          stamme: 'Tabellen viser årslønna i tre stillingar. Kva er timelønna i stilling B?'
+          tabell:
+            hovud: ['Stilling', 'Årslønn']
+            rader: [['A', '$420\,000$ kr'], ['B', '$585\,000$ kr'], ['C', '$660\,000$ kr']]
+          alternativ:
+            - tekst: '$300$ kr'
+              rett: true
+            - tekst: '$48\,750$ kr'
+              misoppfatning: 'At ein deler på $12$ månader. Det gir månadslønna.'
+            - tekst: '$11\,250$ kr'
+              misoppfatning: 'At ein deler på $52$ veker. Det gir vekelønna.'
+          forklaring: '$\frac{585\,000}{1950} = 300$ kr.'
+        - id: bn-periode-g3
+          stamme: 'Timelønna er $200$ kr. Kva er årslønna i eit årsverk?'
+          alternativ:
+            - tekst: '$390\,000$ kr'
+              rett: true
+            - tekst: '$2\,400$ kr'
+              misoppfatning: 'At ein gongar med $12$ månader. Eit årsverk er $1950$ timar.'
+            - tekst: '$10\,400$ kr'
+              misoppfatning: 'At ein gongar med $52$ veker. Eit årsverk er $1950$ timar.'
+          forklaring: '$200 \cdot 1950 = 390\,000$ kr.'
+  - aspekt: sk-grunnlag
+    kontrast:
+      leietekst: 'Same lønn, same skatteprosent. Kva er ulikt?'
+      par:
+        - id: sk-grunnlag-k1
+          stamme: 'Månadslønna er $40\,000$ kr, og skatteprosenten er $25\,\%$. Kor mykje blir trekt i skatt?'
+          alternativ:
+            - tekst: '$10\,000$ kr'
+              rett: true
+            - tekst: '$30\,000$ kr'
+              misoppfatning: 'At skatten er det som er att etter trekket. $30\,000$ kr er nettolønna.'
+            - tekst: '$1\,600$ kr'
+              misoppfatning: 'At ein deler på $25$ i staden for å gonge med $0{,}25$.'
+          forklaring: '$40\,000 \cdot 0{,}25 = 10\,000$ kr.'
+        - id: sk-grunnlag-k2
+          stamme: 'Månadslønna er $40\,000$ kr, og skatteprosenten er $25\,\%$. Kontingenten på $1\,000$ kr blir trekt før skatten blir rekna. Kor mykje blir trekt i skatt?'
+          alternativ:
+            - tekst: '$9\,750$ kr'
+              rett: true
+            - tekst: '$10\,000$ kr'
+              misoppfatning: 'At skatten blir rekna av heile lønna. Kontingenten går ut først, så grunnlaget er $39\,000$ kr.'
+            - tekst: '$9\,000$ kr'
+              misoppfatning: 'At kontingenten blir trekt frå skatten. Han blir trekt frå lønna før skatten.'
+          forklaring: 'Grunnlaget er $40\,000 - 1\,000 = 39\,000$ kr. $39\,000 \cdot 0{,}25 = 9\,750$ kr.'
+      kvifor:
+        stamme: 'Lønna og skatteprosenten er like. Kvifor er skatten ulik?'
+        alternativ:
+          - tekst: 'Kontingenten går ut først, så skatten blir rekna av ei mindre lønn.'
+            rett: true
+          - tekst: 'Skatteprosenten blir mindre når det er kontingent.'
+            hint: 'Prosenten er $25\,\%$ i begge oppgåvene.'
+          - tekst: 'Kontingenten er ein del av skatten.'
+            hint: 'Kontingenten blir trekt før skatten blir rekna.'
+    generalisering:
+      leietekst: 'Tre ulike lønnsopplysningar. Kor stort er trekkgrunnlaget?'
+      oppgaver:
+        - id: sk-grunnlag-g1
+          stamme: 'Lønna er $32\,000$ kr, kontingenten er $2\,000$ kr, og skatteprosenten er $20\,\%$. Kor mykje blir trekt i skatt?'
+          alternativ:
+            - tekst: '$6\,000$ kr'
+              rett: true
+            - tekst: '$6\,400$ kr'
+              misoppfatning: 'At skatten blir rekna av heile lønna. Kontingenten går ut først.'
+            - tekst: '$4\,400$ kr'
+              misoppfatning: 'At kontingenten blir trekt frå skatten. Han går frå lønna før skatten.'
+          forklaring: 'Grunnlaget er $32\,000 - 2\,000 = 30\,000$ kr. $30\,000 \cdot 0{,}2 = 6\,000$ kr.'
+        - id: sk-grunnlag-g2
+          stamme: 'Tabellen viser ein lønnsslipp. Fagforeining og pensjon blir trekte før skatten. Kor mykje blir trekt i skatt?'
+          tabell:
+            hovud: ['Post', 'Verdi']
+            rader: [['Bruttolønn', '$50\,000$ kr'], ['Fagforeining', '$500$ kr'], ['Pensjon', '$1\,500$ kr'], ['Skatteprosent', '$30\,\%$']]
+          alternativ:
+            - tekst: '$14\,400$ kr'
+              rett: true
+            - tekst: '$15\,000$ kr'
+              misoppfatning: 'At skatten blir rekna av heile bruttolønna. Fagforeininga og pensjonen går ut først.'
+            - tekst: '$14\,850$ kr'
+              misoppfatning: 'At berre fagforeininga går ut først. Pensjonen på $1\,500$ kr blir òg trekt før skatten.'
+          forklaring: 'Grunnlaget er $50\,000 - 500 - 1\,500 = 48\,000$ kr. $48\,000 \cdot 0{,}3 = 14\,400$ kr.'
+        - id: sk-grunnlag-g3
+          stamme: 'Lønna er $28\,000$ kr, kontingenten er $800$ kr, og skatteprosenten er $25\,\%$. Kor mykje blir utbetalt?'
+          alternativ:
+            - tekst: '$20\,400$ kr'
+              rett: true
+            - tekst: '$21\,000$ kr'
+              misoppfatning: 'At skatten blir rekna av heile lønna, og kontingenten blir gløymd som trekk.'
+            - tekst: '$20\,200$ kr'
+              misoppfatning: 'At skatten blir rekna av heile lønna. Grunnlaget er $27\,200$ kr, ikkje $28\,000$ kr.'
+          forklaring: 'Grunnlaget er $28\,000 - 800 = 27\,200$ kr. Skatten er $27\,200 \cdot 0{,}25 = 6\,800$ kr. Netto er $27\,200 - 6\,800 = 20\,400$ kr.'
+  - aspekt: sk-baklengs
+    kontrast:
+      leietekst: 'Same beløp, same skatt. Kva er gitt, og kva blir spurt om?'
+      par:
+        - id: sk-baklengs-k1
+          stamme: 'Bruttolønna er $30\,000$ kr, og skatteprosenten er $25\,\%$. Kva er nettolønna?'
+          alternativ:
+            - tekst: '$22\,500$ kr'
+              rett: true
+            - tekst: '$40\,000$ kr'
+              misoppfatning: 'At ein deler på $0{,}75$ òg frå brutto til netto. Det gjer ein frå netto til brutto.'
+            - tekst: '$7\,500$ kr'
+              misoppfatning: 'At nettolønna er skatten. Skatten er $7\,500$ kr, og netto er det som er att.'
+          forklaring: 'Netto er $75\,\%$ av brutto: $30\,000 \cdot 0{,}75 = 22\,500$ kr.'
+        - id: sk-baklengs-k2
+          stamme: 'Nettolønna er $30\,000$ kr, og skatteprosenten er $25\,\%$. Kva er bruttolønna?'
+          alternativ:
+            - tekst: '$40\,000$ kr'
+              rett: true
+            - tekst: '$37\,500$ kr'
+              misoppfatning: 'At ein kan leggje $25\,\%$ til nettolønna. Skatten er $25\,\%$ av brutto, ikkje av netto.'
+            - tekst: '$22\,500$ kr'
+              misoppfatning: 'At ein gongar med $0{,}75$ òg frå netto til brutto. Då får ein nettolønna av nettolønna.'
+          forklaring: 'Netto er $75\,\%$ av brutto: $\frac{30\,000}{0{,}75} = 40\,000$ kr.'
+      kvifor:
+        stamme: 'Beløpet er $30\,000$ kr og skatten er $25\,\%$ begge gonger. Kvifor er rekninga ulik?'
+        alternativ:
+          - tekst: 'Frå brutto gongar du med $0{,}75$, og frå netto deler du på $0{,}75$.'
+            rett: true
+          - tekst: 'Du gongar alltid med $0{,}75$.'
+            hint: 'Bruttolønna må vere større enn nettolønna.'
+          - tekst: 'Du kan leggje $25\,\%$ til nettolønna.'
+            hint: 'Skatten er $25\,\%$ av bruttolønna, ikkje av nettolønna.'
+    generalisering:
+      leietekst: 'Tre gonger netto. Kva var bruttolønna?'
+      oppgaver:
+        - id: sk-baklengs-g1
+          stamme: 'Etter $20\,\%$ skatt blir $24\,000$ kr utbetalt. Kva var bruttolønna?'
+          alternativ:
+            - tekst: '$30\,000$ kr'
+              rett: true
+            - tekst: '$28\,800$ kr'
+              misoppfatning: 'At ein kan leggje $20\,\%$ til nettolønna. Ein deler på $0{,}8$.'
+            - tekst: '$19\,200$ kr'
+              misoppfatning: 'At ein gongar med $0{,}8$ òg frå netto til brutto. Ein deler.'
+          forklaring: 'Netto er $80\,\%$ av brutto: $\frac{24\,000}{0{,}8} = 30\,000$ kr.'
+        - id: sk-baklengs-g2
+          stamme: 'Tabellen viser ei lønnsslipp utan bruttolønna. Kva var bruttolønna?'
+          tabell:
+            hovud: ['Post', 'Verdi']
+            rader: [['Skatteprosent', '$30\,\%$'], ['Utbetalt', '$21\,000$ kr']]
+          alternativ:
+            - tekst: '$30\,000$ kr'
+              rett: true
+            - tekst: '$27\,300$ kr'
+              misoppfatning: 'At ein kan leggje $30\,\%$ til nettolønna. Ein deler på $0{,}7$.'
+            - tekst: '$14\,700$ kr'
+              misoppfatning: 'At ein gongar med $0{,}7$ òg frå netto til brutto. Ein deler.'
+          forklaring: 'Netto er $70\,\%$ av brutto: $\frac{21\,000}{0{,}7} = 30\,000$ kr.'
+        - id: sk-baklengs-g3
+          stamme: 'Ein arbeidstakar får $18\,000$ kr utbetalt etter at halvparten av lønna er trekt i skatt. Kva var bruttolønna?'
+          alternativ:
+            - tekst: '$36\,000$ kr'
+              rett: true
+            - tekst: '$27\,000$ kr'
+              misoppfatning: 'At ein kan leggje $50\,\%$ til nettolønna. Ein deler på $0{,}5$.'
+            - tekst: '$9\,000$ kr'
+              misoppfatning: 'At ein gongar med $0{,}5$ òg frå netto til brutto. Ein deler.'
+          forklaring: 'Netto er $50\,\%$ av brutto: $\frac{18\,000}{0{,}5} = 36\,000$ kr.'
+fusjon:
+  - id: f-bn-1
+    node: 2P/brutto-og-nettolonn
+    del: 1
+    aspekt: [bn-periode, bn-utbetalt]
+    stamme: 'Årslønna er $480\,000$ kr. Kvar månad blir det trekt $10\,000$ kr i skatt og andre trekk. Kor mykje blir utbetalt per månad?'
+    alternativ:
+      - tekst: '$30\,000$ kr'
+        rett: true
+      - tekst: '$470\,000$ kr'
+        misoppfatning: 'At månadstrekket kan trekkjast frå årslønna. Ein må fyrst finne månadslønna.'
+        aspekt: bn-periode
+      - tekst: '$40\,000$ kr'
+        misoppfatning: 'At månadslønna er det som blir utbetalt. Trekka på $10\,000$ kr går ut.'
+        aspekt: bn-utbetalt
+      - tekst: '$50\,000$ kr'
+        misoppfatning: 'At trekka blir lagde til månadslønna. Dei går ut.'
+        aspekt: bn-utbetalt
+    forklaring: 'Månadslønna er $\frac{480\,000}{12} = 40\,000$ kr. Utbetalt er $40\,000 - 10\,000 = 30\,000$ kr.'
+  - id: f-bn-2
+    node: 2P/brutto-og-nettolonn
+    del: 2
+    aspekt: [bn-periode, bn-utbetalt]
+    stamme: 'Ei stilling har timelønn $312$ kr i eit årsverk på $1950$ timar. Skatt og andre trekk er $33\,\%$ av bruttolønna. Kor mykje blir utbetalt per månad?'
+    alternativ:
+      - tekst: '$33\,969$ kr'
+        rett: true
+      - tekst: '$50\,700$ kr'
+        misoppfatning: 'At bruttolønna per månad er det som blir utbetalt. Trekka på $33\,\%$ går ut.'
+        aspekt: bn-utbetalt
+      - tekst: '$16\,731$ kr'
+        misoppfatning: 'At ein finn trekka og ikkje det som er att.'
+        aspekt: bn-utbetalt
+      - tekst: '$407\,628$ kr'
+        misoppfatning: 'At ein stoppar ved nettolønna for heile året. Spørsmålet gjeld éin månad, så ein deler på $12$.'
+        aspekt: bn-periode
+    forklaring: 'Årslønna er $312 \cdot 1950 = 608\,400$ kr, og månadslønna er $\frac{608\,400}{12} = 50\,700$ kr. Netto er $50\,700 \cdot 0{,}67 = 33\,969$ kr.'
+    sjekkliste:
+      - 'Årslønna og månadslønna står på papiret'
+      - 'Du har rekna ut kor mykje som er att etter trekka'
+      - 'Svaret har eining og svarsetning'
+  - id: f-sk-1
+    node: 2P/skatt-og-trekk
+    del: 1
+    aspekt: [sk-grunnlag, bn-utbetalt]
+    stamme: 'Månadslønna er $40\,000$ kr. Kontingenten er $2\,000$ kr og blir trekt før skatten. Skatteprosenten er $25\,\%$. Kor mykje blir utbetalt?'
+    alternativ:
+      - tekst: '$28\,500$ kr'
+        rett: true
+      - tekst: '$28\,000$ kr'
+        misoppfatning: 'At skatten blir rekna av heile lønna. Grunnlaget er $38\,000$ kr, ikkje $40\,000$ kr.'
+        aspekt: sk-grunnlag
+      - tekst: '$30\,000$ kr'
+        misoppfatning: 'At kontingenten blir gløymd som trekk. Han går ut av lønna.'
+        aspekt: sk-grunnlag
+      - tekst: '$9\,500$ kr'
+        misoppfatning: 'At ein stoppar ved skatten. Spørsmålet gjeld det som blir utbetalt.'
+        aspekt: bn-utbetalt
+    forklaring: 'Grunnlaget er $40\,000 - 2\,000 = 38\,000$ kr. Skatten er $38\,000 \cdot 0{,}25 = 9\,500$ kr. Netto er $38\,000 - 9\,500 = 28\,500$ kr.'
+  - id: f-sk-2
+    node: 2P/skatt-og-trekk
+    del: 2
+    aspekt: [sk-baklengs, sk-grunnlag]
+    stamme: 'Ein arbeidstakar har kontingent på $500$ kr. Etter at kontingenten og $33\,\%$ skatt er trekte, blir $26\,800$ kr utbetalt. Kva er bruttolønna?'
+    alternativ:
+      - tekst: '$40\,500$ kr'
+        rett: true
+      - tekst: '$40\,000$ kr'
+        misoppfatning: 'At kontingenten blir gløymd. Grunnlaget er brutto minus $500$ kr, så brutto er $500$ kr meir.'
+        aspekt: sk-grunnlag
+      - tekst: '$39\,500$ kr'
+        misoppfatning: 'At kontingenten blir trekt frå på nytt i staden for å leggjast til.'
+        aspekt: sk-grunnlag
+      - tekst: '$35\,644$ kr'
+        misoppfatning: 'At ein kan leggje $33\,\%$ til nettolønna. Ein deler på $0{,}67$.'
+        aspekt: sk-baklengs
+    forklaring: 'Netto er $67\,\%$ av grunnlaget: $\frac{26\,800}{0{,}67} = 40\,000$ kr. Brutto er $40\,000 + 500 = 40\,500$ kr.'
+    sjekkliste:
+      - 'Grunnlaget før skatt står på papiret'
+      - 'Du har delt på $0{,}67$'
+      - 'Kontingenten er lagd til, og svaret har eining'

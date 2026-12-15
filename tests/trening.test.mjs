@@ -59,7 +59,7 @@ test("suggestions follow the mapping: practise before partly before the rest", (
 test("the sub-skill in progress comes first, and finished ones are left out", () => {
   const fusjon = Object.fromEntries(tema.fusjon.filter((x) => x.node === tema.nodar[0]).map((x) => [x.id, true]));
   assert.equal(nodeFerdig(tema, tema.nodar[0], { fusjon }), true);
-  const stor = Object.fromEntries(tema.store.map((s) => [s.id, true]));
+  const stor = Object.fromEntries(bank.tema.flatMap((t) => t.store).map((s) => [s.id, true]));
   const f = forslag(bank, () => "ukjend", { fusjon, stor, sist: "2P/prosentpoeng" });
   assert.equal(f.length, 3);
   assert.equal(f[0].node, "2P/prosentpoeng");

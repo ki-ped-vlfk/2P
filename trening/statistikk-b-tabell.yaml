@@ -1,0 +1,490 @@
+# Trening: sentralmål frå tabell, val av sentralmål og spreiingsmål. Sjå trening/README.md for formatet.
+tema: statistikk
+sett:
+  - aspekt: st-vekta
+    kontrast:
+      leietekst: 'Same karakterar, same verdiar. Kva er ulikt?'
+      par:
+        - id: st-vekta-k1
+          stamme: 'Tabellen viser karakterane til $20$ elevar på ei prøve. Kva er gjennomsnittet?'
+          tabell:
+            hovud: ['Karakter', 'Frekvens']
+            rader: [['$2$', '$5$'], ['$3$', '$5$'], ['$4$', '$5$'], ['$5$', '$5$']]
+          alternativ:
+            - tekst: '$3{,}5$'
+              rett: true
+            - tekst: '$17{,}5$'
+              misoppfatning: 'At ein deler summen $70$ på talet på rader, $4$. Ein deler på talet på elevar, $20$.'
+            - tekst: '$5$'
+              misoppfatning: 'At gjennomsnittet er frekvensen. Frekvensen seier kor mange som har ein verdi.'
+          forklaring: '$2 \cdot 5 + 3 \cdot 5 + 4 \cdot 5 + 5 \cdot 5 = 70$. $\frac{70}{20} = 3{,}5$.'
+        - id: st-vekta-k2
+          stamme: 'Tabellen viser karakterane til $20$ elevar på ei prøve. Kva er gjennomsnittet?'
+          tabell:
+            hovud: ['Karakter', 'Frekvens']
+            rader: [['$2$', '$2$'], ['$3$', '$4$'], ['$4$', '$6$'], ['$5$', '$8$']]
+          alternativ:
+            - tekst: '$4$'
+              rett: true
+            - tekst: '$3{,}5$'
+              misoppfatning: 'At ein tek gjennomsnittet av dei ulike karakterane og ser bort frå frekvensane. Karakterar med høg frekvens tel meir.'
+            - tekst: '$20$'
+              misoppfatning: 'At ein deler summen $80$ på talet på rader, $4$. Ein deler på talet på elevar, $20$.'
+          forklaring: '$2 \cdot 2 + 3 \cdot 4 + 4 \cdot 6 + 5 \cdot 8 = 80$. $\frac{80}{20} = 4$.'
+      kvifor:
+        stamme: 'Same karakterar i begge tabellane. Kvifor er gjennomsnittet ulikt?'
+        alternativ:
+          - tekst: 'Frekvensane er ulike, og verdiar med høg frekvens tel meir.'
+            rett: true
+          - tekst: 'Det er fleire elevar i den eine tabellen.'
+            hint: 'Tel opp frekvensane i begge tabellane.'
+          - tekst: 'Karakterane er ulike i dei to tabellane.'
+            hint: 'Sjå på kolonnen med karakterar.'
+    generalisering:
+      leietekst: 'Tre ulike situasjonar. Kva er gjennomsnittet?'
+      oppgaver:
+        - id: st-vekta-g1
+          stamme: 'Tabellen viser kor mange søsken $20$ elevar har. Kva er gjennomsnittet?'
+          tabell:
+            hovud: ['Søsken', 'Frekvens']
+            rader: [['$0$', '$6$'], ['$1$', '$8$'], ['$2$', '$4$'], ['$3$', '$2$']]
+          alternativ:
+            - tekst: '$1{,}1$'
+              rett: true
+            - tekst: '$1{,}5$'
+              misoppfatning: 'At ein tek gjennomsnittet av $0,\ 1,\ 2,\ 3$ og ser bort frå frekvensane.'
+            - tekst: '$5{,}5$'
+              misoppfatning: 'At ein deler summen $22$ på talet på rader, $4$. Ein deler på talet på elevar, $20$.'
+          forklaring: '$0 \cdot 6 + 1 \cdot 8 + 2 \cdot 4 + 3 \cdot 2 = 22$. $\frac{22}{20} = 1{,}1$.'
+        - id: st-vekta-g2
+          stamme: 'I $10$ kampar scora eit lag $0$ mål i $2$ kampar, $1$ mål i $3$ kampar, $2$ mål i $4$ kampar og $3$ mål i $1$ kamp. Kva er gjennomsnittet?'
+          alternativ:
+            - tekst: '$1{,}4$ mål'
+              rett: true
+            - tekst: '$1{,}5$ mål'
+              misoppfatning: 'At ein tek gjennomsnittet av $0,\ 1,\ 2,\ 3$ og ser bort frå kor mange kampar kvar verdi står for.'
+            - tekst: '$3{,}5$ mål'
+              misoppfatning: 'At ein deler summen $14$ på talet på ulike verdiar, $4$. Ein deler på talet på kampar, $10$.'
+            - tekst: '$14$ mål'
+              misoppfatning: 'At summen er gjennomsnittet. Ein må dele på talet på kampar.'
+          forklaring: '$0 \cdot 2 + 1 \cdot 3 + 2 \cdot 4 + 3 \cdot 1 = 14$. $\frac{14}{10} = 1{,}4$.'
+        - id: st-vekta-g3
+          stamme: 'Tabellen viser reisetida til skulen for $10$ elevar. Kva er gjennomsnittet?'
+          tabell:
+            hovud: ['Reisetid (min)', 'Frekvens']
+            rader: [['$10$', '$4$'], ['$20$', '$3$'], ['$30$', '$2$'], ['$40$', '$1$']]
+          alternativ:
+            - tekst: '$20$ min'
+              rett: true
+            - tekst: '$25$ min'
+              misoppfatning: 'At ein tek gjennomsnittet av $10,\ 20,\ 30,\ 40$ og ser bort frå frekvensane.'
+            - tekst: '$50$ min'
+              misoppfatning: 'At ein deler summen $200$ på talet på rader, $4$. Ein deler på talet på elevar, $10$.'
+          forklaring: '$10 \cdot 4 + 20 \cdot 3 + 30 \cdot 2 + 40 \cdot 1 = 200$. $\frac{200}{10} = 20$.'
+  - aspekt: st-median-kumulativ
+    kontrast:
+      leietekst: 'Same karakterar. Frekvensane er flytta. Kva er ulikt?'
+      par:
+        - id: st-median-kumulativ-k1
+          stamme: 'Tabellen viser karakterane til $15$ elevar på ei prøve. Kva er medianen?'
+          tabell:
+            hovud: ['Karakter', 'Frekvens']
+            rader: [['$2$', '$6$'], ['$3$', '$4$'], ['$4$', '$2$'], ['$5$', '$2$'], ['$6$', '$1$']]
+          alternativ:
+            - tekst: '$3$'
+              rett: true
+            - tekst: '$4$'
+              misoppfatning: 'At medianen er midtverdien av dei ulike karakterane. Frekvensane avgjer kvar midten ligg.'
+            - tekst: '$2$'
+              misoppfatning: 'At medianen er typetalet, verdien med størst frekvens.'
+          forklaring: 'Kumulativ frekvens: $6,\ 10,\ 12,\ 14,\ 15$. Observasjon nr. $8$ er $3$.'
+        - id: st-median-kumulativ-k2
+          stamme: 'Tabellen viser karakterane til $15$ elevar på ei prøve. Kva er medianen?'
+          tabell:
+            hovud: ['Karakter', 'Frekvens']
+            rader: [['$2$', '$1$'], ['$3$', '$2$'], ['$4$', '$2$'], ['$5$', '$4$'], ['$6$', '$6$']]
+          alternativ:
+            - tekst: '$5$'
+              rett: true
+            - tekst: '$4$'
+              misoppfatning: 'At medianen er midtverdien av dei ulike karakterane. Frekvensane avgjer kvar midten ligg.'
+            - tekst: '$6$'
+              misoppfatning: 'At medianen er typetalet, verdien med størst frekvens.'
+          forklaring: 'Kumulativ frekvens: $1,\ 3,\ 5,\ 9,\ 15$. Observasjon nr. $8$ er $5$.'
+      kvifor:
+        stamme: 'Same karakterar i begge tabellane. Kvifor er medianen ulik?'
+        alternativ:
+          - tekst: 'Frekvensane er flytta, så observasjon nr. $8$ ligg ved ein annan karakter.'
+            rett: true
+          - tekst: 'Midten av karakterane $2$ til $6$ er ulik i dei to tabellane.'
+            hint: 'Karakterane er dei same, så midten av dei er $4$ begge gonger.'
+          - tekst: 'Det er ulikt kor mange elevar som har teke prøva.'
+            hint: 'Tel opp frekvensane i begge tabellane.'
+    generalisering:
+      leietekst: 'Tre ulike situasjonar. Kva er medianen?'
+      oppgaver:
+        - id: st-median-kumulativ-g1
+          stamme: 'Tabellen viser talet på mål i $15$ kampar. Kva er medianen?'
+          tabell:
+            hovud: ['Mål', 'Frekvens']
+            rader: [['$0$', '$6$'], ['$1$', '$4$'], ['$2$', '$2$'], ['$3$', '$2$'], ['$4$', '$1$']]
+          alternativ:
+            - tekst: '$1$'
+              rett: true
+            - tekst: '$2$'
+              misoppfatning: 'At medianen er midtverdien av dei ulike verdiane i tabellen. Frekvensane avgjer kvar midten ligg.'
+            - tekst: '$0$'
+              misoppfatning: 'At medianen er typetalet, verdien med størst frekvens.'
+          forklaring: 'Kumulativ frekvens: $6,\ 10,\ 12,\ 14,\ 15$. Observasjon nr. $8$ er $1$.'
+        - id: st-median-kumulativ-g2
+          stamme: 'Av $20$ elevar har $4$ skostorleik $36$, $6$ har $37$, $2$ har $38$, $5$ har $39$ og $3$ har $40$. Kva er medianen?'
+          alternativ:
+            - tekst: '$37{,}5$'
+              rett: true
+            - tekst: '$38$'
+              misoppfatning: 'At medianen er midtverdien av dei ulike storleikane. Frekvensane avgjer kvar midten ligg.'
+            - tekst: '$37$'
+              misoppfatning: 'At ein berre tek observasjon nr. $10$. Med partal $n$ er medianen gjennomsnittet av nr. $10$ og nr. $11$.'
+          forklaring: 'Kumulativ frekvens: $4,\ 10,\ 12,\ 17,\ 20$. Nr. $10$ er $37$ og nr. $11$ er $38$. Medianen er $37{,}5$.'
+        - id: st-median-kumulativ-g3
+          stamme: 'Tabellen viser skjermtida til $11$ elevar ein dag. Kva er medianen?'
+          tabell:
+            hovud: ['Timar', 'Frekvens']
+            rader: [['$1$', '$1$'], ['$2$', '$2$'], ['$3$', '$3$'], ['$4$', '$5$']]
+          alternativ:
+            - tekst: '$3$ timar'
+              rett: true
+            - tekst: '$2{,}5$ timar'
+              misoppfatning: 'At medianen er midtverdien av dei ulike verdiane i tabellen. Frekvensane avgjer kvar midten ligg.'
+            - tekst: '$4$ timar'
+              misoppfatning: 'At medianen er typetalet, verdien med størst frekvens.'
+          forklaring: 'Kumulativ frekvens: $1,\ 3,\ 6,\ 11$. Observasjon nr. $6$ er $3$.'
+  - aspekt: vs-uteliggjar
+    kontrast:
+      leietekst: 'Fire av fem tal er like. Kva er ulikt?'
+      par:
+        - id: vs-uteliggjar-k1
+          stamme: 'Fem tilsette har månadslønn (i tusen kr) $30,\ 32,\ 34,\ 36,\ 38$. Kva er gjennomsnittet?'
+          alternativ:
+            - tekst: '$34$ tusen kr'
+              rett: true
+            - tekst: '$170$ tusen kr'
+              misoppfatning: 'At summen er gjennomsnittet. Ein må dele på talet på tilsette.'
+            - tekst: '$28{,}3$ tusen kr'
+              misoppfatning: 'At ein deler summen på $6$. Det er berre fem tilsette.'
+          forklaring: '$30 + 32 + 34 + 36 + 38 = 170$. $\frac{170}{5} = 34$.'
+        - id: vs-uteliggjar-k2
+          stamme: 'Fem tilsette har månadslønn (i tusen kr) $30,\ 32,\ 34,\ 36,\ 138$. Kva er gjennomsnittet?'
+          alternativ:
+            - tekst: '$54$ tusen kr'
+              rett: true
+            - tekst: '$34$ tusen kr'
+              misoppfatning: 'At gjennomsnittet er medianen. Den høge lønna dreg gjennomsnittet opp, men ikkje medianen.'
+            - tekst: '$270$ tusen kr'
+              misoppfatning: 'At summen er gjennomsnittet. Ein må dele på talet på tilsette.'
+            - tekst: '$45$ tusen kr'
+              misoppfatning: 'At ein deler summen på $6$. Det er berre fem tilsette.'
+          forklaring: '$30 + 32 + 34 + 36 + 138 = 270$. $\frac{270}{5} = 54$. Medianen er framleis $34$.'
+      kvifor:
+        stamme: 'Fire av fem lønner er like i begge listene. Kvifor er gjennomsnittet ulikt?'
+        alternativ:
+          - tekst: 'Den eine høge lønna dreg gjennomsnittet opp. Medianen blir ikkje flytta.'
+            rett: true
+          - tekst: 'Lista med den høge lønna har fleire tal.'
+            hint: 'Tel tala i begge listene.'
+          - tekst: 'Gjennomsnittet endrar seg like mykje som medianen.'
+            hint: 'Finn medianen i begge listene.'
+    generalisering:
+      leietekst: 'Tre ulike situasjonar med éin uvanleg verdi. Kva stemmer?'
+      oppgaver:
+        - id: vs-uteliggjar-g1
+          stamme: 'Fem hus i ei bygd kostar $2{,}0,\ 2{,}2,\ 2{,}4,\ 2{,}6$ og $9{,}8$ mill. kr. Kva sentralmål gir best bilete av ein vanleg pris?'
+          alternativ:
+            - tekst: 'Medianen, $2{,}4$ mill. kr'
+              rett: true
+            - tekst: 'Gjennomsnittet, $3{,}8$ mill. kr'
+              misoppfatning: 'At gjennomsnittet alltid er best. Det blir dratt opp av det dyraste huset, og fire av fem hus er billegare.'
+            - tekst: 'Typetalet'
+              misoppfatning: 'At typetalet alltid gir eit godt bilete. Her er alle prisane ulike, så det finst ikkje.'
+          forklaring: 'Gjennomsnittet er $\frac{19}{5} = 3{,}8$, men fire av fem hus kostar mindre. Medianen $2{,}4$ er ein vanleg pris.'
+        - id: vs-uteliggjar-g2
+          stamme: 'Tabellen viser reisetida til skulen. Fredag var bussen forsinka. Kva skjer med gjennomsnitt og median om fredag blir fjerna?'
+          tabell:
+            hovud: ['Dag', 'Reisetid (min)']
+            rader: [['Måndag', '$20$'], ['Tysdag', '$22$'], ['Onsdag', '$24$'], ['Torsdag', '$26$'], ['Fredag', '$88$']]
+          alternativ:
+            - tekst: 'Gjennomsnittet søkk mykje, medianen litt.'
+              rett: true
+            - tekst: 'Begge søkk like mykje.'
+              misoppfatning: 'At gjennomsnitt og median reagerer likt på ein uteliggjar. Gjennomsnittet går frå $36$ til $23$, medianen frå $24$ til $23$.'
+            - tekst: 'Medianen søkk mest.'
+              misoppfatning: 'At medianen blir dratt mot uteliggjaren. Det er gjennomsnittet som blir dratt.'
+          forklaring: 'Gjennomsnittet går frå $\frac{180}{5} = 36$ til $\frac{92}{4} = 23$. Medianen går frå $24$ til $23$.'
+        - id: vs-uteliggjar-g3
+          stamme: 'Fem elevar har lommepengar $200,\ 300,\ 400,\ 500$ og $1600$ kr i månaden. Kva sentralmål viser best kva ein vanleg elev har?'
+          alternativ:
+            - tekst: 'Medianen, $400$ kr'
+              rett: true
+            - tekst: 'Gjennomsnittet, $600$ kr'
+              misoppfatning: 'At gjennomsnittet alltid er best. Det blir dratt opp av $1600$ kr, og fire av fem elevar har mindre.'
+            - tekst: 'Typetalet'
+              misoppfatning: 'At typetalet alltid gir eit godt bilete. Her er alle beløpa ulike, så det finst ikkje.'
+          forklaring: 'Gjennomsnittet er $\frac{3000}{5} = 600$, men fire av fem elevar har mindre. Medianen $400$ kr er meir typisk.'
+  - aspekt: sp-breidd
+    kontrast:
+      leietekst: 'Same tal, ulik rekkjefølgje. Kva er ulikt?'
+      par:
+        - id: sp-breidd-k1
+          stamme: 'Reisetida (i minutt) til skulen for seks elevar er $4,\ 7,\ 9,\ 12,\ 15,\ 21$. Kva er variasjonsbreidda?'
+          alternativ:
+            - tekst: '$17$ min'
+              rett: true
+            - tekst: '$21$ min'
+              misoppfatning: 'At variasjonsbreidda er den største verdien. Ho er største minus minste verdi.'
+            - tekst: '$6$ min'
+              misoppfatning: 'At variasjonsbreidda er skilnaden mellom dei to største verdiane, $21 - 15$.'
+          forklaring: 'Største verdi er $21$ og minste er $4$. $21 - 4 = 17$.'
+        - id: sp-breidd-k2
+          stamme: 'Reisetida (i minutt) til skulen for seks elevar er $12,\ 4,\ 21,\ 9,\ 15,\ 7$. Kva er variasjonsbreidda?'
+          alternativ:
+            - tekst: '$17$ min'
+              rett: true
+            - tekst: '$5$ min'
+              misoppfatning: 'At ein trekkjer første tal i lista frå siste tal, $12 - 7$. Ein må finne største og minste verdi.'
+            - tekst: '$21$ min'
+              misoppfatning: 'At variasjonsbreidda er den største verdien. Ho er største minus minste verdi.'
+          forklaring: 'Største verdi er $21$ og minste er $4$. $21 - 4 = 17$, same kva rekkjefølgja er.'
+      kvifor:
+        stamme: 'Same tal i begge listene. Kvifor er svaret likt?'
+        alternativ:
+          - tekst: 'Variasjonsbreidda er største minus minste verdi, uansett rekkjefølgje.'
+            rett: true
+          - tekst: 'Første og siste tal i lista gir alltid variasjonsbreidda.'
+            hint: 'I den usorterte lista er første tal $12$ og siste er $7$.'
+          - tekst: 'Det er tilfeldig at svara er like.'
+            hint: 'Kva er største og minste verdi i begge listene?'
+    generalisering:
+      leietekst: 'Tre ulike situasjonar. Kva er variasjonsbreidda?'
+      oppgaver:
+        - id: sp-breidd-g1
+          stamme: 'Tabellen viser temperaturen kl. 12 fem dagar. Kva er variasjonsbreidda?'
+          tabell:
+            hovud: ['Dag', 'Temperatur (°C)']
+            rader: [['Måndag', '$3$'], ['Tysdag', '$11$'], ['Onsdag', '$-2$'], ['Torsdag', '$6$'], ['Fredag', '$8$']]
+          alternativ:
+            - tekst: '$13\,^\circ\text{C}$'
+              rett: true
+            - tekst: '$9\,^\circ\text{C}$'
+              misoppfatning: 'At ein ser bort frå minusteiknet. Å trekkje frå $-2$ er det same som å leggje til $2$.'
+            - tekst: '$5\,^\circ\text{C}$'
+              misoppfatning: 'At ein trekkjer første verdi frå siste verdi i lista, $8 - 3$.'
+            - tekst: '$11\,^\circ\text{C}$'
+              misoppfatning: 'At variasjonsbreidda er den største verdien. Ho er største minus minste verdi.'
+          forklaring: 'Høgste er $11$ og lågaste er $-2$. $11 - (-2) = 13$.'
+        - id: sp-breidd-g2
+          stamme: 'Eit lag scora $24,\ 31,\ 18,\ 27,\ 35$ og $20$ poeng i seks kampar. Kva er variasjonsbreidda?'
+          alternativ:
+            - tekst: '$17$ poeng'
+              rett: true
+            - tekst: '$35$ poeng'
+              misoppfatning: 'At variasjonsbreidda er den største verdien. Ho er største minus minste verdi.'
+            - tekst: '$4$ poeng'
+              misoppfatning: 'At ein trekkjer første tal i lista frå siste tal, $24 - 20$. Ein må finne største og minste verdi.'
+          forklaring: 'Største verdi er $35$ og minste er $18$. $35 - 18 = 17$.'
+        - id: sp-breidd-g3
+          stamme: 'Tabellen viser skostorleiken til $11$ elevar. Kva er variasjonsbreidda?'
+          tabell:
+            hovud: ['Skostorleik', 'Frekvens']
+            rader: [['$37$', '$3$'], ['$39$', '$5$'], ['$41$', '$2$'], ['$43$', '$1$']]
+          alternativ:
+            - tekst: '$6$'
+              rett: true
+            - tekst: '$4$'
+              misoppfatning: 'At ein trekkjer minste frå største frekvens, $5 - 1$. Variasjonsbreidda gjeld verdiane, ikkje frekvensane.'
+            - tekst: '$43$'
+              misoppfatning: 'At variasjonsbreidda er den største verdien. Ho er største minus minste verdi.'
+          forklaring: 'Største storleik er $43$ og minste er $37$. $43 - 37 = 6$.'
+  - aspekt: sp-same-snitt
+    kontrast:
+      leietekst: 'Same gjennomsnitt. Kva er ulikt?'
+      par:
+        - id: sp-same-snitt-k1
+          stamme: 'Fem elevar fekk $18,\ 19,\ 20,\ 21,\ 22$ poeng på ei prøve. Gjennomsnittet er $20$. Kva er variasjonsbreidda?'
+          alternativ:
+            - tekst: '$4$ poeng'
+              rett: true
+            - tekst: '$20$ poeng'
+              misoppfatning: 'At variasjonsbreidda er gjennomsnittet. Gjennomsnittet er eit sentralmål, ikkje eit spreiingsmål.'
+            - tekst: '$2$ poeng'
+              misoppfatning: 'At variasjonsbreidda er avstanden frå gjennomsnittet til største verdi, $22 - 20$.'
+          forklaring: 'Største verdi er $22$ og minste er $18$. $22 - 18 = 4$.'
+        - id: sp-same-snitt-k2
+          stamme: 'Fem elevar fekk $8,\ 14,\ 20,\ 26,\ 32$ poeng på ei prøve. Gjennomsnittet er $20$. Kva er variasjonsbreidda?'
+          alternativ:
+            - tekst: '$24$ poeng'
+              rett: true
+            - tekst: '$20$ poeng'
+              misoppfatning: 'At variasjonsbreidda er gjennomsnittet. Gjennomsnittet er eit sentralmål, ikkje eit spreiingsmål.'
+            - tekst: '$12$ poeng'
+              misoppfatning: 'At variasjonsbreidda er avstanden frå gjennomsnittet til største verdi, $32 - 20$.'
+          forklaring: 'Største verdi er $32$ og minste er $8$. $32 - 8 = 24$.'
+      kvifor:
+        stamme: 'Begge listene har gjennomsnitt $20$. Kvifor er variasjonsbreidda ulik?'
+        alternativ:
+          - tekst: 'Same gjennomsnitt seier ikkje kor langt frå kvarandre tala ligg.'
+            rett: true
+          - tekst: 'Det er rekna feil i det eine gjennomsnittet.'
+            hint: 'Rekn ut gjennomsnittet i begge listene.'
+          - tekst: 'Same gjennomsnitt gir same variasjonsbreidd.'
+            hint: 'Samanlikn største og minste verdi i listene.'
+    generalisering:
+      leietekst: 'Tre ulike situasjonar. Same gjennomsnitt, ulik spreiing.'
+      oppgaver:
+        - id: sp-same-snitt-g1
+          stamme: 'Tabellen viser temperaturen i to byar fem dagar. Gjennomsnittet er $10\,^\circ\text{C}$ i begge. Kor mykje større er variasjonsbreidda i by B enn i by A?'
+          tabell:
+            hovud: ['By', 'Dag 1', 'Dag 2', 'Dag 3', 'Dag 4', 'Dag 5']
+            rader: [['A', '$8$', '$9$', '$10$', '$11$', '$12$'], ['B', '$2$', '$6$', '$10$', '$14$', '$18$']]
+          alternativ:
+            - tekst: '$12\,^\circ\text{C}$'
+              rett: true
+            - tekst: '$0\,^\circ\text{C}$'
+              misoppfatning: 'At same gjennomsnitt gir same variasjonsbreidd.'
+            - tekst: '$16\,^\circ\text{C}$'
+              misoppfatning: 'At ein oppgir variasjonsbreidda til by B, $18 - 2$, og gløymer å trekkje frå den til by A, $12 - 8 = 4$.'
+          forklaring: 'By A: $12 - 8 = 4$. By B: $18 - 2 = 16$. Skilnaden er $16 - 4 = 12$.'
+        - id: sp-same-snitt-g2
+          stamme: 'Lag X scora $2,\ 2,\ 2,\ 2,\ 2$ mål i fem kampar og lag Y scora $0,\ 1,\ 2,\ 3,\ 4$. Begge har snitt $2$. Kva stemmer?'
+          alternativ:
+            - tekst: 'Lag Y har størst variasjonsbreidd, $4$ mot $0$.'
+              rett: true
+            - tekst: 'Laga har lik variasjonsbreidd fordi snittet er likt.'
+              misoppfatning: 'At same gjennomsnitt gir same spreiing.'
+            - tekst: 'Variasjonsbreidda til lag Y er $2$, som snittet.'
+              misoppfatning: 'At variasjonsbreidda er gjennomsnittet. Ho er største minus minste verdi, $4 - 0$.'
+          forklaring: 'Lag X: $2 - 2 = 0$. Lag Y: $4 - 0 = 4$.'
+        - id: sp-same-snitt-g3
+          stamme: 'Gruppe P har månadslønn (i tusen kr) $40,\ 45,\ 50,\ 55,\ 60$ og gruppe Q har $30,\ 40,\ 50,\ 60,\ 70$. Begge har gjennomsnitt $50$. Kva er variasjonsbreidda i Q?'
+          alternativ:
+            - tekst: '$40$ tusen kr'
+              rett: true
+            - tekst: '$20$ tusen kr'
+              misoppfatning: 'At same gjennomsnitt gir same variasjonsbreidd som gruppe P, $60 - 40$.'
+            - tekst: '$50$ tusen kr'
+              misoppfatning: 'At variasjonsbreidda er gjennomsnittet. Ho er største minus minste verdi.'
+          forklaring: 'Største verdi er $70$ og minste er $30$. $70 - 30 = 40$.'
+fusjon:
+  - id: f-st-1
+    node: 2P/sentralmaal-fraa-tabell
+    del: 1
+    aspekt: [st-median-kumulativ, st-vekta]
+    stamme: 'Tabellen viser kor mange timar $10$ elevar trente førre veke. Kva er medianen?'
+    tabell:
+      hovud: ['Timar', 'Frekvens']
+      rader: [['$1$', '$2$'], ['$2$', '$3$'], ['$3$', '$1$'], ['$4$', '$2$'], ['$5$', '$2$']]
+    alternativ:
+      - tekst: '$2{,}5$'
+        rett: true
+      - tekst: '$3$'
+        misoppfatning: 'At medianen er midtverdien av dei ulike verdiane i tabellen. Frekvensane avgjer kvar midten ligg.'
+        aspekt: st-median-kumulativ
+      - tekst: '$2$'
+        misoppfatning: 'At ein berre tek observasjon nr. $5$. Med partal $n$ er medianen gjennomsnittet av nr. $5$ og nr. $6$.'
+      - tekst: '$2{,}9$'
+        misoppfatning: 'At ein reknar ut gjennomsnittet, $\frac{29}{10}$, i staden for medianen.'
+        aspekt: st-vekta
+    forklaring: 'Kumulativ frekvens: $2,\ 5,\ 6,\ 8,\ 10$. Nr. $5$ er $2$ og nr. $6$ er $3$. Medianen er $\frac{2 + 3}{2} = 2{,}5$.'
+  - id: f-st-2
+    node: 2P/sentralmaal-fraa-tabell
+    del: 2
+    aspekt: [st-vekta, st-median-kumulativ]
+    stamme: 'Tabellen viser karakterane til $40$ elevar. Kva er gjennomsnittet og medianen? Rund av gjennomsnittet til ein desimal.'
+    tabell:
+      hovud: ['Karakter', 'Frekvens']
+      rader: [['$1$', '$12$'], ['$2$', '$10$'], ['$3$', '$8$'], ['$4$', '$5$'], ['$5$', '$3$'], ['$6$', '$2$']]
+    alternativ:
+      - tekst: 'Gjennomsnitt $2{,}6$ og median $2$'
+        rett: true
+      - tekst: 'Gjennomsnitt $2{,}6$ og median $3{,}5$'
+        misoppfatning: 'At medianen er midtverdien av dei ulike karakterane. Frekvensane avgjer kvar midten ligg.'
+        aspekt: st-median-kumulativ
+      - tekst: 'Gjennomsnitt $3{,}5$ og median $2$'
+        misoppfatning: 'At gjennomsnittet er snittet av dei ulike karakterane $1$ til $6$. Ein må gonge med frekvensane og dele på $40$.'
+        aspekt: st-vekta
+      - tekst: 'Gjennomsnitt $3{,}5$ og median $3{,}5$'
+        misoppfatning: 'At ein ser bort frå frekvensane og berre bruker dei ulike karakterane.'
+    forklaring: 'Summen er $12 + 20 + 24 + 20 + 15 + 12 = 103$, og $\frac{103}{40} \approx 2{,}6$. Kumulativ frekvens: $12,\ 22,\ \dots$ Nr. $20$ og nr. $21$ er begge $2$, så medianen er $2$.'
+    sjekkliste:
+      - 'Summen av karakter gonga med frekvens står på papiret'
+      - 'Kumulativ frekvens er rekna ut'
+      - 'Svaret har både gjennomsnitt og median'
+  - id: f-vs-1
+    node: 2P/velje-sentralmaal
+    del: 1
+    aspekt: [vs-uteliggjar, sm-partal]
+    stamme: 'Seks tilsette har månadslønn (i tusen kr) $40,\ 42,\ 44,\ 46,\ 48,\ 200$. Kor mykje større er gjennomsnittet enn medianen?'
+    alternativ:
+      - tekst: '$25$ tusen kr'
+        rett: true
+      - tekst: '$26$ tusen kr'
+        misoppfatning: 'At medianen er det tredje talet, $44$. Med partal $n$ er han gjennomsnittet av dei to midtarste, $\frac{44 + 46}{2} = 45$.'
+        aspekt: sm-partal
+      - tekst: '$39$ tusen kr'
+        misoppfatning: 'At ein deler summen $420$ på $5$ i staden for $6$. Gjennomsnittet blir då $84$.'
+      - tekst: '$70$ tusen kr'
+        misoppfatning: 'At gjennomsnittet er svaret. Spørsmålet gjeld skilnaden mellom gjennomsnittet og medianen.'
+    forklaring: 'Gjennomsnittet er $\frac{420}{6} = 70$. Medianen er $\frac{44 + 46}{2} = 45$. Skilnaden er $70 - 45 = 25$.'
+  - id: f-vs-2
+    node: 2P/velje-sentralmaal
+    del: 2
+    aspekt: [vs-uteliggjar, sm-sorter]
+    stamme: 'Ni tilsette har månadslønn (i tusen kr) $44,\ 38,\ 255,\ 41,\ 47,\ 40,\ 45,\ 43,\ 48$. Fagforeininga vil vise ei vanleg lønn. Kva sentralmål bør dei bruke, og kva er verdien?'
+    alternativ:
+      - tekst: 'Medianen, $44$ tusen kr'
+        rett: true
+      - tekst: 'Gjennomsnittet, $66{,}8$ tusen kr'
+        misoppfatning: 'At gjennomsnittet alltid er best. Det blir dratt opp av lønna på $255$, og åtte av ni tener mindre.'
+        aspekt: vs-uteliggjar
+      - tekst: 'Medianen, $47$ tusen kr'
+        misoppfatning: 'At ein tek den midtarste lønna i lista utan å sortere. Tala må stå i rekkjefølgje først.'
+        aspekt: sm-sorter
+    forklaring: 'Sortert: $38,\ 40,\ 41,\ 43,\ 44,\ 45,\ 47,\ 48,\ 255$. Medianen er nr. $5$, altså $44$. Gjennomsnittet er $\frac{601}{9} \approx 66{,}8$ og blir dratt opp av $255$.'
+    sjekkliste:
+      - 'Tala er sorterte'
+      - 'Både median og gjennomsnitt er rekna ut'
+      - 'Valet er grunngitt med uteliggjaren'
+  - id: f-sp-1
+    node: 2P/spreiingsmaal
+    del: 1
+    aspekt: [sp-breidd, sp-same-snitt]
+    stamme: 'Liste A er $11,\ 14,\ 10,\ 12,\ 13$ og liste B er $6,\ 18,\ 12,\ 9,\ 15$. Begge har gjennomsnitt $12$. Kor mykje større er variasjonsbreidda i B enn i A?'
+    alternativ:
+      - tekst: '$8$'
+        rett: true
+      - tekst: '$0$'
+        misoppfatning: 'At same gjennomsnitt gir same variasjonsbreidd.'
+        aspekt: sp-same-snitt
+      - tekst: '$7$'
+        misoppfatning: 'At ein trekkjer første tal frå siste tal i kvar liste. Det gir $13 - 11 = 2$ og $15 - 6 = 9$.'
+        aspekt: sp-breidd
+      - tekst: '$12$'
+        misoppfatning: 'At ein oppgir berre variasjonsbreidda til B, $18 - 6$, og gløymer å trekkje frå den til A.'
+    forklaring: 'A: $14 - 10 = 4$. B: $18 - 6 = 12$. Skilnaden er $12 - 4 = 8$.'
+  - id: f-sp-2
+    node: 2P/spreiingsmaal
+    del: 2
+    aspekt: [sp-breidd, sp-same-snitt]
+    stamme: 'Elev A sin skjermtid (timar per dag) over åtte dagar var $3{,}5,\ 6,\ 2{,}5,\ 4,\ 5{,}5,\ 1,\ 4{,}5,\ 3$. Elev B sin over ti dagar var $3,\ 4{,}5,\ 3{,}5,\ 2{,}5,\ 4,\ 3{,}5,\ 3,\ 4{,}5,\ 2,\ 3{,}5$. Kven har lågast gjennomsnitt, og kven har størst variasjonsbreidd?'
+    alternativ:
+      - tekst: 'B har lågast gjennomsnitt, A har størst variasjonsbreidd.'
+        rett: true
+      - tekst: 'A har lågast gjennomsnitt, A har størst variasjonsbreidd.'
+        misoppfatning: 'At ein samanliknar summane, $30$ og $34$, i staden for gjennomsnitta. Gjennomsnitta er $3{,}75$ og $3{,}4$.'
+      - tekst: 'B har lågast gjennomsnitt, B har størst variasjonsbreidd.'
+        misoppfatning: 'At variasjonsbreidda aukar med talet på dagar. Ho er største minus minste verdi: $5$ for A og $2{,}5$ for B.'
+        aspekt: sp-breidd
+    forklaring: 'A: $\frac{30}{8} = 3{,}75$ og $6 - 1 = 5$. B: $\frac{34}{10} = 3{,}4$ og $4{,}5 - 2 = 2{,}5$.'
+    sjekkliste:
+      - 'Gjennomsnittet til begge er rekna ut'
+      - 'Største og minste verdi er funne for begge'
+      - 'Svaret svarar på begge spørsmåla'

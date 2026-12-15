@@ -1,0 +1,680 @@
+# Trening: gruppert materiale, histogram, gjennomsnitt og median i gruppert materiale. Sjå trening/README.md for formatet.
+tema: statistikk
+sett:
+  - aspekt: gm-midtpunkt
+    kontrast:
+      leietekst: 'Same fire elevar. Kva er ulikt?'
+      par:
+        - id: gm-midtpunkt-k1
+          stamme: 'Tabellen viser reisetida til fire elevar. Kva er gjennomsnittet i minutt?'
+          tabell:
+            hovud: ['Elev', 'Reisetid (min)']
+            rader: [['$1$', '$11$'], ['$2$', '$13$'], ['$3$', '$21$'], ['$4$', '$25$']]
+          alternativ:
+            - tekst: '$17{,}5$'
+              rett: true
+            - tekst: '$17$'
+              misoppfatning: 'At ein skal finne midten i staden for gjennomsnittet. $17$ er medianen.'
+            - tekst: '$20$'
+              misoppfatning: 'At ein må gruppere verdiane i klassar og bruke midtpunkt. Her er alle verdiane kjende, så ein brukar dei.'
+            - tekst: '$70$'
+              misoppfatning: 'At summen er gjennomsnittet. Ein må dele på talet på elevar, $4$.'
+          forklaring: '$\frac{11 + 13 + 21 + 25}{4} = \frac{70}{4} = 17{,}5$.'
+        - id: gm-midtpunkt-k2
+          stamme: 'Tabellen viser reisetida til fire elevar. Kva er gjennomsnittet i minutt?'
+          tabell:
+            hovud: ['Reisetid (min)', 'Frekvens']
+            rader: [['$[10, 20\rangle$', '$2$'], ['$[20, 30\rangle$', '$2$']]
+          alternativ:
+            - tekst: '$20$'
+              rett: true
+            - tekst: '$15$'
+              misoppfatning: 'At nedre klassegrense står for klassen. Ein brukar klassemidtpunktet.'
+            - tekst: '$25$'
+              misoppfatning: 'At øvre klassegrense står for klassen. Ein brukar klassemidtpunktet.'
+            - tekst: '$80$'
+              misoppfatning: 'At summen er gjennomsnittet. Ein må dele på talet på elevar, $4$.'
+          forklaring: 'Midtpunkta er $15$ og $25$. $\frac{15 \cdot 2 + 25 \cdot 2}{4} = 20$. Svaret er eit overslag, for dei faktiske verdiane er ukjende.'
+      kvifor:
+        stamme: 'Same fire elevar. Kvifor blir gjennomsnittet ulikt: $17{,}5$ og $20$?'
+        alternativ:
+          - tekst: 'Når verdiane er gruppert, blir kvar verdi bytt ut med klassemidtpunktet.'
+            rett: true
+          - tekst: 'Det er rekna feil i den eine oppgåva.'
+            hint: 'Begge er rette. Sjå kva som er bytt ut i klassane.'
+          - tekst: 'Gruppert materiale gir alltid høgare gjennomsnitt.'
+            hint: 'Midtpunkta kan vere både høgare og lågare enn verdiane.'
+    generalisering:
+      leietekst: 'Tre situasjonar. Kva verdi står for klassen?'
+      oppgaver:
+        - id: gm-midtpunkt-g1
+          stamme: 'Vekta til elevar er gruppert i klassar. Kva verdi bruker ein for klassen $[60, 70\rangle$ kg i eit tilnærma gjennomsnitt?'
+          alternativ:
+            - tekst: '$65$ kg'
+              rett: true
+            - tekst: '$60$ kg'
+              misoppfatning: 'At nedre klassegrense står for klassen. Ein brukar midtpunktet.'
+            - tekst: '$70$ kg'
+              misoppfatning: 'At øvre klassegrense står for klassen. Ein brukar midtpunktet.'
+            - tekst: '$10$ kg'
+              misoppfatning: 'At klassebreidda står for klassen. Breidda seier ikkje kvar klassen ligg.'
+          forklaring: 'Klassemidtpunktet er $\frac{60 + 70}{2} = 65$.'
+        - id: gm-midtpunkt-g2
+          stamme: 'Tabellen viser nedbør per dag i ein månad. Kva verdi bruker ein for den første klassen i eit tilnærma gjennomsnitt?'
+          tabell:
+            hovud: ['Nedbør (mm)', 'Dagar']
+            rader: [['$[0, 5\rangle$', '$12$'], ['$[5, 10\rangle$', '$8$'], ['$[10, 15\rangle$', '$10$']]
+          alternativ:
+            - tekst: '$2{,}5$ mm'
+              rett: true
+            - tekst: '$0$ mm'
+              misoppfatning: 'At nedre klassegrense står for klassen. Ein brukar midtpunktet.'
+            - tekst: '$5$ mm'
+              misoppfatning: 'At øvre klassegrense står for klassen. Ein brukar midtpunktet.'
+            - tekst: '$12$ mm'
+              misoppfatning: 'At frekvensen står for klassen. Frekvensen seier kor mange dagar, ikkje kor mykje nedbør.'
+          forklaring: 'Klassemidtpunktet er $\frac{0 + 5}{2} = 2{,}5$.'
+        - id: gm-midtpunkt-g3
+          stamme: 'Ein person på $23$ år er i klassen $[20, 25\rangle$. Kva verdi blir brukt for personen i eit tilnærma gjennomsnitt?'
+          alternativ:
+            - tekst: '$22{,}5$ år'
+              rett: true
+            - tekst: '$23$ år'
+              misoppfatning: 'At den faktiske verdien blir brukt. Etter grupperinga er han ukjend, og midtpunktet tek over.'
+            - tekst: '$20$ år'
+              misoppfatning: 'At nedre klassegrense står for klassen. Ein brukar midtpunktet.'
+            - tekst: '$25$ år'
+              misoppfatning: 'At øvre klassegrense står for klassen. Ein brukar midtpunktet.'
+          forklaring: 'Alle i klassen blir rekna som $\frac{20 + 25}{2} = 22{,}5$ år.'
+  - aspekt: hi-areal
+    kontrast:
+      leietekst: 'Same høgd. Kva er ulikt?'
+      par:
+        - id: hi-areal-k1
+          stamme: 'Tabellen viser ei søyle i eit histogram over skjermtid i minutt. Kor mange observasjonar er i klassen?'
+          tabell:
+            hovud: ['Klasse', 'Klassebreidd', 'Høgd']
+            rader: [['$[20, 30\rangle$', '$10$', '$3$']]
+          alternativ:
+            - tekst: '$30$'
+              rett: true
+            - tekst: '$3$'
+              misoppfatning: 'At høgda er talet på observasjonar. Det er arealet, breidd gonger høgd.'
+            - tekst: '$0{,}3$'
+              misoppfatning: 'At ein skal dele høgda på breidda. Ein gongar dei.'
+          forklaring: 'Areal $= 10 \cdot 3 = 30$ observasjonar.'
+        - id: hi-areal-k2
+          stamme: 'Tabellen viser ei søyle i eit histogram over skjermtid i minutt. Kor mange observasjonar er i klassen?'
+          tabell:
+            hovud: ['Klasse', 'Klassebreidd', 'Høgd']
+            rader: [['$[20, 40\rangle$', '$20$', '$3$']]
+          alternativ:
+            - tekst: '$60$'
+              rett: true
+            - tekst: '$30$'
+              misoppfatning: 'At same høgd gir same tal observasjonar. Ei dobbelt så brei søyle har dobbelt så stort areal.'
+            - tekst: '$3$'
+              misoppfatning: 'At høgda er talet på observasjonar. Det er arealet, breidd gonger høgd.'
+          forklaring: 'Areal $= 20 \cdot 3 = 60$ observasjonar.'
+      kvifor:
+        stamme: 'Høgda er $3$ begge gonger. Kvifor er talet på observasjonar ulikt?'
+        alternativ:
+          - tekst: 'Arealet er breidd gonger høgd, og breidda er ulik.'
+            rett: true
+          - tekst: 'Høgda viser talet på observasjonar.'
+            hint: 'Då skulle talet vore likt. Kva viser arealet?'
+          - tekst: 'Det eine svaret må vere feil.'
+            hint: 'Begge er rette. Sjå på klassebreidda.'
+    generalisering:
+      leietekst: 'Tre situasjonar. Kor mange observasjonar er i klassen?'
+      oppgaver:
+        - id: hi-areal-g1
+          stamme: 'I eit histogram over løn (tusen kr) er ei søyle $5$ brei og $4$ høg. Kor mange observasjonar er i klassen?'
+          alternativ:
+            - tekst: '$20$'
+              rett: true
+            - tekst: '$4$'
+              misoppfatning: 'At høgda er talet på observasjonar. Det er arealet, breidd gonger høgd.'
+            - tekst: '$9$'
+              misoppfatning: 'At ein legg saman breidd og høgd. Ein gongar dei.'
+          forklaring: 'Areal $= 5 \cdot 4 = 20$.'
+        - id: hi-areal-g2
+          stamme: 'Tabellen viser ei søyle i eit histogram over alderen til medlemer i eit lag. Kor mange medlemer er i klassen?'
+          tabell:
+            hovud: ['Klasse', 'Klassebreidd', 'Høgd']
+            rader: [['$[0, 20\rangle$', '$20$', '$1{,}5$']]
+          alternativ:
+            - tekst: '$30$'
+              rett: true
+            - tekst: '$1{,}5$'
+              misoppfatning: 'At høgda er talet på medlemer. Det er arealet, breidd gonger høgd.'
+            - tekst: '$21{,}5$'
+              misoppfatning: 'At ein legg saman breidd og høgd. Ein gongar dei.'
+          forklaring: 'Areal $= 20 \cdot 1{,}5 = 30$ medlemer.'
+        - id: hi-areal-g3
+          stamme: 'Tabellen viser eit histogram over nedbør (mm) per dag. Kor mange dagar er i klassen $[30, 40\rangle$?'
+          tabell:
+            hovud: ['Klasse', 'Klassebreidd', 'Høgd']
+            rader: [['$[0, 10\rangle$', '$10$', '$2$'], ['$[10, 30\rangle$', '$20$', '$1{,}5$'], ['$[30, 40\rangle$', '$10$', '$4$']]
+          alternativ:
+            - tekst: '$40$'
+              rett: true
+            - tekst: '$4$'
+              misoppfatning: 'At høgda er talet på dagar. Det er arealet, breidd gonger høgd.'
+            - tekst: '$14$'
+              misoppfatning: 'At ein legg saman breidd og høgd. Ein gongar dei.'
+          forklaring: 'Areal $= 10 \cdot 4 = 40$ dagar.'
+  - aspekt: hi-hogd
+    kontrast:
+      leietekst: 'Same frekvens. Kva er ulikt?'
+      par:
+        - id: hi-hogd-k1
+          stamme: 'Tabellen viser ein klasse i eit histogram over reisetid i minutt. Kor høg skal søyla vere?'
+          tabell:
+            hovud: ['Klasse', 'Klassebreidd', 'Frekvens']
+            rader: [['$[30, 40\rangle$', '$10$', '$40$']]
+          alternativ:
+            - tekst: '$4$'
+              rett: true
+            - tekst: '$40$'
+              misoppfatning: 'At høgda alltid er frekvensen. Høgda er frekvensen delt på klassebreidda.'
+            - tekst: '$400$'
+              misoppfatning: 'At ein gongar frekvensen med breidda. Ein deler.'
+          forklaring: 'Høgd $= \frac{40}{10} = 4$.'
+        - id: hi-hogd-k2
+          stamme: 'Tabellen viser ein klasse i eit histogram over reisetid i minutt. Kor høg skal søyla vere?'
+          tabell:
+            hovud: ['Klasse', 'Klassebreidd', 'Frekvens']
+            rader: [['$[30, 50\rangle$', '$20$', '$40$']]
+          alternativ:
+            - tekst: '$2$'
+              rett: true
+            - tekst: '$4$'
+              misoppfatning: 'At ein alltid deler på $10$. Ein deler på klassebreidda, her $20$.'
+            - tekst: '$40$'
+              misoppfatning: 'At høgda alltid er frekvensen. Høgda er frekvensen delt på klassebreidda.'
+            - tekst: '$800$'
+              misoppfatning: 'At ein gongar frekvensen med breidda. Ein deler.'
+          forklaring: 'Høgd $= \frac{40}{20} = 2$.'
+      kvifor:
+        stamme: 'Frekvensen er $40$ begge gonger. Kvifor er søyla ulik høg?'
+        alternativ:
+          - tekst: 'Arealet skal vere $40$, så ei breiare søyle må vere lågare.'
+            rett: true
+          - tekst: 'Høgda er alltid lik frekvensen.'
+            hint: 'Då skulle begge søylene vore like høge. Kva viser arealet?'
+          - tekst: 'Den breiaste søyla må alltid vere høgast.'
+            hint: 'Arealet er likt. Tenk breidd gonger høgd.'
+    generalisering:
+      leietekst: 'Tre situasjonar. Kor høg skal søyla vere?'
+      oppgaver:
+        - id: hi-hogd-g1
+          stamme: 'I eit histogram over timar med trening har ein klasse frekvens $30$ og breidd $5$. Kor høg skal søyla vere?'
+          alternativ:
+            - tekst: '$6$'
+              rett: true
+            - tekst: '$30$'
+              misoppfatning: 'At høgda alltid er frekvensen. Høgda er frekvensen delt på klassebreidda.'
+            - tekst: '$150$'
+              misoppfatning: 'At ein gongar frekvensen med breidda. Ein deler.'
+          forklaring: 'Høgd $= \frac{30}{5} = 6$.'
+        - id: hi-hogd-g2
+          stamme: 'Tabellen viser ein klasse i eit histogram over alder. Kor høg skal søyla vere?'
+          tabell:
+            hovud: ['Klasse', 'Klassebreidd', 'Frekvens']
+            rader: [['$[10, 25\rangle$', '$15$', '$45$']]
+          alternativ:
+            - tekst: '$3$'
+              rett: true
+            - tekst: '$45$'
+              misoppfatning: 'At høgda alltid er frekvensen. Høgda er frekvensen delt på klassebreidda.'
+            - tekst: '$675$'
+              misoppfatning: 'At ein gongar frekvensen med breidda. Ein deler.'
+          forklaring: 'Høgd $= \frac{45}{15} = 3$.'
+        - id: hi-hogd-g3
+          stamme: 'Tabellen viser to klassar i eit histogram over nedbør (mm). Kor høg skal søyla for $[10, 30\rangle$ vere?'
+          tabell:
+            hovud: ['Klasse', 'Klassebreidd', 'Frekvens']
+            rader: [['$[0, 10\rangle$', '$10$', '$20$'], ['$[10, 30\rangle$', '$20$', '$30$']]
+          alternativ:
+            - tekst: '$1{,}5$'
+              rett: true
+            - tekst: '$3$'
+              misoppfatning: 'At alle klassane har same breidd som den første. Her er breidda $20$, ikkje $10$.'
+            - tekst: '$30$'
+              misoppfatning: 'At høgda alltid er frekvensen. Høgda er frekvensen delt på klassebreidda.'
+            - tekst: '$600$'
+              misoppfatning: 'At ein gongar frekvensen med breidda. Ein deler.'
+          forklaring: 'Høgd $= \frac{30}{20} = 1{,}5$.'
+  - aspekt: gg-midtpunkt-n
+    kontrast:
+      leietekst: 'Same klassar. Kva er ulikt?'
+      par:
+        - id: gg-midtpunkt-n-k1
+          stamme: 'Tabellen viser timar med deltidsjobb per veke. Kva er det tilnærma gjennomsnittet?'
+          tabell:
+            hovud: ['Timar per veke', 'Frekvens']
+            rader: [['$[0, 10\rangle$', '$2$'], ['$[10, 20\rangle$', '$6$'], ['$[20, 30\rangle$', '$8$'], ['$[30, 40\rangle$', '$4$']]
+          alternativ:
+            - tekst: '$22$'
+              rett: true
+            - tekst: '$110$'
+              misoppfatning: 'At ein deler på talet på klassar, $4$. Ein deler på talet på observasjonar, $20$.'
+            - tekst: '$20$'
+              misoppfatning: 'At ein berre tek gjennomsnittet av midtpunkta. Frekvensane må vere med.'
+            - tekst: '$17$'
+              misoppfatning: 'At nedre klassegrense står for klassen. Ein brukar midtpunktet.'
+          forklaring: 'Summen er $5 \cdot 2 + 15 \cdot 6 + 25 \cdot 8 + 35 \cdot 4 = 440$. $\frac{440}{20} = 22$.'
+        - id: gg-midtpunkt-n-k2
+          stamme: 'Tabellen viser timar med deltidsjobb per veke. Kva er det tilnærma gjennomsnittet?'
+          tabell:
+            hovud: ['Timar per veke', 'Frekvens']
+            rader: [['$[0, 10\rangle$', '$4$'], ['$[10, 20\rangle$', '$12$'], ['$[20, 30\rangle$', '$16$'], ['$[30, 40\rangle$', '$8$']]
+          alternativ:
+            - tekst: '$22$'
+              rett: true
+            - tekst: '$220$'
+              misoppfatning: 'At ein deler på talet på klassar, $4$. Ein deler på talet på observasjonar, $40$.'
+            - tekst: '$20$'
+              misoppfatning: 'At ein berre tek gjennomsnittet av midtpunkta. Frekvensane må vere med.'
+            - tekst: '$17$'
+              misoppfatning: 'At nedre klassegrense står for klassen. Ein brukar midtpunktet.'
+          forklaring: 'Summen er $5 \cdot 4 + 15 \cdot 12 + 25 \cdot 16 + 35 \cdot 8 = 880$. $\frac{880}{40} = 22$.'
+      kvifor:
+        stamme: 'Frekvensane er doble i den andre oppgåva. Kvifor er gjennomsnittet likt?'
+        alternativ:
+          - tekst: 'Summen og talet på observasjonar blir begge doble, så dei går ut mot kvarandre.'
+            rett: true
+          - tekst: 'Gjennomsnittet blir alltid dobla når frekvensane blir doble.'
+            hint: 'Både summen og $n$ blir dobla. Kva skjer med brøken?'
+          - tekst: 'Midtpunkta er like, så frekvensane betyr ikkje noko.'
+            hint: 'Frekvensane er med i både teljar og nemnar.'
+    generalisering:
+      leietekst: 'Tre situasjonar. Kva er det tilnærma gjennomsnittet?'
+      oppgaver:
+        - id: gg-midtpunkt-n-g1
+          stamme: 'Tabellen viser treningstid (timar per veke) for $10$ elevar. Kva er det tilnærma gjennomsnittet?'
+          tabell:
+            hovud: ['Timar per veke', 'Frekvens']
+            rader: [['$[0, 2\rangle$', '$3$'], ['$[2, 4\rangle$', '$7$']]
+          alternativ:
+            - tekst: '$2{,}4$ timar'
+              rett: true
+            - tekst: '$12$ timar'
+              misoppfatning: 'At ein deler på talet på klassar, $2$. Ein deler på talet på observasjonar, $10$.'
+            - tekst: '$2$ timar'
+              misoppfatning: 'At ein berre tek gjennomsnittet av midtpunkta. Frekvensane må vere med.'
+          forklaring: '$\frac{1 \cdot 3 + 3 \cdot 7}{10} = \frac{24}{10} = 2{,}4$.'
+        - id: gg-midtpunkt-n-g2
+          stamme: 'Tabellen viser nedbør per dag (mm) i $10$ dagar. Kva er det tilnærma gjennomsnittet?'
+          tabell:
+            hovud: ['Nedbør (mm)', 'Dagar']
+            rader: [['$[0, 4\rangle$', '$5$'], ['$[4, 8\rangle$', '$3$'], ['$[8, 12\rangle$', '$2$']]
+          alternativ:
+            - tekst: '$4{,}8$ mm'
+              rett: true
+            - tekst: '$16$ mm'
+              misoppfatning: 'At ein deler på talet på klassar, $3$. Ein deler på talet på dagar, $10$.'
+            - tekst: '$6$ mm'
+              misoppfatning: 'At ein berre tek gjennomsnittet av midtpunkta. Frekvensane må vere med.'
+          forklaring: '$\frac{2 \cdot 5 + 6 \cdot 3 + 10 \cdot 2}{10} = \frac{48}{10} = 4{,}8$.'
+        - id: gg-midtpunkt-n-g3
+          stamme: 'Eit lag har $10$ spelarar. Fire skåra i intervallet $[0, 10\rangle$ mål og seks i $[10, 20\rangle$ mål. Kva er det tilnærma gjennomsnittet av mål per spelar?'
+          alternativ:
+            - tekst: '$11$'
+              rett: true
+            - tekst: '$55$'
+              misoppfatning: 'At ein deler på talet på klassar, $2$. Ein deler på talet på spelarar, $10$.'
+            - tekst: '$10$'
+              misoppfatning: 'At ein berre tek gjennomsnittet av midtpunkta. Frekvensane må vere med.'
+          forklaring: '$\frac{5 \cdot 4 + 15 \cdot 6}{10} = \frac{110}{10} = 11$.'
+  - aspekt: mg-klasse
+    kontrast:
+      leietekst: 'Same klassar. Kva er ulikt?'
+      par:
+        - id: mg-klasse-k1
+          stamme: 'Tabellen viser poeng på ei prøve for $20$ elevar. Kva klasse ligg medianen i?'
+          tabell:
+            hovud: ['Poeng', 'Frekvens']
+            rader: [['$[0, 10\rangle$', '$8$'], ['$[10, 20\rangle$', '$3$'], ['$[20, 30\rangle$', '$2$'], ['$[30, 40\rangle$', '$4$'], ['$[40, 50\rangle$', '$3$']]
+          alternativ:
+            - tekst: '$[10, 20\rangle$'
+              rett: true
+            - tekst: '$[0, 10\rangle$'
+              misoppfatning: 'At medianen ligg i klassen med flest elevar. Medianen ligg der kumulativ frekvens går forbi $10$.'
+            - tekst: '$[20, 30\rangle$'
+              misoppfatning: 'At medianen ligg i klassen midt i tabellen. Ein må sjå på kumulativ frekvens.'
+          forklaring: 'Kumulativ frekvens: $8,\ 11,\ 13,\ 17,\ 20$. Halvparten er $10$, og $11$ er første tal over $10$. Medianen ligg i $[10, 20\rangle$.'
+        - id: mg-klasse-k2
+          stamme: 'Tabellen viser poeng på ei prøve for $20$ elevar. Kva klasse ligg medianen i?'
+          tabell:
+            hovud: ['Poeng', 'Frekvens']
+            rader: [['$[0, 10\rangle$', '$3$'], ['$[10, 20\rangle$', '$2$'], ['$[20, 30\rangle$', '$4$'], ['$[30, 40\rangle$', '$5$'], ['$[40, 50\rangle$', '$6$']]
+          alternativ:
+            - tekst: '$[30, 40\rangle$'
+              rett: true
+            - tekst: '$[40, 50\rangle$'
+              misoppfatning: 'At medianen ligg i klassen med flest elevar. Medianen ligg der kumulativ frekvens går forbi $10$.'
+            - tekst: '$[20, 30\rangle$'
+              misoppfatning: 'At medianen ligg i klassen midt i tabellen. Ein må sjå på kumulativ frekvens.'
+          forklaring: 'Kumulativ frekvens: $3,\ 5,\ 9,\ 14,\ 20$. Halvparten er $10$, og $14$ er første tal over $10$. Medianen ligg i $[30, 40\rangle$.'
+      kvifor:
+        stamme: 'Same klassar og same tal elevar. Kvifor er medianklassen ulik?'
+        alternativ:
+          - tekst: 'Kumulativ frekvens går forbi $10$ i ulik klasse.'
+            rett: true
+          - tekst: 'Medianklassen er alltid klassen midt i tabellen.'
+            hint: 'Då skulle han vore lik. Sjå på kumulativ frekvens.'
+          - tekst: 'Medianklassen er klassen med flest elevar.'
+            hint: 'Det stemmer ikkje i den første oppgåva. Kva viser kumulativ frekvens?'
+    generalisering:
+      leietekst: 'Tre situasjonar. Kva klasse ligg medianen i?'
+      oppgaver:
+        - id: mg-klasse-g1
+          stamme: 'Tabellen viser minutt med lekser per dag for $30$ elevar. Kva klasse ligg medianen i?'
+          tabell:
+            hovud: ['Minutt', 'Frekvens']
+            rader: [['$[0, 10\rangle$', '$9$'], ['$[10, 20\rangle$', '$4$'], ['$[20, 30\rangle$', '$6$'], ['$[30, 40\rangle$', '$11$']]
+          alternativ:
+            - tekst: '$[20, 30\rangle$'
+              rett: true
+            - tekst: '$[30, 40\rangle$'
+              misoppfatning: 'At medianen ligg i klassen med flest elevar. Medianen ligg der kumulativ frekvens går forbi $15$.'
+            - tekst: '$[10, 20\rangle$'
+              misoppfatning: 'At halvparten, $15$, er ein verdi i minutt. Han er ein plass i rekkja, ikkje ein verdi.'
+          forklaring: 'Kumulativ frekvens: $9,\ 13,\ 19,\ 30$. Halvparten er $15$, og $19$ er første tal over $15$. Medianen ligg i $[20, 30\rangle$.'
+        - id: mg-klasse-g2
+          stamme: 'Tabellen viser alderen til $50$ medlemer i eit lag. Kva klasse ligg medianen i?'
+          tabell:
+            hovud: ['Alder', 'Frekvens']
+            rader: [['$[0, 10\rangle$', '$3$'], ['$[10, 20\rangle$', '$7$'], ['$[20, 30\rangle$', '$5$'], ['$[30, 40\rangle$', '$15$'], ['$[40, 50\rangle$', '$20$']]
+          alternativ:
+            - tekst: '$[30, 40\rangle$'
+              rett: true
+            - tekst: '$[40, 50\rangle$'
+              misoppfatning: 'At medianen ligg i klassen med flest medlemer. Medianen ligg der kumulativ frekvens går forbi $25$.'
+            - tekst: '$[20, 30\rangle$'
+              misoppfatning: 'At halvparten, $25$, er ein verdi i år. Han er ein plass i rekkja, ikkje ein verdi.'
+          forklaring: 'Kumulativ frekvens: $3,\ 10,\ 15,\ 30,\ 50$. Halvparten er $25$, og $30$ er første tal over $25$. Medianen ligg i $[30, 40\rangle$.'
+        - id: mg-klasse-g3
+          stamme: 'Ventetida (minutt) til $24$ kundar er gruppert slik: $[0, 10\rangle$: $9$, $[10, 20\rangle$: $2$, $[20, 30\rangle$: $5$, $[30, 40\rangle$: $8$. Kva klasse ligg medianen i?'
+          alternativ:
+            - tekst: '$[20, 30\rangle$'
+              rett: true
+            - tekst: '$[0, 10\rangle$'
+              misoppfatning: 'At medianen ligg i klassen med flest kundar. Medianen ligg der kumulativ frekvens går forbi $12$.'
+            - tekst: '$[10, 20\rangle$'
+              misoppfatning: 'At halvparten, $12$, er ein verdi i minutt. Han er ein plass i rekkja, ikkje ein verdi.'
+          forklaring: 'Kumulativ frekvens: $9,\ 11,\ 16,\ 24$. Halvparten er $12$, og $16$ er første tal over $12$. Medianen ligg i $[20, 30\rangle$.'
+  - aspekt: mg-interpoler
+    kontrast:
+      leietekst: 'Same medianklasse. Kva er ulikt?'
+      par:
+        - id: mg-interpoler-k1
+          stamme: 'Tabellen viser alderen til $50$ medlemer i eit lag. Kva er den tilnærma medianen?'
+          tabell:
+            hovud: ['Alder', 'Frekvens']
+            rader: [['$[10, 20\rangle$', '$8$'], ['$[20, 30\rangle$', '$12$'], ['$[30, 40\rangle$', '$20$'], ['$[40, 50\rangle$', '$10$']]
+          alternativ:
+            - tekst: '$32{,}5$ år'
+              rett: true
+            - tekst: '$35$ år'
+              misoppfatning: 'At medianen er midtpunktet i medianklassen. Ein må interpolere i klassen.'
+            - tekst: '$30{,}25$ år'
+              misoppfatning: 'At ein gløymer å gange med klassebreidda $10$.'
+            - tekst: '$30$ år'
+              misoppfatning: 'At medianen er nedre grense i medianklassen. Ein må gå inn i klassen.'
+          forklaring: 'Medianklassen er $[30, 40\rangle$, med $20$ før klassen. $30 + \frac{25 - 20}{20} \cdot 10 = 32{,}5$.'
+        - id: mg-interpoler-k2
+          stamme: 'Tabellen viser alderen til $50$ medlemer i eit lag. Kva er den tilnærma medianen?'
+          tabell:
+            hovud: ['Alder', 'Frekvens']
+            rader: [['$[10, 20\rangle$', '$4$'], ['$[20, 30\rangle$', '$6$'], ['$[30, 40\rangle$', '$20$'], ['$[40, 50\rangle$', '$20$']]
+          alternativ:
+            - tekst: '$37{,}5$ år'
+              rett: true
+            - tekst: '$35$ år'
+              misoppfatning: 'At medianen er midtpunktet i medianklassen. Ein må interpolere i klassen.'
+            - tekst: '$30{,}75$ år'
+              misoppfatning: 'At ein gløymer å gange med klassebreidda $10$.'
+            - tekst: '$30$ år'
+              misoppfatning: 'At medianen er nedre grense i medianklassen. Ein må gå inn i klassen.'
+          forklaring: 'Medianklassen er $[30, 40\rangle$, med $10$ før klassen. $30 + \frac{25 - 10}{20} \cdot 10 = 37{,}5$.'
+      kvifor:
+        stamme: 'Same medianklasse og same frekvens i klassen. Kvifor er medianen ulik?'
+        alternativ:
+          - tekst: 'Talet på observasjonar før klassen er ulikt, så medianen ligg ulikt langt inn i klassen.'
+            rett: true
+          - tekst: 'Medianen er alltid midtpunktet i medianklassen.'
+            hint: 'Då skulle svara vore like. Kor mange kjem før klassen?'
+          - tekst: 'Frekvensen i klassen avgjer åleine kvar medianen ligg.'
+            hint: 'Han er lik i begge. Kva er ulikt?'
+    generalisering:
+      leietekst: 'Tre situasjonar. Kva er den tilnærma medianen?'
+      oppgaver:
+        - id: mg-interpoler-g1
+          stamme: 'Av $40$ elevar brukte $18$ under $60$ minutt på lekser. Medianklassen $[60, 80\rangle$ har $8$ elevar. Kva er den tilnærma medianen?'
+          alternativ:
+            - tekst: '$65$ minutt'
+              rett: true
+            - tekst: '$70$ minutt'
+              misoppfatning: 'At medianen er midtpunktet i medianklassen. Ein må interpolere i klassen.'
+            - tekst: '$60{,}25$ minutt'
+              misoppfatning: 'At ein gløymer å gange med klassebreidda $20$.'
+            - tekst: '$60$ minutt'
+              misoppfatning: 'At medianen er nedre grense i medianklassen. Ein må gå inn i klassen.'
+          forklaring: '$60 + \frac{20 - 18}{8} \cdot 20 = 65$.'
+        - id: mg-interpoler-g2
+          stamme: 'Tabellen viser reisetid (minutt) til skulen for $48$ elevar. Kva er den tilnærma medianen?'
+          tabell:
+            hovud: ['Reisetid (min)', 'Frekvens']
+            rader: [['$[0, 5\rangle$', '$8$'], ['$[5, 10\rangle$', '$12$'], ['$[10, 15\rangle$', '$16$'], ['$[15, 20\rangle$', '$12$']]
+          alternativ:
+            - tekst: '$11{,}25$ minutt'
+              rett: true
+            - tekst: '$12{,}5$ minutt'
+              misoppfatning: 'At medianen er midtpunktet i medianklassen. Ein må interpolere i klassen.'
+            - tekst: '$10{,}25$ minutt'
+              misoppfatning: 'At ein gløymer å gange med klassebreidda $5$.'
+            - tekst: '$10$ minutt'
+              misoppfatning: 'At medianen er nedre grense i medianklassen. Ein må gå inn i klassen.'
+          forklaring: 'Medianklassen er $[10, 15\rangle$, med $20$ før klassen. $10 + \frac{24 - 20}{16} \cdot 5 = 11{,}25$.'
+        - id: mg-interpoler-g3
+          stamme: 'Tabellen viser skjermtid (timar per dag) for $30$ elevar. Kva er den tilnærma medianen?'
+          tabell:
+            hovud: ['Timar per dag', 'Frekvens']
+            rader: [['$[0, 2\rangle$', '$4$'], ['$[2, 4\rangle$', '$8$'], ['$[4, 6\rangle$', '$10$'], ['$[6, 8\rangle$', '$8$']]
+          alternativ:
+            - tekst: '$4{,}6$ timar'
+              rett: true
+            - tekst: '$5$ timar'
+              misoppfatning: 'At medianen er midtpunktet i medianklassen. Ein må interpolere i klassen.'
+            - tekst: '$4{,}3$ timar'
+              misoppfatning: 'At ein gløymer å gange med klassebreidda $2$.'
+            - tekst: '$4$ timar'
+              misoppfatning: 'At medianen er nedre grense i medianklassen. Ein må gå inn i klassen.'
+          forklaring: 'Medianklassen er $[4, 6\rangle$, med $12$ før klassen. $4 + \frac{15 - 12}{10} \cdot 2 = 4{,}6$.'
+fusjon:
+  - id: f-gm-1
+    node: 2P/gruppert-materiale
+    del: 1
+    aspekt: [gm-midtpunkt, st-vekta]
+    stamme: 'Tabellen viser reisetida til $20$ elevar. Kva er det beste overslaget for samla reisetid til elevane i gruppa $[20, 40\rangle$ minutt?'
+    tabell:
+      hovud: ['Reisetid (min)', 'Frekvens']
+      rader: [['$[0, 20\rangle$', '$6$'], ['$[20, 40\rangle$', '$10$'], ['$[40, 60\rangle$', '$4$']]
+    alternativ:
+      - tekst: '$300$ minutt'
+        rett: true
+      - tekst: '$200$ minutt'
+        misoppfatning: 'At nedre klassegrense står for klassen. Ein brukar midtpunktet, $30$.'
+        aspekt: gm-midtpunkt
+      - tekst: '$400$ minutt'
+        misoppfatning: 'At øvre klassegrense står for klassen. Ein brukar midtpunktet, $30$.'
+        aspekt: gm-midtpunkt
+      - tekst: '$30$ minutt'
+        misoppfatning: 'At midtpunktet åleine er samla tid. Det må gongast med talet på elevar i klassen.'
+        aspekt: st-vekta
+    forklaring: 'Midtpunktet er $30$ minutt, og $10$ elevar er i gruppa. $30 \cdot 10 = 300$.'
+  - id: f-gm-2
+    node: 2P/gruppert-materiale
+    del: 2
+    aspekt: [gm-midtpunkt, hi-areal]
+    stamme: 'Tabellen viser eit histogram over reisetida til $50$ elevar. Kva er det tilnærma gjennomsnittet i minutt?'
+    tabell:
+      hovud: ['Klasse (min)', 'Klassebreidd', 'Høgd']
+      rader: [['$[0, 10\rangle$', '$10$', '$1$'], ['$[10, 30\rangle$', '$20$', '$1{,}5$'], ['$[30, 50\rangle$', '$20$', '$0{,}5$']]
+    alternativ:
+      - tekst: '$21$ minutt'
+        rett: true
+      - tekst: '$18{,}3$ minutt'
+        misoppfatning: 'At høgda er frekvensen. Frekvensen er arealet, breidd gonger høgd.'
+        aspekt: hi-areal
+      - tekst: '$12$ minutt'
+        misoppfatning: 'At nedre klassegrense står for klassen. Ein brukar midtpunktet.'
+        aspekt: gm-midtpunkt
+      - tekst: '$350$ minutt'
+        misoppfatning: 'At ein deler på talet på klassar, $3$. Ein deler på talet på observasjonar, $50$.'
+        aspekt: gg-midtpunkt-n
+    forklaring: 'Frekvensane er breidd gonger høgd: $10,\ 30,\ 10$. Midtpunkta er $5,\ 20,\ 40$. $\frac{5 \cdot 10 + 20 \cdot 30 + 40 \cdot 10}{50} = \frac{1050}{50} = 21$.'
+    sjekkliste:
+      - 'Frekvens for kvar klasse (breidd gonger høgd)'
+      - 'Midtpunkt gonga med frekvens, og summen'
+      - 'Summen delt på $50$, med svarsetning'
+  - id: f-hi-1
+    node: 2P/histogram
+    del: 1
+    aspekt: [hi-areal, kf-til-og-med]
+    stamme: 'Tabellen viser eit histogram over timar med mobil per veke. Kor mange observasjonar er under $30$ timar?'
+    tabell:
+      hovud: ['Klasse', 'Klassebreidd', 'Høgd']
+      rader: [['$[0, 10\rangle$', '$10$', '$4$'], ['$[10, 30\rangle$', '$20$', '$3$'], ['$[30, 50\rangle$', '$20$', '$1$']]
+    alternativ:
+      - tekst: '$100$'
+        rett: true
+      - tekst: '$7$'
+        misoppfatning: 'At høgda er talet på observasjonar. Frekvensen er arealet, breidd gonger høgd.'
+        aspekt: hi-areal
+      - tekst: '$70$'
+        misoppfatning: 'At alle klassane er $10$ breie. Den andre klassen er $20$ brei.'
+        aspekt: hi-areal
+      - tekst: '$120$'
+        misoppfatning: 'At ein tek med alle klassane. Berre klassane under $30$ tel.'
+        aspekt: kf-til-og-med
+    forklaring: 'Frekvensane er $10 \cdot 4 = 40$, $20 \cdot 3 = 60$ og $20 \cdot 1 = 20$. Under $30$ timar: $40 + 60 = 100$.'
+  - id: f-hi-2
+    node: 2P/histogram
+    del: 2
+    aspekt: [hi-hogd, hi-areal]
+    stamme: 'Tabellen viser reisetid til skulen. Kor mykje høgare er den høgaste søyla enn den lågaste i histogrammet?'
+    tabell:
+      hovud: ['Klasse (min)', 'Klassebreidd', 'Frekvens']
+      rader: [['$[0, 5\rangle$', '$5$', '$45$'], ['$[5, 15\rangle$', '$10$', '$70$'], ['$[15, 35\rangle$', '$20$', '$60$']]
+    alternativ:
+      - tekst: '$6$'
+        rett: true
+      - tekst: '$25$'
+        misoppfatning: 'At høgda er frekvensen. Høgda er frekvensen delt på klassebreidda.'
+        aspekt: hi-hogd
+      - tekst: '$2$'
+        misoppfatning: 'At søyla med flest observasjonar er høgast. Ved ulik breidd er det ikkje slik.'
+        aspekt: hi-hogd
+      - tekst: '$9$'
+        misoppfatning: 'At ein oppgir høgda til den høgaste søyla. Spørsmålet gjeld skilnaden til den lågaste.'
+    forklaring: 'Høgdene er $\frac{45}{5} = 9$, $\frac{70}{10} = 7$ og $\frac{60}{20} = 3$. Skilnaden er $9 - 3 = 6$.'
+    sjekkliste:
+      - 'Høgd for kvar klasse (frekvens delt på breidd)'
+      - 'Den høgaste og den lågaste søyla peikt ut'
+      - 'Differansen og svarsetning'
+  - id: f-gg-1
+    node: 2P/gjennomsnitt-gruppert
+    del: 1
+    aspekt: [gg-midtpunkt-n, gm-midtpunkt]
+    stamme: 'Tabellen viser tal på meldingar per dag for $10$ elevar. Kva er det tilnærma gjennomsnittet?'
+    tabell:
+      hovud: ['Meldingar per dag', 'Frekvens']
+      rader: [['$[0, 10\rangle$', '$1$'], ['$[10, 20\rangle$', '$4$'], ['$[20, 30\rangle$', '$3$'], ['$[30, 40\rangle$', '$2$']]
+    alternativ:
+      - tekst: '$21$'
+        rett: true
+      - tekst: '$52{,}5$'
+        misoppfatning: 'At ein deler på talet på klassar, $4$. Ein deler på talet på observasjonar, $10$.'
+        aspekt: gg-midtpunkt-n
+      - tekst: '$20$'
+        misoppfatning: 'At ein berre tek gjennomsnittet av midtpunkta. Frekvensane må vere med.'
+        aspekt: gg-midtpunkt-n
+      - tekst: '$16$'
+        misoppfatning: 'At nedre klassegrense står for klassen. Ein brukar midtpunktet.'
+        aspekt: gm-midtpunkt
+    forklaring: '$\frac{5 \cdot 1 + 15 \cdot 4 + 25 \cdot 3 + 35 \cdot 2}{10} = \frac{210}{10} = 21$.'
+  - id: f-gg-2
+    node: 2P/gjennomsnitt-gruppert
+    del: 2
+    aspekt: [gg-midtpunkt-n, st-vekta]
+    stamme: 'Tabellen viser skjermtid per dag for to grupper elevar. Kor mykje høgare er det tilnærma gjennomsnittet i gruppe B enn i gruppe A?'
+    tabell:
+      hovud: ['Skjermtid (timar)', 'Gruppe A', 'Gruppe B']
+      rader: [['$[0, 2\rangle$', '$4$', '$6$'], ['$[2, 4\rangle$', '$10$', '$14$'], ['$[4, 6\rangle$', '$6$', '$20$']]
+    alternativ:
+      - tekst: '$0{,}5$ timar'
+        rett: true
+      - tekst: '$84$ timar'
+        misoppfatning: 'At ein samanliknar summane utan å dele på talet på elevar. Gruppene er ulikt store.'
+        aspekt: gg-midtpunkt-n
+      - tekst: '$28$ timar'
+        misoppfatning: 'At ein deler på talet på klassar, $3$. Ein deler på talet på elevar i kvar gruppe.'
+        aspekt: gg-midtpunkt-n
+      - tekst: '$0$ timar'
+        misoppfatning: 'At ein berre tek gjennomsnittet av midtpunkta. Frekvensane må vere med.'
+        aspekt: st-vekta
+    forklaring: 'Gruppe A: $\frac{1 \cdot 4 + 3 \cdot 10 + 5 \cdot 6}{20} = 3{,}2$. Gruppe B: $\frac{1 \cdot 6 + 3 \cdot 14 + 5 \cdot 20}{40} = 3{,}7$. Skilnaden er $0{,}5$ timar.'
+    sjekkliste:
+      - 'Sum av midtpunkt gonga med frekvens for kvar gruppe'
+      - 'Delt på $20$ og $40$ elevar'
+      - 'Differansen med eining'
+  - id: f-mg-1
+    node: 2P/median-gruppert
+    del: 1
+    aspekt: [mg-klasse, mg-interpoler]
+    stamme: 'Tabellen viser beløpet på $20$ kioskkjøp. Kva er den tilnærma medianen?'
+    tabell:
+      hovud: ['Beløp (kr)', 'Frekvens']
+      rader: [['$[0, 10\rangle$', '$2$'], ['$[10, 20\rangle$', '$6$'], ['$[20, 30\rangle$', '$10$'], ['$[30, 40\rangle$', '$2$']]
+    alternativ:
+      - tekst: '$22$ kr'
+        rett: true
+      - tekst: '$25$ kr'
+        misoppfatning: 'At medianen er midtpunktet i medianklassen. Ein må interpolere i klassen.'
+        aspekt: mg-interpoler
+      - tekst: '$30$ kr'
+        misoppfatning: 'At ein gløymer å trekke frå dei $8$ kjøpa før klassen. Ein bruker $10 - 8$.'
+        aspekt: mg-interpoler
+      - tekst: '$20$ kr'
+        misoppfatning: 'At medianen er nedre grense i medianklassen. Ein må gå inn i klassen.'
+        aspekt: mg-interpoler
+    forklaring: 'Kumulativ frekvens: $2,\ 8,\ 18,\ 20$. Halvparten er $10$, så medianklassen er $[20, 30\rangle$. $20 + \frac{10 - 8}{10} \cdot 10 = 22$.'
+  - id: f-mg-2
+    node: 2P/median-gruppert
+    del: 2
+    aspekt: [mg-interpoler, kf-til-og-med]
+    stamme: 'Tabellen viser tid med lekser per veke for $50$ elevar. Kva er den tilnærma medianen? Svar med éin desimal.'
+    tabell:
+      hovud: ['Timar per veke', 'Frekvens']
+      rader: [['$[0, 5\rangle$', '$6$'], ['$[5, 10\rangle$', '$15$'], ['$[10, 15\rangle$', '$14$'], ['$[15, 20\rangle$', '$10$'], ['$[20, 25\rangle$', '$5$']]
+    alternativ:
+      - tekst: '$11{,}4$ timar'
+        rett: true
+      - tekst: '$12{,}5$ timar'
+        misoppfatning: 'At medianen er midtpunktet i medianklassen. Ein må interpolere i klassen.'
+        aspekt: mg-interpoler
+      - tekst: '$13{,}6$ timar'
+        misoppfatning: 'At ein måler frå øvre grense i staden for nedre. Ein startar på $10$ og går opp.'
+        aspekt: mg-interpoler
+      - tekst: '$10{,}3$ timar'
+        misoppfatning: 'At ein gløymer å gange med klassebreidda $5$.'
+        aspekt: mg-interpoler
+    forklaring: 'Kumulativ frekvens: $6,\ 21,\ 35,\ 45,\ 50$. Halvparten er $25$, så medianklassen er $[10, 15\rangle$. $10 + \frac{25 - 21}{14} \cdot 5 \approx 11{,}4$.'
+    sjekkliste:
+      - 'Kumulativ frekvens og medianklassen'
+      - 'Interpolasjonsformelen med tal sette inn'
+      - 'Svar med éin desimal og eining'

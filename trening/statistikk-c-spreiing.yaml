@@ -1,0 +1,615 @@
+# Trening: kvartilar, standardavvik, statistikk digitalt og samanlikning. Sjå trening/README.md for formatet.
+tema: statistikk
+sett:
+  - aspekt: kv-halvdelar
+    kontrast:
+      leietekst: 'Same tal, to kvartilar. Kva er ulikt?'
+      par:
+        - id: kv-halvdelar-k1
+          stamme: 'Tala $2,\ 4,\ 6,\ 8,\ 10,\ 11,\ 13,\ 17$ står sorterte. Kva er nedre kvartil $Q_1$?'
+          alternativ:
+            - tekst: '$5$'
+              rett: true
+            - tekst: '$9$'
+              misoppfatning: 'At nedre kvartil er medianen av alle tala. $9$ er medianen, ikkje $Q_1$.'
+            - tekst: '$12$'
+              misoppfatning: 'At nedre og øvre kvartil kan bytte plass. $12$ er medianen i øvre halvdel, altså $Q_3$.'
+            - tekst: '$6$'
+              misoppfatning: 'At ein berre tek det eine av dei to midtarste tala i halvdelen. Med fire tal er medianen snittet av to.'
+          forklaring: 'Nedre halvdel er $2,\ 4,\ 6,\ 8$. Medianen er $\frac{4 + 6}{2} = 5$.'
+        - id: kv-halvdelar-k2
+          stamme: 'Tala $2,\ 4,\ 6,\ 8,\ 10,\ 11,\ 13,\ 17$ står sorterte. Kva er øvre kvartil $Q_3$?'
+          alternativ:
+            - tekst: '$12$'
+              rett: true
+            - tekst: '$9$'
+              misoppfatning: 'At øvre kvartil er medianen av alle tala. $9$ er medianen, ikkje $Q_3$.'
+            - tekst: '$5$'
+              misoppfatning: 'At nedre og øvre kvartil kan bytte plass. $5$ er medianen i nedre halvdel, altså $Q_1$.'
+            - tekst: '$11$'
+              misoppfatning: 'At ein berre tek det eine av dei to midtarste tala i halvdelen. Med fire tal er medianen snittet av to.'
+          forklaring: 'Øvre halvdel er $10,\ 11,\ 13,\ 17$. Medianen er $\frac{11 + 13}{2} = 12$.'
+      kvifor:
+        stamme: 'Same tal, men svara er $5$ og $12$. Kvifor?'
+        alternativ:
+          - tekst: 'Kvar kvartil er medianen i si halvdel: nedre for $Q_1$, øvre for $Q_3$.'
+            rett: true
+          - tekst: 'Eit av svara må vere feil, for same tal gir same svar.'
+            hint: 'Begge er rette. Kva halvdel gjeld kvart spørsmål?'
+          - tekst: 'Begge kvartilane er medianen av alle tala.'
+            hint: 'Sjå på kva tal du tek medianen av.'
+    generalisering:
+      leietekst: 'Tre ulike situasjonar. Finn kvartilen.'
+      oppgaver:
+        - id: kv-halvdelar-g1
+          stamme: 'Reisetida til skulen, i minutt, for åtte elevar: $10,\ 14,\ 16,\ 20,\ 25,\ 28,\ 30,\ 44$. Kva er $Q_3$?'
+          alternativ:
+            - tekst: '$29$'
+              rett: true
+            - tekst: '$22{,}5$'
+              misoppfatning: 'At øvre kvartil er medianen av alle tala. $22{,}5$ er medianen.'
+            - tekst: '$15$'
+              misoppfatning: 'At nedre og øvre kvartil kan bytte plass. $15$ er $Q_1$.'
+            - tekst: '$28$'
+              misoppfatning: 'At ein berre tek det eine av dei to midtarste tala i øvre halvdel. Ein tek snittet av dei to.'
+          forklaring: 'Øvre halvdel er $25,\ 28,\ 30,\ 44$. $Q_3 = \frac{28 + 30}{2} = 29$.'
+        - id: kv-halvdelar-g2
+          stamme: 'Tabellen viser nedbør i mm på åtte dagar, sortert. Kva er $Q_1$?'
+          tabell:
+            hovud: ['Dag', '$1$', '$2$', '$3$', '$4$', '$5$', '$6$', '$7$', '$8$']
+            rader:
+              - ['Nedbør', '$0$', '$2$', '$4$', '$6$', '$10$', '$12$', '$14$', '$20$']
+          alternativ:
+            - tekst: '$3$'
+              rett: true
+            - tekst: '$8$'
+              misoppfatning: 'At nedre kvartil er medianen av alle tala. $8$ er medianen.'
+            - tekst: '$13$'
+              misoppfatning: 'At nedre og øvre kvartil kan bytte plass. $13$ er $Q_3$.'
+            - tekst: '$4$'
+              misoppfatning: 'At ein berre tek det eine av dei to midtarste tala i nedre halvdel. Ein tek snittet av dei to.'
+          forklaring: 'Nedre halvdel er $0,\ 2,\ 4,\ 6$. $Q_1 = \frac{2 + 4}{2} = 3$.'
+        - id: kv-halvdelar-g3
+          stamme: 'Skostorleikane til seks elevar står sorterte: $38,\ 39,\ 40,\ 42,\ 43,\ 45$. Kva er $Q_3$?'
+          alternativ:
+            - tekst: '$43$'
+              rett: true
+            - tekst: '$41$'
+              misoppfatning: 'At øvre kvartil er medianen av alle tala. $41$ er medianen.'
+            - tekst: '$39$'
+              misoppfatning: 'At nedre og øvre kvartil kan bytte plass. $39$ er $Q_1$.'
+            - tekst: '$45$'
+              misoppfatning: 'At øvre kvartil er det største talet. $Q_3$ er medianen i øvre halvdel.'
+          forklaring: 'Øvre halvdel er $42,\ 43,\ 45$. Medianen er $43$.'
+  - aspekt: kv-breidd
+    kontrast:
+      leietekst: 'Same tal, men det største er bytt ut. Kva skjer?'
+      par:
+        - id: kv-breidd-k1
+          stamme: 'Åtte elevar oppgav reisetida til skulen i minutt: $5,\ 7,\ 9,\ 10,\ 12,\ 14,\ 16,\ 19$. Kva er kvartilbreidda?'
+          alternativ:
+            - tekst: '$7$'
+              rett: true
+            - tekst: '$14$'
+              misoppfatning: 'At kvartilbreidda er det same som variasjonsbreidda. $14$ er største minus minste tal.'
+            - tekst: '$15$'
+              misoppfatning: 'At kvartilbreidda er øvre kvartil. Ein må trekkje frå nedre kvartil.'
+            - tekst: '$11$'
+              misoppfatning: 'At kvartilbreidda er medianen. $11$ er medianen.'
+          forklaring: '$Q_1 = \frac{7 + 9}{2} = 8$ og $Q_3 = \frac{14 + 16}{2} = 15$. $Q_3 - Q_1 = 7$.'
+        - id: kv-breidd-k2
+          stamme: 'Åtte elevar oppgav reisetida til skulen i minutt: $5,\ 7,\ 9,\ 10,\ 12,\ 14,\ 16,\ 59$. Kva er kvartilbreidda?'
+          alternativ:
+            - tekst: '$7$'
+              rett: true
+            - tekst: '$54$'
+              misoppfatning: 'At kvartilbreidda er det same som variasjonsbreidda. $54$ er største minus minste tal.'
+            - tekst: '$15$'
+              misoppfatning: 'At kvartilbreidda er øvre kvartil. Ein må trekkje frå nedre kvartil.'
+            - tekst: '$11$'
+              misoppfatning: 'At kvartilbreidda er medianen. $11$ er medianen.'
+          forklaring: '$Q_1 = \frac{7 + 9}{2} = 8$ og $Q_3 = \frac{14 + 16}{2} = 15$. $Q_3 - Q_1 = 7$.'
+      kvifor:
+        stamme: 'Kvartilbreidda er $7$ begge gonger. Kvifor endrar ho seg ikkje?'
+        alternativ:
+          - tekst: 'Det største talet endrar ikkje medianen i øvre halvdel, så $Q_3$ er den same.'
+            rett: true
+          - tekst: 'Ei kvartilbreidd er alltid $7$.'
+            hint: 'Ho er $Q_3 - Q_1$ og avheng av tala.'
+          - tekst: 'Det største talet er ikkje med i datasettet.'
+            hint: 'Det er med, men det avgjer ikkje $Q_3$.'
+    generalisering:
+      leietekst: 'Tre ulike situasjonar. Kva er kvartilbreidda?'
+      oppgaver:
+        - id: kv-breidd-g1
+          stamme: 'Middeltemperaturen i °C på åtte dagar i mai: $1,\ 3,\ 5,\ 7,\ 10,\ 12,\ 14,\ 21$. Kva er kvartilbreidda?'
+          alternativ:
+            - tekst: '$9$'
+              rett: true
+            - tekst: '$20$'
+              misoppfatning: 'At kvartilbreidda er variasjonsbreidda. $20$ er største minus minste tal.'
+            - tekst: '$13$'
+              misoppfatning: 'At kvartilbreidda er øvre kvartil. Ein må trekkje frå nedre kvartil.'
+            - tekst: '$8{,}5$'
+              misoppfatning: 'At kvartilbreidda er medianen. $8{,}5$ er medianen.'
+          forklaring: '$Q_1 = \frac{3 + 5}{2} = 4$ og $Q_3 = \frac{12 + 14}{2} = 13$. $Q_3 - Q_1 = 9$.'
+        - id: kv-breidd-g2
+          stamme: 'Tabellen viser mål per kamp for eit lag i seks kampar, sortert. Kva er kvartilbreidda?'
+          tabell:
+            hovud: ['Kamp', '$1$', '$2$', '$3$', '$4$', '$5$', '$6$']
+            rader:
+              - ['Mål', '$18$', '$22$', '$24$', '$27$', '$31$', '$40$']
+          alternativ:
+            - tekst: '$9$'
+              rett: true
+            - tekst: '$22$'
+              misoppfatning: 'At kvartilbreidda er variasjonsbreidda. $22$ er største minus minste tal.'
+            - tekst: '$31$'
+              misoppfatning: 'At kvartilbreidda er øvre kvartil. Ein må trekkje frå nedre kvartil.'
+            - tekst: '$25{,}5$'
+              misoppfatning: 'At kvartilbreidda er medianen. $25{,}5$ er medianen.'
+          forklaring: '$Q_1 = 22$ og $Q_3 = 31$. $Q_3 - Q_1 = 9$.'
+        - id: kv-breidd-g3
+          stamme: 'Timelønna i kr for åtte deltidsjobbar: $150,\ 160,\ 170,\ 180,\ 190,\ 200,\ 220,\ 300$. Kva er kvartilbreidda?'
+          alternativ:
+            - tekst: '$45$'
+              rett: true
+            - tekst: '$150$'
+              misoppfatning: 'At kvartilbreidda er variasjonsbreidda. $150$ er største minus minste tal.'
+            - tekst: '$210$'
+              misoppfatning: 'At kvartilbreidda er øvre kvartil. Ein må trekkje frå nedre kvartil.'
+            - tekst: '$185$'
+              misoppfatning: 'At kvartilbreidda er medianen. $185$ er medianen.'
+          forklaring: '$Q_1 = \frac{160 + 170}{2} = 165$ og $Q_3 = \frac{200 + 220}{2} = 210$. $Q_3 - Q_1 = 45$.'
+  - aspekt: sa-spreiing
+    kontrast:
+      leietekst: 'Same tal, to endringar. Kva skjer med spreiinga?'
+      par:
+        - id: sa-spreiing-k1
+          stamme: 'Tala $2,\ 4,\ 4,\ 4,\ 5,\ 5,\ 7,\ 9$ har gjennomsnitt $5$ og standardavvik $2$. Kva er standardavviket når vi legg $100$ til kvart tal?'
+          alternativ:
+            - tekst: '$2$'
+              rett: true
+            - tekst: '$102$'
+              misoppfatning: 'At standardavviket følgjer med når tala blir større. Det seier noko om spreiinga, ikkje om storleiken.'
+            - tekst: '$105$'
+              misoppfatning: 'At standardavviket og gjennomsnittet er det same. $105$ er det nye gjennomsnittet.'
+          forklaring: 'Alle tala flyttar seg like mykje. Avstandane mellom dei er like, så standardavviket er framleis $2$.'
+        - id: sa-spreiing-k2
+          stamme: 'Tala $2,\ 4,\ 4,\ 4,\ 5,\ 5,\ 7,\ 9$ har gjennomsnitt $5$ og standardavvik $2$. Kva er standardavviket når vi gongar kvart tal med $2$?'
+          alternativ:
+            - tekst: '$4$'
+              rett: true
+            - tekst: '$2$'
+              misoppfatning: 'At standardavviket aldri endrar seg når tala endrar seg. Å gonge strekkjer avstandane mellom tala.'
+            - tekst: '$10$'
+              misoppfatning: 'At standardavviket og gjennomsnittet er det same. $10$ er det nye gjennomsnittet.'
+          forklaring: 'Alle avstandar blir dobla, så standardavviket blir $2 \cdot 2 = 4$.'
+      kvifor:
+        stamme: 'Standardavviket blir $2$ i den eine og $4$ i den andre. Kvifor?'
+        alternativ:
+          - tekst: 'Å leggje til flyttar alle tala likt. Å gonge strekkjer avstandane mellom dei.'
+            rett: true
+          - tekst: 'Store tal gir alltid stort standardavvik.'
+            hint: 'Tala vart større i begge oppgåvene.'
+          - tekst: 'Ei av utrekningane må vere feil.'
+            hint: 'Begge er rette. Kva skjer med avstandane mellom tala?'
+    generalisering:
+      leietekst: 'Tre ulike situasjonar. Tolk standardavviket.'
+      oppgaver:
+        - id: sa-spreiing-g1
+          stamme: 'Tabellen viser tre datasett med fem tal. Kva datasett har størst standardavvik?'
+          tabell:
+            hovud: ['Datasett', 'Tal']
+            rader:
+              - ['A', '$20,\ 22,\ 24,\ 26,\ 28$']
+              - ['B', '$100,\ 101,\ 102,\ 103,\ 104$']
+              - ['C', '$5,\ 15,\ 25,\ 35,\ 45$']
+          alternativ:
+            - tekst: 'C'
+              rett: true
+            - tekst: 'B'
+              misoppfatning: 'At størst tal gir størst standardavvik. B har dei største tala, men ligg tettast.'
+            - tekst: 'Dei er like'
+              misoppfatning: 'At jamne steg gir same spreiing. Steget er $2$, $1$ og $10$, så spreiinga er ulik.'
+          forklaring: 'C ligg lengst frå gjennomsnittet sitt. B ligg tettast, sjølv om tala er størst.'
+        - id: sa-spreiing-g2
+          stamme: 'Tabellen viser skjermtid per dag i tre grupper. Kva gruppe har jamnast skjermtid?'
+          tabell:
+            hovud: ['Gruppe', 'Gjennomsnitt (timar)', 'Standardavvik (timar)']
+            rader:
+              - ['X', '$3{,}0$', '$0{,}8$']
+              - ['Y', '$4{,}0$', '$0{,}5$']
+              - ['Z', '$5{,}0$', '$1{,}9$']
+          alternativ:
+            - tekst: 'Y'
+              rett: true
+            - tekst: 'Z'
+              misoppfatning: 'At stort standardavvik betyr jamn skjermtid. Stort standardavvik betyr stor spreiing.'
+            - tekst: 'X'
+              misoppfatning: 'At lågt gjennomsnitt betyr jamn skjermtid. Jamnast er lågast standardavvik.'
+          forklaring: 'Lågast standardavvik gir tettast samla tal. Det er $0{,}5$ i gruppe Y.'
+        - id: sa-spreiing-g3
+          stamme: 'Temperaturen er målt seks dagar på rad. Standardavviket er $0\,^\circ\text{C}$. Kva er rett?'
+          alternativ:
+            - tekst: 'Alle målingane er like.'
+              rett: true
+            - tekst: 'Alle målingane er $0\,^\circ\text{C}$.'
+              misoppfatning: 'At standardavvik $0$ betyr at verdiane er $0$. Det betyr at det ikkje er spreiing.'
+            - tekst: 'Gjennomsnittet er $0\,^\circ\text{C}$.'
+              misoppfatning: 'At standardavviket seier kor stort gjennomsnittet er. Det seier berre noko om spreiinga.'
+          forklaring: 'Standardavvik $0$ betyr ingen spreiing. Då er alle verdiane like, men dei kan ha kva verdi som helst.'
+  - aspekt: sd-utskrift
+    kontrast:
+      leietekst: 'Same utskrift, to spørsmål. Kva er ulikt?'
+      par:
+        - id: sd-utskrift-k1
+          stamme: 'Utskrifta viser kvilepulsen (slag per minutt) hos $40$ elevar. Kva rad seier mest om kva pulsen typisk er?'
+          tabell:
+            hovud: ['Mål', 'Verdi']
+            rader:
+              - ['Gjennomsnitt', '$72$']
+              - ['Median', '$70$']
+              - ['Standardavvik', '$9$']
+              - ['Minimum', '$55$']
+              - ['Maksimum', '$98$']
+              - ['$Q_1$', '$66$']
+              - ['$Q_3$', '$77$']
+              - ['n', '$40$']
+          alternativ:
+            - tekst: 'Gjennomsnitt'
+              rett: true
+            - tekst: 'Standardavvik'
+              misoppfatning: 'At standardavviket seier kva som er typisk. Det seier kor spreidde tala er.'
+            - tekst: 'Maksimum'
+              misoppfatning: 'At det største talet er det typiske. Det er det mest ekstreme.'
+            - tekst: 'n'
+              misoppfatning: 'At talet på observasjonar seier kva som er typisk. $40$ er kor mange som er med.'
+          forklaring: 'Gjennomsnittet er eit sentralmål og seier kva som er typisk. Standardavviket seier noko om spreiinga.'
+        - id: sd-utskrift-k2
+          stamme: 'Utskrifta viser kvilepulsen (slag per minutt) hos $40$ elevar. Kva rad seier mest om spreiinga i pulsen?'
+          tabell:
+            hovud: ['Mål', 'Verdi']
+            rader:
+              - ['Gjennomsnitt', '$72$']
+              - ['Median', '$70$']
+              - ['Standardavvik', '$9$']
+              - ['Minimum', '$55$']
+              - ['Maksimum', '$98$']
+              - ['$Q_1$', '$66$']
+              - ['$Q_3$', '$77$']
+              - ['n', '$40$']
+          alternativ:
+            - tekst: 'Standardavvik'
+              rett: true
+            - tekst: 'Gjennomsnitt'
+              misoppfatning: 'At gjennomsnittet seier noko om spreiinga. Det seier kva som er typisk.'
+            - tekst: 'Maksimum'
+              misoppfatning: 'At det største talet åleine viser spreiinga. Ein treng òg det minste, og standardavviket er bygd for dette.'
+            - tekst: 'n'
+              misoppfatning: 'At talet på observasjonar seier noko om spreiinga. $40$ er kor mange som er med.'
+          forklaring: 'Standardavviket er eit spreiingsmål. Gjennomsnittet seier kva som er typisk.'
+      kvifor:
+        stamme: 'Same utskrift, men to ulike svar. Kvifor?'
+        alternativ:
+          - tekst: 'Eit sentralmål seier kva som er typisk, og eit spreiingsmål seier kor mykje tala varierer.'
+            rett: true
+          - tekst: 'Eitt av svara må vere feil, for same utskrift gir same svar.'
+            hint: 'Begge er rette. Kva er det spurt om i kvar oppgåve?'
+          - tekst: 'Standardavviket er alltid minst av dei to.'
+            hint: 'Spørsmåla gjeld ulike ting. Kva?'
+    generalisering:
+      leietekst: 'Tre utskrifter. Les ut det som blir spurt om.'
+      oppgaver:
+        - id: sd-utskrift-g1
+          stamme: 'Utskrifta viser skjermtid i timar per dag hos $30$ elevar. Kva tal seier noko om kor mykje skjermtida varierer?'
+          tabell:
+            hovud: ['Mål', 'Verdi']
+            rader:
+              - ['Gjennomsnitt', '$5{,}2$']
+              - ['Median', '$4{,}8$']
+              - ['Standardavvik', '$1{,}6$']
+              - ['Maksimum', '$11{,}0$']
+              - ['n', '$30$']
+          alternativ:
+            - tekst: '$1{,}6$'
+              rett: true
+            - tekst: '$5{,}2$'
+              misoppfatning: 'At gjennomsnittet viser variasjonen. Det er eit sentralmål.'
+            - tekst: '$11{,}0$'
+              misoppfatning: 'At det største talet viser variasjonen. Det er berre eitt endepunkt.'
+            - tekst: '$30$'
+              misoppfatning: 'At talet på observasjonar viser variasjonen. Det seier kor mange som er med.'
+          forklaring: 'Standardavviket $1{,}6$ er spreiingsmålet i utskrifta.'
+        - id: sd-utskrift-g2
+          stamme: 'Utskrifta viser skostorleiken til $24$ elevar. Kva er kvartilbreidda?'
+          tabell:
+            hovud: ['Mål', 'Verdi']
+            rader:
+              - ['Gjennomsnitt', '$41{,}5$']
+              - ['Standardavvik', '$2{,}3$']
+              - ['Minimum', '$37$']
+              - ['$Q_1$', '$39{,}5$']
+              - ['$Q_3$', '$43$']
+              - ['Maksimum', '$47$']
+              - ['n', '$24$']
+          alternativ:
+            - tekst: '$3{,}5$'
+              rett: true
+            - tekst: '$10$'
+              misoppfatning: 'At kvartilbreidda er variasjonsbreidda. $10$ er største minus minste verdi.'
+            - tekst: '$2{,}3$'
+              misoppfatning: 'At kvartilbreidda er standardavviket. Dei er to ulike spreiingsmål.'
+            - tekst: '$43$'
+              misoppfatning: 'At kvartilbreidda er øvre kvartil. Ein må trekkje frå nedre kvartil.'
+          forklaring: '$Q_3 - Q_1 = 43 - 39{,}5 = 3{,}5$.'
+        - id: sd-utskrift-g3
+          stamme: 'Utskrifta viser nedbør i mm per dag i ein månad. Kva er rett om standardavviket?'
+          tabell:
+            hovud: ['Mål', 'Verdi']
+            rader:
+              - ['Gjennomsnitt', '$14$']
+              - ['Median', '$12$']
+              - ['Standardavvik', '$5$']
+              - ['n', '$30$']
+          alternativ:
+            - tekst: 'Dagane ligg i snitt om lag $5$ mm frå gjennomsnittet.'
+              rett: true
+            - tekst: 'Alle dagane har mellom $9$ og $19$ mm nedbør.'
+              misoppfatning: 'At standardavviket er ei fast grense. Nokre dagar ligg lenger unna.'
+            - tekst: 'Det vanlegaste er $5$ mm nedbør.'
+              misoppfatning: 'At standardavviket er typetalet. Det seier noko om spreiinga.'
+          forklaring: 'Standardavviket seier kor langt frå gjennomsnittet tala ligg i snitt.'
+  - aspekt: sam-begge
+    kontrast:
+      leietekst: 'Same tal, to spørsmål. Kva er ulikt?'
+      par:
+        - id: sam-begge-k1
+          stamme: 'Klasse A og B tok same prøve. A: gjennomsnitt $4{,}0$ og standardavvik $0{,}6$. B: gjennomsnitt $4{,}0$ og standardavvik $1{,}5$. Kva klasse gjorde det best i snitt?'
+          alternativ:
+            - tekst: 'Ingen, snittet er likt.'
+              rett: true
+            - tekst: 'Klasse B, fordi standardavviket er størst.'
+              misoppfatning: 'At stort standardavvik betyr betre resultat. Det seier berre noko om spreiinga.'
+            - tekst: 'Klasse A, fordi standardavviket er minst.'
+              misoppfatning: 'At lite standardavvik betyr betre resultat. Det seier berre noko om spreiinga.'
+          forklaring: 'Gjennomsnittet seier kven som gjorde det best i snitt. Begge har $4{,}0$.'
+        - id: sam-begge-k2
+          stamme: 'Klasse A og B tok same prøve. A: gjennomsnitt $4{,}0$ og standardavvik $0{,}6$. B: gjennomsnitt $4{,}0$ og standardavvik $1{,}5$. Kva klasse er jamnast?'
+          alternativ:
+            - tekst: 'Klasse A, fordi standardavviket er minst.'
+              rett: true
+            - tekst: 'Klasse B, fordi standardavviket er størst.'
+              misoppfatning: 'At stort standardavvik betyr jamn klasse. Stort standardavvik betyr stor spreiing.'
+            - tekst: 'Like jamne, fordi snittet er likt.'
+              misoppfatning: 'At same gjennomsnitt gir same spreiing. Spreiinga er ulik.'
+          forklaring: 'Standardavviket seier kor jamne karakterane er. Lågast er $0{,}6$ i klasse A.'
+      kvifor:
+        stamme: 'Same tal, men ulike svar. Kvifor?'
+        alternativ:
+          - tekst: 'Gjennomsnittet seier kor godt dei gjorde det, og standardavviket seier kor jamne dei er.'
+            rett: true
+          - tekst: 'Standardavviket seier kor godt klassen gjorde det.'
+            hint: 'Det er gjennomsnittet som seier noko om nivået.'
+          - tekst: 'Eitt av svara må vere feil.'
+            hint: 'Begge er rette. Sjå på kva spørsmåla gjeld.'
+    generalisering:
+      leietekst: 'Tre samanlikningar. Bruk både snitt og spreiing.'
+      oppgaver:
+        - id: sam-begge-g1
+          stamme: 'To bussruter har same gjennomsnittleg forseinking, $5$ min. Standardavviket er $1$ min på rute 1 og $4$ min på rute 2. Kva rute kan ein helst stole på?'
+          alternativ:
+            - tekst: 'Rute 1, fordi forseinkinga varierer minst.'
+              rett: true
+            - tekst: 'Rute 2, fordi standardavviket er størst.'
+              misoppfatning: 'At stort standardavvik betyr påliteleg. Stort standardavvik betyr stor spreiing.'
+            - tekst: 'Begge like, fordi snittet er likt.'
+              misoppfatning: 'At same gjennomsnitt gir like datasett. Spreiinga er ulik.'
+          forklaring: 'Same snitt, så spreiinga avgjer. Rute 1 har lågast standardavvik.'
+        - id: sam-begge-g2
+          stamme: 'Tabellen viser mål per kamp for to lag. Kva er rett?'
+          tabell:
+            hovud: ['Lag', 'Gjennomsnitt', 'Standardavvik']
+            rader:
+              - ['X', '$2{,}8$', '$0{,}5$']
+              - ['Y', '$3{,}4$', '$1{,}7$']
+          alternativ:
+            - tekst: 'Y scorar mest i snitt, men X er jamnast.'
+              rett: true
+            - tekst: 'Y er best på alt, fordi alle tala er størst.'
+              misoppfatning: 'At størst tal i tabellen betyr best. Standardavviket seier at Y er mindre jamn.'
+            - tekst: 'X scorar mest i snitt, fordi standardavviket er lågast.'
+              misoppfatning: 'At standardavviket seier kva som er typisk. Det seier noko om spreiinga.'
+          forklaring: 'Gjennomsnittet seier at Y scorar mest. Standardavviket seier at X er jamnast.'
+        - id: sam-begge-g3
+          stamme: 'Tabellen viser reisetid i minutt til jobb for to grupper. Kva er rett?'
+          tabell:
+            hovud: ['Gruppe', 'Gjennomsnitt', 'Standardavvik']
+            rader:
+              - ['A', '$20$', '$6$']
+              - ['B', '$26$', '$6$']
+          alternativ:
+            - tekst: 'B har lengre reisetid i snitt, og spreiinga er lik.'
+              rett: true
+            - tekst: 'B har større spreiing, fordi gjennomsnittet er størst.'
+              misoppfatning: 'At gjennomsnittet seier noko om spreiinga. Standardavviket er likt, $6$.'
+            - tekst: 'Gruppene er like, fordi standardavviket er likt.'
+              misoppfatning: 'At lik spreiing gir like datasett. Gjennomsnitta er ulike.'
+          forklaring: 'Gjennomsnittet er ulikt ($26$ mot $20$), og standardavviket er likt ($6$).'
+fusjon:
+  - id: f-kv-1
+    node: 2P/kvartilar
+    del: 1
+    aspekt: [kv-halvdelar, kv-breidd]
+    stamme: 'Poenga til åtte elevar på ei øving står sorterte: $3,\ 4,\ 6,\ 9,\ 10,\ 12,\ 14,\ 40$. Kva er kvartilbreidda?'
+    alternativ:
+      - tekst: '$8$'
+        rett: true
+      - tekst: '$37$'
+        misoppfatning: 'At kvartilbreidda er variasjonsbreidda. $37$ er største minus minste tal, og uteliggjaren $40$ gjer ho stor.'
+        aspekt: kv-breidd
+      - tekst: '$13$'
+        misoppfatning: 'At kvartilbreidda er øvre kvartil. Ein må trekkje frå nedre kvartil.'
+        aspekt: kv-breidd
+      - tekst: '$9{,}5$'
+        misoppfatning: 'At kvartilbreidda er medianen. $9{,}5$ er medianen av alle tala.'
+    forklaring: '$Q_1 = \frac{4 + 6}{2} = 5$ og $Q_3 = \frac{12 + 14}{2} = 13$. $Q_3 - Q_1 = 8$.'
+  - id: f-kv-2
+    node: 2P/kvartilar
+    del: 2
+    aspekt: [kv-breidd, sm-sorter]
+    stamme: 'Nedbøren i mm på tolv dagar var $8,\ 21,\ 3,\ 14,\ 17,\ 5,\ 11,\ 26,\ 9,\ 15,\ 2,\ 12$. Finn kvartilbreidda.'
+    alternativ:
+      - tekst: '$9{,}5$'
+        rett: true
+      - tekst: '$6$'
+        misoppfatning: 'At ein kan lese kvartilane av plass $3$ og plass $9$ i lista slik ho står. Tala må sorterast først.'
+        aspekt: sm-sorter
+      - tekst: '$24$'
+        misoppfatning: 'At kvartilbreidda er variasjonsbreidda. $24$ er største minus minste tal.'
+        aspekt: kv-breidd
+      - tekst: '$16$'
+        misoppfatning: 'At kvartilbreidda er øvre kvartil. Ein må trekkje frå nedre kvartil.'
+        aspekt: kv-breidd
+    forklaring: 'Sortert: $2,\ 3,\ 5,\ 8,\ 9,\ 11,\ 12,\ 14,\ 15,\ 17,\ 21,\ 26$. $Q_1 = \frac{5 + 8}{2} = 6{,}5$ og $Q_3 = \frac{15 + 17}{2} = 16$. $Q_3 - Q_1 = 9{,}5$.'
+    sjekkliste:
+      - 'Tala står sorterte'
+      - '$Q_1$ og $Q_3$ er rekna ut som median i kvar halvdel'
+      - 'Svaret har eining og svarsetning'
+  - id: f-sa-1
+    node: 2P/standardavvik
+    del: 1
+    aspekt: [sa-spreiing, sp-breidd]
+    stamme: 'Tala $10,\ 12,\ 14,\ 16$ har standardavvik $\approx 2{,}2$. Kva er variasjonsbreidda og standardavviket til $110,\ 112,\ 114,\ 116$?'
+    alternativ:
+      - tekst: 'Variasjonsbreidd $6$ og standardavvik $\approx 2{,}2$'
+        rett: true
+      - tekst: 'Variasjonsbreidd $116$ og standardavvik $\approx 2{,}2$'
+        misoppfatning: 'At variasjonsbreidda er det største talet. Ho er største minus minste tal, $116 - 110$.'
+        aspekt: sp-breidd
+      - tekst: 'Variasjonsbreidd $6$ og standardavvik $\approx 102{,}2$'
+        misoppfatning: 'At standardavviket følgjer med når alle tala blir større. Det seier noko om spreiinga, ikkje om storleiken.'
+        aspekt: sa-spreiing
+    forklaring: 'Alle tala er flytta $100$ opp. Avstandane er like, så standardavviket er $\approx 2{,}2$ og variasjonsbreidda er $116 - 110 = 6$.'
+  - id: f-sa-2
+    node: 2P/standardavvik
+    del: 2
+    aspekt: [sa-spreiing]
+    stamme: 'Temperaturen i eit rom har gjennomsnitt $20\,^\circ\text{C}$ og standardavvik $3\,^\circ\text{C}$. Omrekning til fahrenheit er $F = 1{,}8C + 32$. Kva blir gjennomsnittet og standardavviket i $^\circ\text{F}$?'
+    alternativ:
+      - tekst: 'Gjennomsnitt $68$ og standardavvik $5{,}4$'
+        rett: true
+      - tekst: 'Gjennomsnitt $68$ og standardavvik $37{,}4$'
+        misoppfatning: 'At standardavviket òg får $+32$. Å leggje til flyttar tala, men endrar ikkje spreiinga.'
+        aspekt: sa-spreiing
+      - tekst: 'Gjennomsnitt $68$ og standardavvik $3$'
+        misoppfatning: 'At standardavviket ikkje endrar seg ved omrekning. Å gonge med $1{,}8$ strekkjer spreiinga.'
+        aspekt: sa-spreiing
+      - tekst: 'Gjennomsnitt $36$ og standardavvik $5{,}4$'
+        misoppfatning: 'At ein gløymer $+32$ for gjennomsnittet. Gjennomsnittet følgjer heile formelen.'
+    forklaring: 'Gjennomsnittet: $1{,}8 \cdot 20 + 32 = 68$. Standardavviket blir berre gonga: $1{,}8 \cdot 3 = 5{,}4$.'
+    sjekkliste:
+      - 'Gjennomsnittet er sett inn i heile formelen'
+      - 'Standardavviket er berre gonga med $1{,}8$'
+      - 'Svaret har eining'
+  - id: f-sd-1
+    node: 2P/statistikk-digitalt
+    del: 1
+    aspekt: [sd-utskrift, kv-breidd]
+    stamme: 'Utskrifta viser skjermtid i timar per dag hos $20$ elevar. Kva er kvartilbreidda?'
+    tabell:
+      hovud: ['Mål', 'Verdi']
+      rader:
+        - ['Gjennomsnitt', '$6$']
+        - ['Median', '$5$']
+        - ['Standardavvik', '$2$']
+        - ['Minimum', '$3$']
+        - ['Maksimum', '$12$']
+        - ['$Q_1$', '$4$']
+        - ['$Q_3$', '$7$']
+        - ['n', '$20$']
+    alternativ:
+      - tekst: '$3$'
+        rett: true
+      - tekst: '$9$'
+        misoppfatning: 'At kvartilbreidda er variasjonsbreidda. $9$ er maksimum minus minimum.'
+        aspekt: kv-breidd
+      - tekst: '$2$'
+        misoppfatning: 'At kvartilbreidda er standardavviket. Det er to ulike spreiingsmål.'
+      - tekst: '$7$'
+        misoppfatning: 'At kvartilbreidda er øvre kvartil. Ein må trekkje frå nedre kvartil.'
+        aspekt: kv-breidd
+    forklaring: '$Q_3 - Q_1 = 7 - 4 = 3$.'
+  - id: f-sd-2
+    node: 2P/statistikk-digitalt
+    del: 2
+    aspekt: [sd-utskrift, vs-uteliggjar]
+    stamme: 'Utskrifta viser reisetid i minutt til skulen for $120$ elevar. Kor mange minutt reiser elevane til saman ein dag?'
+    tabell:
+      hovud: ['Mål', 'Verdi']
+      rader:
+        - ['Gjennomsnitt', '$24{,}6$']
+        - ['Median', '$21$']
+        - ['Standardavvik', '$9{,}8$']
+        - ['Minimum', '$4$']
+        - ['Maksimum', '$85$']
+        - ['$Q_1$', '$17$']
+        - ['$Q_3$', '$29$']
+        - ['n', '$120$']
+    alternativ:
+      - tekst: '$2952$ minutt'
+        rett: true
+      - tekst: '$2520$ minutt'
+        misoppfatning: 'At medianen kan brukast som gjennomsnitt. Summen er gjennomsnittet gonga med $n$.'
+        aspekt: vs-uteliggjar
+      - tekst: '$1176$ minutt'
+        misoppfatning: 'At standardavviket er gjennomsnittet. Det er eit spreiingsmål.'
+      - tekst: '$144{,}6$ minutt'
+        misoppfatning: 'At ein skal leggje saman gjennomsnittet og $n$. Summen er gjennomsnittet gonga med $n$.'
+    forklaring: 'Summen er gjennomsnittet gonga med talet på elevar: $24{,}6 \cdot 120 = 2952$.'
+    sjekkliste:
+      - 'Du har valt gjennomsnittet frå utskrifta'
+      - 'Utrekninga $24{,}6 \cdot 120$ står på papiret'
+      - 'Svaret har eining og svarsetning'
+  - id: f-sam-1
+    node: 2P/samanlikne-datasett
+    del: 1
+    aspekt: [sam-begge, sp-same-snitt]
+    stamme: 'To lag har fått poeng i tre kampar. Lag A: $4,\ 5,\ 6$. Lag B: $1,\ 5,\ 9$. Kva er rett?'
+    alternativ:
+      - tekst: 'Same gjennomsnitt, men B har størst variasjonsbreidd.'
+        rett: true
+      - tekst: 'B er best, fordi laget fekk $9$ poeng i ein kamp.'
+        misoppfatning: 'At det største talet avgjer. Gjennomsnitta er like, og B har òg dei lågaste poenga.'
+        aspekt: sam-begge
+      - tekst: 'Laga er like, fordi gjennomsnittet er $5$ for begge.'
+        misoppfatning: 'At same gjennomsnitt gir like datasett. Variasjonsbreidda er $2$ mot $8$.'
+        aspekt: sp-same-snitt
+      - tekst: 'A har størst spreiing, fordi tala ligg tettast.'
+        misoppfatning: 'At tett samla tal gir stor spreiing. Det gir liten spreiing.'
+    forklaring: 'Begge har gjennomsnitt $5$. Variasjonsbreidda er $2$ for A og $8$ for B, så B er mest spreidd.'
+  - id: f-sam-2
+    node: 2P/samanlikne-datasett
+    del: 2
+    aspekt: [sam-begge, sa-spreiing]
+    stamme: 'Tabellen viser poeng på ei prøve i tre klassar. Ein vil ha høgt snitt og jamne resultat. Kva klasse passar best?'
+    tabell:
+      hovud: ['Klasse', 'Gjennomsnitt', 'Standardavvik']
+      rader:
+        - ['A', '$68$', '$6$']
+        - ['B', '$72$', '$15$']
+        - ['C', '$72$', '$6$']
+    alternativ:
+      - tekst: 'C'
+        rett: true
+      - tekst: 'B'
+        misoppfatning: 'At høgt gjennomsnitt er nok. B og C har same snitt, men B er mykje mindre jamn.'
+        aspekt: sam-begge
+      - tekst: 'A'
+        misoppfatning: 'At lågt standardavvik er nok. A er like jamn som C, men har lågare snitt.'
+        aspekt: sa-spreiing
+    forklaring: 'B og C har høgast snitt, $72$. Av dei har C minst standardavvik, så C er jamnast.'
+    sjekkliste:
+      - 'Du har samanlikna gjennomsnitta'
+      - 'Du har samanlikna standardavvika'
+      - 'Svaret har ei kort grunngjeving'

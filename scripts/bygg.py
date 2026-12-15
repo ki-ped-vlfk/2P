@@ -57,6 +57,9 @@ def build(kart: dict, tema_filer: list[dict]) -> tuple[dict, list[str], list[str
     tema_ut: list[dict] = []
     seen_ids: set[str] = set()
 
+    # Themes come out in the order of the map, not in file name order.
+    rekkjefolgje = list(klyngjer)
+    tema_filer = sorted(tema_filer, key=lambda f: rekkjefolgje.index(f["tema"]) if f.get("tema") in klyngjer else len(rekkjefolgje))
     for fil in tema_filer:
         namn = fil["_fil"]
         tema = fil.get("tema")

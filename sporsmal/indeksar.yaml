@@ -1,0 +1,197 @@
+# Spørsmål til kartleggaren: Lønn, indeksar og reallønn (klynge `indeksar`)
+# Sjå sporsmal/README.md for formatet. Eigne spørsmål i stilen til Del 1, ingen eksamensoppgåver ordrett.
+tema: indeksar
+namn: Lønn, indeksar og reallønn
+sporsmal:
+
+  - id: i01
+    node: 2P/brutto-og-nettolonn
+    del: 1
+    kritisk_aspekt: 'Nettolønn er bruttolønna minus skatt og andre trekk.'
+    stamme: 'Ei bruttolønn er $40\,000$ kr i månaden. Skatten er $8\,000$ kr, og pensjonstrekket er $1\,000$ kr. Kva er nettolønna?'
+    alternativ:
+      - tekst: '$31\,000$ kr'
+        rett: true
+      - tekst: '$32\,000$ kr'
+        misoppfatning: 'At berre skatten blir trekt frå. Andre trekk, som pensjon, går òg ut av bruttolønna.'
+      - tekst: '$39\,000$ kr'
+        misoppfatning: 'At ein berre trekkjer frå det vesle trekket og gløymer skatten. Både skatt og andre trekk går ut.'
+      - tekst: '$49\,000$ kr'
+        misoppfatning: 'At skatt og trekk blir lagde til bruttolønna. Dei blir trekte frå.'
+    forklaring: '$40\,000 - 8\,000 - 1\,000 = 31\,000$ kr.'
+
+  - id: i02
+    node: 2P/brutto-og-nettolonn
+    del: 1
+    kritisk_aspekt: 'Årslønn, månadslønn og timelønn er same lønn delt på ulik tid.'
+    stamme: 'Ei timelønn er $200$ kr. Eit årsverk er $1\,950$ timar. Kva er årslønna?'
+    alternativ:
+      - tekst: '$390\,000$ kr'
+        rett: true
+      - tekst: '$2\,400$ kr'
+        misoppfatning: 'At ein gongar timelønna med talet på månader. Årslønna er timelønna gonga med talet på timar i eit år.'
+      - tekst: '$32\,500$ kr'
+        misoppfatning: 'At ein har rekna ut månadslønna og ikkje årslønna. Etter at du har gonga med $1\,950$, må du ikkje dele på $12$.'
+      - tekst: '$10\,400$ kr'
+        misoppfatning: 'At ein gongar timelønna med talet på veker i året. Eit årsverk er $1\,950$ timar.'
+    forklaring: '$200 \cdot 1\,950 = 390\,000$ kr.'
+
+  - id: i03
+    node: 2P/skatt-og-trekk
+    del: 1
+    kritisk_aspekt: 'Trekk som fagforeiningskontingent går ut før skatten blir rekna.'
+    stamme: 'Ei bruttolønn er $40\,000$ kr i månaden. Fagforeiningskontingenten er $1\,000$ kr, og skatten er $20\,\%$. Kva er nettolønna?'
+    alternativ:
+      - tekst: '$31\,200$ kr'
+        rett: true
+      - tekst: '$31\,000$ kr'
+        misoppfatning: 'At skatten blir rekna av heile bruttolønna. Kontingenten går ut først, så skatten er $20\,\%$ av $39\,000$ kr.'
+      - tekst: '$32\,000$ kr'
+        misoppfatning: 'At ein gløymer kontingenten. Han skal trekkjast frå i tillegg til skatten.'
+      - tekst: '$39\,000$ kr'
+        misoppfatning: 'At ein stoppar når kontingenten er trekt frå. Skatten skal òg trekkjast frå.'
+    forklaring: 'Trekkgrunnlag: $40\,000 - 1\,000 = 39\,000$ kr. Skatt: $0{,}2 \cdot 39\,000 = 7\,800$ kr. Netto: $39\,000 - 7\,800 = 31\,200$ kr.'
+
+  - id: i04
+    node: 2P/skatt-og-trekk
+    del: 1
+    kritisk_aspekt: 'Frå netto til brutto deler du på $1$ minus skatteprosenten som desimaltal.'
+    stamme: 'Etter $20\,\%$ skatt er nettolønna $40\,000$ kr. Kva var bruttolønna? Det er ingen andre trekk.'
+    alternativ:
+      - tekst: '$50\,000$ kr'
+        rett: true
+      - tekst: '$48\,000$ kr'
+        misoppfatning: 'At brutto finst ved å leggje $20\,\%$ til nettolønna. Skatten er $20\,\%$ av brutto, så du må dele på $0{,}8$.'
+      - tekst: '$200\,000$ kr'
+        misoppfatning: 'At ein deler på skatteprosenten $0{,}2$. Du skal dele på $1 - 0{,}2 = 0{,}8$.'
+      - tekst: '$32\,000$ kr'
+        misoppfatning: 'At ein tek $80\,\%$ av nettolønna, som om ho var brutto. Nettolønna er $80\,\%$ av brutto, ikkje omvendt.'
+    forklaring: 'Netto er $80\,\%$ av brutto. $40\,000 / 0{,}8 = 50\,000$ kr.'
+
+  - id: i05
+    node: 2P/prisindeks
+    del: 1
+    kritisk_aspekt: 'Indeksen er $100$ i basisåret, og indeks $125$ betyr $25\,\%$ dyrare enn då.'
+    stamme: 'Prisindeksen for ei vare er $150$ i 2025. Basisåret er 2010. Kva seier indeksen?'
+    alternativ:
+      - tekst: 'Prisen er $50\,\%$ dyrare enn i 2010.'
+        rett: true
+      - tekst: 'Prisen er $150\,\%$ dyrare enn i 2010.'
+        misoppfatning: 'At indeksen er prosentauken. Indeksen er $100$ i basisåret, så indeks $150$ er $50\,\%$ over.'
+      - tekst: 'Prisen er $150$ kr høgare enn i 2010.'
+        misoppfatning: 'At indeksen er ein pris i kroner. Han viser berre forholdet til basisåret.'
+      - tekst: 'Prisen er $1{,}5\,\%$ dyrare enn i 2010.'
+        misoppfatning: 'At ein deler indeksen på $100$ og kallar svaret prosent. Vekstfaktoren er $1{,}5$, som er $50\,\%$ auke.'
+    forklaring: 'Basisåret er $100$. Indeks $150$ er $50$ poeng over, og $50$ av $100$ er $50\,\%$.'
+
+  - id: i06
+    node: 2P/prisindeks
+    del: 1
+    kritisk_aspekt: 'Endring i indekspoeng er berre lik endring i prosent når ein startar på $100$.'
+    stamme: 'Ein prisindeks steig frå $80$ til $100$. Kor mange prosent steig prisane?'
+    alternativ:
+      - tekst: '$25\,\%$'
+        rett: true
+      - tekst: '$20\,\%$'
+        misoppfatning: 'At indeksauke i poeng er lik auke i prosent. Det stemmer berre når ein startar på $100$.'
+      - tekst: '$125\,\%$'
+        misoppfatning: 'At vekstfaktoren $1{,}25$ er auken. Auken er $1{,}25 - 1 = 0{,}25$, altså $25\,\%$.'
+      - tekst: '$80\,\%$'
+        misoppfatning: 'At ein les startindeksen som prosentauken. Auken er $20$ poeng av startverdien $80$.'
+    forklaring: 'Auke: $100 - 80 = 20$ poeng. Prosent: $\frac{20}{80} = 0{,}25 = 25\,\%$.'
+
+  - id: i07
+    node: 2P/rekne-med-indeks
+    del: 1
+    kritisk_aspekt: 'Forholdet mellom to indeksar er lik forholdet mellom dei to prisane.'
+    stamme: 'Ei vare kosta $240$ kr då indeksen var $80$. Kva kostar ho når indeksen er $120$?'
+    alternativ:
+      - tekst: '$360$ kr'
+        rett: true
+      - tekst: '$280$ kr'
+        misoppfatning: 'At ein legg indeksauken i poeng til prisen i kroner. Det er forholdet mellom indeksane som er fast.'
+      - tekst: '$288$ kr'
+        misoppfatning: 'At ein gongar med $1{,}2$ fordi indeksen er $120$. Det gjeld berre når den gamle indeksen er $100$.'
+      - tekst: '$160$ kr'
+        misoppfatning: 'At ein snur forholdet. Ny pris er gammal pris gonga med $\frac{120}{80}$.'
+    forklaring: '$\frac{x}{240} = \frac{120}{80} = 1{,}5$, så $x = 240 \cdot 1{,}5 = 360$ kr.'
+
+  - id: i08
+    node: 2P/kpi
+    del: 1
+    kritisk_aspekt: 'KPI er eit vekta gjennomsnitt. Enkeltvarer kan stige meir eller mindre enn KPI.'
+    stamme: 'KPI steig $5\,\%$ frå eitt år til neste. Kva er rett?'
+    alternativ:
+      - tekst: 'Nokre varer kan ha stige meir enn $5\,\%$, og andre mindre.'
+        rett: true
+      - tekst: 'Alle varer steig $5\,\%$.'
+        misoppfatning: 'At KPI viser prisauken på kvar vare. Han er eit vekta gjennomsnitt av mange varer.'
+      - tekst: 'Ingen vare steig meir enn $5\,\%$.'
+        misoppfatning: 'At KPI er ei øvre grense. Eit gjennomsnitt kan ha varer både over og under.'
+      - tekst: 'Ei jakke til $1\,000$ kr kostar no nøyaktig $1\,050$ kr.'
+        misoppfatning: 'At KPI gjeld ei enkelt vare. Prisen på jakka kan ha endra seg meir eller mindre enn KPI.'
+    forklaring: 'KPI måler prisane på eit vanleg kjøp. Enkeltvarer kan stige meir eller mindre enn gjennomsnittet.'
+
+  - id: i09
+    node: 2P/kroneverdi
+    del: 1
+    kritisk_aspekt: 'Kroneverdien er $100$ delt på KPI. Når KPI stig, går kroneverdien ned.'
+    stamme: 'KPI er $125$ med basisår $100$. Kva er kroneverdien?'
+    alternativ:
+      - tekst: '$0{,}80$ kr'
+        rett: true
+      - tekst: '$1{,}25$ kr'
+        misoppfatning: 'At kroneverdien er KPI delt på $100$. Det er omvendt: kroneverdien er $100$ delt på KPI.'
+      - tekst: '$0{,}75$ kr'
+        misoppfatning: 'At ein trekkjer prisauken på $25\,\%$ frå ei krone. Kroneverdien er $\frac{100}{125}$.'
+      - tekst: '$1{,}00$ kr'
+        misoppfatning: 'At ei krone alltid er verd ei krone. Når prisane stig, kjøper ho mindre.'
+    forklaring: 'Kroneverdi $= \frac{100}{\text{KPI}} = \frac{100}{125} = 0{,}80$ kr.'
+
+  - id: i10
+    node: 2P/nominell-og-reallonn
+    del: 1
+    kritisk_aspekt: 'Reallønna stig berre når lønna stig meir enn prisane.'
+    stamme: 'Lønna di steig $4\,\%$, og KPI steig $6\,\%$. Kva skjedde med reallønna?'
+    alternativ:
+      - tekst: 'Ho gjekk ned.'
+        rett: true
+      - tekst: 'Ho steig, fordi lønna steig.'
+        misoppfatning: 'At høgare lønn alltid gir betre råd. Stig prisane meir, kan ho kjøpe mindre.'
+      - tekst: 'Ho vart uendra, fordi både lønn og prisar steig.'
+        misoppfatning: 'At det held at begge stig. Reallønna er uendra berre når dei stig like mykje.'
+      - tekst: 'Ho steig $10\,\%$.'
+        misoppfatning: 'At ein legg saman prosentane. Ein samanliknar dei: lønna steig mindre enn prisane.'
+    forklaring: 'Lønna steig mindre enn prisane ($4\,\%$ mot $6\,\%$), så ho kan kjøpe mindre. Reallønna gjekk ned.'
+
+  - id: i11
+    node: 2P/rekne-reallonn
+    del: 2
+    kritisk_aspekt: 'Reallønna er nominell lønn gonga med $100$ og delt på KPI.'
+    stamme: 'Ei årslønn er $468\,000$ kr. KPI er $117{,}3$ med basisår $100$. Kva er reallønna? Rund av til heile kroner.'
+    alternativ:
+      - tekst: '$398\,977$ kr'
+        rett: true
+      - tekst: '$548\,964$ kr'
+        misoppfatning: 'At ein gongar nominell lønn med KPI og deler på $100$. Reallønna får ein ved å gonge med $100$ og dele på KPI.'
+      - tekst: '$3\,990$ kr'
+        misoppfatning: 'At ein deler lønna på KPI og gløymer å gonge med $100$.'
+      - tekst: '$467\,883$ kr'
+        misoppfatning: 'At ein trekkjer KPI frå lønna. Reallønna finn ein ved å dele på KPI, ikkje ved å trekkje frå.'
+    forklaring: '$\frac{468\,000 \cdot 100}{117{,}3} \approx 398\,977$ kr.'
+
+  - id: i12
+    node: 2P/rekne-reallonn
+    del: 2
+    kritisk_aspekt: 'Frå reallønn til nominell lønn gongar du med KPI og deler på $100$.'
+    stamme: 'Ei reallønn er $480\,000$ kr, rekna i kroner frå basisåret. KPI er no $104{,}6$. Kva er den nominelle lønna?'
+    alternativ:
+      - tekst: '$502\,080$ kr'
+        rett: true
+      - tekst: '$458\,891$ kr'
+        misoppfatning: 'At ein gongar med $100$ og deler på KPI, slik ein gjer frå nominell lønn til reallønn. Her skal du gå motsett veg.'
+      - tekst: '$4\,589$ kr'
+        misoppfatning: 'At ein deler reallønna på KPI. Nominell lønn er reallønn gonga med KPI delt på $100$.'
+      - tekst: '$457\,920$ kr'
+        misoppfatning: 'At ein trekkjer KPI-auken frå reallønna. Nominell lønn er høgare, og ein finn henne ved å gonge.'
+    forklaring: 'Nominell lønn $= \frac{480\,000 \cdot 104{,}6}{100} = 502\,080$ kr.'

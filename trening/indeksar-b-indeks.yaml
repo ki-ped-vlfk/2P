@@ -1,0 +1,497 @@
+# Trening: prisindeks, rekne med indeks, KPI og kroneverdi. Sjå trening/README.md for formatet.
+tema: indeksar
+sett:
+  - aspekt: pi-basis
+    kontrast:
+      leietekst: 'Same vare, same basisår. Kva er ulikt?'
+      par:
+        - id: pi-basis-k1
+          stamme: 'Prisindeksen for ei vare er $125$. Basisåret har indeks $100$. Kor mange prosent har prisen endra seg sidan basisåret?'
+          alternativ:
+            - tekst: 'Opp $25\,\%$'
+              rett: true
+            - tekst: 'Opp $125\,\%$'
+              misoppfatning: 'At indeksen er prosenten. Indeksen $125$ er $125\,\%$ av prisen i basisåret, og auken er $25\,\%$.'
+            - tekst: 'Opp $20\,\%$'
+              misoppfatning: 'At ein deler indekspoenga over $100$ på indeksen $125$. Ein deler på basisåret, $100$.'
+          forklaring: 'Basisåret er $100$. $125 - 100 = 25$, og $\frac{25}{100} = 25\,\%$ dyrare.'
+        - id: pi-basis-k2
+          stamme: 'Prisindeksen for ei vare er $80$. Basisåret har indeks $100$. Kor mange prosent har prisen endra seg sidan basisåret?'
+          alternativ:
+            - tekst: 'Ned $20\,\%$'
+              rett: true
+            - tekst: 'Ned $80\,\%$'
+              misoppfatning: 'At indeksen er prosenten. Indeksen $80$ er $80\,\%$ av prisen i basisåret, og nedgangen er $20\,\%$.'
+            - tekst: 'Ned $25\,\%$'
+              misoppfatning: 'At ein deler indekspoenga under $100$ på indeksen $80$. Ein deler på basisåret, $100$.'
+          forklaring: 'Basisåret er $100$. $100 - 80 = 20$, og $\frac{20}{100} = 20\,\%$ billegare.'
+      kvifor:
+        stamme: 'Same vare og same basisår. Kvifor blir svaret ulikt?'
+        alternativ:
+          - tekst: 'Indeks over $100$ betyr dyrare enn i basisåret, og indeks under $100$ betyr billegare.'
+            rett: true
+          - tekst: 'Indeksen er prisen i prosent av basisåret, så auken er alltid like stor.'
+            hint: 'Samanlikn kvar indeks med $100$.'
+          - tekst: 'Basisåret er ulikt i dei to oppgåvene.'
+            hint: 'Les stammene ein gong til. Kva står om basisåret?'
+    generalisering:
+      leietekst: 'Tre ulike situasjonar. Kor mange prosent har prisen endra seg frå basisåret?'
+      oppgaver:
+        - id: pi-basis-g1
+          stamme: 'Prisindeksen for straum er $150$. Basisåret har indeks $100$. Kor mange prosent dyrare er straumen enn i basisåret?'
+          alternativ:
+            - tekst: '$50\,\%$'
+              rett: true
+            - tekst: '$150\,\%$'
+              misoppfatning: 'At indeksen er prosenten. Indeksen $150$ er $150\,\%$ av prisen i basisåret, og auken er $50\,\%$.'
+            - tekst: '$33{,}3\,\%$'
+              misoppfatning: 'At ein deler auken på indeksen $150$. Ein deler på basisåret, $100$.'
+          forklaring: '$150 - 100 = 50$, og $\frac{50}{100} = 50\,\%$.'
+        - id: pi-basis-g2
+          stamme: 'Tabellen viser prisindeksen for ein billett. Basisåret er 2005. Kor mange prosent høgare er prisen i 2025 enn i basisåret?'
+          tabell:
+            hovud: ['År', 'Indeks']
+            rader: [['2005', '$100$'], ['2015', '$125$'], ['2025', '$200$']]
+          alternativ:
+            - tekst: '$100\,\%$'
+              rett: true
+            - tekst: '$200\,\%$'
+              misoppfatning: 'At indeksen er prosenten. Indeksen $200$ er $200\,\%$ av prisen i basisåret, og auken er $100\,\%$.'
+            - tekst: '$50\,\%$'
+              misoppfatning: 'At ein deler auken på indeksen $200$. Ein deler på basisåret, $100$.'
+          forklaring: '$200 - 100 = 100$, og $\frac{100}{100} = 100\,\%$. Prisen er dobla.'
+        - id: pi-basis-g3
+          stamme: 'Prisindeksen for ein sykkel er $80$. Basisåret har indeks $100$. Kor mange prosent billegare er sykkelen enn i basisåret?'
+          alternativ:
+            - tekst: '$20\,\%$'
+              rett: true
+            - tekst: '$80\,\%$'
+              misoppfatning: 'At indeksen er prosenten. Indeksen $80$ er $80\,\%$ av prisen i basisåret, og nedgangen er $20\,\%$.'
+            - tekst: '$25\,\%$'
+              misoppfatning: 'At ein deler nedgangen på indeksen $80$. Ein deler på basisåret, $100$.'
+          forklaring: '$100 - 80 = 20$, og $\frac{20}{100} = 20\,\%$.'
+  - aspekt: pi-poeng-prosent
+    kontrast:
+      leietekst: 'Same auke i poeng. Kva er ulikt?'
+      par:
+        - id: pi-poeng-prosent-k1
+          stamme: 'Prisindeksen for ei vare steig frå $100$ til $120$. Kor mange prosent auka prisen?'
+          alternativ:
+            - tekst: '$20\,\%$'
+              rett: true
+            - tekst: '$16{,}7\,\%$'
+              misoppfatning: 'At ein deler auken på den nye indeksen, $120$. Ein deler på startindeksen, $100$.'
+            - tekst: '$120\,\%$'
+              misoppfatning: 'At den nye indeksen er auken i prosent. Indeksen $120$ er prisen i prosent av startprisen.'
+          forklaring: 'Auken er $20$ poeng. $\frac{20}{100} = 20\,\%$.'
+        - id: pi-poeng-prosent-k2
+          stamme: 'Prisindeksen for ei vare steig frå $80$ til $100$. Kor mange prosent auka prisen?'
+          alternativ:
+            - tekst: '$25\,\%$'
+              rett: true
+            - tekst: '$20\,\%$'
+              misoppfatning: 'At auke i indekspoeng er lik auke i prosent. Det stemmer berre når ein startar på $100$.'
+            - tekst: '$125\,\%$'
+              misoppfatning: 'At ny indeks delt på gammal indeks er auken. $125\,\%$ er den nye prisen i prosent av den gamle.'
+          forklaring: 'Auken er $20$ poeng. $\frac{20}{80} = 0{,}25 = 25\,\%$.'
+      kvifor:
+        stamme: 'Auken er $20$ indekspoeng begge gonger. Kvifor er prosenten ulik?'
+        alternativ:
+          - tekst: 'Prosenten blir rekna av startindeksen, og den er ulik: $100$ og $80$.'
+            rett: true
+          - tekst: 'Poeng og prosent er alltid det same tal.'
+            hint: 'Det stemmer berre når startindeksen er $100$.'
+          - tekst: 'Det eine svaret må vere feil.'
+            hint: 'Begge er rette. Kva delte du på?'
+    generalisering:
+      leietekst: 'Tre ulike situasjonar. Kor mange prosent endra prisen seg?'
+      oppgaver:
+        - id: pi-poeng-prosent-g1
+          stamme: 'Prisindeksen for bensin steig frå $125$ til $150$. Kor mange prosent auka prisen?'
+          alternativ:
+            - tekst: '$20\,\%$'
+              rett: true
+            - tekst: '$25\,\%$'
+              misoppfatning: 'At auke i indekspoeng er lik auke i prosent. Det stemmer berre når ein startar på $100$.'
+            - tekst: '$16{,}7\,\%$'
+              misoppfatning: 'At ein deler auken på den nye indeksen, $150$. Ein deler på startindeksen, $125$.'
+          forklaring: 'Auken er $25$ poeng. $\frac{25}{125} = 0{,}2 = 20\,\%$.'
+        - id: pi-poeng-prosent-g2
+          stamme: 'Tabellen viser prisindeksen for ein matpakke. Kor mange prosent auka prisen frå 2012 til 2022?'
+          tabell:
+            hovud: ['År', 'Indeks']
+            rader: [['2012', '$160$'], ['2022', '$200$']]
+          alternativ:
+            - tekst: '$25\,\%$'
+              rett: true
+            - tekst: '$40\,\%$'
+              misoppfatning: 'At auke i indekspoeng er lik auke i prosent. Det stemmer berre når ein startar på $100$.'
+            - tekst: '$20\,\%$'
+              misoppfatning: 'At ein deler auken på den nye indeksen, $200$. Ein deler på startindeksen, $160$.'
+          forklaring: 'Auken er $40$ poeng. $\frac{40}{160} = 0{,}25 = 25\,\%$.'
+        - id: pi-poeng-prosent-g3
+          stamme: 'Prisindeksen for ein bruktbil fall frå $200$ til $150$. Kor mange prosent fall prisen?'
+          alternativ:
+            - tekst: '$25\,\%$'
+              rett: true
+            - tekst: '$50\,\%$'
+              misoppfatning: 'At nedgang i indekspoeng er lik nedgang i prosent. Det stemmer berre når ein startar på $100$.'
+            - tekst: '$33{,}3\,\%$'
+              misoppfatning: 'At ein deler nedgangen på den nye indeksen, $150$. Ein deler på startindeksen, $200$.'
+          forklaring: 'Nedgangen er $50$ poeng. $\frac{50}{200} = 0{,}25 = 25\,\%$.'
+  - aspekt: ri-forhold
+    kontrast:
+      leietekst: 'Same tal, same forhold. Kva er ulikt?'
+      par:
+        - id: ri-forhold-k1
+          stamme: 'Ei vare kostar $400$ kr når indeksen er $100$. Kva kostar ho når indeksen er $125$?'
+          alternativ:
+            - tekst: '$500$ kr'
+              rett: true
+            - tekst: '$425$ kr'
+              misoppfatning: 'At indeksauken, $25$ poeng, kan leggjast til som kroner. Det er forholdet som er fast.'
+            - tekst: '$320$ kr'
+              misoppfatning: 'At ein snur forholdet og deler prisen på $1{,}25$. Høgare indeks gir høgare pris.'
+          forklaring: 'Forholdet er $\frac{125}{100} = 1{,}25$. $400 \cdot 1{,}25 = 500$ kr.'
+        - id: ri-forhold-k2
+          stamme: 'Ei vare kostar $400$ kr når indeksen er $100$. Kva er indeksen når ho kostar $500$ kr?'
+          alternativ:
+            - tekst: '$125$'
+              rett: true
+            - tekst: '$200$'
+              misoppfatning: 'At prisauken, $100$ kr, kan leggjast til indeksen. Det er forholdet som er fast.'
+            - tekst: '$80$'
+              misoppfatning: 'At ein snur forholdet og reknar $\frac{400}{500} \cdot 100$. Høgare pris gir høgare indeks.'
+          forklaring: 'Forholdet er $\frac{500}{400} = 1{,}25$. $100 \cdot 1{,}25 = 125$.'
+      kvifor:
+        stamme: 'Begge gonger er $\frac{500}{400} = \frac{125}{100}$. Kva er ulikt?'
+        alternativ:
+          - tekst: 'Den ukjende: ein pris i den eine og ein indeks i den andre.'
+            rett: true
+          - tekst: 'Forholdet mellom prisane er ulikt.'
+            hint: 'Rekn ut $\frac{500}{400}$ og $\frac{125}{100}$.'
+          - tekst: 'Tala er ulike i dei to oppgåvene.'
+            hint: 'Sjå på kva oppgåva spør etter.'
+    generalisering:
+      leietekst: 'Tre ulike situasjonar. Set opp forholdet og finn det ukjende.'
+      oppgaver:
+        - id: ri-forhold-g1
+          stamme: 'Ei jakke kostar $600$ kr når indeksen er $100$. Kva kostar ho når indeksen er $150$?'
+          alternativ:
+            - tekst: '$900$ kr'
+              rett: true
+            - tekst: '$650$ kr'
+              misoppfatning: 'At indeksauken, $50$ poeng, kan leggjast til som kroner. Det er forholdet som er fast.'
+            - tekst: '$400$ kr'
+              misoppfatning: 'At ein snur forholdet og deler prisen på $1{,}5$. Høgare indeks gir høgare pris.'
+          forklaring: 'Forholdet er $\frac{150}{100} = 1{,}5$. $600 \cdot 1{,}5 = 900$ kr.'
+        - id: ri-forhold-g2
+          stamme: 'Tabellen viser prisen på ein sekk ved to indeksar. Kva kostar sekken når indeksen er $120$?'
+          tabell:
+            hovud: ['Indeks', 'Pris']
+            rader: [['$80$', '$240$ kr'], ['$120$', '?']]
+          alternativ:
+            - tekst: '$360$ kr'
+              rett: true
+            - tekst: '$280$ kr'
+              misoppfatning: 'At indeksauken, $40$ poeng, kan leggjast til som kroner. Det er forholdet som er fast.'
+            - tekst: '$160$ kr'
+              misoppfatning: 'At ein snur forholdet og reknar $240 \cdot \frac{80}{120}$. Høgare indeks gir høgare pris.'
+          forklaring: 'Forholdet er $\frac{120}{80} = 1{,}5$. $240 \cdot 1{,}5 = 360$ kr.'
+        - id: ri-forhold-g3
+          stamme: 'Ein billett kosta $50$ kr då indeksen var $100$. No kostar han $75$ kr. Kva er indeksen no?'
+          alternativ:
+            - tekst: '$150$'
+              rett: true
+            - tekst: '$125$'
+              misoppfatning: 'At prisauken, $25$ kr, kan leggjast til indeksen. Det er forholdet som er fast.'
+            - tekst: '$66{,}7$'
+              misoppfatning: 'At ein snur forholdet og reknar $\frac{50}{75} \cdot 100$. Høgare pris gir høgare indeks.'
+          forklaring: 'Forholdet er $\frac{75}{50} = 1{,}5$. $100 \cdot 1{,}5 = 150$.'
+  - aspekt: kpi-snitt
+    kontrast:
+      leietekst: 'Same KPI-auke. Kva er ulikt?'
+      par:
+        - id: kpi-snitt-k1
+          stamme: 'KPI steig $10\,\%$ frå 2015 til 2025. Ei vare steig $25\,\%$ i same tid. Vart vara dyrare eller billegare enn det generelle prisnivået?'
+          alternativ:
+            - tekst: 'Dyrare enn prisnivået'
+              rett: true
+            - tekst: 'Like dyr som prisnivået'
+              misoppfatning: 'At KPI viser prisauken for alle varer. KPI er eit gjennomsnitt, og ei einskild vare kan stige meir.'
+            - tekst: 'Billegare enn prisnivået'
+              misoppfatning: 'At ein snur samanlikninga. Stig vara meir enn KPI, er ho dyrare enn prisnivået.'
+          forklaring: 'Vara steig $25\,\%$ og KPI steig $10\,\%$. Vara steig meir, så ho vart dyrare enn prisnivået.'
+        - id: kpi-snitt-k2
+          stamme: 'KPI steig $10\,\%$ frå 2015 til 2025. Ei vare steig $4\,\%$ i same tid. Vart vara dyrare eller billegare enn det generelle prisnivået?'
+          alternativ:
+            - tekst: 'Billegare enn prisnivået'
+              rett: true
+            - tekst: 'Like dyr som prisnivået'
+              misoppfatning: 'At KPI viser prisauken for alle varer. KPI er eit gjennomsnitt, og ei einskild vare kan stige mindre.'
+            - tekst: 'Dyrare enn prisnivået'
+              misoppfatning: 'At ei vare som stig i pris, blir dyrare. Ho må stige meir enn KPI for å bli dyrare enn prisnivået.'
+          forklaring: 'Vara steig $4\,\%$ og KPI steig $10\,\%$. Vara steig mindre, så ho vart billegare enn prisnivået.'
+      kvifor:
+        stamme: 'KPI steig $10\,\%$ begge gonger. Kvifor blir svaret ulikt?'
+        alternativ:
+          - tekst: 'Vara steig meir enn KPI i den eine og mindre enn KPI i den andre.'
+            rett: true
+          - tekst: 'KPI er ulik i dei to oppgåvene.'
+            hint: 'Les kor mykje KPI steig i kvar oppgåve.'
+          - tekst: 'Ei vare følgjer alltid KPI.'
+            hint: 'KPI er eit gjennomsnitt av mange varer.'
+    generalisering:
+      leietekst: 'Tre ulike situasjonar. Vart vara dyrare eller billegare enn prisnivået?'
+      oppgaver:
+        - id: kpi-snitt-g1
+          stamme: 'KPI steig $20\,\%$ på ti år. Straumprisen steig $50\,\%$ i same tid. Vart straumen dyrare eller billegare enn det generelle prisnivået?'
+          alternativ:
+            - tekst: 'Dyrare enn prisnivået'
+              rett: true
+            - tekst: 'Like dyr som prisnivået'
+              misoppfatning: 'At KPI viser prisauken for alle varer. KPI er eit gjennomsnitt, og ei einskild vare kan stige meir.'
+            - tekst: 'Kan ikkje avgjerast'
+              misoppfatning: 'At ei einskild vare ikkje kan samanliknast med KPI. Det er nettopp slik KPI blir brukt.'
+          forklaring: 'Straumen steig $50\,\%$ og KPI steig $20\,\%$. Straumen steig meir, så han vart dyrare enn prisnivået.'
+        - id: kpi-snitt-g2
+          stamme: 'Tabellen viser prisauken frå 2010 til 2020. Kva for ei vare vart billegare enn det generelle prisnivået?'
+          tabell:
+            hovud: ['Mål', 'Prisauke']
+            rader: [['KPI', '$25\,\%$'], ['Brød', '$10\,\%$'], ['Kinobillett', '$40\,\%$']]
+          alternativ:
+            - tekst: 'Brød'
+              rett: true
+            - tekst: 'Kinobillett'
+              misoppfatning: 'At vara med størst prisauke er billegast. Ho steig meir enn KPI og vart dyrare.'
+            - tekst: 'Ingen av dei'
+              misoppfatning: 'At ei vare berre kan bli billegare viss prisen fell. Ho kan òg stige mindre enn KPI.'
+          forklaring: 'Brød steig $10\,\%$, mindre enn KPI med $25\,\%$. Kinobilletten steig $40\,\%$ og vart dyrare.'
+        - id: kpi-snitt-g3
+          stamme: 'KPI var $80$ i 2010 og $100$ i 2020. Ein sykkel kosta $4000$ kr i 2010 og $4800$ kr i 2020. Vart sykkelen dyrare eller billegare enn det generelle prisnivået?'
+          alternativ:
+            - tekst: 'Billegare enn prisnivået'
+              rett: true
+            - tekst: 'Like dyr som prisnivået'
+              misoppfatning: 'At KPI-auken på $20$ poeng er $20\,\%$. Startverdien er $80$, så KPI steig $25\,\%$.'
+            - tekst: 'Dyrare enn prisnivået'
+              misoppfatning: 'At ei vare som stig i kroner, blir dyrare. Ho må stige meir enn KPI.'
+          forklaring: 'KPI steig $\frac{20}{80} = 25\,\%$. Sykkelen steig $\frac{800}{4000} = 20\,\%$. Sykkelen steig mindre, så han vart billegare enn prisnivået.'
+  - aspekt: kr-omvendt
+    kontrast:
+      leietekst: 'Same tal, to KPI-verdiar. Kva er ulikt?'
+      par:
+        - id: kr-omvendt-k1
+          stamme: 'KPI er $80$. Kva er kroneverdien?'
+          alternativ:
+            - tekst: '$1{,}25$'
+              rett: true
+            - tekst: '$0{,}80$'
+              misoppfatning: 'At kroneverdien er KPI delt på $100$. Kroneverdien er $100$ delt på KPI.'
+            - tekst: '$20$'
+              misoppfatning: 'At kroneverdien er $100$ minus KPI. Kroneverdien er $100$ delt på KPI.'
+          forklaring: 'Kroneverdi $= \frac{100}{80} = 1{,}25$.'
+        - id: kr-omvendt-k2
+          stamme: 'KPI er $125$. Kva er kroneverdien?'
+          alternativ:
+            - tekst: '$0{,}80$'
+              rett: true
+            - tekst: '$1{,}25$'
+              misoppfatning: 'At kroneverdien er KPI delt på $100$. Kroneverdien er $100$ delt på KPI.'
+            - tekst: '$25$'
+              misoppfatning: 'At kroneverdien er KPI minus $100$. Kroneverdien er $100$ delt på KPI.'
+          forklaring: 'Kroneverdi $= \frac{100}{125} = 0{,}80$.'
+      kvifor:
+        stamme: 'Kvifor er kroneverdien ulik?'
+        alternativ:
+          - tekst: 'KPI under $100$ gir kroneverdi over $1$, og KPI over $100$ gir kroneverdi under $1$.'
+            rett: true
+          - tekst: 'Høgare KPI gir høgare kroneverdi.'
+            hint: 'Når prisane stig, kan ei krone kjøpe mindre.'
+          - tekst: 'Kroneverdien er alltid under $1$.'
+            hint: 'Sjå på kroneverdien når KPI er $80$.'
+    generalisering:
+      leietekst: 'Tre ulike situasjonar. Bruk at kroneverdien er $100$ delt på KPI.'
+      oppgaver:
+        - id: kr-omvendt-g1
+          stamme: 'KPI er $200$. Kva er kroneverdien?'
+          alternativ:
+            - tekst: '$0{,}5$'
+              rett: true
+            - tekst: '$2$'
+              misoppfatning: 'At kroneverdien er KPI delt på $100$. Kroneverdien er $100$ delt på KPI.'
+            - tekst: '$0{,}005$'
+              misoppfatning: 'At kroneverdien er $1$ delt på KPI. Kroneverdien er $100$ delt på KPI.'
+          forklaring: 'Kroneverdi $= \frac{100}{200} = 0{,}5$.'
+        - id: kr-omvendt-g2
+          stamme: 'Tabellen viser KPI i to år. Kva er kroneverdien i 2025?'
+          tabell:
+            hovud: ['År', 'KPI']
+            rader: [['2005', '$80$'], ['2025', '$160$']]
+          alternativ:
+            - tekst: '$0{,}625$'
+              rett: true
+            - tekst: '$1{,}6$'
+              misoppfatning: 'At kroneverdien er KPI delt på $100$. Kroneverdien er $100$ delt på KPI.'
+            - tekst: '$60$'
+              misoppfatning: 'At kroneverdien er KPI minus $100$. Kroneverdien er $100$ delt på KPI.'
+          forklaring: 'Kroneverdi $= \frac{100}{160} = 0{,}625$.'
+        - id: kr-omvendt-g3
+          stamme: 'KPI er $125$. Kor mykje er $100$ kr verd målt i kroner frå basisåret?'
+          alternativ:
+            - tekst: '$80$ kr'
+              rett: true
+            - tekst: '$125$ kr'
+              misoppfatning: 'At verdien aukar med KPI. Når prisane stig, er krona verd mindre.'
+            - tekst: '$0{,}8$ kr'
+              misoppfatning: 'At kroneverdien er svaret. Kroneverdien $0{,}8$ må gongast med $100$ kr.'
+          forklaring: 'Kroneverdi $= \frac{100}{125} = 0{,}8$. $100 \cdot 0{,}8 = 80$ kr.'
+fusjon:
+  - id: f-pi-1
+    node: 2P/prisindeks
+    del: 1
+    aspekt: [pi-basis, pi-poeng-prosent]
+    stamme: 'Prisindeksen for ei vare var $80$ i 2012 og $120$ i 2022. Kor mange prosent auka prisen frå 2012 til 2022?'
+    alternativ:
+      - tekst: '$50\,\%$'
+        rett: true
+      - tekst: '$40\,\%$'
+        misoppfatning: 'At auke i indekspoeng er lik auke i prosent. Det stemmer berre når ein startar på $100$.'
+        aspekt: pi-poeng-prosent
+      - tekst: '$33{,}3\,\%$'
+        misoppfatning: 'At ein deler auken på den nye indeksen, $120$. Ein deler på startindeksen, $80$.'
+        aspekt: pi-poeng-prosent
+      - tekst: '$20\,\%$'
+        misoppfatning: 'At indeksen $120$ viser auken frå 2012. Indeksen viser auken frå basisåret, ikkje frå 2012.'
+        aspekt: pi-basis
+    forklaring: 'Auken er $120 - 80 = 40$ poeng. $\frac{40}{80} = 0{,}5 = 50\,\%$.'
+  - id: f-pi-2
+    node: 2P/prisindeks
+    del: 2
+    aspekt: [pi-basis, pi-poeng-prosent]
+    stamme: 'Prisindeksen for ei vare var $92{,}5$ i 2014 og $118{,}4$ i 2023, med 2005 som basisår. Kor mange prosent auka prisen frå 2014 til 2023?'
+    alternativ:
+      - tekst: '$28\,\%$'
+        rett: true
+      - tekst: '$25{,}9\,\%$'
+        misoppfatning: 'At auke i indekspoeng er lik auke i prosent. Det stemmer berre når ein startar på $100$.'
+        aspekt: pi-poeng-prosent
+      - tekst: '$21{,}9\,\%$'
+        misoppfatning: 'At ein deler auken på den nye indeksen, $118{,}4$. Ein deler på startindeksen, $92{,}5$.'
+        aspekt: pi-poeng-prosent
+      - tekst: '$18{,}4\,\%$'
+        misoppfatning: 'At indeksen $118{,}4$ viser auken frå 2014. Indeksen viser auken frå basisåret 2005, ikkje frå 2014.'
+        aspekt: pi-basis
+    forklaring: 'Auken er $118{,}4 - 92{,}5 = 25{,}9$ poeng. $\frac{25{,}9}{92{,}5} = 0{,}28 = 28\,\%$.'
+    sjekkliste:
+      - 'Auken i indekspoeng står på papiret'
+      - 'Du har delt på indeksen i 2014'
+      - 'Svaret har prosentteikn og svarsetning'
+  - id: f-ri-1
+    node: 2P/rekne-med-indeks
+    del: 1
+    aspekt: [ri-forhold, pi-basis]
+    stamme: 'Ei vare kosta $240$ kr då indeksen var $80$. No er indeksen $120$. Kva kostar vara no?'
+    alternativ:
+      - tekst: '$360$ kr'
+        rett: true
+      - tekst: '$280$ kr'
+        misoppfatning: 'At indeksauken, $40$ poeng, kan leggjast til som kroner. Det er forholdet som er fast.'
+        aspekt: ri-forhold
+      - tekst: '$288$ kr'
+        misoppfatning: 'At indeks $120$ betyr $20\,\%$ auke frå prisen på $240$ kr. Indeksen er ikkje $100$ då prisen var $240$ kr.'
+        aspekt: pi-basis
+      - tekst: '$160$ kr'
+        misoppfatning: 'At ein snur forholdet og reknar $240 \cdot \frac{80}{120}$. Høgare indeks gir høgare pris.'
+        aspekt: ri-forhold
+    forklaring: '$\frac{x}{240} = \frac{120}{80} = 1{,}5$, så $x = 240 \cdot 1{,}5 = 360$ kr.'
+  - id: f-ri-2
+    node: 2P/rekne-med-indeks
+    del: 2
+    aspekt: [ri-forhold, pi-basis]
+    stamme: 'Ei vare kosta $850$ kr då indeksen var $94{,}2$. No kostar ho $1020$ kr. Kva er indeksen no?'
+    alternativ:
+      - tekst: '$113{,}0$'
+        rett: true
+      - tekst: '$264{,}2$'
+        misoppfatning: 'At prisauken, $170$ kr, kan leggjast til indeksen. Det er forholdet som er fast.'
+        aspekt: ri-forhold
+      - tekst: '$78{,}5$'
+        misoppfatning: 'At ein snur forholdet og reknar $94{,}2 \cdot \frac{850}{1020}$. Høgare pris gir høgare indeks.'
+        aspekt: ri-forhold
+      - tekst: '$120{,}0$'
+        misoppfatning: 'At indeksen var $100$ då prisen var $850$ kr. Indeksen var $94{,}2$, så $100$ er ikkje utgangspunktet.'
+        aspekt: pi-basis
+    forklaring: '$\frac{x}{94{,}2} = \frac{1020}{850} = 1{,}2$, så $x = 94{,}2 \cdot 1{,}2 \approx 113{,}0$.'
+    sjekkliste:
+      - 'Proporsjonen med den ukjende står på papiret'
+      - 'Du har sett same år i same rad eller kolonne'
+      - 'Svaret har svarsetning'
+  - id: f-kpi-1
+    node: 2P/kpi
+    del: 1
+    aspekt: [kpi-snitt, pi-poeng-prosent]
+    stamme: 'KPI var $80$ i 2010 og $100$ i 2020. Ei vare kosta $1000$ kr i 2010 og $1200$ kr i 2020. Vart vara dyrare eller billegare enn det generelle prisnivået?'
+    alternativ:
+      - tekst: 'Billegare enn prisnivået'
+        rett: true
+      - tekst: 'Like dyr som prisnivået'
+        misoppfatning: 'At KPI-auken på $20$ poeng er $20\,\%$. Startverdien er $80$, så KPI steig $25\,\%$ og vara steig $20\,\%$.'
+        aspekt: pi-poeng-prosent
+      - tekst: 'Dyrare enn prisnivået'
+        misoppfatning: 'At ei vare som stig i kroner, blir dyrare. Ho må stige meir enn KPI.'
+        aspekt: kpi-snitt
+    forklaring: 'KPI steig $\frac{20}{80} = 25\,\%$. Vara steig $\frac{200}{1000} = 20\,\%$. Vara steig mindre enn KPI.'
+  - id: f-kpi-2
+    node: 2P/kpi
+    del: 2
+    aspekt: [kpi-snitt, pi-poeng-prosent]
+    stamme: 'KPI var $97{,}1$ i 2024 og $101{,}6$ i 2026. Ein billett kosta $40$ kr i 2024 og $44$ kr i 2026. Vart billetten dyrare eller billegare enn det generelle prisnivået?'
+    alternativ:
+      - tekst: 'Dyrare: billetten steig $10\,\%$ og KPI steig $4{,}6\,\%$'
+        rett: true
+      - tekst: 'Billegare: auken er $4$ kr og KPI-auken er $4{,}5$ poeng'
+        misoppfatning: 'At kroner og indekspoeng kan samanliknast. Ein må samanlikne prosentar.'
+        aspekt: pi-poeng-prosent
+      - tekst: 'Billegare: billetten steig $4\,\%$ og KPI steig $4{,}6\,\%$'
+        misoppfatning: 'At prisauken i kroner er prosenten. $4$ kr av $40$ kr er $10\,\%$.'
+        aspekt: pi-poeng-prosent
+    forklaring: 'KPI steig $\frac{4{,}5}{97{,}1} \approx 4{,}6\,\%$. Billetten steig $\frac{4}{40} = 10\,\%$. Billetten steig meir, så han vart dyrare enn prisnivået.'
+    sjekkliste:
+      - 'Prosentvis auke i KPI står på papiret'
+      - 'Prosentvis auke i billettprisen står på papiret'
+      - 'Svaret har konklusjon og svarsetning'
+  - id: f-kr-1
+    node: 2P/kroneverdi
+    del: 1
+    aspekt: [kr-omvendt, pi-poeng-prosent]
+    stamme: 'KPI er $125$ med 2015 som basisår. Kor mykje er $1000$ kr no verd målt i kroner frå 2015?'
+    alternativ:
+      - tekst: '$800$ kr'
+        rett: true
+      - tekst: '$1250$ kr'
+        misoppfatning: 'At verdien aukar med KPI. Når prisane stig, er krona verd mindre.'
+        aspekt: kr-omvendt
+      - tekst: '$750$ kr'
+        misoppfatning: 'At kroneverdien går ned $25\,\%$ når KPI stig $25\,\%$. Kroneverdien er $\frac{100}{125} = 0{,}8$.'
+        aspekt: pi-poeng-prosent
+    forklaring: 'Kroneverdi $= \frac{100}{125} = 0{,}8$. $1000 \cdot 0{,}8 = 800$ kr.'
+  - id: f-kr-2
+    node: 2P/kroneverdi
+    del: 2
+    aspekt: [kr-omvendt, pi-poeng-prosent]
+    stamme: 'KPI var $84{,}2$ i 2012 og $112{,}4$ i 2025. Kor mange prosent har kroneverdien falle frå 2012 til 2025?'
+    alternativ:
+      - tekst: '$25{,}1\,\%$'
+        rett: true
+      - tekst: '$33{,}5\,\%$'
+        misoppfatning: 'At kroneverdien fell like mange prosent som KPI stig. KPI steig $33{,}5\,\%$, men kroneverdien er omvendt proporsjonal med KPI.'
+        aspekt: kr-omvendt
+      - tekst: '$28{,}2\,\%$'
+        misoppfatning: 'At nedgangen i kroneverdi er lik KPI-auken i poeng. Poeng er ikkje prosent når ein ikkje startar på $100$.'
+        aspekt: pi-poeng-prosent
+    forklaring: 'Kroneverdi 2012: $\frac{100}{84{,}2} \approx 1{,}188$. Kroneverdi 2025: $\frac{100}{112{,}4} \approx 0{,}890$. $\frac{0{,}890}{1{,}188} \approx 0{,}749$, så kroneverdien fell $25{,}1\,\%$.'
+    sjekkliste:
+      - 'Kroneverdien i begge år står på papiret'
+      - 'Du har rekna prosentvis endring av kroneverdien'
+      - 'Svaret har prosentteikn og svarsetning'

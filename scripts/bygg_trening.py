@@ -228,7 +228,9 @@ def build(kart: dict, filer: list[dict]) -> tuple[dict, list[str], list[str]]:
 
     tema_ut = []
     brukte: set[str] = set()
-    for tema, tfiler in per_tema.items():
+    # Themes come out in the order of the map, not in file name order.
+    for tema in [k for k in klyngjer if k in per_tema]:
+        tfiler = per_tema[tema]
         t, e, w = build_tema(nodar, loeype, tema, tfiler)
         t["namn"] = klyngjer[tema]["namn"]
         tema_ut.append(t)

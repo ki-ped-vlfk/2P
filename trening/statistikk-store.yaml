@@ -1,0 +1,255 @@
+tema: statistikk
+store:
+  - id: s-sta-1
+    del: 1
+    nodar: [2P/sentralmaal-fraa-tabell]
+    tekst:
+      - {t: 'Ein klasse med '}
+      - {t: '$10$ elevar', rolle: fakta}
+      - {t: ' svarte på kor mange søsken dei har: '}
+      - {t: '$2$ elevar har $0$ søsken, $4$ har $1$, $3$ har $2$ og $1$ har $3$', rolle: fakta}
+      - {t: '. '}
+      - {t: 'Skjemaet hadde $6$ spørsmål. ', rolle: stoy}
+      - {t: 'Klassen har snittkarakteren $4$ i matematikk. ', rolle: stoy}
+      - {t: 'Kor mange søsken har elevane i gjennomsnitt?', rolle: sporsmal}
+    grep:
+      sporsmal:
+        alternativ:
+          - {tekst: 'Gjennomsnittleg tal på søsken per elev', rett: true}
+          - {tekst: 'Kor mange søsken flest elevar har', hint: 'Spørsmålet seier «i gjennomsnitt».'}
+          - {tekst: 'Kor mange søsken alle elevane har til saman', hint: 'Spørsmålet gjeld snittet per elev.'}
+      greia:
+        alternativ:
+          - {tekst: 'Gjennomsnitt frå tabell', rett: true}
+          - {tekst: 'Typetal', hint: 'Spørsmålet gjeld snittet, ikkje den vanlegaste verdien.'}
+          - {tekst: 'Kvartilbreidd', hint: 'Her skal ein finne eit sentralmål, ikkje spreiing.'}
+      plan:
+        alternativ:
+          - {tekst: '$(0 \cdot 2 + 1 \cdot 4 + 2 \cdot 3 + 3 \cdot 1) : 10$', rett: true}
+          - {tekst: '$(0 + 1 + 2 + 3) : 4$', hint: 'Kor mange elevar har kvar verdi?'}
+          - {tekst: '$(0 \cdot 2 + 1 \cdot 4 + 2 \cdot 3 + 3 \cdot 1) : 4$', hint: 'Kva skal ein dele på?'}
+    svar:
+      alternativ:
+        - tekst: '$1{,}3$'
+          rett: true
+        - tekst: '$1{,}5$'
+          misoppfatning: 'At ein ser bort frå frekvensane og tek snittet av verdiane $0,\ 1,\ 2,\ 3$. Kvar verdi må gongast med frekvensen.'
+          aspekt: st-vekta
+        - tekst: '$3{,}25$'
+          misoppfatning: 'At ein deler summen $13$ på talet på verdiar, $4$. Ein skal dele på talet på elevar, $10$.'
+          aspekt: st-vekta
+        - tekst: '$1$'
+          misoppfatning: 'At typetalet, verdien med størst frekvens, er gjennomsnittet.'
+      forklaring: 'Sum: $0 \cdot 2 + 1 \cdot 4 + 2 \cdot 3 + 3 \cdot 1 = 13$. Gjennomsnitt: $13 : 10 = 1{,}3$ søsken.'
+
+  - id: s-sta-2
+    del: 1
+    nodar: [2P/sentralmaal, 2P/velje-sentralmaal]
+    tekst:
+      - {t: 'Ei lita bedrift har '}
+      - {t: '$5$ tilsette', rolle: fakta}
+      - {t: '. Månadslønnene i kroner er '}
+      - {t: '$36\,000,\ 96\,000,\ 33\,000,\ 31\,000,\ 34\,000$', rolle: fakta}
+      - {t: '. '}
+      - {t: 'Dei har jobba i bedrifta i $3$ til $12$ år. ', rolle: stoy}
+      - {t: 'Lågaste lønn i bransjen er $28\,000$ kr. ', rolle: stoy}
+      - {t: 'Kva er medianlønna?', rolle: sporsmal}
+    grep:
+      sporsmal:
+        alternativ:
+          - {tekst: 'Lønna i midten når lønnene er sorterte', rett: true}
+          - {tekst: 'Kor mykje lønnene er spreidde', hint: 'Spørsmålet gjeld midtverdien, ikkje spreiinga.'}
+          - {tekst: 'Snittlønna til dei tilsette', hint: 'Spørsmålet seier «median».'}
+      greia:
+        alternativ:
+          - {tekst: 'Median', rett: true}
+          - {tekst: 'Gjennomsnitt', hint: 'Ei lønn er mykje høgare enn dei andre.'}
+          - {tekst: 'Variasjonsbreidd', hint: 'Her skal ein finne eit sentralmål, ikkje spreiing.'}
+      plan:
+        alternativ:
+          - {tekst: 'Sorter tala, og finn den midtarste', rett: true}
+          - {tekst: 'Legg saman tala og del på $5$', hint: 'Då får du gjennomsnittet.'}
+          - {tekst: 'Finn den midtarste i lista slik ho står', hint: 'Tala må stå sorterte først.'}
+    svar:
+      alternativ:
+        - tekst: '$34\,000$ kr'
+          rett: true
+        - tekst: '$46\,000$ kr'
+          misoppfatning: 'At gjennomsnittet passar like godt. Den høge lønna på $96\,000$ kr dreg snittet opp, medan medianen ikkje blir påverka.'
+          aspekt: vs-uteliggjar
+        - tekst: '$33\,000$ kr'
+          misoppfatning: 'At medianen er det midtarste talet i lista slik ho står. Tala må sorterast først.'
+          aspekt: sm-sorter
+        - tekst: '$65\,000$ kr'
+          misoppfatning: 'At medianen er differansen mellom største og minste verdi. Det er variasjonsbreidda.'
+          aspekt: sp-breidd
+      forklaring: 'Sortert: $31\,000,\ 33\,000,\ 34\,000,\ 36\,000,\ 96\,000$. Midtverdien er $34\,000$ kr. Gjennomsnittet er $46\,000$ kr og blir dregen opp av uteliggjaren.'
+
+  - id: s-sta-3
+    del: 2
+    nodar: [2P/samanlikne-datasett, 2P/standardavvik]
+    tekst:
+      - {t: 'To grupper elevar har målt reisetida til skulen. '}
+      - {t: 'By: gjennomsnitt $18$ min og standardavvik $4$ min', rolle: fakta}
+      - {t: '. '}
+      - {t: 'Land: gjennomsnitt $35$ min og standardavvik $11$ min', rolle: fakta}
+      - {t: '. '}
+      - {t: 'Det var $40$ elevar i kvar gruppe. ', rolle: stoy}
+      - {t: 'Lengste reisetid var $75$ min. ', rolle: stoy}
+      - {t: 'Kva gruppe har jamnast reisetid?', rolle: sporsmal}
+    grep:
+      sporsmal:
+        alternativ:
+          - {tekst: 'Kva gruppe som har minst variasjon i reisetida', rett: true}
+          - {tekst: 'Kva gruppe som har kortast reisetid', hint: 'Jamn betyr lite variasjon, ikkje kort tid.'}
+          - {tekst: 'Kva gruppe som har flest elevar', hint: 'Båe gruppene har like mange elevar.'}
+      greia:
+        alternativ:
+          - {tekst: 'Standardavvik', rett: true}
+          - {tekst: 'Gjennomsnitt frå tabell', hint: 'Teksten har ingen tabell med frekvensar.'}
+          - {tekst: 'Median', hint: 'Medianen er ikkje oppgitt, og han seier ikkje noko om spreiing.'}
+      plan:
+        alternativ:
+          - {tekst: 'Samanlikn standardavvika: det minste er jamnast', rett: true}
+          - {tekst: 'Samanlikn gjennomsnitta: det minste er jamnast', hint: 'Gjennomsnittet seier noko om storleiken, ikkje spreiinga.'}
+          - {tekst: 'Samanlikn standardavvika: det største er jamnast', hint: 'Stort standardavvik betyr stor spreiing.'}
+    svar:
+      alternativ:
+        - tekst: 'By, fordi standardavviket er minst'
+          rett: true
+        - tekst: 'Land, fordi standardavviket er størst'
+          misoppfatning: 'At stort standardavvik gir jamne verdiar. Stort standardavvik betyr stor spreiing.'
+          aspekt: sa-spreiing
+        - tekst: 'By, fordi gjennomsnittet er minst'
+          misoppfatning: 'At gjennomsnittet seier noko om kor jamne verdiane er. Det gjer standardavviket.'
+          aspekt: sam-begge
+        - tekst: 'Like jamne, fordi begge har ei reisetid under ein time'
+          misoppfatning: 'At ein kan samanlikne spreiinga ved å sjå på kor store verdiane er. Standardavviket måler spreiinga.'
+          aspekt: sa-spreiing
+      forklaring: 'Standardavviket måler spreiinga: $4$ min for by og $11$ min for land. Byelevane har minst variasjon, så reisetida deira er jamnast.'
+
+  - id: s-sta-4
+    del: 2
+    nodar: [2P/kvartilar]
+    tekst:
+      - {t: '$10$ elevar svarte på kor mange timar skjermtid dei har per dag. ', rolle: fakta}
+      - {t: 'Svara i sortert rekkjefølgje: '}
+      - {t: '$2,\ 3,\ 3,\ 4,\ 5,\ 6,\ 6,\ 7,\ 9,\ 15$', rolle: fakta}
+      - {t: '. '}
+      - {t: 'Gjennomsnittet er $6$ timar. ', rolle: stoy}
+      - {t: 'Undersøkinga varte i $7$ dagar. ', rolle: stoy}
+      - {t: 'Kva er kvartilbreidda?', rolle: sporsmal}
+    grep:
+      sporsmal:
+        alternativ:
+          - {tekst: 'Kor stor spreiinga er i den midtre halvdelen', rett: true}
+          - {tekst: 'Kor stor spreiinga er mellom største og minste verdi', hint: 'Då spør teksten etter variasjonsbreidda.'}
+          - {tekst: 'Kva verdi som ligg i midten', hint: 'Teksten spør etter spreiing, ikkje eit sentralmål.'}
+      greia:
+        alternativ:
+          - {tekst: 'Kvartilbreidd', rett: true}
+          - {tekst: 'Variasjonsbreidd', hint: 'Då ville ein bruke største og minste verdi.'}
+          - {tekst: 'Median', hint: 'Medianen er eit sentralmål, ikkje spreiing.'}
+      plan:
+        alternativ:
+          - {tekst: 'Finn medianen i kvar halvdel, og trekk $Q_1$ frå $Q_3$', rett: true}
+          - {tekst: 'Trekk den minste verdien frå den største', hint: 'Då får du variasjonsbreidda.'}
+          - {tekst: 'Legg saman $Q_1$ og $Q_3$', hint: 'Kvartilbreidda er ein differanse.'}
+    svar:
+      alternativ:
+        - tekst: '$4$'
+          rett: true
+        - tekst: '$13$'
+          misoppfatning: 'At kvartilbreidda er største minus minste verdi, $15 - 2$. Det er variasjonsbreidda.'
+          aspekt: sp-breidd
+        - tekst: '$7$'
+          misoppfatning: 'At ein gir berre $Q_3$ som svar. Kvartilbreidda er $Q_3 - Q_1$.'
+          aspekt: kv-breidd
+        - tekst: '$10$'
+          misoppfatning: 'At ein legg saman kvartilane, $3 + 7$, i staden for å trekkje frå.'
+          aspekt: kv-breidd
+      forklaring: 'Nedre halvdel: $2,\ 3,\ 3,\ 4,\ 5$ gir $Q_1 = 3$. Øvre halvdel: $6,\ 6,\ 7,\ 9,\ 15$ gir $Q_3 = 7$. Kvartilbreidd: $7 - 3 = 4$ timar.'
+
+  - id: s-sta-5
+    del: 2
+    nodar: [2P/gjennomsnitt-gruppert]
+    tekst:
+      - {t: '$40$ elevar', rolle: fakta}
+      - {t: ' har oppgitt reisetida til skulen i minutt: '}
+      - {t: '$8$ elevar i $[0, 10\rangle$, $14$ i $[10, 20\rangle$, $12$ i $[20, 30\rangle$ og $6$ i $[30, 40\rangle$', rolle: fakta}
+      - {t: '. '}
+      - {t: 'Skulen har $600$ elevar i alt. ', rolle: stoy}
+      - {t: 'Lengste reisetid var $38$ min. ', rolle: stoy}
+      - {t: 'Finn gjennomsnittleg reisetid.', rolle: sporsmal}
+    grep:
+      sporsmal:
+        alternativ:
+          - {tekst: 'Gjennomsnittleg reisetid, som eit overslag', rett: true}
+          - {tekst: 'Kor mange elevar som har lengst reisetid', hint: 'Spørsmålet gjeld snittet, ikkje ei gruppe.'}
+          - {tekst: 'Kva reisetid som er vanlegast', hint: 'Spørsmålet gjeld snittet, ikkje typetalet.'}
+      greia:
+        alternativ:
+          - {tekst: 'Gjennomsnitt frå gruppert materiale', rett: true}
+          - {tekst: 'Median frå gruppert materiale', hint: 'Spørsmålet seier «gjennomsnittleg».'}
+          - {tekst: 'Kvartilbreidd', hint: 'Her skal ein finne eit sentralmål, ikkje spreiing.'}
+      plan:
+        alternativ:
+          - {tekst: 'Gong kvart klassemidtpunkt med frekvensen, og del på $40$', rett: true}
+          - {tekst: 'Gong kvar nedre klassegrense med frekvensen, og del på $40$', hint: 'Midten i klassen representerer verdiane i han.'}
+          - {tekst: 'Legg saman midtpunkta, og del på $4$', hint: 'Frekvensane må vere med.'}
+    svar:
+      alternativ:
+        - tekst: '$19$ min'
+          rett: true
+        - tekst: '$20$ min'
+          misoppfatning: 'At ein ser bort frå frekvensane og tek snittet av midtpunkta. Midtpunkta må gongast med frekvensen.'
+          aspekt: gg-midtpunkt-n
+        - tekst: '$14$ min'
+          misoppfatning: 'At ein bruker nedre klassegrense i staden for midtpunktet. Midten i klassen er representanten.'
+          aspekt: gm-midtpunkt
+        - tekst: '$190$ min'
+          misoppfatning: 'At ein deler summen $760$ på talet på klassar, $4$. Ein skal dele på talet på elevar, $40$.'
+          aspekt: gg-midtpunkt-n
+      forklaring: 'Midtpunkta er $5,\ 15,\ 25,\ 35$. Sum: $5 \cdot 8 + 15 \cdot 14 + 25 \cdot 12 + 35 \cdot 6 = 760$. Gjennomsnitt: $760 : 40 = 19$ min.'
+
+  - id: s-sta-6
+    del: 2
+    nodar: [2P/median-gruppert, 2P/kumulativ-frekvens]
+    tekst:
+      - {t: '$60$ elevar', rolle: fakta}
+      - {t: ' har oppgitt kor mange timar dei brukar på lekser per veke: '}
+      - {t: '$6$ elevar i $[0, 2\rangle$, $18$ i $[2, 4\rangle$, $24$ i $[4, 6\rangle$ og $12$ i $[6, 8\rangle$', rolle: fakta}
+      - {t: '. '}
+      - {t: 'Skulen har $300$ elevar i alt. ', rolle: stoy}
+      - {t: 'Lengste leksetid var $7{,}5$ timar. ', rolle: stoy}
+      - {t: 'Finn tilnærma median.', rolle: sporsmal}
+    grep:
+      sporsmal:
+        alternativ:
+          - {tekst: 'Omtrent kva leksetid som ligg i midten', rett: true}
+          - {tekst: 'Kor mange elevar som brukar mest tid', hint: 'Spørsmålet gjeld ein verdi i timar.'}
+          - {tekst: 'Kor mykje leksetida varierer', hint: 'Spørsmålet gjeld midtverdien, ikkje spreiing.'}
+      greia:
+        alternativ:
+          - {tekst: 'Median frå gruppert materiale', rett: true}
+          - {tekst: 'Gjennomsnitt frå gruppert materiale', hint: 'Spørsmålet seier «median».'}
+          - {tekst: 'Standardavvik', hint: 'Standardavvik måler spreiing, ikkje midten.'}
+      plan:
+        alternativ:
+          - {tekst: 'Finn klassen der kumulativ frekvens passerer $30$, og rekn ut kor langt inn i klassen midten ligg', rett: true}
+          - {tekst: 'Bruk midtpunktet i klassen med høgast frekvens', hint: 'Midten av elevane er ikkje alltid i den største klassen.'}
+          - {tekst: 'Del $60$ på $2$, og bruk svaret som medianen', hint: 'Dette talet er plassen til medianen, ikkje verdien.'}
+    svar:
+      alternativ:
+        - tekst: '$4{,}5$ timar'
+          rett: true
+        - tekst: '$5$ timar'
+          misoppfatning: 'At medianen er midtpunktet i medianklassen. Medianen ligg så langt inn i klassen som delen av observasjonane fram til midten.'
+          aspekt: mg-interpoler
+        - tekst: '$4$ timar'
+          misoppfatning: 'At medianen er nedre grense i medianklassen. Ein må rekne kor langt inn i klassen midten ligg.'
+          aspekt: mg-interpoler
+        - tekst: '$30$ timar'
+          misoppfatning: 'At halvparten av elevane, $30$, er medianen. Det er plassen til medianen, ikkje verdien.'
+          aspekt: mg-klasse
+      forklaring: 'Kumulativ frekvens: $6,\ 24,\ 48,\ 60$. Halvparten er $30$, så medianen ligg i $[4, 6\rangle$. Det trengst $30 - 24 = 6$ av $24$ elevar: $4 + \frac{6}{24} \cdot 2 = 4{,}5$ timar.'

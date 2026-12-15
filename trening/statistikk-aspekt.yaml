@@ -1,0 +1,70 @@
+# Kritiske aspekt for Sentralmål og spreiingsmål. Tekstane er dei same som `kritisk_aspekt` i
+# sporsmal/statistikk.yaml der spørsmålsbanken har aspektet frå før.
+tema: statistikk
+aspekt:
+  - id: fr-relativ
+    node: 2P/frekvens
+    tekst: 'Når gruppene er ulike store, samanliknar ein relativ frekvens, ikkje tal.'
+  - id: kf-til-og-med
+    node: 2P/kumulativ-frekvens
+    tekst: 'Kumulativ frekvens er summen av frekvensane til og med verdien.'
+  - id: tab-summer
+    node: 2P/frekvenstabell
+    tekst: 'Ein frekvenstabell viser kor mange som har kvar verdi, og ein kan summere delar av han.'
+  - id: sm-sorter
+    node: 2P/sentralmaal
+    tekst: 'Medianen er midtverdien når tala står sorterte.'
+  - id: sm-partal
+    node: 2P/sentralmaal
+    tekst: 'Med partal observasjonar er medianen gjennomsnittet av dei to midtarste.'
+  - id: sm-typetal
+    node: 2P/sentralmaal
+    tekst: 'Typetalet er verdien som er med flest gonger, ikkje kor mange gonger han er med.'
+  - id: st-vekta
+    node: 2P/sentralmaal-fraa-tabell
+    tekst: 'Gjennomsnittet frå tabell: gong kvar verdi med frekvensen og del på talet på observasjonar.'
+  - id: st-median-kumulativ
+    node: 2P/sentralmaal-fraa-tabell
+    tekst: 'Frekvensane avgjer kvar midten ligg. Bruk kumulativ frekvens.'
+  - id: vs-uteliggjar
+    node: 2P/velje-sentralmaal
+    tekst: 'Gjennomsnittet blir dratt mot uteliggjarar, medianen gjer ikkje det.'
+  - id: sp-breidd
+    node: 2P/spreiingsmaal
+    tekst: 'Variasjonsbreidda er største verdi minus minste verdi.'
+  - id: sp-same-snitt
+    node: 2P/spreiingsmaal
+    tekst: 'Same gjennomsnitt kan skjule ulik spreiing.'
+  - id: kv-halvdelar
+    node: 2P/kvartilar
+    tekst: 'Nedre og øvre kvartil er medianane i nedre og øvre halvdel av dei sorterte tala.'
+  - id: kv-breidd
+    node: 2P/kvartilar
+    tekst: 'Kvartilbreidda er $Q_3 - Q_1$, spreiinga i den midtre halvdelen.'
+  - id: sa-spreiing
+    node: 2P/standardavvik
+    tekst: 'Standardavviket seier noko om spreiinga, ikkje om kor store verdiane er.'
+  - id: sd-utskrift
+    node: 2P/statistikk-digitalt
+    tekst: 'I ei ferdig utskrift må ein vite kva tal som er sentralmål og kva som er spreiingsmål.'
+  - id: sam-begge
+    node: 2P/samanlikne-datasett
+    tekst: 'Ein samanliknar både sentralmål og spreiingsmål.'
+  - id: gm-midtpunkt
+    node: 2P/gruppert-materiale
+    tekst: 'Midten i klassen står som representant for alle verdiane i han, så svaret er eit overslag.'
+  - id: hi-areal
+    node: 2P/histogram
+    tekst: 'I eit histogram viser arealet av søyla kor mange observasjonar klassen har.'
+  - id: hi-hogd
+    node: 2P/histogram
+    tekst: 'Høgda på søyla er frekvensen delt på klassebreidda.'
+  - id: gg-midtpunkt-n
+    node: 2P/gjennomsnitt-gruppert
+    tekst: 'Gong kvart klassemidtpunkt med frekvensen og del på talet på observasjonar.'
+  - id: mg-klasse
+    node: 2P/median-gruppert
+    tekst: 'Medianen ligg i klassen der kumulativ frekvens passerer halvparten.'
+  - id: mg-interpoler
+    node: 2P/median-gruppert
+    tekst: 'Medianen ligg så langt inn i klassen som delen av observasjonane fram til midten.'
