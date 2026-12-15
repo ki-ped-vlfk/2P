@@ -14,7 +14,7 @@ import json
 import sys
 from pathlib import Path
 
-from bygg import FORKUNNSKAP, KART, LOEYPE, ROOT, check_text, load_tema_files
+from bygg import FORKUNNSKAP, KART, LOEYPE, ROOT, check_longest, check_text, load_tema_files
 
 TRENING = ROOT / "trening"
 UT = ROOT / "site" / "data" / "trening.json"
@@ -58,6 +58,7 @@ class Checker:
             self.err(where, "treng 2 til 5 alternativ")
         if sum(1 for a in alt if a.get("rett")) != 1:
             self.err(where, "nøyaktig eitt alternativ skal vere rett")
+        check_longest(self.errors, where, alt)
         ut = []
         for j, a in enumerate(alt):
             check_text(self.errors, f"{where} alternativ {j + 1}", a.get("tekst"))

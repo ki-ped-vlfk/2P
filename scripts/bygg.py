@@ -36,6 +36,33 @@ def check_text(errors: list[str], where: str, text) -> None:
         errors.append(f"{where}: ujamt tal på $ i «{text}»")
 
 
+def visible_length(text: str) -> int:
+    """Approximate length of an alternative as the pupil sees it (LaTeX markup removed)."""
+    t = re.sub(r"\\d?frac\{([^{}]*)\}\{([^{}]*)\}", r"\1/\2", text)
+    t = re.sub(r"\\(?:text|mathrm)\{([^{}]*)\}", r"\1", t)
+    t = t.replace(r"\,", " ").replace("{,}", ",").replace(r"\%", "%")
+    t = re.sub(r"\\[a-zA-Z]+", "x", t)
+    t = re.sub(r"[${}\\`]", "", t)
+    return len(re.sub(r"\s+", " ", t).strip())
+
+
+def check_longest(errors: list[str], where: str, alt) -> None:
+    """The alternative with the most text must be a distractor, never the correct one.
+
+    Pupils tend to pick the longest alternative. Alternatives that differ only
+    in their numbers (same words and unit) are exempt.
+    """
+    tekstar = [a.get("tekst") for a in alt or []]
+    if len(tekstar) < 2 or not all(isinstance(t, str) for t in tekstar):
+        return
+    if len({re.sub(r"[\d\s.,+\-−]|\\,|\{,\}", "", t) for t in tekstar}) == 1:
+        return
+    rette = [visible_length(a["tekst"]) for a in alt if a.get("rett")]
+    feil = [visible_length(a["tekst"]) for a in alt if not a.get("rett")]
+    if len(rette) == 1 and feil and rette[0] > max(feil):
+        errors.append(f"{where}: det rette alternativet har mest tekst. Det lengste alternativet skal vere ein distraktor")
+
+
 def load_tema_files(folder: Path) -> list[dict]:
     return [yaml.safe_load(p.read_text(encoding="utf-8")) | {"_fil": p.name}
             for p in sorted(folder.glob("*.yaml"))]
@@ -96,6 +123,7 @@ def build(kart: dict, tema_filer: list[dict]) -> tuple[dict, list[str], list[str
                 errors.append(f"{where}: treng 2 til 5 alternativ")
             if sum(1 for a in alt if a.get("rett")) != 1:
                 errors.append(f"{where}: nøyaktig eitt alternativ skal vere rett")
+            check_longest(errors, where, alt)
             for j, a in enumerate(alt):
                 check_text(errors, f"{where} alternativ {j + 1}", a.get("tekst"))
                 if not a.get("rett"):

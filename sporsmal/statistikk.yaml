@@ -140,7 +140,7 @@ sporsmal:
     alternativ:
       - tekst: 'Medianen, fordi han ikkje blir dratt opp av den eine høge lønna.'
         rett: true
-      - tekst: 'Gjennomsnittet, fordi alle lønningane er med.'
+      - tekst: 'Gjennomsnittet, fordi alle lønningane er med i utrekninga og tel like mykje.'
         misoppfatning: 'At gjennomsnittet alltid er det beste og mest rettferdige sentralmålet. Her ligg fire av fem lønningar under gjennomsnittet.'
       - tekst: 'Typetalet, fordi det er den vanlegaste lønna.'
         misoppfatning: 'At det alltid finst eit typetal. Her er alle lønningane ulike.'

@@ -28,9 +28,9 @@ sett:
       kvifor:
         stamme: 'Innskot og rente er like. Kvifor er renta ulik?'
         alternativ:
-          - tekst: 'Det andre året blir renta rekna av saldoen, som alt har fått rente.'
+          - tekst: 'Renta det andre året blir rekna av saldoen med rente.'
             rett: true
-          - tekst: 'Renteprosenten blir høgare det andre året.'
+          - tekst: 'Renteprosenten blir høgare det andre året fordi saldoen har vakse.'
             hint: 'Sjå på kva beløp renta blir rekna av.'
           - tekst: 'Det eine svaret må vere feil.'
             hint: 'Begge er rette. Kva er renta rekna av?'
@@ -97,9 +97,9 @@ sett:
       kvifor:
         stamme: 'Tala er like. Kvifor er saldoen så ulik?'
         alternativ:
-          - tekst: 'Eit nytt innskot kjem til og får rente det andre året.'
+          - tekst: 'Eit nytt innskot får rente det andre året.'
             rett: true
-          - tekst: 'Renta er høgare når ein set inn oftare.'
+          - tekst: 'Renta er høgare når ein set inn oftare, så saldoen veks raskare.'
             hint: 'Renta er $10\,\%$ begge gonger. Kva er ulikt i innskota?'
           - tekst: 'Det eine svaret må vere feil.'
             hint: 'Begge er rette. Kor mange innskot er det?'
@@ -169,9 +169,9 @@ sett:
       kvifor:
         stamme: 'Lån og årsrente er like. Kvifor er renta ulik?'
         alternativ:
-          - tekst: 'Årsrenta gjeld eit heilt år. For ein månad er ho delt på $12$.'
+          - tekst: 'Årsrenta gjeld eit år. For ein månad er ho delt på $12$.'
             rett: true
-          - tekst: 'Renta er høgare når lånet er nytt.'
+          - tekst: 'Renta er høgare når lånet er nytt, fordi ein då har meir att å betale.'
             hint: 'Lånet er det same. Sjå på kor lang tid renta gjeld for.'
           - tekst: 'Det eine svaret må vere feil.'
             hint: 'Begge er rette. Kor lang tid gjeld renta?'
@@ -238,9 +238,9 @@ sett:
       kvifor:
         stamme: 'Terminen er den same. Kvifor er svara ulike?'
         alternativ:
-          - tekst: 'Du betaler avdrag, renter og gebyr, men berre avdraget minkar lånet.'
+          - tekst: 'Berre avdraget minkar lånet. Renter og gebyr er utgifter.'
             rett: true
-          - tekst: 'Gebyret blir trekt frå lånet.'
+          - tekst: 'Gebyret blir trekt frå lånet, så lånet minkar meir enn avdraget åleine.'
             hint: 'Gebyret er ei utgift. Kva betaler ned lånet?'
           - tekst: 'Det eine svaret må vere feil.'
             hint: 'Begge er rette. Spør dei om det same?'

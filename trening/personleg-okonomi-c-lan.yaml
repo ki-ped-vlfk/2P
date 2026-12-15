@@ -30,7 +30,7 @@ sett:
         alternativ:
           - tekst: 'Lånet blir delt på ulikt tal på terminar.'
             rett: true
-          - tekst: 'Renta er ulik i dei to låna.'
+          - tekst: 'Renta er ulik i dei to låna, og då blir avdraget ulikt.'
             hint: 'Renta er $5\,\%$ i begge. Kva er ulikt i teksten?'
           - tekst: 'Det største lånet har størst avdrag.'
             hint: 'Lånet er like stort begge gonger.'
@@ -99,7 +99,7 @@ sett:
         alternativ:
           - tekst: 'Renta blir rekna av eit mindre restlån.'
             rett: true
-          - tekst: 'Avdraget er mindre i termin $2$.'
+          - tekst: 'Avdraget er mindre i termin $2$, fordi restlånet har minka.'
             hint: 'Avdraget er likt kvar termin. Kva endrar seg?'
           - tekst: 'Renteprosenten er lågare i termin $2$.'
             hint: 'Renta er $5\,\%$ båe gonger. Kva blir ho rekna av?'
@@ -166,9 +166,9 @@ sett:
       kvifor:
         stamme: 'Terminbeløpet er $57\,619$ kr begge gonger. Kvifor er avdraget ulikt?'
         alternativ:
-          - tekst: 'Renta er mindre i termin $2$, så meir av terminbeløpet går til avdrag.'
+          - tekst: 'Renta er lågare i termin $2$, så meir går til avdrag.'
             rett: true
-          - tekst: 'Terminbeløpet blir større i termin $2$.'
+          - tekst: 'Terminbeløpet blir større i termin $2$, og då blir avdraget større.'
             hint: 'Terminbeløpet er likt kvar gong. Kva endrar seg?'
           - tekst: 'Det eine svaret må vere feil.'
             hint: 'Begge er rette. Kva er renta rekna av?'

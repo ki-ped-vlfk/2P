@@ -122,13 +122,13 @@ sporsmal:
     kritisk_aspekt: 'KPI er eit vekta gjennomsnitt. Enkeltvarer kan stige meir eller mindre enn KPI.'
     stamme: 'KPI steig $5\,\%$ frå eitt år til neste. Kva er rett?'
     alternativ:
-      - tekst: 'Nokre varer kan ha stige meir enn $5\,\%$, og andre mindre.'
+      - tekst: 'Nokre varer steig meir enn $5\,\%$, andre mindre.'
         rett: true
       - tekst: 'Alle varer steig $5\,\%$.'
         misoppfatning: 'At KPI viser prisauken på kvar vare. Han er eit vekta gjennomsnitt av mange varer.'
       - tekst: 'Ingen vare steig meir enn $5\,\%$.'
         misoppfatning: 'At KPI er ei øvre grense. Eit gjennomsnitt kan ha varer både over og under.'
-      - tekst: 'Ei jakke til $1\,000$ kr kostar no nøyaktig $1\,050$ kr.'
+      - tekst: 'Ei jakke til $1\,000$ kr kostar no nøyaktig $1\,050$ kr, for ho følgjer KPI.'
         misoppfatning: 'At KPI gjeld ei enkelt vare. Prisen på jakka kan ha endra seg meir eller mindre enn KPI.'
     forklaring: 'KPI måler prisane på eit vanleg kjøp. Enkeltvarer kan stige meir eller mindre enn gjennomsnittet.'
 

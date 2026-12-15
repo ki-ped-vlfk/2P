@@ -38,11 +38,11 @@ sett:
       kvifor:
         stamme: 'Same fire elevar. Kvifor blir gjennomsnittet ulikt: $17{,}5$ og $20$?'
         alternativ:
-          - tekst: 'Når verdiane er gruppert, blir kvar verdi bytt ut med klassemidtpunktet.'
+          - tekst: 'Ved gruppering blir kvar verdi bytt ut med klassemidtpunktet.'
             rett: true
           - tekst: 'Det er rekna feil i den eine oppgåva.'
             hint: 'Begge er rette. Sjå kva som er bytt ut i klassane.'
-          - tekst: 'Gruppert materiale gir alltid høgare gjennomsnitt.'
+          - tekst: 'Gruppert materiale gir alltid høgare gjennomsnitt, fordi midtpunkta ligg over verdiane.'
             hint: 'Midtpunkta kan vere både høgare og lågare enn verdiane.'
     generalisering:
       leietekst: 'Tre situasjonar. Kva verdi står for klassen?'
@@ -121,7 +121,7 @@ sett:
         alternativ:
           - tekst: 'Arealet er breidd gonger høgd, og breidda er ulik.'
             rett: true
-          - tekst: 'Høgda viser talet på observasjonar.'
+          - tekst: 'Høgda viser talet på observasjonar i klassen, så dei må vere like høge.'
             hint: 'Då skulle talet vore likt. Kva viser arealet?'
           - tekst: 'Det eine svaret må vere feil.'
             hint: 'Begge er rette. Sjå på klassebreidda.'
@@ -199,11 +199,11 @@ sett:
       kvifor:
         stamme: 'Frekvensen er $40$ begge gonger. Kvifor er søyla ulik høg?'
         alternativ:
-          - tekst: 'Arealet skal vere $40$, så ei breiare søyle må vere lågare.'
+          - tekst: 'Arealet er $40$, så ei breiare søyle må vere lågare.'
             rett: true
           - tekst: 'Høgda er alltid lik frekvensen.'
             hint: 'Då skulle begge søylene vore like høge. Kva viser arealet?'
-          - tekst: 'Den breiaste søyla må alltid vere høgast.'
+          - tekst: 'Den breiaste søyla må alltid vere høgast, fordi ho har størst areal.'
             hint: 'Arealet er likt. Tenk breidd gonger høgd.'
     generalisering:
       leietekst: 'Tre situasjonar. Kor høg skal søyla vere?'
@@ -283,9 +283,9 @@ sett:
       kvifor:
         stamme: 'Frekvensane er doble i den andre oppgåva. Kvifor er gjennomsnittet likt?'
         alternativ:
-          - tekst: 'Summen og talet på observasjonar blir begge doble, så dei går ut mot kvarandre.'
+          - tekst: 'Summen og $n$ blir begge doble, så dei går ut mot kvarandre.'
             rett: true
-          - tekst: 'Gjennomsnittet blir alltid dobla når frekvensane blir doble.'
+          - tekst: 'Gjennomsnittet blir alltid dobla når frekvensane blir doble, fordi summen blir dobla.'
             hint: 'Både summen og $n$ blir dobla. Kva skjer med brøken?'
           - tekst: 'Midtpunkta er like, så frekvensane betyr ikkje noko.'
             hint: 'Frekvensane er med i både teljar og nemnar.'
@@ -443,11 +443,11 @@ sett:
       kvifor:
         stamme: 'Same medianklasse og same frekvens i klassen. Kvifor er medianen ulik?'
         alternativ:
-          - tekst: 'Talet på observasjonar før klassen er ulikt, så medianen ligg ulikt langt inn i klassen.'
+          - tekst: 'Ulikt tal observasjonar før klassen flyttar medianen ulikt langt inn.'
             rett: true
-          - tekst: 'Medianen er alltid midtpunktet i medianklassen.'
+          - tekst: 'Medianen er alltid midtpunktet i medianklassen, uansett kor mange som kjem før.'
             hint: 'Då skulle svara vore like. Kor mange kjem før klassen?'
-          - tekst: 'Frekvensen i klassen avgjer åleine kvar medianen ligg.'
+          - tekst: 'Frekvensen i klassen avgjer åleine kvar medianen ligg, så han ligg likt i begge.'
             hint: 'Han er lik i begge. Kva er ulikt?'
     generalisering:
       leietekst: 'Tre situasjonar. Kva er den tilnærma medianen?'

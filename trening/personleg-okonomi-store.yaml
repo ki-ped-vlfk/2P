@@ -15,9 +15,9 @@ store:
     grep:
       sporsmal:
         alternativ:
-          - {tekst: 'Skilnaden mellom rekneskap og budsjett for mat', rett: true}
-          - {tekst: 'Kor mykje som er att av lønna', hint: 'Spørsmålet gjeld berre posten mat.'}
-          - {tekst: 'Kor mykje som vart brukt til saman', hint: 'Spørsmålet gjeld skilnaden, ikkje summen.'}
+          - {tekst: 'Skilnaden mellom rekneskap og budsjett', rett: true}
+          - {tekst: 'Kor mykje som er att av lønna etter alle kostnadene', hint: 'Spørsmålet gjeld berre posten mat.'}
+          - {tekst: 'Kor mykje som vart brukt til saman på alle postane', hint: 'Spørsmålet gjeld skilnaden, ikkje summen.'}
       greia:
         alternativ:
           - {tekst: 'Avvik i budsjett', rett: true}
@@ -66,8 +66,8 @@ store:
       greia:
         alternativ:
           - {tekst: 'Sparing med renters rente', rett: true}
-          - {tekst: 'Serielån', hint: 'Her er det sparing, ikkje lån.'}
-          - {tekst: 'Avvik i budsjett', hint: 'Det er ikkje noko budsjett i teksten.'}
+          - {tekst: 'Serielån med fast avdrag', hint: 'Her er det sparing, ikkje lån.'}
+          - {tekst: 'Avvik mellom budsjett og rekneskap', hint: 'Det er ikkje noko budsjett i teksten.'}
       plan:
         alternativ:
           - {tekst: '$10\,000 \cdot 1{,}1 \cdot 1{,}1$', rett: true}
@@ -103,9 +103,9 @@ store:
     grep:
       sporsmal:
         alternativ:
-          - {tekst: 'Terminbeløpet (avdrag pluss renter) i termin $2$', rett: true}
+          - {tekst: 'Terminbeløpet i termin $2$', rett: true}
           - {tekst: 'Berre avdraget i termin $2$', hint: 'Terminbeløpet er avdrag og renter.'}
-          - {tekst: 'Kor mykje han betaler til saman', hint: 'Spørsmålet gjeld éin termin.'}
+          - {tekst: 'Kor mykje han betaler til saman i alle terminane', hint: 'Spørsmålet gjeld éin termin.'}
       greia:
         alternativ:
           - {tekst: 'Serielån', rett: true}
@@ -150,9 +150,9 @@ store:
     grep:
       sporsmal:
         alternativ:
-          - {tekst: 'Restlånet etter at første termin er betalt', rett: true}
+          - {tekst: 'Restlånet etter første termin', rett: true}
           - {tekst: 'Kor mykje ho betaler i første termin', hint: 'Spørsmålet gjeld kva som står att av lånet.'}
-          - {tekst: 'Kor mykje ho betaler til saman', hint: 'Spørsmålet gjeld berre første termin.'}
+          - {tekst: 'Kor mykje ho betaler til saman over heile løpetida', hint: 'Spørsmålet gjeld berre første termin.'}
       greia:
         alternativ:
           - {tekst: 'Annuitetslån', rett: true}
@@ -195,13 +195,13 @@ store:
       sporsmal:
         alternativ:
           - {tekst: 'Kva tilbod som gir lågast samla betaling', rett: true}
-          - {tekst: 'Kva tilbod som har lågast terminbeløp', hint: 'Spørsmålet gjeld alt ho betaler til saman.'}
+          - {tekst: 'Kva tilbod som har lågast terminbeløp kvar månad', hint: 'Spørsmålet gjeld alt ho betaler til saman.'}
           - {tekst: 'Kva tilbod som blir ferdig først', hint: 'Spørsmålet gjeld kostnaden, ikkje tida.'}
       greia:
         alternativ:
           - {tekst: 'Samla kostnad med lån', rett: true}
           - {tekst: 'Serielån', hint: 'Teksten seier ikkje kva lånetype det er.'}
-          - {tekst: 'Avvik i budsjett', hint: 'Her er det ikkje noko budsjett.'}
+          - {tekst: 'Avvik mellom budsjett og rekneskap', hint: 'Her er det ikkje noko budsjett.'}
       plan:
         alternativ:
           - {tekst: '$3000 \cdot 36$ mot $2400 \cdot 48$', rett: true}
@@ -242,7 +242,7 @@ store:
       greia:
         alternativ:
           - {tekst: 'Samla kostnad med lån', rett: true}
-          - {tekst: 'Effektiv årsrente', hint: 'Spørsmålet gjeld kroner, ikkje ei rente.'}
+          - {tekst: 'Effektiv årsrente på kredittkortet', hint: 'Spørsmålet gjeld kroner, ikkje ei rente.'}
           - {tekst: 'Serielån', hint: 'Teksten gir ikkje avdrag og restlån.'}
       plan:
         alternativ:

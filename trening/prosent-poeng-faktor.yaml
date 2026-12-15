@@ -28,9 +28,9 @@ sett:
       kvifor:
         stamme: 'Same tal, ulike svar. Kvifor?'
         alternativ:
-          - tekst: 'Prosentpoeng er differansen $50 - 40$. Prosent set differansen i forhold til $40$.'
+          - tekst: 'Prosentpoeng er differansen. Prosent set han i forhold til $40$.'
             rett: true
-          - tekst: 'Prosentpoeng er ei strengare utgåve av prosent.'
+          - tekst: 'Prosentpoeng er ei strengare utgåve av prosent, så tala må alltid vere like.'
             hint: 'Sjå på kva ein deler på i kvar oppgåve.'
           - tekst: 'Det eine svaret må vere feil.'
             hint: 'Begge er rette. Spørsmåla er ulike.'
@@ -99,9 +99,9 @@ sett:
       kvifor:
         stamme: 'Same prosent, ulike svar. Kvifor?'
         alternativ:
-          - tekst: 'Auke gir vekstfaktor $1 + 0{,}12$, nedgang gir $1 - 0{,}12$.'
+          - tekst: 'Auke gir $1 + 0{,}12$, nedgang gir $1 - 0{,}12$.'
             rett: true
-          - tekst: 'Vekstfaktoren er $1{,}12$ i begge tilfella.'
+          - tekst: 'Vekstfaktoren er $1{,}12$ i begge tilfella, fordi prosenten er den same.'
             hint: 'Sjå på om prisen går opp eller ned.'
           - tekst: 'Ein nedgang gir større endring enn ein auke.'
             hint: 'Endringa er $30$ kr begge gonger.'
@@ -168,9 +168,9 @@ sett:
       kvifor:
         stamme: 'Same tal, ulike svar. Kvifor?'
         alternativ:
-          - tekst: 'I fyrste er $600$ kr startverdien, og ein gongar. I andre er $600$ kr den nye verdien, og ein deler.'
+          - tekst: 'I den eine er $600$ kr startverdien, i den andre den nye verdien.'
             rett: true
-          - tekst: 'Ein gongar med $0{,}75$ i begge oppgåvene.'
+          - tekst: 'Ein gongar med $0{,}75$ i begge oppgåvene, fordi avslaget er det same.'
             hint: 'Kva veit du frå før i kvar oppgåve?'
           - tekst: 'Avslaget er ulikt i dei to oppgåvene.'
             hint: 'Avslaget er $25\,\%$ begge gonger.'

@@ -34,9 +34,9 @@ sett:
       kvifor:
         stamme: 'Cellene er like. Kvifor viser B4 ulike tal?'
         alternativ:
-          - tekst: 'Formlane gjer ulike rekneoperasjonar på same cellene: minus mot sum.'
+          - tekst: 'Formlane reknar ulikt: minus i den eine, sum i den andre.'
             rett: true
-          - tekst: 'Cellene B2 og B3 har ulikt innhald.'
+          - tekst: 'Cellene B2 og B3 har ulikt innhald i dei to oppgåvene, så summen blir ulik.'
             hint: 'Sjå på tabellen. Er han lik i begge oppgåvene?'
           - tekst: 'Eit rekneark viser alltid summen.'
             hint: 'Les formelen i kvar oppgåve.'
@@ -106,9 +106,9 @@ sett:
       kvifor:
         stamme: 'Inntektene er $18\,000$ kr begge gonger. Kvifor er svara ulike?'
         alternativ:
-          - tekst: 'Kostnadene er mindre enn inntektene i den eine og større i den andre.'
+          - tekst: 'Kostnadene er under inntektene i den eine og over i den andre.'
             rett: true
-          - tekst: 'Inntektene er ulike i dei to oppgåvene.'
+          - tekst: 'Inntektene er ulike i dei to oppgåvene, og difor blir resultatet ulikt.'
             hint: 'Sjå på inntektene i begge oppgåvene.'
           - tekst: 'Overskot og underskot er det same.'
             hint: 'Spør deg om det er att pengar eller om det manglar pengar.'
@@ -181,9 +181,9 @@ sett:
       kvifor:
         stamme: 'Same post i same tabell. Kvifor er svara ulike?'
         alternativ:
-          - tekst: 'Budsjettet er planen, og avviket er skilnaden mellom rekneskap og budsjett.'
+          - tekst: 'Budsjettet er planen. Avviket er skilnaden frå rekneskapen.'
             rett: true
-          - tekst: 'Tabellen har ulike tal i dei to oppgåvene.'
+          - tekst: 'Tabellen har ulike tal for same post i dei to oppgåvene, så avviket endrar seg.'
             hint: 'Sjå på tabellen. Er han lik i begge oppgåvene?'
           - tekst: 'Budsjettet og avviket er det same.'
             hint: 'Det eine er eit tal i ein kolonne, det andre må reknast ut.'

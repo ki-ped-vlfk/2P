@@ -28,9 +28,9 @@ sett:
       kvifor:
         stamme: 'Same bukse og same prosentar. Kvifor er svara ulike?'
         alternativ:
-          - tekst: 'Den andre nedgangen på $10\,\%$ blir rekna av $800$ kr, ikkje av $1000$ kr.'
+          - tekst: 'Den andre nedgangen blir rekna av $800$ kr, ikkje $1000$ kr.'
             rett: true
-          - tekst: 'Prosentar kan ikkje delast opp i to steg.'
+          - tekst: 'Prosentar kan ikkje delast opp i to steg, ein må rekne dei ut samla.'
             hint: 'Tenk på kva prisen er før den andre nedgangen.'
           - tekst: 'Det eine svaret må vere feil.'
             hint: 'Begge er rette. Kva er grunnlaget for $10\,\%$?'
@@ -97,9 +97,9 @@ sett:
       kvifor:
         stamme: 'Kvifor aukar ikkje talet med like mykje frå $2$ til $3$ veker som frå $0$ til $1$ veke?'
         alternativ:
-          - tekst: 'Kvar ny veke gir ein ny faktor $1{,}2$ på eit større tal.'
+          - tekst: 'Kvar veke kjem faktoren $1{,}2$ på eit større tal.'
             rett: true
-          - tekst: 'Kvar veke legg til like mange følgjarar.'
+          - tekst: 'Kvar veke legg til like mange følgjarar, så auken er den same.'
             hint: 'Då ville det vore lineær vekst. Kva er $5000 \cdot 0{,}2$ og $7200 \cdot 0{,}2$?'
           - tekst: 'Faktoren $1{,}2$ blir større for kvar veke.'
             hint: 'Faktoren er den same. Det er talet han blir gonga med som veks.'
@@ -172,7 +172,7 @@ sett:
       kvifor:
         stamme: 'Same start og same fyrste steg. Kva avgjer svaret?'
         alternativ:
-          - tekst: 'Frå dag $1$ til $2$ er det fast tillegg i den eine og fast faktor i den andre.'
+          - tekst: 'Den eine har fast tillegg, den andre fast faktor.'
             rett: true
           - tekst: 'Det er dag $2$ som avgjer, og då er $450$ alltid større enn $400$.'
             hint: 'Spørsmålet er kva som held fram. Sjå på differansen og forholdet.'
@@ -187,9 +187,9 @@ sett:
             hovud: ['Dag', '$0$', '$1$', '$2$', '$3$']
             rader: [['Pris (kr)', '$50$', '$60$', '$72$', '$86{,}4$']]
           alternativ:
-            - tekst: 'Eksponentiell, fordi forholdet er $1{,}2$ kvar dag.'
+            - tekst: 'Eksponentiell, fordi forholdet er fast, $1{,}2$.'
               rett: true
-            - tekst: 'Lineær, fordi auken fyrste dag er $10$ kr.'
+            - tekst: 'Lineær, fordi auken fyrste dag er $10$ kr og prisen aukar kvar dag.'
               misoppfatning: 'At ein berre sjekkar fyrste steg. Differansane er $10$, $12$ og $14{,}4$, så dei er ikkje like.'
             - tekst: 'Lineær, fordi prisen alltid aukar.'
               misoppfatning: 'At all vekst er lineær. Lineær vekst har fast differanse.'

@@ -28,9 +28,9 @@ sett:
       kvifor:
         stamme: 'Lånet, renta og løpetida er like. Kva lån gir minst renter til saman, og kvifor?'
         alternativ:
-          - tekst: 'Serielånet. Det betaler meir ned tidleg, så restlånet blir mindre og rentene lågare.'
+          - tekst: 'Serielånet. Det betaler meir ned tidleg, så rentene blir lågare.'
             rett: true
-          - tekst: 'Annuitetslånet. Det har lågast første terminbeløp.'
+          - tekst: 'Annuitetslånet. Det har lågast første terminbeløp, så ein betaler minst renter.'
             hint: 'Spør deg kor fort restlånet minkar i kvart av låna.'
           - tekst: 'Dei gir like mykje renter, fordi lånet og renta er like.'
             hint: 'Renta blir rekna av restlånet, og restlånet minkar ulikt.'
@@ -53,9 +53,9 @@ sett:
         - id: sma-samla-g2
           stamme: 'Eit lån på $100\,000$ kr har $4\,\%$ rente og $5$ årlege terminar. Serielånet har første termin $24\,000$ kr. Annuitetslånet har terminbeløp $22\,463$ kr. Kva stemmer?'
           alternativ:
-            - tekst: 'Annuitetslånet har lågast første termin, og serielånet har lågast renter til saman.'
+            - tekst: 'Annuitetslånet har lågast første termin, serielånet lågast renter.'
               rett: true
-            - tekst: 'Annuitetslånet har lågast første termin og lågast renter til saman.'
+            - tekst: 'Annuitetslånet har lågast første termin og lågast renter til saman, fordi terminane er små.'
               misoppfatning: 'At lågast terminbeløp gir lågast renter til saman. Serielånet betaler ned meir tidleg.'
             - tekst: 'Serielånet har lågast første termin og lågast renter til saman.'
               misoppfatning: 'At serielånet har lågast første termin. Første termin er $24\,000$ kr, og det er meir enn $22\,463$ kr.'
@@ -63,11 +63,11 @@ sett:
         - id: sma-samla-g3
           stamme: 'Eit serielån på $100\,000$ kr har første termin $30\,000$ kr, og eit annuitetslån har terminbeløp $28\,201$ kr. Rente $5\,\%$, $4$ terminar. Ein elev seier at annuitetslånet er billigast fordi terminbeløpet er lågast. Kva er riktig?'
           alternativ:
-            - tekst: 'Nei. Serielånet gir minst renter til saman: $12\,500$ kr mot $12\,804$ kr.'
+            - tekst: 'Nei. Serielånet gir minst renter: $12\,500$ kr mot $12\,804$ kr.'
               rett: true
             - tekst: 'Ja. Lågast terminbeløp gir lågast kostnad.'
               misoppfatning: 'At lågast terminbeløp gir lågast kostnad. Det er samla renter som avgjer.'
-            - tekst: 'Nei. Låna kostar like mykje, fordi lånet og renta er like.'
+            - tekst: 'Nei. Låna kostar like mykje til saman, fordi lånet og renta er like.'
               misoppfatning: 'At like lån og rente gir like renter til saman. Restlånet minkar ulikt.'
           forklaring: 'Serielånet: renter $5\,000 + 3\,750 + 2\,500 + 1\,250 = 12\,500$ kr. Annuitetslånet: $4 \cdot 28\,201 - 100\,000 = 12\,804$ kr.'
   - aspekt: sma-lengd
@@ -101,11 +101,11 @@ sett:
       kvifor:
         stamme: 'Lånet og renta er like. Kvifor er renter til saman ulike?'
         alternativ:
-          - tekst: 'Med lengre løpetid står restlånet lenger, og ein betaler renter av det i fleire år.'
+          - tekst: 'Med lengre løpetid står restlånet lenger, så rentene blir større.'
             rett: true
           - tekst: 'Renta er høgare når løpetida er lengre.'
             hint: 'Renta er $10\,\%$ begge gonger.'
-          - tekst: 'Ein betaler like mykje renter uansett løpetid.'
+          - tekst: 'Ein betaler like mykje renter uansett løpetid, fordi renta og lånet er like.'
             hint: 'Tenk på kor lenge restlånet står.'
     generalisering:
       leietekst: 'Tre lån med ulik løpetid. Kva kostar mest?'
@@ -172,9 +172,9 @@ sett:
       kvifor:
         stamme: 'Månadsrenta er $2\,\%$ begge gonger. Kvifor er svara ulike?'
         alternativ:
-          - tekst: 'Renta blir lagd til kvar månad og gir renters rente, så effektiv rente er høgare enn $12$ gonger månadsrenta.'
+          - tekst: 'Renta kjem på renta kvar månad, så effektiv rente er høgare enn $12$ gonger månadsrenta.'
             rett: true
-          - tekst: 'Effektiv rente er alltid like stor som $12$ gonger månadsrenta.'
+          - tekst: 'Effektiv rente er alltid like stor som $12$ gonger månadsrenta, uansett kor ofte renta blir lagd til.'
             hint: 'Tenk på at renta kjem på renta frå førre månad.'
           - tekst: 'Eitt av svara må vere rekna feil.'
             hint: 'Begge er rette. Kva er det spørsmåla spør om?'
@@ -243,9 +243,9 @@ sett:
       kvifor:
         stamme: 'Lånet og betalinga er like. Kvifor er svara ulike?'
         alternativ:
-          - tekst: 'Samla betaling er alt du betaler. Kostnaden er samla betaling minus det du lånte.'
+          - tekst: 'Samla betaling er alt du betaler. Kostnaden er det minus lånet.'
             rett: true
-          - tekst: 'Kostnaden og samla betaling er det same.'
+          - tekst: 'Kostnaden og samla betaling er det same, for begge viser kva du betaler totalt.'
             hint: 'Du får lånebeløpet utbetalt. Kva skal du trekkje frå?'
           - tekst: 'Eitt av svara må vere rekna feil.'
             hint: 'Begge er rette. Kva er det spørsmåla spør om?'
@@ -292,12 +292,12 @@ fusjon:
     aspekt: [sma-samla, sma-lengd]
     stamme: 'Du vil låne $100\,000$ kr med $10\,\%$ rente. Serielån over $2$ år har renter til saman $15\,000$ kr. Annuitetslån over $4$ år har terminbeløp $31\,547$ kr. Kva lån gir minst kostnad?'
     alternativ:
-      - tekst: 'Serielånet, med $15\,000$ kr i renter mot $26\,188$ kr'
+      - tekst: 'Serielånet, $15\,000$ kr mot $26\,188$ kr'
         rett: true
       - tekst: 'Annuitetslånet, fordi terminbeløpet er lågast'
         misoppfatning: 'At lågast terminbeløp gir lågast kostnad. Lengre løpetid gir meir renter til saman.'
         aspekt: sma-lengd
-      - tekst: 'Annuitetslånet, fordi det går over fleire år'
+      - tekst: 'Annuitetslånet, fordi det går over fleire år og betaler ned jamnare'
         misoppfatning: 'At lengre tid gir lågare kostnad. Restlånet står lenger, så renta blir høgare.'
         aspekt: sma-lengd
       - tekst: 'Like mykje, fordi lånet og renta er like'
