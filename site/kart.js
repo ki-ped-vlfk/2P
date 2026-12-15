@@ -2,7 +2,7 @@
 // the topic, and a dashed outline around each topic group. Pure functions that return an
 // SVG string, so the layout can be tested without a browser.
 
-const TEIKN = { heilt: "✓", truleg: "✓", delvis: "~", ikkje: "!", ukjend: "" };
+const TEIKN = { heilt: "✓", ovd: "✓", truleg: "✓", delvis: "~", ikkje: "", ukjend: "" };
 const MAAL = {
   brei: { tr: 30, nr: 8.5, r0: 58, dr: 24, fs: 14.5, nav: 44, grein: 6 },
   smal: { tr: 25, nr: 7, r0: 47, dr: 18, fs: 15, nav: 36, grein: 5 },

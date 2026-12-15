@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { startsteg, stegFor, finnSteg, nodeForAspekt, faktaVurdering, nodeFerdig, forslag } from "../site/trening.js";
+import { startsteg, stegFor, finnSteg, nodeForAspekt, faktaVurdering, nodeFerdig, forslag, synleg, ovingsmerke } from "../site/trening.js";
 
 const bank = JSON.parse(readFileSync(new URL("../site/data/trening.json", import.meta.url)));
 const tema = bank.tema[0];
@@ -64,4 +64,33 @@ test("the sub-skill in progress comes first, and finished ones are left out", ()
   assert.equal(f.length, 3);
   assert.equal(f[0].node, "2P/prosentpoeng");
   assert.ok(f.every((x) => x.slag === "node" && x.node !== tema.nodar[0]));
+});
+
+test("practice after the mapping lifts what is shown, but never to 'heilt'", () => {
+  assert.equal(synleg(undefined, undefined), "ukjend");
+  assert.equal(synleg({ verdi: "ikkje", kjelde: "testa", tid: 10 }, undefined), "ikkje");
+  assert.equal(synleg({ verdi: "ikkje", kjelde: "testa", tid: 10 }, { v: "paveg", tid: 20 }), "delvis");
+  assert.equal(synleg({ verdi: "ikkje", kjelde: "testa", tid: 10 }, { v: "ovd", tid: 20 }), "ovd");
+  assert.equal(synleg(undefined, { v: "ovd", tid: 20 }), "ovd");
+  assert.equal(synleg({ verdi: "truleg", kjelde: "utleidd" }, { v: "paveg", tid: 20 }), "truleg");
+  assert.equal(synleg({ verdi: "heilt", kjelde: "testa", tid: 10 }, { v: "ovd", tid: 20 }), "heilt");
+});
+
+test("a mapping that tested the node after the practice wins", () => {
+  assert.equal(synleg({ verdi: "ikkje", kjelde: "testa", tid: 30 }, { v: "ovd", tid: 20 }), "ikkje");
+  // Results stored before timestamps existed count as older than any practice.
+  assert.equal(synleg({ verdi: "ikkje", kjelde: "testa" }, { v: "ovd", tid: 20 }), "ovd");
+});
+
+test("the practice mark goes from nothing to 'paveg' to 'ovd' and never back", () => {
+  const node = "2P/vekstfaktor";
+  const fus = tema.fusjon.filter((f) => f.node === node);
+  const fg = { fusjon: {}, stor: {}, node: {} };
+  assert.equal(ovingsmerke(tema, node, fg, false), null);
+  assert.equal(ovingsmerke(tema, node, fg, true), "paveg");
+  fg.node[node] = { v: "paveg", tid: 1 };
+  fg.fusjon[fus[0].id] = true;
+  assert.equal(ovingsmerke(tema, node, fg, false), fus.length === 1 ? "ovd" : "paveg");
+  for (const f of fus) fg.fusjon[f.id] = true;
+  assert.equal(ovingsmerke(tema, node, fg, false), "ovd");
 });
