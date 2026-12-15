@@ -1,0 +1,219 @@
+# Store oppgåver for Likningar: bryt ned oppgåva (spørsmål, støy, node, plan).
+tema: likningar
+store:
+  - id: s-lik-1
+    del: 1
+    nodar: [2P/setje-opp-likning]
+    tekst:
+      - {t: 'Eit treningssenter tek '}
+      - {t: '$300$ kr i innmelding', rolle: fakta}
+      - {t: ' og '}
+      - {t: '$200$ kr per månad', rolle: fakta}
+      - {t: '. Ei jente har betalt '}
+      - {t: '$1500$ kr', rolle: fakta}
+      - {t: ' til saman. '}
+      - {t: 'Eit årskort kostar $2400$ kr. ', rolle: stoy}
+      - {t: 'Ho trenar $3$ gonger i veka. ', rolle: stoy}
+      - {t: 'Kor mange månader har ho vore medlem?', rolle: sporsmal}
+    grep:
+      sporsmal:
+        alternativ:
+          - {tekst: 'Talet på månader ho har vore medlem', rett: true}
+          - {tekst: 'Kor mykje ho har betalt i månadsavgift, utan innmeldinga', hint: 'Spørsmålet gjeld talet på månader.'}
+          - {tekst: 'Kor mange månader som trengst før årskortet blir billegare', hint: 'Spørsmålet nemner ikkje årskortet.'}
+      greia:
+        alternativ:
+          - {tekst: 'Likning frå tekst', rett: true}
+          - {tekst: 'Likningssett med to ukjende', hint: 'Her er det berre éi ukjend.'}
+          - {tekst: 'Formelrekning med ein ferdig formel', hint: 'Ingen formel er gitt, du må setje opp likninga sjølv.'}
+      plan:
+        alternativ:
+          - {tekst: '$300 + 200x = 1500$', rett: true}
+          - {tekst: '$200 + 300x = 1500$', hint: 'Fast beløp og pris per månad er bytte om.'}
+          - {tekst: '$(300 + 200) \cdot x = 1500$', hint: 'Innmeldinga blir berre betalt ein gong.'}
+    svar:
+      alternativ:
+        - tekst: '$6$ månader'
+          rett: true
+        - tekst: '$7{,}5$ månader'
+          misoppfatning: 'At heile beløpet går til månadsavgift. Innmeldinga på $300$ kr er eit fast beløp og må trekkjast frå først.'
+          aspekt: sol-fast-per
+        - tekst: '$9$ månader'
+          misoppfatning: 'At ein legg innmeldinga til beløpet i staden for å trekkje ho frå: $(1500 + 300) : 200 = 9$.'
+          aspekt: sol-fast-per
+        - tekst: '$1200$ kr'
+          misoppfatning: 'At ein stoppar etter $1500 - 300 = 1200$ og les det som svaret. Det er kroner, og $x$ står for månader.'
+          aspekt: sol-tolk
+      forklaring: 'La $x$ vere talet på månader. Då er $300 + 200x = 1500$, så $200x = 1200$ og $x = 6$. Ho har vore medlem i $6$ månader.'
+
+  - id: s-lik-2
+    del: 1
+    nodar: [2P/formelregning]
+    tekst:
+      - {t: 'Eit termometer viser '}
+      - {t: '$68\,^\circ\text{F}$', rolle: fakta}
+      - {t: '. Omrekninga frå celsius ($C$) til fahrenheit ($F$) er '}
+      - {t: '$F = \frac{9}{5} \cdot C + 32$', rolle: fakta}
+      - {t: '. '}
+      - {t: 'Vatn kokar ved $212\,^\circ\text{F}$. ', rolle: stoy}
+      - {t: 'Ute er det $50\,^\circ\text{F}$. ', rolle: stoy}
+      - {t: 'Kor mange grader celsius er $68\,^\circ\text{F}$?', rolle: sporsmal}
+    grep:
+      sporsmal:
+        alternativ:
+          - {tekst: 'Temperaturen i grader celsius', rett: true}
+          - {tekst: 'Temperaturen i fahrenheit når det er $68$ grader celsius', hint: 'Fahrenheit er gitt, og celsius er ukjend.'}
+          - {tekst: 'Kor mange grader fahrenheit som skil kokepunktet frå $68$', hint: 'Spørsmålet gjeld celsius, ikkje ein differanse.'}
+      greia:
+        alternativ:
+          - {tekst: 'Formelrekning', rett: true}
+          - {tekst: 'Likningssett med to ukjende', hint: 'Berre éin bokstav er ukjend.'}
+          - {tekst: 'Likning med fast beløp og pris per eining', hint: 'Her er det ein ferdig formel, ikkje ein pristekst.'}
+      plan:
+        alternativ:
+          - {tekst: '$\frac{9}{5} \cdot C + 32 = 68$', rett: true}
+          - {tekst: '$\frac{9}{5} \cdot 68 + 32 = C$', hint: 'Talet $68$ høyrer til $F$, ikkje $C$.'}
+          - {tekst: '$\frac{9}{5} \cdot C = 68$, utan å ta med $32$', hint: 'Konstantleddet $32$ må vere med.'}
+    svar:
+      alternativ:
+        - tekst: '$20\,^\circ\text{C}$'
+          rett: true
+        - tekst: '$36\,^\circ\text{C}$'
+          misoppfatning: 'At ein stoppar etter $68 - 32 = 36$. Ein må òg dele på $\frac{9}{5}$.'
+          aspekt: fr-snu
+        - tekst: '$64{,}8\,^\circ\text{C}$'
+          misoppfatning: 'At ein gonger med $\frac{9}{5}$ i staden for å dele: $36 \cdot \frac{9}{5} = 64{,}8$. Motsett operasjon av gonging er deling.'
+          aspekt: fr-snu
+        - tekst: '$154{,}4\,^\circ\text{C}$'
+          misoppfatning: 'At ein set $68$ inn for $C$ i staden for $F$: $\frac{9}{5} \cdot 68 + 32 = 154{,}4$.'
+          aspekt: fr-set-inn
+      forklaring: 'Set inn $F = 68$: $68 = \frac{9}{5} \cdot C + 32$. Trekk frå $32$: $36 = \frac{9}{5} \cdot C$. Del med $\frac{9}{5}$: $C = 36 \cdot \frac{5}{9} = 20$.'
+
+  - id: s-lik-3
+    del: 2
+    nodar: [2P/likningssett]
+    tekst:
+      - {t: 'To vennegrupper kjøpte billettar til ein konsert. Den første betalte '}
+      - {t: '$560$ kr for $3$ vaksenbillettar og $2$ barnebillettar', rolle: fakta}
+      - {t: '. Den andre betalte '}
+      - {t: '$490$ kr for $2$ vaksenbillettar og $3$ barnebillettar', rolle: fakta}
+      - {t: '. '}
+      - {t: 'Ein familiebillett kostar $400$ kr. ', rolle: stoy}
+      - {t: 'Konserten varer i $2$ timar. ', rolle: stoy}
+      - {t: 'Kva kostar ein barnebillett?', rolle: sporsmal}
+    grep:
+      sporsmal:
+        alternativ:
+          - {tekst: 'Prisen på ein barnebillett', rett: true}
+          - {tekst: 'Prisen på ein vaksenbillett', hint: 'Sjekk kva for ein billett spørsmålet gjeld.'}
+          - {tekst: 'Kor mykje ei gruppe med tre vaksne og to barn betalar', hint: 'Den summen er alt gitt i teksten.'}
+      greia:
+        alternativ:
+          - {tekst: 'Likningssett', rett: true}
+          - {tekst: 'Éi lineær likning med éin ukjend', hint: 'Her er det to ukjende prisar.'}
+          - {tekst: 'Andregradslikning med to løysingar', hint: 'Ingen opplysning gir $x^2$.'}
+      plan:
+        alternativ:
+          - {tekst: '$3x + 2y = 560$ og $2x + 3y = 490$', rett: true}
+          - {tekst: '$5x = 560$ og $5y = 490$, fordi det er fem billettar i kvar bestilling', hint: 'Vaksne og barn har ulik pris.'}
+          - {tekst: '$3x + 2y = 560$ og $3x + 2y = 490$', hint: 'Den andre gruppa har $2$ vaksne og $3$ barn.'}
+    svar:
+      alternativ:
+        - tekst: '$70$ kr'
+          rett: true
+        - tekst: '$140$ kr'
+          misoppfatning: 'At ein svarar med den andre ukjende. $x = 140$ er prisen på ein vaksenbillett.'
+          aspekt: lsett-begge
+        - tekst: '$112$ kr'
+          misoppfatning: 'At alle billettane kostar det same: $560 : 5 = 112$. Vaksne og barn har ulik pris.'
+          aspekt: lsett-setje-opp
+        - tekst: '$210$ kr'
+          misoppfatning: 'At ein stoppar ved $x + y = 210$ etter å ha lagt saman likningane. Då er det framleis to ukjende.'
+          aspekt: lsett-begge
+      forklaring: 'La $x$ vere vaksenprisen og $y$ barneprisen. $3x + 2y = 560$ og $2x + 3y = 490$. Gong med $3$ og $2$: $9x + 6y = 1680$ og $4x + 6y = 980$. Trekk frå: $5x = 700$, så $x = 140$. Då er $2y = 560 - 420$, altså $y = 70$. Prøve: $2 \cdot 140 + 3 \cdot 70 = 490$.'
+
+  - id: s-lik-4
+    del: 2
+    nodar: [2P/grafisk-losing]
+    tekst:
+      - {t: 'Ei jente samanliknar to tilbod på leige av elsparkesykkel. Grafen til tilbod A startar i '}
+      - {t: '$120$ kr og stig med $30$ kr per time', rolle: fakta}
+      - {t: '. Grafen til tilbod B startar i '}
+      - {t: '$300$ kr og stig med $15$ kr per time', rolle: fakta}
+      - {t: '. '}
+      - {t: 'Ein dagsleige kostar $450$ kr. ', rolle: stoy}
+      - {t: 'Leiga kan ikkje vare meir enn $24$ timar. ', rolle: stoy}
+      - {t: 'Etter kor mange timar kostar tilboda like mykje?', rolle: sporsmal}
+    grep:
+      sporsmal:
+        alternativ:
+          - {tekst: 'Talet på timar som gir lik pris', rett: true}
+          - {tekst: 'Kva prisen er der grafane skjer kvarandre, i kroner', hint: 'Spørsmålet gjeld timar, ikkje kroner.'}
+          - {tekst: 'Kor mykje det billigaste tilbodet kostar etter $24$ timar', hint: 'Spørsmålet gjeld lik pris, ikkje ein pris etter ei tid.'}
+      greia:
+        alternativ:
+          - {tekst: 'Skjeringspunkt mellom grafar', rett: true}
+          - {tekst: 'Likningssett med to ukjende prisar og billettar', hint: 'Her er det éin variabel, og to prisfunksjonar.'}
+          - {tekst: 'Andregradslikning med nullpunkt og toppunkt', hint: 'Begge grafane er rette linjer.'}
+      plan:
+        alternativ:
+          - {tekst: '$120 + 30x = 300 + 15x$', rett: true}
+          - {tekst: '$120 + 300 = 30x + 15x$', hint: 'Kvart tilbod har sitt faste beløp og sin pris per time.'}
+          - {tekst: '$(120 + 30) \cdot x = (300 + 15) \cdot x$', hint: 'Det faste beløpet blir ikkje gonga med timar.'}
+    svar:
+      alternativ:
+        - tekst: '$12$ timar'
+          rett: true
+        - tekst: '$480$ kr'
+          misoppfatning: 'At prisen i skjeringspunktet er svaret. Løysinga er $x$-koordinaten, altså timar.'
+          aspekt: gl-x-koordinat
+        - tekst: '$180$ timar'
+          misoppfatning: 'At ein stoppar ved $300 - 120 = 180$ og ikkje deler på $30 - 15 = 15$.'
+        - tekst: '$4$ timar'
+          misoppfatning: 'At ein deler $180$ på $30 + 15 = 45$. Ein skal dele på skilnaden, $30 - 15$.'
+      forklaring: 'Sett $120 + 30x = 300 + 15x$. Då er $15x = 180$ og $x = 12$. Prisen er $120 + 30 \cdot 12 = 480$ kr, men svaret er $x = 12$ timar.'
+
+  - id: s-lik-5
+    del: 2
+    nodar: [2P/andregradslikning]
+    tekst:
+      - {t: 'Ei kafé sel kaffi. Overskotet per dag er '}
+      - {t: '$O(x)$ kroner når ho sel $x$ koppar', rolle: fakta}
+      - {t: '. Grafen til $O$ er ein parabel som '}
+      - {t: 'opnar nedover', rolle: fakta}
+      - {t: ' og har '}
+      - {t: 'nullpunkt i $x = 10$ og $x = 50$', rolle: fakta}
+      - {t: '. '}
+      - {t: 'Ein kopp kostar $35$ kr. ', rolle: stoy}
+      - {t: 'Kafeen har plass til $80$ gjester. ', rolle: stoy}
+      - {t: 'For kva antal koppar tener kafeen pengar?', rolle: sporsmal}
+    grep:
+      sporsmal:
+        alternativ:
+          - {tekst: 'Antal koppar med positivt overskot', rett: true}
+          - {tekst: 'Kor stort det største overskotet kan bli, og kva antal som gir det', hint: 'Det største overskotet er ikkje spørsmålet.'}
+          - {tekst: 'Kor mange koppar ho kan selje per dag før kafeen er full', hint: 'Spørsmålet gjeld overskotet, ikkje plassen.'}
+      greia:
+        alternativ:
+          - {tekst: 'Nullpunkt på parabel', rett: true}
+          - {tekst: 'Skjeringspunkt mellom to rette linjer', hint: 'Her er det berre ein graf, og han er ein parabel.'}
+          - {tekst: 'Likning med fast beløp og pris per eining', hint: 'Modellen er ein parabel, ikkje ei rett linje.'}
+      plan:
+        alternativ:
+          - {tekst: 'Sjå kor parabelen ligg over aksen', rett: true}
+          - {tekst: 'Berre nullpunkta, $x = 10$ og $x = 50$', hint: 'Nullpunkta er grensene, ikkje heile svaret.'}
+          - {tekst: 'Berre toppunktet, fordi overskotet er størst der', hint: 'Overskotet er positivt over eit heilt område.'}
+    svar:
+      alternativ:
+        - tekst: 'Mellom $10$ og $50$ koppar'
+          rett: true
+        - tekst: 'Under $10$ og over $50$ koppar, utanfor nullpunkta'
+          misoppfatning: 'At parabelen ligg over aksen utanfor nullpunkta. Han opnar nedover, så han ligg over aksen mellom nullpunkta.'
+          aspekt: ag-nullpunkt
+        - tekst: 'Berre ved $30$ koppar, der toppunktet er'
+          misoppfatning: 'At berre toppunktet gir overskot. Overskotet er positivt for alle $x$ mellom nullpunkta.'
+          aspekt: ag-nullpunkt
+        - tekst: 'Over $10$ koppar'
+          misoppfatning: 'At overskotet held fram med å stige etter første nullpunkt. Parabelen snur, og nullpunktet $x = 50$ er den øvre grensa.'
+          aspekt: ag-tal-loysingar
+      forklaring: 'Parabelen opnar nedover, så han ligg over $x$-aksen mellom nullpunkta. Overskotet er positivt for $10 < x < 50$.'

@@ -1,0 +1,632 @@
+# Trening: lineære likningar, tekstoppgåver og formlar. Sjå trening/README.md for formatet.
+tema: likningar
+sett:
+  - aspekt: ll-prove
+    kontrast:
+      leietekst: 'Same likning, to tal. Kva avgjer om ho stemmer?'
+      par:
+        - id: ll-prove-k1
+          stamme: 'Likninga er $3x + 5 = 17$. Er $x = 4$ ei løysing?'
+          alternativ:
+            - tekst: 'Ja'
+              rett: true
+            - tekst: 'Nei, venstre side blir $12$'
+              misoppfatning: 'At ein kan gløyme $+5$ når ein set inn. Ein reknar ut heile venstre side: $3 \cdot 4 + 5 = 17$.'
+            - tekst: 'Nei, fordi $4$ ikkje er $17$'
+              misoppfatning: 'At ein samanliknar $x$ direkte med høgre side. Ein set $x$ inn i venstre side og samanliknar sidene.'
+          forklaring: '$3 \cdot 4 + 5 = 12 + 5 = 17$. Sidene er like, så $x = 4$ er ei løysing.'
+        - id: ll-prove-k2
+          stamme: 'Likninga er $3x + 5 = 17$. Er $x = 5$ ei løysing?'
+          alternativ:
+            - tekst: 'Nei, venstre side blir $20$'
+              rett: true
+            - tekst: 'Ja, venstre side blir $20$'
+              misoppfatning: 'At likskapsteiknet berre betyr «og svaret er». Ein må samanlikne $20$ med høgre side, $17$.'
+            - tekst: 'Nei, venstre side blir $15$'
+              misoppfatning: 'At ein kan gløyme $+5$ når ein set inn. Venstre side er $3 \cdot 5 + 5 = 20$.'
+          forklaring: '$3 \cdot 5 + 5 = 20$, og $20 \ne 17$. Sidene er ikkje like.'
+      kvifor:
+        stamme: 'Same likning, to tal. Kvifor er svaret ulikt?'
+        alternativ:
+          - tekst: 'Berre $x = 4$ gjer sidene like.'
+            rett: true
+          - tekst: 'Likninga har fleire løysingar, så ein kan velje fritt.'
+            hint: 'Likninga har berre éi løysing.'
+          - tekst: 'Talet $5$ er for stort til å kunne vere ei løysing.'
+            hint: 'Det er ikkje storleiken som avgjer, men om sidene blir like.'
+    generalisering:
+      leietekst: 'Tre situasjonar. Kva viser prøven?'
+      oppgaver:
+        - id: ll-prove-g1
+          stamme: 'Likninga er $2x + 4 = 14$. Tabellen viser prøve med fire tal. Kva er løysinga?'
+          tabell:
+            hovud: ['$x$', 'Venstre side']
+            rader: [['$1$', '$6$'], ['$3$', '$10$'], ['$5$', '$14$'], ['$7$', '$18$']]
+          alternativ:
+            - tekst: '$x = 5$'
+              rett: true
+            - tekst: '$x = 14$'
+              misoppfatning: 'At ein les høgre side som løysinga. Løysinga er den $x$-verdien som gir $14$ på venstre side.'
+            - tekst: '$x = 7$'
+              misoppfatning: 'At ein kan sjå bort frå $+4$. Ein set inn i heile venstre side, og $2 \cdot 7 + 4 = 18$.'
+          forklaring: 'Venstre side er $14$ når $x = 5$: $2 \cdot 5 + 4 = 14$.'
+        - id: ll-prove-g2
+          stamme: 'Ein elev meiner at $x = 6$ løyser $5x - 4 = 26$. Kva viser prøven?'
+          alternativ:
+            - tekst: 'Rett, sidene er $26$ og $26$'
+              rett: true
+            - tekst: 'Feil, venstre side blir $34$'
+              misoppfatning: 'At ein les $-4$ som $+4$ når ein set inn. $5 \cdot 6 - 4 = 26$.'
+            - tekst: 'Feil, venstre side blir $10$'
+              misoppfatning: 'At ein reknar $5 \cdot (6 - 4)$. Minus $4$ gjeld berre etter at $5 \cdot 6$ er rekna ut.'
+          forklaring: '$5 \cdot 6 - 4 = 30 - 4 = 26$. Sidene er like.'
+        - id: ll-prove-g3
+          stamme: 'Ei leige kostar $100 + 5x = 160$ kr, der $x$ er talet på timar. Ein prøver $x = 10$. Kva viser prøven?'
+          alternativ:
+            - tekst: 'Nei, venstre side blir $150$'
+              rett: true
+            - tekst: 'Ja, venstre side blir $150$'
+              misoppfatning: 'At ein ikkje samanliknar med høgre side. $150$ er ikkje $160$.'
+            - tekst: 'Ja, for $10$ timar er eit rimeleg tal'
+              misoppfatning: 'At eit rimeleg tal er det same som ei løysing. Berre prøve avgjer.'
+          forklaring: '$100 + 5 \cdot 10 = 150$, og $150 \ne 160$. Løysinga er $x = 12$.'
+  - aspekt: ls-same-begge
+    kontrast:
+      leietekst: 'Same tal, ulikt forteikn. Kva må ein gjere?'
+      par:
+        - id: ls-same-begge-k1
+          stamme: 'Løys likninga $x + 5 = 12$.'
+          alternativ:
+            - tekst: '$x = 7$'
+              rett: true
+            - tekst: '$x = 17$'
+              misoppfatning: 'At ein flyttar $5$ over utan å endre noko. Ein trekkjer frå $5$ på begge sider.'
+            - tekst: '$x = 2{,}4$'
+              misoppfatning: 'At ein deler $12$ på $5$. Pluss blir oppheva av minus, ikkje av deling.'
+          forklaring: 'Trekk frå $5$ på begge sider: $x = 12 - 5 = 7$.'
+        - id: ls-same-begge-k2
+          stamme: 'Løys likninga $x - 5 = 12$.'
+          alternativ:
+            - tekst: '$x = 17$'
+              rett: true
+            - tekst: '$x = 7$'
+              misoppfatning: 'At ein trekkjer frå $5$ ein gong til. Minus blir oppheva av pluss.'
+            - tekst: '$x = 2{,}4$'
+              misoppfatning: 'At ein deler $12$ på $5$. Minus blir oppheva av pluss, ikkje av deling.'
+          forklaring: 'Legg til $5$ på begge sider: $x = 12 + 5 = 17$.'
+      kvifor:
+        stamme: 'Same tal i begge likningane. Kvifor blir svaret ulikt?'
+        alternativ:
+          - tekst: 'Ein gjer det motsette av det som står.'
+            rett: true
+          - tekst: 'Ein trekkjer frå $5$ på begge sider i begge likningane.'
+            hint: 'I den andre står det minus framfor $5$.'
+          - tekst: 'Ein skal alltid trekkje frå, uansett kva som står.'
+            hint: 'Sjå på forteiknet framfor $5$ i kvar likning.'
+    generalisering:
+      leietekst: 'Tre ulike likningar. Kva er $x$?'
+      oppgaver:
+        - id: ls-same-begge-g1
+          stamme: 'Løys likninga $2x = 14$.'
+          alternativ:
+            - tekst: '$x = 7$'
+              rett: true
+            - tekst: '$x = 28$'
+              misoppfatning: 'At ein gongar med $2$ i staden for å dele. Gonging blir oppheva av deling.'
+            - tekst: '$x = 12$'
+              misoppfatning: 'At ein trekkjer frå $2$ i staden for å dele. $2x$ er gonging.'
+          forklaring: 'Del på $2$ på begge sider: $x = \frac{14}{2} = 7$.'
+        - id: ls-same-begge-g2
+          stamme: 'Tabellen viser eit steg i løysinga av $x - 8 = 3$. Kva skal stå i cella med spørsmålsteikn?'
+          tabell:
+            hovud: ['Side', 'Før', 'Etter å ha lagt til $8$']
+            rader: [['Venstre', '$x - 8$', '$x$'], ['Høgre', '$3$', '?']]
+          alternativ:
+            - tekst: '$11$'
+              rett: true
+            - tekst: '$-5$'
+              misoppfatning: 'At ein trekkjer frå $8$ ein gong til. Ein skal leggje til $8$ på begge sider.'
+            - tekst: '$3$'
+              misoppfatning: 'At ein berre endrar venstre side. Det same må skje på høgre side.'
+          forklaring: 'Høgre side må få same endring: $3 + 8 = 11$.'
+        - id: ls-same-begge-g3
+          stamme: 'Fire vennar deler ei rekning likt, og kvar betaler $30$ kr. Likninga er $\frac{x}{4} = 30$. Kva er $x$?'
+          alternativ:
+            - tekst: '$x = 120$'
+              rett: true
+            - tekst: '$x = 7{,}5$'
+              misoppfatning: 'At ein deler på $4$ ein gong til. Deling blir oppheva av gonging.'
+            - tekst: '$x = 26$'
+              misoppfatning: 'At ein trekkjer frå $4$. $\frac{x}{4}$ er deling, ikkje minus.'
+          forklaring: 'Gong med $4$ på begge sider: $x = 30 \cdot 4 = 120$.'
+  - aspekt: ls-parentes
+    kontrast:
+      leietekst: 'Same tal, parentes eller ikkje. Kva skjer med $3$?'
+      par:
+        - id: ls-parentes-k1
+          stamme: 'Løys likninga $2(x + 3) = 14$.'
+          alternativ:
+            - tekst: '$x = 4$'
+              rett: true
+            - tekst: '$x = 5{,}5$'
+              misoppfatning: 'At ein berre gongar første ledd i parentesen. $2(x + 3) = 2x + 6$.'
+            - tekst: '$x = 10$'
+              misoppfatning: 'At ein deler $14$ på $2$ og så legg til $3$. Ein skal trekkje frå $3$.'
+          forklaring: '$2x + 6 = 14$, så $2x = 8$ og $x = 4$.'
+        - id: ls-parentes-k2
+          stamme: 'Løys likninga $2x + 3 = 14$.'
+          alternativ:
+            - tekst: '$x = 5{,}5$'
+              rett: true
+            - tekst: '$x = 4$'
+              misoppfatning: 'At ein deler heile venstre side på $2$, òg $3$. Utan parentes blir berre $2x$ delt.'
+            - tekst: '$x = 8{,}5$'
+              misoppfatning: 'At ein legg til $3$ i staden for å trekkje frå $3$ på begge sider.'
+          forklaring: 'Trekk frå $3$: $2x = 11$. Del på $2$: $x = 5{,}5$.'
+      kvifor:
+        stamme: 'Same tal, ulike svar. Kva gjer parentesen?'
+        alternativ:
+          - tekst: 'Faktoren $2$ gongar både $x$ og $3$.'
+            rett: true
+          - tekst: 'Parentesen gjer at $x$ må vere eit heilt tal.'
+            hint: 'Parentesen seier kva som skal gongast, ikkje kva slags tal $x$ er.'
+          - tekst: 'Parentesen betyr at ein kan sløyfe talet $3$ i rekninga.'
+            hint: 'Talet $3$ er med, og det blir gonga.'
+    generalisering:
+      leietekst: 'Parentes og brøk. Alle ledd skal gongast.'
+      oppgaver:
+        - id: ls-parentes-g1
+          stamme: 'Løys likninga $4(x - 2) = 12$.'
+          alternativ:
+            - tekst: '$x = 5$'
+              rett: true
+            - tekst: '$x = 3{,}5$'
+              misoppfatning: 'At ein berre gongar $x$ med $4$. Då blir likninga $4x - 2 = 12$.'
+            - tekst: '$x = 1$'
+              misoppfatning: 'At $4 \cdot (-2)$ blir $+8$. Rett er $4(x - 2) = 4x - 8$.'
+          forklaring: '$4x - 8 = 12$, så $4x = 20$ og $x = 5$.'
+        - id: ls-parentes-g2
+          stamme: 'Billettar og eit tillegg. Kvar av $2$ personar betaler $x$ kr pluss $5$ kr i tillegg, og totalen står i tabellen. Likninga er $2(x + 5) = 30$. Kva er $x$?'
+          tabell:
+            hovud: ['Post', 'Verdi']
+            rader: [['Totalt', '$30$ kr'], ['Personar', '$2$'], ['Tillegg per person', '$5$ kr']]
+          alternativ:
+            - tekst: '$x = 10$ kr'
+              rett: true
+            - tekst: '$x = 12{,}5$ kr'
+              misoppfatning: 'At tillegget berre blir lagt til ein gong. Då blir likninga $2x + 5 = 30$.'
+            - tekst: '$x = 20$ kr'
+              misoppfatning: 'At ein deler $30$ på $2$ og så legg til $5$. Ein skal trekkje frå $5$.'
+          forklaring: '$2x + 10 = 30$, så $2x = 20$ og $x = 10$ kr.'
+        - id: ls-parentes-g3
+          stamme: 'Gjennomsnittet av $x$ og $6$ er $5$. Likninga er $\frac{x + 6}{2} = 5$. Kva er $x$?'
+          alternativ:
+            - tekst: '$x = 4$'
+              rett: true
+            - tekst: '$x = 2$'
+              misoppfatning: 'At ein berre deler $6$ på $2$. Nemnaren $2$ høyrer til heile $x + 6$.'
+            - tekst: '$x = -1$'
+              misoppfatning: 'At ein gongar med $2$ på venstre side men ikkje på høgre side. Begge sider må gongast.'
+          forklaring: 'Gong med $2$: $x + 6 = 10$. Då er $x = 4$.'
+  - aspekt: sol-fast-per
+    kontrast:
+      leietekst: 'Same tal, bytta rolle. Kva er fast, og kva er per time?'
+      par:
+        - id: sol-fast-per-k1
+          stamme: 'Ei sykkelleige kostar $40$ kr i startgebyr og $30$ kr per time. Totalt blir det $190$ kr. Kva likning passar, når $x$ er talet på timar?'
+          alternativ:
+            - tekst: '$40 + 30x = 190$'
+              rett: true
+            - tekst: '$30 + 40x = 190$'
+              misoppfatning: 'At ein bytter startgebyr og pris per time. Det som gjeld per time, blir gonga med $x$.'
+            - tekst: '$70x = 190$'
+              misoppfatning: 'At ein legg saman begge tala og gongar med $x$. Startgebyret blir berre betalt ein gong.'
+          forklaring: 'Startgebyret $40$ står åleine. $30$ kr per time blir $30x$. Likninga er $40 + 30x = 190$.'
+        - id: sol-fast-per-k2
+          stamme: 'Ei sykkelleige kostar $30$ kr i startgebyr og $40$ kr per time. Totalt blir det $190$ kr. Kva likning passar, når $x$ er talet på timar?'
+          alternativ:
+            - tekst: '$30 + 40x = 190$'
+              rett: true
+            - tekst: '$40 + 30x = 190$'
+              misoppfatning: 'At ein bytter startgebyr og pris per time. Det som gjeld per time, blir gonga med $x$.'
+            - tekst: '$70x = 190$'
+              misoppfatning: 'At ein legg saman begge tala og gongar med $x$. Startgebyret blir berre betalt ein gong.'
+          forklaring: 'Startgebyret $30$ står åleine. $40$ kr per time blir $40x$. Likninga er $30 + 40x = 190$.'
+      kvifor:
+        stamme: 'Dei same tala står i begge tekstane. Kvifor blir likninga ulik?'
+        alternativ:
+          - tekst: 'Berre prisen per time blir gonga med $x$.'
+            rett: true
+          - tekst: 'Startgebyret skal gongast med $x$, og prisen per time står åleine.'
+            hint: 'Startgebyret blir betalt ein gong, ikkje for kvar time.'
+          - tekst: 'Alle tala i teksten skal gongast med $x$ i likninga.'
+            hint: 'Fast beløp blir ikkje gonga med talet på timar.'
+    generalisering:
+      leietekst: 'Tre prisavtalar. Kva likning passar?'
+      oppgaver:
+        - id: sol-fast-per-g1
+          stamme: 'Tabellen viser prisen hos eit treningssenter. Totalt blir det $900$ kr. Kva likning passar, når $x$ er talet på månader?'
+          tabell:
+            hovud: ['Post', 'Beløp']
+            rader: [['Innmelding, éin gong', '$300$ kr'], ['Per månad', '$100$ kr']]
+          alternativ:
+            - tekst: '$300 + 100x = 900$'
+              rett: true
+            - tekst: '$100 + 300x = 900$'
+              misoppfatning: 'At ein bytter innmeldinga og prisen per månad. Månadsprisen blir gonga med $x$.'
+            - tekst: '$400x = 900$'
+              misoppfatning: 'At ein legg saman begge tala og gongar med $x$. Innmeldinga blir berre betalt ein gong.'
+          forklaring: 'Innmeldinga $300$ står åleine. Månadsprisen blir $100x$. Likninga er $300 + 100x = 900$.'
+        - id: sol-fast-per-g2
+          stamme: 'Ein straumavtale har $90$ kr i fast avgift og $2$ kr per kWh. Rekninga er $190$ kr. Kva likning passar, når $x$ er talet på kWh?'
+          alternativ:
+            - tekst: '$90 + 2x = 190$'
+              rett: true
+            - tekst: '$2 + 90x = 190$'
+              misoppfatning: 'At ein bytter fast avgift og pris per kWh. Prisen per kWh blir gonga med $x$.'
+            - tekst: '$92x = 190$'
+              misoppfatning: 'At ein legg saman begge tala og gongar med $x$. Den faste avgifta blir berre betalt ein gong.'
+          forklaring: 'Den faste avgifta $90$ står åleine. $2$ kr per kWh blir $2x$. Likninga er $90 + 2x = 190$.'
+        - id: sol-fast-per-g3
+          stamme: 'Ein sommarjobb gir $1000$ kr i bonus og $200$ kr per time. Du vil tene $3000$ kr. Kva likning passar, når $x$ er talet på timar?'
+          alternativ:
+            - tekst: '$1000 + 200x = 3000$'
+              rett: true
+            - tekst: '$200 + 1000x = 3000$'
+              misoppfatning: 'At ein bytter bonusen og timeløna. Timeløna blir gonga med $x$.'
+            - tekst: '$1200x = 3000$'
+              misoppfatning: 'At ein legg saman begge tala og gongar med $x$. Bonusen får ein berre éin gong.'
+          forklaring: 'Bonusen $1000$ står åleine. Timeløna blir $200x$. Likninga er $1000 + 200x = 3000$.'
+  - aspekt: sol-tolk
+    kontrast:
+      leietekst: 'Same likning, ny løysing. Kva svarer ein?'
+      par:
+        - id: sol-tolk-k1
+          stamme: 'Ein billett kostar $200$ kr. Ho har $600$ kr. Likninga $200x = 600$ gir $x = 3$. Kor mange billettar kan ho kjøpe?'
+          alternativ:
+            - tekst: '$3$ billettar'
+              rett: true
+            - tekst: '$3$ kroner'
+              misoppfatning: 'At svaret får feil eining. $x$ står for billettar, ikkje kroner.'
+            - tekst: '$600$ kroner totalt'
+              misoppfatning: 'At ein svarer med eit tal frå teksten. Spørsmålet gjeld talet på billettar.'
+          forklaring: '$x$ er talet på billettar. $x = 3$ betyr $3$ billettar.'
+        - id: sol-tolk-k2
+          stamme: 'Ein billett kostar $200$ kr. Ho har $700$ kr. Likninga $200x = 700$ gir $x = 3{,}5$. Kor mange billettar kan ho kjøpe?'
+          alternativ:
+            - tekst: '$3$ billettar'
+              rett: true
+            - tekst: '$3{,}5$ billettar'
+              misoppfatning: 'At løysinga av likninga alltid er svaret. Ein kan ikkje kjøpe halve billettar.'
+            - tekst: '$4$ billettar'
+              misoppfatning: 'At ein rundar opp. Ho har ikkje pengar til $4$ billettar, som kostar $800$ kr.'
+          forklaring: 'Ho kan ikkje kjøpe halve billettar. Ho har råd til $3$ billettar.'
+      kvifor:
+        stamme: 'Likninga gir $3$ og $3{,}5$. Kva må ein gjere med løysinga?'
+        alternativ:
+          - tekst: 'Sjekke at ho passar i samanhengen.'
+            rett: true
+          - tekst: 'Alltid runde opp, slik at ho får fleire billettar.'
+            hint: 'Ho har ikkje pengar til fleire enn ho kan betale.'
+          - tekst: 'Bruke løysinga frå likninga utan å endre henne.'
+            hint: 'Eit halvt tal passar ikkje til billettar.'
+    generalisering:
+      leietekst: 'Tre situasjonar. Kva er svaret i teksten?'
+      oppgaver:
+        - id: sol-tolk-g1
+          stamme: 'Tabellen viser ei utleige. Likninga $150 + 50x = 400$ gir $x = 5$. Kor lenge leigde han?'
+          tabell:
+            hovud: ['Post', 'Verdi']
+            rader: [['Fast avgift', '$150$ kr'], ['Per dag', '$50$ kr'], ['Totalt', '$400$ kr']]
+          alternativ:
+            - tekst: '$5$ dagar'
+              rett: true
+            - tekst: '$5$ kroner'
+              misoppfatning: 'At svaret får feil eining. $x$ står for dagar, ikkje kroner.'
+            - tekst: '$250$ kroner'
+              misoppfatning: 'At ein svarer med kostnaden for dagane, $50 \cdot 5$. Spørsmålet gjeld kor lenge.'
+          forklaring: '$x$ er talet på dagar. $x = 5$ betyr $5$ dagar.'
+        - id: sol-tolk-g2
+          stamme: 'Te på $80$ °C kjølnar $2$ °C per minutt. Likninga $80 - 2x = 60$ gir $x = 10$. Kor lenge tek det til $60$ °C?'
+          alternativ:
+            - tekst: '$10$ minutt'
+              rett: true
+            - tekst: '$10$ grader'
+              misoppfatning: 'At svaret får feil eining. $x$ står for minutt, ikkje grader.'
+            - tekst: '$60$ minutt'
+              misoppfatning: 'At ein tek talet $60$ frå teksten. Det er temperaturen, ikkje tida.'
+          forklaring: '$x$ er talet på minutt. $x = 10$ betyr $10$ minutt.'
+        - id: sol-tolk-g3
+          stamme: 'Ho har $200$ kr og sparar $50$ kr per månad. Likninga $200 + 50x = 600$ gir $x = 8$. Kor lenge må ho spare til ho har $600$ kr?'
+          alternativ:
+            - tekst: '$8$ månader'
+              rett: true
+            - tekst: '$8$ kroner'
+              misoppfatning: 'At svaret får feil eining. $x$ står for månader, ikkje kroner.'
+            - tekst: '$600$ kroner'
+              misoppfatning: 'At ein svarer med målet i teksten. Spørsmålet gjeld kor lenge ho må spare.'
+          forklaring: '$x$ er talet på månader. $x = 8$ betyr $8$ månader.'
+  - aspekt: fr-set-inn
+    kontrast:
+      leietekst: 'Same formel og tal. Kva er ukjend?'
+      par:
+        - id: fr-set-inn-k1
+          stamme: 'Formelen er $s = v \cdot t$. Farten er $v = 60$ km/t og tida er $t = 3$ timar. Kva er $s$?'
+          alternativ:
+            - tekst: '$180$ km'
+              rett: true
+            - tekst: '$20$ km'
+              misoppfatning: 'At ein deler farten på tida. Vegen er fart gonga med tid.'
+            - tekst: '$63$ km'
+              misoppfatning: 'At ein legg saman tala. Formelen har gonging, ikkje pluss.'
+          forklaring: '$s = 60 \cdot 3 = 180$ km.'
+        - id: fr-set-inn-k2
+          stamme: 'Formelen er $s = v \cdot t$. Farten er $v = 60$ km/t og vegen er $s = 180$ km. Kva er $t$?'
+          alternativ:
+            - tekst: '$3$ timar'
+              rett: true
+            - tekst: '$10\,800$ timar'
+              misoppfatning: 'At ein gongar $180$ med $60$. Tida er vegen delt på farten.'
+            - tekst: '$120$ timar'
+              misoppfatning: 'At ein trekkjer farten frå vegen. Likninga er $180 = 60 \cdot t$.'
+          forklaring: '$180 = 60 \cdot t$. Del på $60$: $t = 3$ timar.'
+      kvifor:
+        stamme: 'Same formel og same tal. Kvifor blir rekninga ulik?'
+        alternativ:
+          - tekst: 'Ulikt ukjend: gonging i det eine, deling i det andre.'
+            rett: true
+          - tekst: 'Formelen endrar seg alltid når ein byter kva som er ukjend.'
+            hint: 'Formelen er den same. Det er likninga ein får som er ulik.'
+          - tekst: 'Ein skal alltid gonge tala i formelen, uansett kva som er ukjend.'
+            hint: 'Når $t$ er ukjend, må ein dele på $60$.'
+    generalisering:
+      leietekst: 'Tre formlar. Set inn og finn det ukjende.'
+      oppgaver:
+        - id: fr-set-inn-g1
+          stamme: 'Omkrinsen av eit rektangel er $O = 2a + 2b$. Tabellen gir $O$ og $a$. Kva er $b$?'
+          tabell:
+            hovud: ['Storleik', 'Verdi']
+            rader: [['Omkrins $O$', '$30$ cm'], ['Lengd $a$', '$9$ cm'], ['Breidd $b$', '?']]
+          alternativ:
+            - tekst: '$6$ cm'
+              rett: true
+            - tekst: '$21$ cm'
+              misoppfatning: 'At ein gløymer $2$ framfor $a$ og $b$. Likninga er $30 = 18 + 2b$.'
+            - tekst: '$12$ cm'
+              misoppfatning: 'At ein ikkje deler på $2$ til slutt. Frå $2b = 12$ får ein $b = 6$.'
+          forklaring: '$30 = 2 \cdot 9 + 2b = 18 + 2b$. Då er $2b = 12$ og $b = 6$ cm.'
+        - id: fr-set-inn-g2
+          stamme: 'Formelen er $U = R \cdot I$. Spenninga er $U = 12$ V og motstanden er $R = 4$ $\Omega$. Kva er straumen $I$?'
+          alternativ:
+            - tekst: '$3$ A'
+              rett: true
+            - tekst: '$48$ A'
+              misoppfatning: 'At ein gongar $12$ med $4$. Straumen er spenninga delt på motstanden.'
+            - tekst: '$8$ A'
+              misoppfatning: 'At ein trekkjer motstanden frå spenninga. Likninga er $12 = 4 \cdot I$.'
+          forklaring: '$12 = 4 \cdot I$. Del på $4$: $I = 3$ A.'
+        - id: fr-set-inn-g3
+          stamme: 'Prisen for ei leige er $P = 50 + 20t$ kr, der $t$ er talet på timar. Kva er $P$ når $t = 4$?'
+          alternativ:
+            - tekst: '$130$ kr'
+              rett: true
+            - tekst: '$80$ kr'
+              misoppfatning: 'At ein gløymer startgebyret på $50$ kr. Prisen er $50 + 20 \cdot 4$.'
+            - tekst: '$280$ kr'
+              misoppfatning: 'At ein reknar $(50 + 20) \cdot 4$. Gonginga gjeld berre $20$.'
+          forklaring: '$P = 50 + 20 \cdot 4 = 50 + 80 = 130$ kr.'
+  - aspekt: fr-snu
+    kontrast:
+      leietekst: 'Same tal, ulik rekkjefølgje. Snu formelen.'
+      par:
+        - id: fr-snu-k1
+          stamme: 'Løys formelen $y = 3x + 2$ for $x$.'
+          alternativ:
+            - tekst: '$x = \frac{y - 2}{3}$'
+              rett: true
+            - tekst: '$x = \frac{y}{3} - 2$'
+              misoppfatning: 'At ein berre deler $y$ på $3$. Heile $y - 2$ skal delast.'
+            - tekst: '$x = \frac{y + 2}{3}$'
+              misoppfatning: 'At motsett av $+2$ er $+2$. Ein trekkjer frå $2$ først.'
+          forklaring: 'Trekk frå $2$: $y - 2 = 3x$. Del på $3$: $x = \frac{y - 2}{3}$.'
+        - id: fr-snu-k2
+          stamme: 'Løys formelen $y = 3(x + 2)$ for $x$.'
+          alternativ:
+            - tekst: '$x = \frac{y}{3} - 2$'
+              rett: true
+            - tekst: '$x = \frac{y}{3} + 2$'
+              misoppfatning: 'At motsett av $+2$ er $+2$. Ein trekkjer frå $2$ til slutt.'
+            - tekst: '$x = \frac{y - 2}{3}$'
+              misoppfatning: 'At ein trekkjer frå $2$ først. Formelen har parentes, så ein deler på $3$ først.'
+          forklaring: 'Del på $3$: $\frac{y}{3} = x + 2$. Trekk frå $2$: $x = \frac{y}{3} - 2$.'
+      kvifor:
+        stamme: 'Same tal i begge formlane. Kvifor blir svaret ulikt?'
+        alternativ:
+          - tekst: 'Operasjonane kjem i ulik rekkjefølgje.'
+            rett: true
+          - tekst: 'Ein skal alltid dele først og så trekkje frå, uansett formel.'
+            hint: 'Sjå på kva som skjer med $x$ først i kvar formel.'
+          - tekst: 'Formlane har ulike variablar, så svara må bli ulike.'
+            hint: 'Begge formlane har $x$ og $y$.'
+    generalisering:
+      leietekst: 'Tre formlar. Løys for det oppgitte.'
+      oppgaver:
+        - id: fr-snu-g1
+          stamme: 'Formelen $P = 40 + 15t$ gir prisen $P$ kr for $t$ timar. Kva er $t$ uttrykt ved $P$?'
+          alternativ:
+            - tekst: '$t = \frac{P - 40}{15}$'
+              rett: true
+            - tekst: '$t = \frac{P}{15} - 40$'
+              misoppfatning: 'At ein berre deler $P$ på $15$. Heile $P - 40$ skal delast.'
+            - tekst: '$t = \frac{P + 40}{15}$'
+              misoppfatning: 'At motsett av $+40$ er $+40$. Ein trekkjer frå $40$.'
+          forklaring: 'Trekk frå $40$: $P - 40 = 15t$. Del på $15$: $t = \frac{P - 40}{15}$.'
+        - id: fr-snu-g2
+          stamme: 'Formelen er $y = \frac{x}{2} - 3$. Kva er $x$ uttrykt ved $y$?'
+          alternativ:
+            - tekst: '$x = 2y + 6$'
+              rett: true
+            - tekst: '$x = 2y + 3$'
+              misoppfatning: 'At ein berre gongar $y$ med $2$. Heile $y + 3$ skal gongast med $2$.'
+            - tekst: '$x = \frac{y + 3}{2}$'
+              misoppfatning: 'At motsett av deling på $2$ er deling på $2$. Ein gongar med $2$.'
+          forklaring: 'Legg til $3$: $y + 3 = \frac{x}{2}$. Gong med $2$: $x = 2(y + 3) = 2y + 6$.'
+        - id: fr-snu-g3
+          stamme: 'Arealet av ein trekant er $A = \frac{g \cdot h}{2}$. Tabellen gir $A$ og $g$. Snu formelen og finn $h$.'
+          tabell:
+            hovud: ['Storleik', 'Verdi']
+            rader: [['Areal $A$', '$24$ cm$^2$'], ['Grunnlinje $g$', '$8$ cm']]
+          alternativ:
+            - tekst: '$6$ cm'
+              rett: true
+            - tekst: '$1{,}5$ cm'
+              misoppfatning: 'At ein deler på $2$ i staden for å gonge med $2$. Formelen blir $h = \frac{2A}{g}$.'
+            - tekst: '$16$ cm'
+              misoppfatning: 'At ein trekkjer $g$ frå $A$ i staden for å dele. $g$ står i produktet $g \cdot h$.'
+          forklaring: 'Gong med $2$ og del på $g$: $h = \frac{2A}{g} = \frac{48}{8} = 6$ cm.'
+fusjon:
+  - id: f-ll-1
+    node: 2P/likning-og-losing
+    del: 1
+    aspekt: [ll-prove, ls-same-begge]
+    stamme: 'Løys likninga $5x - 3 = 2x + 9$. Gjer prøve.'
+    alternativ:
+      - tekst: '$x = 4$'
+        rett: true
+      - tekst: '$x = 2$'
+        misoppfatning: 'At ein flyttar $-3$ over utan å endre forteikn. Ein legg til $3$ på begge sider: $3x = 12$.'
+        aspekt: ls-same-begge
+      - tekst: '$x = 12$'
+        misoppfatning: 'At ein stoppar ved $3x = 12$ og ikkje prøver. Då ser ein at $5 \cdot 12 - 3 \ne 2 \cdot 12 + 9$.'
+        aspekt: ll-prove
+    forklaring: 'Legg til $3$ og trekk frå $2x$: $3x = 12$, så $x = 4$. Prøve: $5 \cdot 4 - 3 = 17$ og $2 \cdot 4 + 9 = 17$.'
+  - id: f-ll-2
+    node: 2P/likning-og-losing
+    del: 2
+    aspekt: [ll-prove, ls-same-begge]
+    stamme: 'Løys likninga $1{,}5x + 7{,}2 = 3{,}1x - 4{,}8$. Gjer prøve.'
+    alternativ:
+      - tekst: '$x = 7{,}5$'
+        rett: true
+      - tekst: '$x = 1{,}5$'
+        misoppfatning: 'At ein flyttar $7{,}2$ og $-4{,}8$ utan å endre forteikn. Då får ein $1{,}6x = 2{,}4$.'
+        aspekt: ls-same-begge
+      - tekst: '$x \approx 2{,}6$'
+        misoppfatning: 'At ein legg saman $x$-ledda i staden for å trekkje dei frå kvarandre. Prøve gir ulike sider.'
+        aspekt: ll-prove
+    forklaring: 'Samle $x$ på éi side og tala på den andre: $12 = 1{,}6x$, så $x = 7{,}5$. Prøve: begge sider blir $18{,}45$.'
+    sjekkliste:
+      - 'Alle steg står under kvarandre'
+      - 'Prøve med $x$ sett inn på begge sider'
+      - 'Svaret er skrive som $x = \ldots$'
+  - id: f-ls-1
+    node: 2P/losingsstrategi
+    del: 1
+    aspekt: [ls-parentes, ls-same-begge]
+    stamme: 'Løys likninga $3(x + 4) = 2x + 18$.'
+    alternativ:
+      - tekst: '$x = 6$'
+        rett: true
+      - tekst: '$x = 14$'
+        misoppfatning: 'At ein berre gongar første ledd i parentesen. Då blir likninga $3x + 4 = 2x + 18$.'
+        aspekt: ls-parentes
+      - tekst: '$x = 30$'
+        misoppfatning: 'At ein flyttar $12$ over utan å endre forteikn. Ein trekkjer frå $12$ på begge sider.'
+        aspekt: ls-same-begge
+    forklaring: '$3x + 12 = 2x + 18$. Trekk frå $2x$ og $12$: $x = 6$. Prøve: $3 \cdot 10 = 30$ og $2 \cdot 6 + 18 = 30$.'
+  - id: f-ls-2
+    node: 2P/losingsstrategi
+    del: 2
+    aspekt: [ls-parentes, ls-same-begge]
+    stamme: 'Løys likninga $\frac{2x - 3}{4} = x - 6$.'
+    alternativ:
+      - tekst: '$x = 10{,}5$'
+        rett: true
+      - tekst: '$x = -3$'
+        misoppfatning: 'At ein ikkje gongar høgre side med $4$. Begge sider skal gongast.'
+        aspekt: ls-same-begge
+      - tekst: '$x = 1{,}5$'
+        misoppfatning: 'At ein berre gongar $x$ på høgre side med $4$. Både $x$ og $-6$ skal gongast.'
+        aspekt: ls-parentes
+    forklaring: 'Gong med $4$: $2x - 3 = 4x - 24$. Då er $21 = 2x$, så $x = 10{,}5$. Prøve: begge sider blir $4{,}5$.'
+    sjekkliste:
+      - 'Du gongar alle ledd med $4$'
+      - 'Stega står under kvarandre'
+      - 'Prøve med $x = 10{,}5$'
+  - id: f-sol-1
+    node: 2P/setje-opp-likning
+    del: 1
+    aspekt: [sol-fast-per, sol-tolk]
+    stamme: 'Ei tilhengarleige kostar $300$ kr fast og $100$ kr per døgn. Rekninga er $900$ kr. Kor lenge var tilhengaren leigd?'
+    alternativ:
+      - tekst: '$6$ døgn'
+        rett: true
+      - tekst: '$9$ døgn'
+        misoppfatning: 'At ein deler heile rekninga på $100$. Dei faste $300$ kr er ikkje betalt per døgn.'
+        aspekt: sol-fast-per
+      - tekst: '$12$ døgn'
+        misoppfatning: 'At ein legg til dei faste $300$ kr i staden for å trekkje dei frå.'
+        aspekt: sol-fast-per
+      - tekst: '$600$ kr'
+        misoppfatning: 'At ein stoppar ved $100x = 600$ og svarer med beløpet. Spørsmålet gjeld kor lenge.'
+        aspekt: sol-tolk
+    forklaring: 'La $x$ vere talet på døgn. $300 + 100x = 900$, så $100x = 600$ og $x = 6$ døgn.'
+  - id: f-sol-2
+    node: 2P/setje-opp-likning
+    del: 2
+    aspekt: [sol-fast-per, sol-tolk]
+    stamme: 'Eit mobilabonnement kostar $129$ kr i månaden og $2{,}50$ kr per ekstra GB. Ei månad var rekninga $211{,}50$ kr. Kor mange ekstra GB var brukt?'
+    alternativ:
+      - tekst: '$33$ GB'
+        rett: true
+      - tekst: '$84{,}6$ GB'
+        misoppfatning: 'At ein deler heile rekninga på $2{,}50$. Dei $129$ kr er fast og er ikkje betalt per GB.'
+        aspekt: sol-fast-per
+      - tekst: '$136{,}2$ GB'
+        misoppfatning: 'At ein legg til dei faste $129$ kr i staden for å trekkje dei frå.'
+        aspekt: sol-fast-per
+      - tekst: '$82{,}5$ kroner'
+        misoppfatning: 'At ein stoppar ved $2{,}5x = 82{,}5$ og svarer med beløpet. Spørsmålet gjeld kor mange GB.'
+        aspekt: sol-tolk
+    forklaring: 'La $x$ vere talet på ekstra GB. $129 + 2{,}5x = 211{,}5$, så $2{,}5x = 82{,}5$ og $x = 33$ GB.'
+    sjekkliste:
+      - 'Du seier kva $x$ står for'
+      - 'Likninga står på papiret'
+      - 'Svaret har eining'
+  - id: f-frm-1
+    node: 2P/formelregning
+    del: 1
+    aspekt: [fr-set-inn, fr-snu]
+    stamme: 'Prisen for ei leige er $P = 30 + 15t$ kr, der $t$ er talet på timar. Kor mange timar gir $P = 150$ kr?'
+    alternativ:
+      - tekst: '$8$ timar'
+        rett: true
+      - tekst: '$12$ timar'
+        misoppfatning: 'At ein legg til $30$ i staden for å trekkje det frå. Likninga er $150 = 30 + 15t$.'
+        aspekt: fr-snu
+      - tekst: '$4$ timar'
+        misoppfatning: 'At ein deler $120$ på $30$ i staden for på $15$. Det er $15t$ som blir delt.'
+        aspekt: fr-set-inn
+    forklaring: '$150 = 30 + 15t$. Trekk frå $30$: $15t = 120$. Del på $15$: $t = 8$ timar.'
+  - id: f-frm-2
+    node: 2P/formelregning
+    del: 2
+    aspekt: [fr-set-inn, fr-snu]
+    stamme: 'Arealet av eit trapes er $A = \frac{(a + b) \cdot h}{2}$. Eit trapes har $A = 63$ cm$^2$, $a = 8{,}5$ cm og $b = 12{,}5$ cm. Kva er høgda $h$?'
+    alternativ:
+      - tekst: '$6$ cm'
+        rett: true
+      - tekst: '$3$ cm'
+        misoppfatning: 'At ein deler på $2$ i staden for å gonge med $2$. Formelen blir $h = \frac{2A}{a + b}$.'
+        aspekt: fr-snu
+      - tekst: '$27{,}3$ cm'
+        misoppfatning: 'At ein deler berre på $a$ og legg til $b$. Summen $a + b$ er eitt tal i nemnaren.'
+        aspekt: fr-set-inn
+      - tekst: '$661{,}5$ cm'
+        misoppfatning: 'At ein gongar med $a + b$ i staden for å dele. Ein snur gonging med deling.'
+        aspekt: fr-snu
+    forklaring: '$63 = \frac{21 \cdot h}{2}$. Gong med $2$: $126 = 21h$. Del på $21$: $h = 6$ cm.'
+    sjekkliste:
+      - 'Formelen med tala sette inn'
+      - 'Stega med å snu eller løyse står under kvarandre'
+      - 'Svaret har eining'

@@ -1,0 +1,227 @@
+# Spørsmål til kartleggaren: Likningar (klynge `likningar`)
+# Sjå sporsmal/README.md for formatet. Eigne spørsmål i stilen til Del 1, ingen eksamensoppgåver ordrett.
+tema: likningar
+namn: Likningar
+sporsmal:
+
+  - id: l01
+    node: 2P/likning-og-losing
+    del: 1
+    kritisk_aspekt: 'Løysinga er talet som gjer dei to sidene like. Prøve avgjer.'
+    stamme: 'Kva for eit tal er løysing av likninga $5x + 2 = 17$?'
+    alternativ:
+      - tekst: '$x = 3$'
+        rett: true
+      - tekst: '$x = 15$'
+        misoppfatning: 'At ein berre kan trekkje $2$ frå høgre side og stoppe. Ein må òg dele på $5$. Prøve: $5 \cdot 15 + 2 = 77$.'
+      - tekst: '$x = \frac{19}{5}$'
+        misoppfatning: 'At ein skal leggje til $2$ når ein flyttar det over. Ein trekkjer frå $2$ på båe sider.'
+      - tekst: '$x = 17$'
+        misoppfatning: 'At talet på høgre side er løysinga. Set inn og sjekk: $5 \cdot 17 + 2 = 87$.'
+    forklaring: '$5x = 17 - 2 = 15$, så $x = 3$. Prøve: $5 \cdot 3 + 2 = 17$.'
+
+  - id: l02
+    node: 2P/losingsstrategi
+    del: 1
+    kritisk_aspekt: 'Gjer det same på begge sider, med motsett rekneart.'
+    stamme: 'Løys likninga $7x - 5 = 3x + 15$.'
+    alternativ:
+      - tekst: '$x = 5$'
+        rett: true
+      - tekst: '$x = 2{,}5$'
+        misoppfatning: 'At $-5$ kan flyttast over utan å byte forteikn. Ein legg til $5$ på båe sider, så ein får $4x = 20$.'
+      - tekst: '$x = 2$'
+        misoppfatning: 'At $3x$ kan flyttast over utan å byte forteikn. Ein trekkjer frå $3x$ på båe sider.'
+      - tekst: '$x = \frac{20}{7}$'
+        misoppfatning: 'At ein kan gløyme å trekkje frå $3x$ på høgre side. Då står $7x = 20$ att, men $3x$ må bort frå begge sider.'
+    forklaring: 'Legg til $5$ og trekk frå $3x$ på båe sider: $4x = 20$. Då er $x = 5$.'
+
+  - id: l03
+    node: 2P/losingsstrategi
+    del: 1
+    kritisk_aspekt: 'Parentes og brøk blir ordna først, og alle ledd blir gonga.'
+    stamme: 'Løys likninga $3(x - 2) = 2x + 5$.'
+    alternativ:
+      - tekst: '$x = 11$'
+        rett: true
+      - tekst: '$x = 7$'
+        misoppfatning: 'At ein berre gongar første ledd i parentesen. Då blir det $3x - 2$, men begge ledda skal gongast med $3$.'
+      - tekst: '$x = -1$'
+        misoppfatning: 'At ein kan snu forteikn på $6$ når ein flyttar over. Du får $3x - 2x = 5 - 6$, men det skal vere $5 + 6$.'
+      - tekst: '$x = \frac{11}{5}$'
+        misoppfatning: 'At $2x$ kan flyttast over utan å byte forteikn. Ein trekkjer frå $2x$ på båe sider, så ein får $3x - 2x$.'
+    forklaring: '$3x - 6 = 2x + 5$. Då er $3x - 2x = 5 + 6$, så $x = 11$.'
+
+  - id: l04
+    node: 2P/setje-opp-likning
+    del: 1
+    kritisk_aspekt: 'Skil fast beløp frå beløp per eining, og sei kva $x$ står for.'
+    stamme: 'Eit mobilabonnement kostar $99$ kr i fast pris og $20$ kr per GB. Ein månad kosta det $199$ kr. $x$ er talet på GB. Kva likning passar?'
+    alternativ:
+      - tekst: '$99 + 20x = 199$'
+        rett: true
+      - tekst: '$20 + 99x = 199$'
+        misoppfatning: 'At fast pris og pris per eining kan bytast om. Det som blir gonga med $x$ er prisen per GB.'
+      - tekst: '$(99 + 20)x = 199$'
+        misoppfatning: 'At fast pris og pris per GB kan leggjast saman og gongast med $x$. Berre prisen per GB skal gongast med $x$.'
+      - tekst: '$99 \cdot 20 \cdot x = 199$'
+        misoppfatning: 'At alle tala i teksten skal gongast saman. Fast pris blir lagd til, ikkje gonga.'
+    forklaring: 'Fast pris $99$ kr blir lagd til, og $20$ kr gonga med $x$ GB. Total pris er $199$ kr: $99 + 20x = 199$.'
+
+  - id: l05
+    node: 2P/setje-opp-likning
+    del: 1
+    kritisk_aspekt: 'Løysinga blir tolka attende i teksten, med eining.'
+    stamme: 'Ei sykkelleige kostar $150$ kr i fast pris og $50$ kr per time. Du betalte $650$ kr. Med $x$ som talet på timar blir likninga $150 + 50x = 650$, og løysinga er $x = 10$. Kva tyder det?'
+    alternativ:
+      - tekst: 'Du leigde sykkelen i $10$ timar.'
+        rett: true
+      - tekst: 'Prisen per time var $10$ kr i tillegg til den faste prisen.'
+        misoppfatning: 'At løysinga er prisen. $x$ står for talet på timar, så svaret er $10$ timar.'
+      - tekst: 'Du betalte $10$ kr til saman, med den faste prisen på $150$ kr.'
+        misoppfatning: 'At løysinga er det totale beløpet. Totalen er gitt, $650$ kr, og $x$ er talet på timar.'
+    forklaring: '$50x = 650 - 150 = 500$, så $x = 10$. Sidan $x$ er talet på timar, leigde du sykkelen i $10$ timar.'
+
+  - id: l06
+    node: 2P/formelregning
+    del: 1
+    kritisk_aspekt: 'Set inn dei kjende tala, og løys for den ukjende.'
+    stamme: 'Ein drosje har prisen $P = 50 + 20k$ kroner, der $k$ er talet på kilometer. Kva blir prisen for $8$ km?'
+    alternativ:
+      - tekst: '$210$ kr'
+        rett: true
+      - tekst: '$560$ kr'
+        misoppfatning: 'At ein legg saman $50$ og $20$ før ein gongar med $k$. Rekn først $20 \cdot 8$, og legg så til $50$.'
+      - tekst: '$420$ kr'
+        misoppfatning: 'At tala i formelen kan bytast om. $20$ er prisen per km, og $50$ er startgebyret.'
+      - tekst: '$160$ kr'
+        misoppfatning: 'At ein kan gløyme startgebyret. Det på $50$ kr kjem i tillegg.'
+    forklaring: 'Set inn $k = 8$: $P = 50 + 20 \cdot 8 = 50 + 160 = 210$ kr.'
+
+  - id: l07
+    node: 2P/formelregning
+    del: 1
+    kritisk_aspekt: 'Snu formelen med motsette operasjonar i rett rekkjefølgje.'
+    stamme: 'Ein drosje har prisen $P = 50 + 20k$ kroner. Du betalte $P = 250$ kr. Kor mange kilometer køyrde du?'
+    alternativ:
+      - tekst: '$10$ km'
+        rett: true
+      - tekst: '$12{,}5$ km'
+        misoppfatning: 'At ein kan dele heile prisen på $20$ og gløyme startgebyret. Trekk frå $50$ først.'
+      - tekst: '$15$ km'
+        misoppfatning: 'At ein skal leggje til startgebyret. Det motsette av å leggje til $50$ er å trekkje frå $50$.'
+      - tekst: '$200$ km'
+        misoppfatning: 'At ein kan stoppe etter å ha trekt frå $50$. Ein må òg dele på $20$.'
+    forklaring: '$250 - 50 = 200$, og $200 : 20 = 10$. Du køyrde $10$ km.'
+
+  - id: l08
+    node: 2P/likningssett
+    del: 1
+    kritisk_aspekt: 'Løysinga er eit par som passar i begge likningane.'
+    stamme: 'Kva par $(x, y)$ passar i begge likningane $x + y = 7$ og $x - y = 3$?'
+    alternativ:
+      - tekst: '$(5, 2)$'
+        rett: true
+      - tekst: '$(4, 3)$'
+        misoppfatning: 'At det held at paret passar i den første likninga. Det må passe i begge: $4 - 3 = 1$, ikkje $3$.'
+      - tekst: '$(6, 3)$'
+        misoppfatning: 'At det held at paret passar i den andre likninga. Det må passe i begge: $6 + 3 = 9$, ikkje $7$.'
+      - tekst: '$(2, 5)$'
+        misoppfatning: 'At $x$ og $y$ kan bytast om. Då blir $2 - 5 = -3$, ikkje $3$.'
+    forklaring: 'Prøv $(5, 2)$: $5 + 2 = 7$ og $5 - 2 = 3$. Paret passar i begge likningane.'
+
+  - id: l09
+    node: 2P/innsetjingsmetoden
+    del: 1
+    kritisk_aspekt: 'Uttrykket blir sett inn i den andre likninga, med parentes.'
+    stamme: 'Vi har $y = x - 2$ og $3x + 2y = 16$. Kva likning får du med berre $x$ når du set inn for $y$?'
+    alternativ:
+      - tekst: '$3x + 2(x - 2) = 16$'
+        rett: true
+      - tekst: '$3x + 2x - 2 = 16$'
+        misoppfatning: 'At parentesen kan sløyfast. Heile uttrykket $x - 2$ skal gongast med $2$.'
+      - tekst: '$3(x - 2) + 2y = 16$'
+        misoppfatning: 'At ein set inn for $x$ i staden for $y$. Uttrykket gir $y$, så det er $y$ som blir bytt ut.'
+      - tekst: '$y = 3x + 2(x - 2) - 16$'
+        misoppfatning: 'At ein beheld $y$ i likninga etter innsetjinga. Då $y$ er bytt ut, skal berre $x$ vere att.'
+    forklaring: 'Bytt ut $y$ med $x - 2$ i den andre likninga: $3x + 2(x - 2) = 16$. Då er $5x - 4 = 16$, så $x = 4$ og $y = 2$.'
+
+  - id: l10
+    node: 2P/grafisk-losing
+    del: 1
+    kritisk_aspekt: 'Løysinga er $x$-koordinaten til skjeringspunktet.'
+    stamme: 'Verdiane til $f$ og $g$ står i tabellen. Grafane skjer kvarandre der verdiane er like. Kva er løysinga av $f(x) = g(x)$?'
+    tabell:
+      hovud: ['$x$', '$f(x)$', '$g(x)$']
+      rader:
+        - ['$1$', '$5$', '$3$']
+        - ['$2$', '$7$', '$6$']
+        - ['$3$', '$9$', '$9$']
+        - ['$4$', '$11$', '$12$']
+    alternativ:
+      - tekst: '$x = 3$'
+        rett: true
+      - tekst: '$x = 9$'
+        misoppfatning: 'At løysinga er $y$-koordinaten til skjeringspunktet. Løysinga er $x$-verdien, der $f(x) = g(x)$.'
+      - tekst: '$x = 2$'
+        misoppfatning: 'At verdiane berre må vere nære kvarandre. Dei må vere like: $7 \neq 6$.'
+      - tekst: '$x = 12$'
+        misoppfatning: 'At ein les av ein $g$-verdi. Løysinga er $x$ der $f(x) = g(x)$.'
+    forklaring: 'I raden med $x = 3$ er $f(3) = g(3) = 9$. Grafane skjer kvarandre i $(3, 9)$, og løysinga er $x = 3$.'
+
+  - id: l11
+    node: 2P/losing-med-cas
+    del: 2
+    kritisk_aspekt: 'CAS-svaret må tolkast i samanhengen, med eining og rimelegheit.'
+    stamme: 'Køyretimar kostar $350$ kr i gebyr og $90$ kr per time. Du har $1000$ kr. $x$ er talet på timar. CAS: `Løs(350 + 90x = 1000)` gir `x = 7,22`. Kor mange heile timar kan du ta?'
+    alternativ:
+      - tekst: '$7$ timar, og $20$ kr er att'
+        rett: true
+      - tekst: '$8$ timar, fordi $7{,}22$ rundar ein opp til $8$'
+        misoppfatning: 'At ein alltid rundar opp. $8$ timar kostar $350 + 720 = 1070$ kr, og det er meir enn $1000$ kr.'
+      - tekst: '$7{,}22$ timar, fordi CAS-svaret er det som gjeld'
+        misoppfatning: 'At CAS-svaret kan brukast utan å tolkast. Ein kan berre kjøpe heile timar.'
+      - tekst: 'Inga løysing, fordi $x$ ikkje er eit heilt tal'
+        misoppfatning: 'At likninga manglar løysing når svaret ikkje er eit heilt tal. Likninga har løysing, men ho må tolkast.'
+    forklaring: '$7$ timar kostar $350 + 90 \cdot 7 = 980$ kr, og $8$ timar kostar $1070$ kr. Du kan ta $7$ heile timar, og $20$ kr er att.'
+
+  - id: l12
+    node: 2P/andregradslikning
+    del: 1
+    kritisk_aspekt: 'Ei andregradslikning kan ha to, éi eller ingen løysingar.'
+    stamme: 'Kva er løysinga av likninga $x^2 + 1 = 10$?'
+    alternativ:
+      - tekst: '$x = 3$ og $x = -3$'
+        rett: true
+      - tekst: '$x = 3$'
+        misoppfatning: 'At ei andregradslikning berre har den positive løysinga. Både $3^2$ og $(-3)^2$ er $9$.'
+      - tekst: '$x = 4{,}5$'
+        misoppfatning: 'At $x^2$ er det same som $2x$. Likninga $x^2 = 9$ blir løyst med kvadratrot, ikkje deling med $2$.'
+      - tekst: 'Inga løysing, fordi eit kvadrat ikkje kan vere $9$'
+        misoppfatning: 'At eit kvadrat ikkje kan vere eit slikt tal. $3 \cdot 3 = 9$ og $(-3) \cdot (-3) = 9$.'
+    forklaring: '$x^2 = 10 - 1 = 9$, så $x = 3$ eller $x = -3$. Prøve: $3^2 + 1 = 10$ og $(-3)^2 + 1 = 10$.'
+
+  - id: l13
+    node: 2P/likningssett-andre-grad
+    del: 2
+    kritisk_aspekt: 'Linje og parabel kan ha to skjeringspunkt, og begge para skal med.'
+    stamme: 'Parabelen $y = x^2$ og linja $y = x + 2$ har desse verdiane. Kva par løyser likningssettet?'
+    tabell:
+      hovud: ['$x$', '$x^2$', '$x + 2$']
+      rader:
+        - ['$-2$', '$4$', '$0$']
+        - ['$-1$', '$1$', '$1$']
+        - ['$0$', '$0$', '$2$']
+        - ['$1$', '$1$', '$3$']
+        - ['$2$', '$4$', '$4$']
+        - ['$3$', '$9$', '$5$']
+    alternativ:
+      - tekst: '$(-1, 1)$ og $(2, 4)$'
+        rett: true
+      - tekst: '$(2, 4)$'
+        misoppfatning: 'At likningssettet berre har eitt par. Linje og parabel kan skjere kvarandre to stader, og $(-1, 1)$ passar òg.'
+      - tekst: '$(-1, 1)$, $(2, 4)$ og $(0, 0)$ til saman'
+        misoppfatning: 'At nullpunktet til parabelen alltid er med. Berre punkt der verdiane i tabellen er like, er løysingar.'
+      - tekst: '$x = -1$ og $x = 2$ utan $y$-verdiar'
+        misoppfatning: 'At det held å oppgi $x$-verdiane. I eit likningssett skal paret $(x, y)$ vere med.'
+    forklaring: 'Verdiane er like for $x = -1$ ($1$ og $1$) og $x = 2$ ($4$ og $4$). Løysingane er $(-1, 1)$ og $(2, 4)$.'
