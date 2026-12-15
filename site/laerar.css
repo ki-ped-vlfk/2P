@@ -47,3 +47,6 @@ ol.liste li::before { counter-increment: rang; content: counter(rang); flex: 0 0
   .bolk details > summary { display: none; }
   .bolk { break-inside: avoid-page; }
 }
+
+/* The pupil pages show "ikkje enno" as a calm ring. The teacher needs it to stand out. */
+#ut .p-ikkje { background: var(--t-ov); box-shadow: none; color: var(--v-mork); }

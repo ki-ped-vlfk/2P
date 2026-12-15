@@ -41,14 +41,16 @@ button:focus-visible, a:focus-visible, summary:focus-visible { outline: 2px soli
 .p-heilt { background: var(--t-kan); }
 .p-truleg { background: transparent; color: var(--t-tekst); box-shadow: inset 0 0 0 2px var(--t-kan); }
 .p-delvis { background: var(--t-delvis); }
-.p-ikkje { background: var(--t-ov); }
+.p-ovd { background: var(--t-kan-mjuk); color: var(--t-tekst); box-shadow: inset 0 0 0 2px var(--t-kan); }
+/* "Ikkje enno": a dark open ring, no red and no warning sign. */
+.p-ikkje { background: transparent; box-shadow: inset 0 0 0 2.5px var(--t-tekst-sterk); }
 .p-ukjend { background: transparent; box-shadow: inset 0 0 0 2px var(--t-ukjend); }
 .forklaring { display: flex; flex-wrap: wrap; gap: .4rem 1rem; list-style: none; padding: 0; margin: 0; font-size: .875rem; color: var(--t-dempa); }
 .forklaring li { display: flex; align-items: center; gap: .4rem; }
 .s-heilt { background: var(--t-kan); }
 .s-truleg { background: var(--t-kan-mjuk); box-shadow: inset 0 0 0 1px var(--t-kan); }
 .s-delvis { background: var(--t-delvis); }
-.s-ikkje { background: var(--t-ov); }
+.s-ikkje { background: var(--t-ukjend); }
 .s-ukjend { background: var(--t-ukjend); }
 
 /* ===== Mind map ===== */
@@ -79,19 +81,29 @@ svg.kart.smal { max-height: none; }
 .kart .pk-heilt { fill: var(--t-kan); stroke: var(--t-bg); }
 .kart .pk-truleg { fill: var(--t-kan-mjuk); stroke: var(--t-kan); stroke-width: 2; }
 .kart .pk-delvis { fill: var(--t-delvis); stroke: var(--t-bg); }
-.kart .pk-ikkje { fill: var(--t-ov); stroke: var(--t-bg); }
-/* "Start her": a dark ring around the dot. */
-.kart .pk.her { stroke: var(--t-tekst-sterk); stroke-width: 3; }
+.kart .pk-ovd { fill: var(--t-kan-mjuk); stroke: var(--t-kan); stroke-width: 2; }
+.kart .pk-ikkje { fill: var(--t-bg); stroke: var(--t-tekst-sterk); stroke-width: 2.5; }
+/* The next steps: the accent colour, as on the "Øv no" button. */
+.kart .pk.her { fill: var(--t-aksent); stroke: var(--t-tekst-sterk); stroke-width: 2.5; }
 .kart .pt { font: 700 var(--ps, 10px) var(--t-font); fill: var(--t-paa-aksent); text-anchor: middle; pointer-events: none; }
-.kart .pk-truleg + .pt { fill: var(--t-tekst-sterk); }
+.kart .pk-truleg + .pt, .kart .pk-ovd + .pt { fill: var(--t-tekst-sterk); }
 .fot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1rem; margin-top: 1.75rem;
   padding-top: 1rem; border-top: 1px solid var(--t-kant); }
 .fot-knappar { display: flex; flex-wrap: wrap; gap: .5rem; }
 
-.start-her-band { border: 1px solid var(--t-kant); border-left: 4px solid var(--t-ov); border-radius: var(--t-r); padding: 1rem 1.25rem; margin-bottom: 1rem; }
-.start-her-band.ok { border-left-color: var(--t-kan); }
-.start-her-band h2 { font-size: 1.125rem; margin: 0 0 .6rem; }
-.start-her-band.ok h2 { margin: 0; }
+/* Results on the home page: what the pupil has first, then one next step. */
+.med-deg { border: 1px solid var(--t-kant); border-radius: var(--t-r); padding: 1rem 1.25rem; margin-bottom: .75rem; }
+.med-deg h2 { font-size: 1.125rem; margin: 0; }
+.med-deg h2 + .nodar { margin-top: .6rem; }
+.talmerke { display: inline-flex; align-items: center; padding: .45rem .85rem; font-size: .925rem; border-radius: var(--t-r-pill); background: var(--t-roleg); }
+.neste-steg { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1rem; padding: 1rem 1.25rem; margin-bottom: .5rem;
+  background: var(--t-aksent-mjuk); border: 2px solid var(--t-aksent); border-radius: var(--t-r); }
+.neste-steg h2 { font-size: 1.25rem; margin: 0; }
+.neste-merke { margin: 0 0 .15rem; font-size: .875rem; color: var(--t-dempa); }
+.fleire { margin-bottom: 1rem; }
+.fleire summary { cursor: pointer; font-weight: 600; min-height: 44px; display: flex; align-items: center; }
+.knapp { display: inline-flex; align-items: center; min-height: 44px; padding: .5rem 1.15rem; border-radius: var(--t-r); font: 600 .95rem/1.2 var(--t-font); text-decoration: none; }
+.emo { font-style: normal; }
 .nodar { display: flex; flex-wrap: wrap; gap: .4rem; }
 .node { position: relative; display: inline-flex; align-items: center; gap: .5rem; padding: .45rem .85rem; font-weight: 400; font-size: .925rem;
   text-align: left; background: var(--t-flate); color: var(--t-tekst); border: 1px solid var(--t-kant-sterk); border-radius: var(--t-r-pill); }
@@ -99,8 +111,9 @@ svg.kart.smal { max-height: none; }
 .n-heilt { background: var(--t-kan-mjuk); border-color: transparent; }
 .n-truleg { border-color: var(--t-kan); border-style: dashed; }
 .n-delvis { background: var(--t-delvis-mjuk); border-color: transparent; }
-.n-ikkje { background: var(--t-ov-mjuk); border-color: transparent; }
-.node.start-her { box-shadow: 0 0 0 2px var(--t-ov); }
+.n-ovd { background: var(--t-kan-mjuk); border-color: var(--t-kan); }
+.n-ikkje { border-color: var(--t-tekst-sterk); }
+.node.start-her { box-shadow: 0 0 0 2px var(--t-aksent); }
 
 /* topic map */
 .tilbake { display: inline-flex; align-items: center; min-height: 44px; color: var(--t-lenkje); text-decoration: none; font-weight: 600; }
@@ -132,7 +145,18 @@ svg.kart.smal { max-height: none; }
 .alt[aria-pressed="true"] .bokstav { background: var(--t-aksent); color: var(--t-paa-aksent); }
 .sikkerheit:not([hidden]) { display: flex; gap: .5rem; margin-top: 1rem; }
 .sikkerheit button { flex: 1; }
-.veit-ikkje { display: block; margin: .75rem auto 0; }
+/* "Not learnt yet" is an ordinary answer, as easy to pick as the others. */
+.veit-ikkje { display: block; width: 100%; margin-top: .5rem; font-weight: 400; }
+.framdrift-rad { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .75rem; }
+.porsjonsprikkar { display: inline-flex; gap: .3rem; }
+.porsjonsprikkar i { width: .6rem; height: .6rem; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--t-ukjend); }
+.porsjonsprikkar .gjort { background: var(--t-kan); box-shadow: none; }
+.porsjonsprikkar .no { background: var(--t-aksent); box-shadow: inset 0 0 0 1.5px var(--t-tekst-sterk); }
+.pause { text-align: center; }
+.pause .knapperad { justify-content: center; }
+.porsjon { display: flex; flex-direction: column; align-items: center; gap: .35rem; text-align: center; }
+.porsjon .primar { font-size: 1.05rem; padding: .7rem 1.4rem; }
+.porsjon .meta { margin: 0; font-family: var(--t-font); font-size: .875rem; }
 .tabellramme { overflow-x: auto; border: 1px solid var(--t-kant-sterk); border-radius: var(--t-r); margin: 1rem 0; }
 table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
 th, td { padding: .5rem .75rem; text-align: center; border-left: 1px solid var(--t-kant); }
@@ -151,7 +175,7 @@ dialog::backdrop { background: rgba(30, 30, 28, .45); }
 .dialog-topp h2 { margin: 0 auto .5rem 0; }
 .lukk { background: none; border: 0; min-width: 44px; padding: 0; font-size: 1.6rem; line-height: 1; color: var(--t-dempa); }
 .status-merke { display: flex; align-items: center; gap: .45rem; font-size: .9rem; color: var(--t-dempa); margin: 0 0 .75rem; }
-.merknad { background: var(--t-ov-mjuk); border-left: 4px solid var(--t-ov); border-radius: var(--t-r); padding: .75rem 1rem; margin: .75rem 0; }
+.merknad { background: var(--t-roleg); border-left: 4px solid var(--t-kant-sterk); border-radius: var(--t-r); padding: .75rem 1rem; margin: .75rem 0; }
 .byggjer { margin: .5rem 0; }
 dialog details { margin-top: .5rem; }
 dialog summary { cursor: pointer; color: var(--t-lenkje); font-weight: 600; min-height: 44px; display: flex; align-items: center; }

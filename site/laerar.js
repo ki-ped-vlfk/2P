@@ -13,8 +13,8 @@ function esc(s) {
   return String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 }
 
-const ETIKETT = { heilt: "Kan", truleg: "Ikkje spurt, truleg kan", delvis: "Delvis", ikkje: "Øv på", ukjend: "Ikkje kartlagt" };
-const TEIKN = { heilt: "✓", truleg: "✓", delvis: "~", ikkje: "!", ukjend: "" };
+const ETIKETT = { heilt: "Kan", truleg: "Ikkje spurt, truleg kan", delvis: "På veg", ikkje: "Ikkje enno", ukjend: "Ikkje kartlagt" };
+const TEIKN = { heilt: "✓", truleg: "✓", delvis: "~", ikkje: "!", ukjend: "" }; // a sign as well as a colour
 const prikk = (v, ekstra = "") => `<span class="prikk p-${v}${ekstra}" aria-hidden="true">${TEIKN[v]}</span>`;
 const namn = (id) => bank.nodar[id]?.namn ?? id;
 const node = (s) => `<span class="merke-node m-${s.verdi}">${prikk(s.verdi)}${esc(namn(s.node))}</span>`;

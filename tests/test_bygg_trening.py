@@ -27,6 +27,14 @@ class TestByggTrening(unittest.TestCase):
         self.assertEqual(tema["id"], "prosent")
         self.assertGreaterEqual(len(tema["sett"]), 13)
 
+    def test_the_node_list_for_the_map_holds_every_node_with_steps(self):
+        bank, _, _ = bygg_trening.build(KART, FILER)
+        nodar = bygg_trening.treningsnodar(bank)
+        self.assertEqual(nodar, sorted(set(nodar)))
+        for tema in bank["tema"]:
+            for n in tema["nodar"]:
+                self.assertIn(n, nodar)
+
     def test_every_task_is_marked_with_node_and_del(self):
         bank, _, _ = bygg_trening.build(KART, FILER)
         for tema in bank["tema"]:
