@@ -67,3 +67,25 @@ export function forslag(bank, status, framgang, maks = 3) {
   if (stor) ut.push(stor);
   return ut;
 }
+
+// What the map and the trainer show for a node: the mapping result, lifted by practice done after it.
+// kart: { verdi, kjelde, tid } from the mapper (or undefined); oving: { v: "paveg" | "ovd", tid } from the trainer.
+// "ovd" (practised) is its own status: only the mapping can say "heilt", and only the mapping is exported.
+export function synleg(kart, oving) {
+  const verdi = kart?.verdi ?? "ukjend";
+  if (verdi === "heilt" || !oving) return verdi;
+  // A mapping that tested the node after the practice is the newer evidence.
+  if (kart?.kjelde === "testa" && (kart.tid ?? 0) > (oving.tid ?? 0)) return verdi;
+  if (oving.v === "ovd") return "ovd";
+  if (oving.v === "paveg" && (verdi === "ikkje" || verdi === "ukjend")) return "delvis";
+  return verdi;
+}
+
+// The practice mark for a node after the pupil's progress changed: "ovd" when every fusion task is solved,
+// "paveg" once the contrast and generalization steps are behind them. Never moves backwards.
+export function ovingsmerke(tema, node, framgang, naaddFusjon) {
+  const gammal = framgang.node?.[node]?.v;
+  if (nodeFerdig(tema, node, framgang)) return "ovd";
+  if (gammal) return gammal;
+  return naaddFusjon ? "paveg" : null;
+}

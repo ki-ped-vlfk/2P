@@ -1,16 +1,20 @@
 import { createSession, next, answer, result, overlegg, currentTema, scope } from "./engine.js";
 import { IKON, IKONSTREK } from "./ikon.js";
 import { teiknKart } from "./kart.js";
+import { synleg } from "./trening.js";
 
 const VERSJON = "0.4.0";
 const LAGRING = "kartleggar-2P-status";
 const UNDERVEGS = "kartleggar-2P-undervegs";
+const OVING = "trening-2P-framgang"; // written by the trainer, read-only here (removed by "Slett resultata")
 const app = document.getElementById("app");
 
 let bank;
 let session = null;
 let lagra = { status: {}, svar: [] }; // merged results from all mappings on this device
 let nyttResultat = false;
+let oving = {}; // node -> { v: "paveg" | "ovd", tid } from the trainer
+let medTrening = new Set(); // nodes the trainer has tasks for
 
 // ---------- helpers ----------
 
@@ -45,12 +49,19 @@ function show(html, focus = true) {
   window.scrollTo({ top: 0 });
 }
 
-const STATUSAR = ["heilt", "truleg", "delvis", "ikkje", "ukjend"];
-const ETIKETT = { heilt: "Kan", truleg: "Truleg", delvis: "Delvis", ikkje: "Øv på", ukjend: "Ikkje kartlagt" };
-// A sign as well as a colour, so status does not depend on colour vision.
-const TEIKN = { heilt: "✓", truleg: "✓", delvis: "~", ikkje: "!", ukjend: "" };
+const STATUSAR = ["heilt", "ovd", "truleg", "delvis", "ikkje", "ukjend"];
+const ETIKETT = { heilt: "Kan", ovd: "Øvd", truleg: "Truleg", delvis: "På veg", ikkje: "Ikkje enno", ukjend: "Ikkje kartlagt" };
+// A sign or a shape as well as a colour, so status does not depend on colour vision.
+// "Ikkje enno" is a dark open ring: no red and no warning sign on what the pupil has not learnt yet.
+const TEIKN = { heilt: "✓", ovd: "✓", truleg: "✓", delvis: "~", ikkje: "", ukjend: "" };
 const temaNamn = (id) => bank.tema.find((t) => t.id === id)?.namn ?? id;
-const verdiAv = (id) => lagra.status[id]?.verdi ?? "ukjend";
+// What is shown: the mapping result, lifted by practice done after it. Export uses the mapping only.
+const verdiAv = (id) => synleg(lagra.status[id], oving[id]);
+const trenLenkje = (id) => `tren.html#node/${encodeURIComponent(id)}`;
+// A few emojis at fixed places make the page warmer. They are decoration: hidden from screen readers,
+// never in task text and never the only sign of a status. Change or empty them here.
+const EMOJI = { ros: "💪", neste: "👉", tid: "⏱", ferdig: "🎉" };
+const emo = (k) => (EMOJI[k] ? `<span class="emo" aria-hidden="true">${EMOJI[k]}</span>` : "");
 const prikk = (v) => `<span class="prikk p-${v}" aria-hidden="true">${TEIKN[v]}</span>`;
 
 // A session-like object over the merged results, so engine summaries work on it.
@@ -82,8 +93,12 @@ function nodeKnapp(id, stopp = []) {
   return `<button class="node n-${v}${her}" data-node="${esc(id)}">${prikk(v)}<span>${esc(bank.nodar[id].namn)}</span><span class="sr">, ${ETIKETT[v]}</span></button>`;
 }
 
+// The next steps: where the mapping stopped, minus what has been practised since.
 function stoppunkt() {
-  return result(samla()).stopp.slice(0, 3).map((x) => x.node);
+  return result(samla())
+    .stopp.map((x) => x.node)
+    .filter((n) => !["ovd", "heilt"].includes(verdiAv(n)))
+    .slice(0, 3);
 }
 
 function route() {
@@ -93,8 +108,37 @@ function route() {
   else oversikt();
 }
 
+// The legend. "Øvd" and "Truleg" are only explained when the pupil has any.
 function forklaring() {
-  return `<ul class="forklaring">${STATUSAR.map((k) => `<li>${prikk(k)}${ETIKETT[k]}</li>`).join("")}</ul>`;
+  const kjende = new Set([...Object.keys(lagra.status), ...Object.keys(oving)].map(verdiAv));
+  const vis = STATUSAR.filter((k) => (k !== "ovd" && k !== "truleg") || kjende.has(k));
+  return `<ul class="forklaring">${vis.map((k) => `<li>${prikk(k)}${ETIKETT[k]}</li>`).join("")}</ul>`;
+}
+
+// Top of the home page when there are results: what the pupil has first, then one next step.
+function resultatTopp(stopp) {
+  const kjende = [...new Set([...Object.keys(lagra.status), ...Object.keys(oving)])].filter((n) => bank.nodar[n]);
+  const kan = kjende.filter((n) => ["heilt", "ovd"].includes(verdiAv(n)));
+  const paVeg = kjende.filter((n) => verdiAv(n) === "delvis");
+  const vist = kan.length ? kan.slice(0, 4) : paVeg.slice(0, 2);
+  const fleireKan = kan.length - (kan.length ? vist.length : 0);
+  const fleireVeg = paVeg.length - (kan.length ? 0 : vist.length);
+  const merke = (t) => `<span class="talmerke">${t}</span>`;
+  const ros = nyttResultat ? `Bra jobba ${emo("ros")} ` : "";
+  const medDeg = vist.length
+    ? `<section class="med-deg"><h2>${ros}Dette har du med deg</h2>
+        <div class="nodar">${vist.map((n) => nodeKnapp(n)).join("")}${fleireKan > 0 ? merke(`+ ${fleireKan} til`) : ""}${fleireVeg > 0 ? merke(`${kan.length ? "" : "+ "}${fleireVeg} på veg`) : ""}</div></section>`
+    : nyttResultat && stopp.length
+      ? `<section class="med-deg"><h2>Bra jobba ${emo("ros")} No veit me kvar du startar</h2></section>`
+      : "";
+  if (!stopp.length) return medDeg + (nyttResultat ? `<section class="med-deg"><h2>${vist.length ? "" : "Bra jobba. "}Du stoppa ikkje nokon stad ${emo("ferdig")}</h2></section>` : "");
+  const [neste, ...andre] = stopp;
+  const handling = medTrening.has(neste)
+    ? `<a class="knapp primar" href="${trenLenkje(neste)}">Øv no</a>`
+    : `<button class="primar" data-node="${esc(neste)}">Sjå korleis</button>`;
+  return `${medDeg}
+    <section class="neste-steg"><div><p class="neste-merke">${emo("neste")} Neste steg${medTrening.has(neste) ? " · ca. 5 min" : ""}</p><h2>${esc(bank.nodar[neste].namn)}</h2></div>${handling}</section>
+    ${andre.length ? `<details class="fleire"><summary>Fleire forslag</summary><div class="nodar">${andre.map((n) => nodeKnapp(n, stopp)).join("")}</div></details>` : ""}`;
 }
 
 function oversikt() {
@@ -114,12 +158,7 @@ function oversikt() {
   const grupper = bank.kartgrupper.map((g, gi) => ({ g: (gi % 4) + 1, namn: g.namn }));
   const kartSvg = (smal) => teiknKart({ tema, grupper, ikon: IKONSTREK, smal, namn: bank.kart.kode });
 
-  const startHer = stopp.length
-    ? `<section class="start-her-band"><h2>${nyttResultat ? "Ferdig. Start her" : "Start her"}</h2>
-        <div class="nodar">${stopp.map((n) => nodeKnapp(n, stopp)).join("")}</div></section>`
-    : nyttResultat
-      ? `<section class="start-her-band ok"><h2>Ferdig. Du stoppa ikkje nokon stad</h2></section>`
-      : "";
+  const startHer = resultatTopp(stopp);
 
   show(
     `<h1 class="sr">Matematikk 2P</h1>
@@ -215,9 +254,10 @@ function visNode(id) {
       <h2>${esc(n.namn)}</h2>
       <button class="lukk" aria-label="Lukk">×</button>
     </div>
-    <p class="status-merke">${prikk(v)}${ETIKETT[v]}${v === "truleg" ? ": ut frå andre svar, ikkje spurt om" : ""}</p>
+    <p class="status-merke">${prikk(v)}${ETIKETT[v]}${v === "truleg" ? ": ut frå andre svar, ikkje spurt om" : v === "ovd" ? ": i trenaren" : ""}</p>
     <p>${tekst(n.tekst_elev)}</p>
-    ${st?.misoppfatning ? `<div class="merknad"><strong>Svaret ditt tyda på:</strong> ${tekst(st.misoppfatning)}</div>` : ""}
+    ${st?.misoppfatning && v !== "ovd" ? `<div class="merknad"><strong>Vanleg felle:</strong> ${tekst(st.misoppfatning)}</div>` : ""}
+    ${medTrening.has(id) ? `<p><a class="knapp primar" href="${trenLenkje(id)}">Øv på dette</a></p>` : ""}
     ${pre.length ? `<p class="meta byggjer">Byggjer på: ${pre.map((p) => esc(bank.nodar[p].namn)).join(", ")}</p>` : ""}
     ${n.doeme ? `<details><summary>Døme</summary><p>${tekst(n.doeme)}</p></details>` : ""}
     ${
@@ -267,7 +307,7 @@ function eksportDialog() {
 function slettDialog() {
   const d = opne(`
     <div class="dialog-topp"><h2>Slett resultata?</h2><button class="lukk" aria-label="Lukk">×</button></div>
-    <p>Alt du har svart på denne eininga blir borte. Gjer dette på ei delt maskin før du går.</p>
+    <p>Alt du har svart og øvd på denne eininga blir borte. Gjer dette på ei delt maskin før du går.</p>
     <div class="knapperad">
       <button class="fare" id="ja-slett">Slett</button>
       <button class="sekundar" id="nei">Avbryt</button>
@@ -275,9 +315,11 @@ function slettDialog() {
   d.querySelector("#nei").onclick = () => d.close();
   d.querySelector("#ja-slett").onclick = () => {
     lagra = { status: {}, svar: [] };
+    oving = {};
     try {
       localStorage.removeItem(LAGRING);
       localStorage.removeItem(UNDERVEGS);
+      localStorage.removeItem(OVING);
     } catch {
       /* ignore */
     }
@@ -353,9 +395,11 @@ function svar(altIndex, sikker) {
 // and answers are only replaced for nodes this mapping tested again.
 function flett(s) {
   const testaNo = new Set(s.svar.map((x) => x.node));
+  const tid = Date.now();
   for (const [n, ny] of Object.entries(s.status)) {
     const gammal = lagra.status[n];
-    if (ny.kjelde === "testa" || gammal?.kjelde !== "testa") lagra.status[n] = ny;
+    // The time lets practice done after the mapping lift what the map shows.
+    if (ny.kjelde === "testa" || gammal?.kjelde !== "testa") lagra.status[n] = ny.tid ? ny : { ...ny, tid };
   }
   // Inferred results from an earlier mapping of the same topics give way to the new one.
   const dekte = new Set(s.temaQueue.flatMap((t) => [...scope(s, t), ...bank.tema.find((x) => x.id === t).nodar]));
@@ -409,6 +453,16 @@ function les() {
   return ut;
 }
 
+// Practice marks from the trainer.
+function lesOving() {
+  try {
+    const d = JSON.parse(localStorage.getItem(OVING) ?? "null");
+    return d && d.node && typeof d.node === "object" ? d.node : {};
+  } catch {
+    return {};
+  }
+}
+
 function hentUndervegs() {
   try {
     const u = JSON.parse(localStorage.getItem(UNDERVEGS) ?? "null");
@@ -427,11 +481,17 @@ function hentUndervegs() {
 
 // ---------- boot ----------
 
-fetch("data/kartleggar.json")
-  .then((r) => r.json())
-  .then((b) => {
+// The list of nodes with training is optional: without it the map only lacks the links to the trainer.
+const treningsnodar = fetch("data/trening-nodar.json")
+  .then((r) => (r.ok ? r.json() : []))
+  .catch(() => []);
+
+Promise.all([fetch("data/kartleggar.json").then((r) => r.json()), treningsnodar])
+  .then(([b, tn]) => {
     bank = b;
+    medTrening = new Set(Array.isArray(tn) ? tn : []);
     lagra = les();
+    oving = lesOving();
     hentUndervegs();
     window.addEventListener("hashchange", route);
     route();
