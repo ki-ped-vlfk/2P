@@ -54,26 +54,40 @@ button:focus-visible, a:focus-visible, summary:focus-visible { outline: 2px soli
 /* ===== Mind map ===== */
 .tankekart, .lagkart { position: relative; }
 svg.liner { position: absolute; inset: 0; pointer-events: none; overflow: visible; }
-svg .line { stroke-width: 3; }
-svg .line.g-1 { stroke: var(--t-gruppe-1); } svg .line.g-2 { stroke: var(--t-gruppe-2); }
-svg .line.g-3 { stroke: var(--t-gruppe-3); } svg .line.g-4 { stroke: var(--t-gruppe-4); }
 svg .kant { stroke: var(--t-kant-sterk); stroke-width: 1.5; fill: none; }
 svg .pilhovud { fill: var(--t-kant-sterk); }
 .g-1 { --g: var(--t-gruppe-1); } .g-2 { --g: var(--t-gruppe-2); } .g-3 { --g: var(--t-gruppe-3); } .g-4 { --g: var(--t-gruppe-4); }
 
-.tankekart { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3.25rem 2rem; align-items: center; justify-items: center; padding: 1rem 0; }
-.hub { grid-area: 2/2; position: relative; display: grid; place-items: center; width: 8rem; height: 8rem; border-radius: 50%;
-  background: var(--t-aksent); color: var(--t-paa-aksent); font: var(--t-tittel-vekt) 2.6rem/1 var(--t-font-tittel); }
-.boble { position: relative; display: flex; flex-direction: column; align-items: center; gap: .35rem; text-align: center;
-  width: 100%; max-width: 12rem; padding: 1rem .75rem .9rem; background: var(--t-flate); color: var(--t-tekst);
-  border: 1px solid var(--t-kant); border-top: 4px solid var(--g); border-radius: var(--t-r-lg); text-decoration: none;
-  box-shadow: var(--t-skugge); transition: transform .15s; }
-.boble:hover { transform: translateY(-2px); border-color: var(--g); }
-.boble .ikon svg, .klynge-topp .ikon svg { width: 36px; height: 36px; }
-.boble .ikon { display: grid; place-items: center; width: 3.5rem; height: 3.5rem; border-radius: 50%; background: var(--g); color: var(--t-paa-aksent); }
-.boble-namn { font-family: var(--t-font-tittel); font-weight: var(--t-tittel-vekt); color: var(--t-tekst-sterk); line-height: 1.2; }
-.minibar { display: flex; gap: 2px; width: 80%; height: 10px; border-radius: var(--t-r-pill); overflow: hidden; margin-top: .2rem; box-shadow: 0 0 0 1px var(--t-kant-sterk); }
-.minibar span { display: block; }
+/* The home map is one SVG (site/kart.js). Group colours are fills and lines, text stays dark. */
+.tankekart { padding: .5rem 0 1rem; }
+svg.kart { display: block; width: 100%; height: auto; max-height: 78vh; }
+svg.kart.smal { max-height: none; }
+.kart .omr { fill: color-mix(in srgb, var(--g) 15%, var(--t-bg)); stroke: var(--g); stroke-width: 2.5; stroke-dasharray: 9 8; stroke-linecap: round; }
+.kart .grein { fill: none; stroke: var(--g); stroke-linecap: round; }
+.kart .kvist { stroke: var(--g); stroke-width: 2; stroke-linecap: round; }
+.kart .gruppenamn rect { fill: var(--g); }
+.kart .gruppenamn text { font: 700 12.5px var(--t-font); fill: var(--t-paa-aksent); text-anchor: middle; }
+.kart .nav circle { fill: var(--t-tekst-sterk); }
+.kart .nav text { font: var(--t-tittel-vekt) 30px var(--t-font-tittel); fill: var(--t-bg); text-anchor: middle; }
+.kart .tema { cursor: pointer; }
+.kart .treff { fill: transparent; }
+.kart .rund { fill: var(--g); stroke: var(--t-bg); stroke-width: 3; transition: transform .15s; transform-box: fill-box; transform-origin: center; }
+.kart .tema:hover .rund { transform: scale(1.08); }
+.kart .tema:focus-visible { outline: none; }
+.kart .tema:focus-visible .rund { stroke: var(--t-fokus); stroke-width: 4; }
+.kart .ik { fill: none; stroke: var(--t-paa-aksent); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; color: var(--t-paa-aksent); }
+.kart .namn { font: var(--t-tittel-vekt) var(--fs, 14px) var(--t-font-tittel); fill: var(--t-tekst-sterk); text-anchor: middle;
+  paint-order: stroke; stroke: var(--t-bg); stroke-width: 4px; stroke-linejoin: round; }
+.kart .pk { stroke-width: 1.5; }
+.kart .pk-ukjend { fill: var(--t-bg); stroke: var(--t-ukjend); }
+.kart .pk-heilt { fill: var(--t-kan); stroke: var(--t-bg); }
+.kart .pk-truleg { fill: var(--t-kan-mjuk); stroke: var(--t-kan); stroke-width: 2; }
+.kart .pk-delvis { fill: var(--t-delvis); stroke: var(--t-bg); }
+.kart .pk-ikkje { fill: var(--t-ov); stroke: var(--t-bg); }
+/* "Start her": a dark ring around the dot. */
+.kart .pk.her { stroke: var(--t-tekst-sterk); stroke-width: 3; }
+.kart .pt { font: 700 var(--ps, 10px) var(--t-font); fill: var(--t-paa-aksent); text-anchor: middle; pointer-events: none; }
+.kart .pk-truleg + .pt { fill: var(--t-tekst-sterk); }
 .fot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1rem; margin-top: 1.75rem;
   padding-top: 1rem; border-top: 1px solid var(--t-kant); }
 .fot-knappar { display: flex; flex-wrap: wrap; gap: .5rem; }
@@ -149,13 +163,6 @@ dialog details p { margin: .4rem 0; }
 @media (max-width: 40rem) {
   main { padding: 1rem .75rem 2.5rem; }
   h1 { font-size: 1.6rem; }
-  .tankekart { gap: 1.75rem .5rem; }
-  .hub { width: 5.5rem; height: 5.5rem; font-size: 1.9rem; }
-  .boble { padding: .65rem .4rem .6rem; gap: .25rem; }
-  .boble .ikon { width: 2.75rem; height: 2.75rem; }
-  .boble .ikon svg { width: 30px; height: 30px; }
-  .boble-namn { font-size: .875rem; }
-  .boble .meta { font-size: .75rem; }
   /* The topic map becomes a numbered list without arrows; prerequisites are in the node card. */
   .lagkart svg.liner { display: none; }
   .lagkart { gap: .75rem; }
@@ -166,7 +173,7 @@ dialog details p { margin: .4rem 0; }
     background: var(--t-roleg); font: 600 .8125rem/1 var(--t-font-mono); color: var(--t-dempa); }
   .hint { display: none; }
 }
-@media (prefers-reduced-motion: reduce) { .boble { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .kart .rund { transition: none; } }
 @media print {
   body { background: #fff; color: #000; }
   .knapperad, .fot-knappar, .topp, svg.liner { display: none; }
