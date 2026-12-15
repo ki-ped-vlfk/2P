@@ -11,6 +11,7 @@ Kartet kjem frå [lektorodd/fagkart-dev](https://github.com/lektorodd/fagkart-de
 
 ```sh
 python3 scripts/bygg.py          # sjekkar spørsmåla og lagar site/data/kartleggar.json
+python3 scripts/bygg_trening.py  # sjekkar treningsbanken og lagar site/data/trening.json
 cd site && python3 -m http.server
 ```
 
@@ -26,6 +27,8 @@ python3 scripts/bygg_trening.py   # sjekkar trening/*.yaml og lagar site/data/tr
 
 ## Testar
 
+Testane les dei bygde filene i `site/data/`, som ikkje ligg i git. Køyr byggjeskripta først.
+
 ```sh
 python3 -m unittest discover -s tests   # byggjesjekken
 node --test                       # den adaptive motoren
@@ -39,6 +42,7 @@ node --test                       # den adaptive motoren
 | `trening/` | Treningsbanken til eksamenstrenaren (sjå `trening/README.md`), bygd med `scripts/bygg_trening.py` |
 | `sporsmal/` | Spørsmålsbanken, éi fil per tema (sjå `sporsmal/README.md`) |
 | `scripts/bygg.py` | Validerer spørsmåla og byggjer `site/data/kartleggar.json` |
+| `scripts/blindsjekk.py` | Eksporterer oppgåvene utan fasit og samanliknar ei svarfil med fasiten (sjå `trening/SKRIVEGUIDE.md`) |
 | `site/` | Nettsida: `engine.js` (adaptiv logikk), `app.js` (visning), `style.css` (tema-variablar øvst) |
 | `tests/` | Testar |
 
