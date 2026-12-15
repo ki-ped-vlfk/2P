@@ -15,6 +15,7 @@ FIGURTYPAR: dict[str, list[str]] = {
     "sylinder": ["radius", "diameter", "hogd"],
     "kjegle": ["radius", "hogd", "sidekant"],
     "kule": ["radius", "diameter"],
+    "pyramide": ["grunnside", "hogd", "sidekant"],
 }
 MED_FORHOLD = {"rettvinkla", "rektangel"}
 MED_TOPP = {"trekant", "formlike"}
@@ -39,7 +40,7 @@ def check_figur(errors: list[str], where: str, figur) -> dict | None:
     elif "$" in alt:
         errors.append(f"{where}: «alt» skal vere rein tekst utan LaTeX")
     for key in figur:
-        if key not in {"type", "alt", "maal", "forhold", "topp"}:
+        if key not in {"type", "alt", "maal", "forhold", "topp", "delelinje"}:
             errors.append(f"{where}: ukjent felt «{key}»")
     maal = figur.get("maal") or {}
     if not isinstance(maal, dict):
@@ -75,4 +76,11 @@ def check_figur(errors: list[str], where: str, figur) -> dict | None:
             errors.append(f"{where}: «topp» skal vere eit tal frå 0 til 1")
         else:
             ut["topp"] = t
+    if "delelinje" in figur:
+        if type_ != "lform":
+            errors.append(f"{where}: «delelinje» gjeld berre lform")
+        elif not isinstance(figur["delelinje"], bool):
+            errors.append(f"{where}: «delelinje» skal vere true eller false")
+        elif figur["delelinje"]:
+            ut["delelinje"] = True
     return ut

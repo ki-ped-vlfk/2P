@@ -16,6 +16,7 @@ export const FIGURTYPAR = {
   sylinder: ["radius", "diameter", "hogd"],
   kjegle: ["radius", "hogd", "sidekant"],
   kule: ["radius", "diameter"],
+  pyramide: ["grunnside", "hogd", "sidekant"],
 };
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -77,11 +78,12 @@ const TEIKN = {
     const y = 165 - h;
     return `<rect class="f-flate" x="${r1(x)}" y="${r1(y)}" width="${r1(b)}" height="${r1(h)}"/>` + merke(m.breidd, B / 2, 185) + merke(m.hogd, x - 9, y + h / 2 + 4.5, "end");
   },
-  lform({ maal: m }) {
+  lform({ maal: m, delelinje }) {
     // Bottom-left corner first, then anticlockwise: full bottom, short right side, step in, step up, top, full left side.
     const p = [[75, 165], [245, 165], [245, 100], [165, 100], [165, 40], [75, 40]];
     const midt = [140, 120];
-    return flate(p) + merke(m.botn, 160, 185) + sidemerke(m.hogre, p[1], p[2], midt) + merke(m.innhakk_breidd, 212, 92) +
+    // The dashed line splits the L into two rectangles (left tall, right low).
+    return flate(p) + (delelinje ? linje(p[3], [p[3][0], p[0][1]]) : "") + merke(m.botn, 160, 185) + sidemerke(m.hogre, p[1], p[2], midt) + merke(m.innhakk_breidd, 212, 92) +
       merke(m.innhakk_hogd, 174, 62, "start") + merke(m.topp, 120, 32) + sidemerke(m.venstre, p[5], p[0], midt);
   },
   sirkel({ maal: m }) {
@@ -136,6 +138,14 @@ const TEIKN = {
     if (m.diameter) ut += linje([cx - r, cy], [cx + r, cy]) + merke(m.diameter, cx, cy - 27);
     if (m.radius) ut += linje([cx, cy], [cx + r, cy]) + merke(m.radius, cx + r / 2, cy - 27);
     return ut;
+  },
+  pyramide({ maal: m }) {
+    // Square base drawn as a parallelogram; the far-left base corner is hidden behind the faces.
+    const [A, Bp, C, D, T] = [[70, 165], [210, 165], [255, 133], [115, 133], [162.5, 28]];
+    const fot = [162.5, 149];
+    let ut = flate([A, Bp, T]) + flate([Bp, C, T]) + linje(A, D) + linje(D, C) + linje(D, T);
+    if (m.hogd) ut += linje(T, fot) + rettVinkel(fot, 1, -1, 7) + merke(m.hogd, fot[0] - 7, 112, "end");
+    return ut + merke(m.grunnside, (A[0] + Bp[0]) / 2, A[1] + 20) + sidemerke(m.sidekant, C, T, fot);
   },
 };
 

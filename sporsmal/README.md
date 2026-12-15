@@ -48,17 +48,19 @@ Eit spørsmål kan ha ein enkel figur. Du skildrar han, og sida teiknar han i pr
 | `trekant` | `grunnlinje`, `hogd` (teiknar høgda stipla), `venstre`, `hogre` | `topp` |
 | `rettvinkla` | `vassrett`, `loddrett`, `hypotenus` | `forhold` |
 | `rektangel` | `breidd`, `hogd` | `forhold` |
-| `lform` | `botn`, `venstre`, `topp`, `hogre`, `innhakk_breidd`, `innhakk_hogd` | |
+| `lform` | `botn`, `venstre`, `topp`, `hogre`, `innhakk_breidd`, `innhakk_hogd` | `delelinje` |
 | `sirkel` | `radius`, `diameter` | |
 | `formlike` | `liten_grunnlinje`, `liten_venstre`, `liten_hogre`, `stor_grunnlinje`, `stor_venstre`, `stor_hogre` | `topp` |
 | `prisme` | `lengd`, `breidd`, `hogd` | |
 | `sylinder` | `radius`, `diameter`, `hogd` | |
 | `kjegle` | `radius`, `hogd`, `sidekant` | |
 | `kule` | `radius`, `diameter` | |
+| `pyramide` (kvadratisk grunnflate) | `grunnside`, `hogd`, `sidekant` | |
 
 - `alt` er påkravd: ei setning som skildrar figuren med måla, for dei som ikkje ser han. Rein tekst.
 - Etikettane er rein tekst utan LaTeX, maks 14 teikn: `'8 cm'`, `'x'`, `'r = 3 cm'`. Ein etikett du
   ikkje skriv, blir ikkje vist. Ikkje set fasiten på figuren.
 - `forhold: [breidd, høgd]` gjer skissa breiare eller høgare (standard `[3, 2]`).
 - `topp` (0 til 1) flyttar toppunktet i trekanten sidelengs (standard `0.35`).
+- `delelinje: true` teiknar den stipla linja som deler L-forma i to rektangel.
 - Byggjeskriptet stoppar på ukjend type, ukjend etikett og manglande `alt`.

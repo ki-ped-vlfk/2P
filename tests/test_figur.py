@@ -32,7 +32,7 @@ class FigurTest(unittest.TestCase):
             self.assertEqual(feil({"type": type_, "alt": "Ein figur med mål på alle sider.", "maal": {f: "x" for f in felt}}), [], type_)
 
     def test_unknown_type(self):
-        self.assertIn("ukjend type", feil({**OK, "type": "pyramide"})[0])
+        self.assertIn("ukjend type", feil({**OK, "type": "sekskant"})[0])
 
     def test_alt_is_required_and_plain(self):
         self.assertIn("alt", feil({**OK, "alt": ""})[0])
@@ -48,6 +48,13 @@ class FigurTest(unittest.TestCase):
         self.assertIn("topp", feil({"type": "sirkel", "alt": "Sirkel med radius 3 cm.", "topp": 0.5})[0])
         self.assertIn("to positive tal", feil({"type": "rektangel", "alt": "Rektangel 3 gonger 4.", "forhold": [3, 0]})[0])
         self.assertEqual(feil({"type": "rektangel", "alt": "Rektangel 3 gonger 4.", "forhold": [3, 4]}), [])
+
+    def test_delelinje_only_on_lform(self):
+        self.assertIn("delelinje", feil({**OK, "delelinje": True})[0])
+        errors = []
+        ut = check_figur(errors, "q1", {"type": "lform", "alt": "L-forma golv delt i to rektangel.", "delelinje": True})
+        self.assertEqual(errors, [])
+        self.assertIs(ut["delelinje"], True)
 
     def test_unknown_field(self):
         self.assertIn("ukjent felt", feil({**OK, "farge": "raud"})[0])

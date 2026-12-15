@@ -19,6 +19,13 @@ test("a figure without labels still draws, and unknown or missing figures give n
   assert.equal(figurSvg({ type: "finst-ikkje", alt: "x" }), "");
 });
 
+test("the dividing line of an L-shape is drawn only when asked for", () => {
+  const utan = figurSvg({ type: "lform", alt: "L-form." });
+  const med = figurSvg({ type: "lform", alt: "L-form.", delelinje: true });
+  assert.ok(!utan.includes("f-hjelp"));
+  assert.ok(med.includes('class="f-hjelp"'));
+});
+
 test("labels and alt text are escaped", () => {
   const svg = figurSvg({ type: "rektangel", alt: 'a "b" <c>', maal: { breidd: "<5" } });
   assert.ok(svg.includes('aria-label="a &quot;b&quot; &lt;c&gt;"'));
