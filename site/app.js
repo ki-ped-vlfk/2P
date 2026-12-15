@@ -1,4 +1,4 @@
-import { createSession, next, answer, result, overlegg, currentTema, scope } from "./engine.js";
+import { createSession, next, answer, result, overlegg, scope, ledige } from "./engine.js";
 import { IKON, IKONSTREK } from "./ikon.js";
 import { teiknKart } from "./kart.js";
 import { synleg } from "./trening.js";
@@ -94,17 +94,56 @@ function nodeKnapp(id, stopp = []) {
 }
 
 // The next steps: where the mapping stopped, minus what has been practised since.
+// Those the trainer has tasks for come first, so the next step is something to do.
 function stoppunkt() {
-  return result(samla())
+  const stopp = result(samla())
     .stopp.map((x) => x.node)
-    .filter((n) => !["ovd", "heilt"].includes(verdiAv(n)))
-    .slice(0, 3);
+    .filter((n) => !["ovd", "heilt"].includes(verdiAv(n)));
+  return [...stopp.filter((n) => medTrening.has(n)), ...stopp.filter((n) => !medTrening.has(n))].slice(0, 3);
+}
+
+// ---------- portions ----------
+// The mapping is taken one topic at a time. A topic can be continued later: what was tested is kept.
+
+const kartlagt = (t) => t.nodar.some((n) => lagra.status[n]);
+
+// Tested results for the topics' own nodes that still stand. A node practised after its test is asked
+// again. Prerequisites from outside the topic are left out: a miss on a shared prerequisite in one
+// portion must not close the next topic before its first, easy question.
+function kjend(temaIds) {
+  const eigne = new Set(bank.tema.filter((t) => temaIds.includes(t.id)).flatMap((t) => t.nodar));
+  return Object.fromEntries(Object.entries(lagra.status).filter(([n, st]) => eigne.has(n) && st.kjelde === "testa" && verdiAv(n) === st.verdi));
+}
+
+// Questions left to ask in a topic, given what is known.
+function att(temaId) {
+  return ledige(createSession(bank, [temaId], { kjend: kjend([temaId]) }), temaId);
+}
+
+// The next portion: the first topic not started, else the first with something left to ask.
+function nestePorsjon() {
+  const ustarta = bank.tema.find((t) => !kartlagt(t));
+  if (ustarta) return { tema: ustarta, vidare: false };
+  const meir = bank.tema.find((t) => att(t.id) > 0);
+  return meir ? { tema: meir, vidare: true } : null;
+}
+
+// id: a topic, or "alle" for every topic with a pause between them. nytt: start the topic over.
+function startKartlegging(id, nytt = false) {
+  const ids = id === "alle" ? bank.tema.map((t) => t.id) : [id];
+  session = createSession(bank, ids, nytt ? {} : { kjend: kjend(ids) });
+  sporsmalSkjerm();
 }
 
 function route() {
   if (session) return;
   const id = decodeURIComponent(location.hash.slice(1));
-  if (klyngjer().some((k) => k.id === id)) klyngeSkjerm(id);
+  // #kartlegg/<tema>: the trainer's link straight into a portion.
+  const direkte = id.startsWith("kartlegg/") ? bank.tema.find((t) => t.id === id.slice(9)) : null;
+  if (direkte) {
+    history.replaceState(null, "", location.pathname + location.search);
+    startKartlegging(direkte.id, att(direkte.id) === 0);
+  } else if (klyngjer().some((k) => k.id === id)) klyngeSkjerm(id);
   else oversikt();
 }
 
@@ -146,12 +185,12 @@ function oversikt() {
   const harResultat = Object.keys(lagra.status).length > 0;
   const tema = klyngjer().map((k) => {
     const t = teljing(k.nodar);
-    const kartlagt = t.ukjend < k.nodar.length;
+    const harStatus = t.ukjend < k.nodar.length;
     return {
       id: k.id,
       namn: k.namn,
       g: k.gi,
-      etikett: `${k.namn}, ${k.nodar.length} ting${kartlagt ? `, ${t.heilt} kan du` : ""}`,
+      etikett: `${k.namn}, ${k.nodar.length} ting${harStatus ? `, ${t.heilt} kan du` : ""}`,
       nodar: k.nodar.map((n) => ({ namn: bank.nodar[n].namn, status: verdiAv(n), her: stopp.includes(n) })),
     };
   });
@@ -163,8 +202,9 @@ function oversikt() {
   show(
     `<h1 class="sr">Matematikk 2P</h1>
     ${startHer}
+    ${harResultat ? "" : porsjonsval(false)}
     <div class="tankekart">${kartSvg(app.clientWidth < SMALT)}</div>
-    <div class="knapperad midt"><button class="primar" data-kartlegg="alle">Kartlegg meg</button></div>
+    ${harResultat ? porsjonsval(true) : ""}
     <div class="fot">
       ${forklaring()}
       ${
@@ -190,20 +230,36 @@ function oversikt() {
   teiknObs.observe(app);
 }
 
+// The main action on the home page: one topic, about five minutes.
+function porsjonsval(harResultat) {
+  const p = nestePorsjon();
+  const tal = bank.tema.filter(kartlagt).length;
+  const verb = !harResultat ? "Start" : p?.vidare ? "Kartlegg vidare" : "Kartlegg neste";
+  return `<div class="porsjon">
+    ${p ? `<button class="primar" data-kartlegg="${esc(p.tema.id)}">${emo("tid")} ${verb}: ${esc(p.tema.namn)}</button>` : ""}
+    <p class="meta">${harResultat ? `${tal} av ${bank.tema.length} tema kartlagde. ` : ""}${p ? "Ca. 5 min. Ikkje ei prøve, og ingen ser svara dine." : ""}</p>
+    ${p ? `<button class="lenkje" data-kartlegg="alle">Alle tema etter kvarandre</button>` : ""}
+  </div>`;
+}
+
 function klyngeSkjerm(id) {
   const k = klyngjer().find((x) => x.id === id);
   const stopp = stoppunkt();
   const t = teljing(k.nodar);
-  const kartlagt = t.ukjend < k.nodar.length;
+  const harStatus = t.ukjend < k.nodar.length;
   show(`
     <a class="tilbake" href="#">← Heile kartet</a>
     <div class="klynge-topp g-${k.gi}">
       <span class="ikon">${IKON[k.id] ?? ""}</span>
       <div class="klynge-tittel"><h1>${esc(k.namn)}</h1>
-      <span class="gruppemerke">${esc(k.gruppe.namn)}</span>${kartlagt ? `<span class="meta">${t.heilt} av ${k.nodar.length} kan du</span>` : ""}</div>
+      <span class="gruppemerke">${esc(k.gruppe.namn)}</span>${harStatus && t.heilt ? `<span class="meta">${t.heilt} av ${k.nodar.length} kan du</span>` : ""}</div>
       ${
         k.kartlegg
-          ? `<button class="${kartlagt ? "sekundar" : "primar"}" data-kartlegg="${esc(k.id)}">${kartlagt ? "Kartlegg på nytt" : "Kartlegg"}</button>`
+          ? !harStatus
+            ? `<button class="primar" data-kartlegg="${esc(k.id)}">${emo("tid")} Kartlegg · 5 min</button>`
+            : att(k.id) > 0
+              ? `<button class="sekundar" data-kartlegg="${esc(k.id)}">Kartlegg vidare</button>`
+              : `<button class="sekundar" data-kartlegg="${esc(k.id)}" data-nytt>Kartlegg på nytt</button>`
           : `<span class="meta">Kartlegging kjem</span>`
       }
     </div>
@@ -216,11 +272,7 @@ function klyngeSkjerm(id) {
 function bind() {
   app.querySelectorAll("[data-node]").forEach((b) => (b.onclick = () => visNode(b.dataset.node)));
   app.querySelectorAll("[data-kartlegg]").forEach((b) => {
-    b.onclick = () => {
-      const id = b.dataset.kartlegg;
-      session = createSession(bank, id === "alle" ? bank.tema.map((t) => t.id) : [id]);
-      sporsmalSkjerm();
-    };
+    b.onclick = () => startKartlegging(b.dataset.kartlegg, "nytt" in b.dataset);
   });
   document.getElementById("eksport")?.addEventListener("click", eksportDialog);
   document.getElementById("slett")?.addEventListener("click", slettDialog);
@@ -330,13 +382,35 @@ function slettDialog() {
 
 // ---------- question ----------
 
-function sporsmalSkjerm() {
-  const cur = next(session);
+// Between topics in "Alle tema etter kvarandre": a breather, and a way out with the results kept.
+function pauseSkjerm(cur) {
+  show(`
+    <section class="sporsmal pause">
+      <h1>Bra jobba ${emo("ros")}</h1>
+      <p>${esc(temaNamn(session.vistTema))} er kartlagt.</p>
+      <div class="knapperad">
+        <button class="primar" id="vidare">Neste: ${esc(temaNamn(cur.tema))}</button>
+        <button class="sekundar" id="stopp">Ferdig for no</button>
+      </div>
+    </section>`);
+  document.getElementById("vidare").onclick = () => {
+    session.vistTema = cur.tema;
+    sporsmalSkjerm(cur);
+  };
+  document.getElementById("stopp").onclick = () => ferdig(true);
+}
+
+function sporsmalSkjerm(cur = next(session)) {
   if (!cur) {
     ferdig(true);
     return;
   }
+  if (session.vistTema && session.vistTema !== cur.tema) return pauseSkjerm(cur);
+  session.vistTema = cur.tema;
   const { q, order } = cur;
+  // Dots for the portion: the pupil sees that it is short and where they are.
+  const nr = (session.perTema[cur.tema] ?? 0) + 1;
+  const prikkar = Array.from({ length: session.maxPerTema }, (_, i) => `<i class="${i + 1 < nr ? "gjort" : i + 1 === nr ? "no" : ""}"></i>`).join("");
   const bokstav = "ABCDE";
   const tabell = q.tabell
     ? `<div class="tabellramme"><table><thead><tr>${q.tabell.hovud.map((c) => `<th>${tekst(c)}</th>`).join("")}</tr></thead>
@@ -346,7 +420,8 @@ function sporsmalSkjerm() {
   show(`
     <section class="sporsmal">
       <div class="status">
-        <span class="meta">${esc(temaNamn(currentTema(session)))}, spørsmål ${session.svar.length + 1}</span>
+        <span class="framdrift-rad"><span class="meta">${esc(temaNamn(cur.tema))}</span>
+          <span class="porsjonsprikkar" role="img" aria-label="Spørsmål ${nr} av maks ${session.maxPerTema}">${prikkar}</span></span>
         <button class="sekundar liten" id="avbryt">Avbryt</button>
       </div>
       <h1 class="sr">Kartlegging</h1>
@@ -363,9 +438,9 @@ function sporsmalSkjerm() {
       <div class="sikkerheit" hidden>
         <p id="sikker-tittel" class="sr">Kor sikker er du?</p>
         <button class="primar" data-sikker="1" aria-describedby="sikker-tittel">Sikker</button>
-        <button class="sekundar" data-sikker="0" aria-describedby="sikker-tittel">Gjetta</button>
+        <button class="sekundar" data-sikker="0" aria-describedby="sikker-tittel">Usikker</button>
       </div>
-      <button class="lenkje veit-ikkje" id="veit-ikkje">Veit ikkje</button>
+      <button class="sekundar veit-ikkje" id="veit-ikkje">Har ikkje lært dette enno</button>
     </section>`);
 
   let valt = null;

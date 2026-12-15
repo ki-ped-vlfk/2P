@@ -145,7 +145,18 @@ svg.kart.smal { max-height: none; }
 .alt[aria-pressed="true"] .bokstav { background: var(--t-aksent); color: var(--t-paa-aksent); }
 .sikkerheit:not([hidden]) { display: flex; gap: .5rem; margin-top: 1rem; }
 .sikkerheit button { flex: 1; }
-.veit-ikkje { display: block; margin: .75rem auto 0; }
+/* "Not learnt yet" is an ordinary answer, as easy to pick as the others. */
+.veit-ikkje { display: block; width: 100%; margin-top: .5rem; font-weight: 400; }
+.framdrift-rad { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .75rem; }
+.porsjonsprikkar { display: inline-flex; gap: .3rem; }
+.porsjonsprikkar i { width: .6rem; height: .6rem; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--t-ukjend); }
+.porsjonsprikkar .gjort { background: var(--t-kan); box-shadow: none; }
+.porsjonsprikkar .no { background: var(--t-aksent); box-shadow: inset 0 0 0 1.5px var(--t-tekst-sterk); }
+.pause { text-align: center; }
+.pause .knapperad { justify-content: center; }
+.porsjon { display: flex; flex-direction: column; align-items: center; gap: .35rem; text-align: center; }
+.porsjon .primar { font-size: 1.05rem; padding: .7rem 1.4rem; }
+.porsjon .meta { margin: 0; font-family: var(--t-font); font-size: .875rem; }
 .tabellramme { overflow-x: auto; border: 1px solid var(--t-kant-sterk); border-radius: var(--t-r); margin: 1rem 0; }
 table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
 th, td { padding: .5rem .75rem; text-align: center; border-left: 1px solid var(--t-kant); }

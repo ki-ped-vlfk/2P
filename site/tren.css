@@ -31,13 +31,14 @@
 .val.kolonne .valknapp { width: 100%; }
 .valknapp:hover { background: var(--t-roleg); }
 .valknapp.rett { border-color: var(--t-kan); background: var(--t-kan-mjuk); }
-.valknapp.feil { border-color: var(--t-ov); background: var(--t-ov-mjuk); }
+/* A wrong answer is "not yet": the soft yellow of "På veg", never red. The cross keeps it clear without colour. */
+.valknapp.feil { border-color: var(--t-delvis); background: var(--t-delvis-mjuk); }
 .valknapp.rett::after { content: " ✓"; }
 .valknapp.feil::after { content: " ✗"; }
 /* Profile colours are fills and lines, never text on a light background. */
 .melding { margin: 0; padding: .45rem .75rem; border-left: 4px solid var(--t-kant-sterk); border-radius: var(--t-r-sm); color: var(--t-tekst); }
 .melding.rett { border-left-color: var(--t-kan); background: var(--t-kan-mjuk); font-weight: 600; }
-.melding.feil { border-left-color: var(--t-ov); background: var(--t-ov-mjuk); }
+.melding.feil { border-left-color: var(--t-delvis); background: var(--t-delvis-mjuk); }
 .panel { display: flex; flex-direction: column; gap: .75rem; margin-top: 1rem; padding: 1.1rem 1.25rem; background: var(--t-roleg); border-radius: var(--t-r-lg); }
 .panel p { margin: 0; }
 .panel-knappar { display: flex; flex-wrap: wrap; gap: .5rem; }

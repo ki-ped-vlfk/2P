@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { createSession, next, answer, result, overlegg, scope } from "../site/engine.js";
+import { createSession, next, answer, result, overlegg, scope, ledige } from "../site/engine.js";
 
 const bank = JSON.parse(readFileSync(new URL("../site/data/kartleggar.json", import.meta.url)));
 const rett = (q) => q.alternativ.findIndex((a) => a.rett);
@@ -15,8 +15,11 @@ function ancestorsOf(node, set = new Set()) {
 // True for the node itself and every node that builds on it.
 const dependsOn = (q, node) => q.node === node || ancestorsOf(q.node).has(node);
 
-function run(temaIds, policy) {
-  const s = createSession(bank, temaIds, { rng: fixedRng });
+// A whole topic in one go, as before portions: no cap that matters and no stop rule.
+const HEILT = { maxPerTema: 40, maxUtanRett: 40 };
+
+function run(temaIds, policy, opts = {}) {
+  const s = createSession(bank, temaIds, { rng: fixedRng, ...opts });
   let cur;
   let guard = 0;
   while ((cur = next(s)) && guard++ < 200) {
@@ -36,14 +39,43 @@ test("all correct and sure: fewer questions than nodes, nothing failing, inferre
   for (const st of Object.values(s.status)) assert.ok(st.kjelde === "testa" ? st.verdi === "heilt" : st.verdi === "truleg");
 });
 
-test("starts in the middle of the chain, not at the top or bottom", () => {
+test("starts with the easiest node of the topic, then goes to the middle of the chain", () => {
   for (const tema of ["prosent", "statistikk"]) {
     const s = createSession(bank, [tema], { rng: fixedRng });
-    const first = next(s).q.node;
+    const eigne = bank.tema.find((t) => t.id === tema).nodar;
+    const djupn = (n) => [...ancestorsOf(n)].filter((a) => s.byNode[a]).length;
+    const first = next(s).q;
+    assert.ok(eigne.includes(first.node), `${tema}: ${first.node} is outside the topic`);
+    assert.equal(djupn(first.node), Math.min(...eigne.filter((n) => s.byNode[n]).map(djupn)));
+    answer(s, rett(first), true);
+    const second = next(s).q.node;
     const all = scope(s, tema).map((n) => ancestorsOf(n).size);
-    const d = ancestorsOf(first).size;
-    assert.ok(d > 0 && d < Math.max(...all), `${tema}: ${first} has ${d} ancestors`);
+    const d = ancestorsOf(second).size;
+    assert.ok(d > 0 && d < Math.max(...all), `${tema}: ${second} has ${d} ancestors`);
   }
+});
+
+test("a portion is short: a cap per topic, and three in a row without a correct answer ends it", () => {
+  const alt = run(["statistikk"], (q) => [rett(q), true]);
+  assert.equal(alt.svar.length, 8);
+  const ingen = run(["statistikk"], () => [null, false]);
+  assert.ok(ingen.svar.length <= 3, `asked ${ingen.svar.length}`);
+  // A correct answer in between starts the count again.
+  let i = 0;
+  const blanda = run(["statistikk"], (q) => (i++ % 2 === 0 ? [rett(q), true] : [gale(q), false]));
+  assert.ok(blanda.svar.length > 3, `asked ${blanda.svar.length}`);
+});
+
+test("a topic can be continued: tested results are kept and not asked again", () => {
+  const fyrste = run(["statistikk"], (q) => [rett(q), true]);
+  const probe = createSession(bank, ["statistikk"], { rng: fixedRng, kjend: fyrste.status });
+  assert.ok(ledige(probe, "statistikk") > 0);
+  const andre = run(["statistikk"], (q) => [rett(q), true], { kjend: fyrste.status });
+  const testa = new Set(fyrste.svar.map((x) => x.node));
+  const stikk = andre.svar.filter((x) => testa.has(x.node));
+  assert.equal(stikk.length, 0);
+  // Inferred results are not carried over: only what was tested.
+  for (const [n, st] of Object.entries(probe.status)) assert.equal(st.kjelde, "testa", n);
 });
 
 test("inference stays inside the topic and skips recall questions", () => {
@@ -55,7 +87,7 @@ test("inference stays inside the topic and skips recall questions", () => {
 });
 
 test("a spot check asks one inferred node per topic", () => {
-  const s = run(["statistikk"], (q) => [rett(q), true]);
+  const s = run(["statistikk"], (q) => [rett(q), true], HEILT);
   assert.ok(s.stikk.statistikk);
 });
 
@@ -90,7 +122,7 @@ test("one slip followed by a correct second question gives delvis", () => {
 });
 
 test("guessing gives delvis, and 'veit ikkje' gives ikkje", () => {
-  const s = run(["statistikk"], (q) => (q.node === "2P/kvartilar" ? [null, false] : [rett(q), false]));
+  const s = run(["statistikk"], (q) => (q.node === "2P/kvartilar" ? [null, false] : [rett(q), false]), HEILT);
   assert.equal(s.status["2P/kvartilar"].verdi, "ikkje");
   assert.ok(Object.values(s.status).some((x) => x.verdi === "delvis"));
 });

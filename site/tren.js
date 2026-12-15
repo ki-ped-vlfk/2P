@@ -98,7 +98,7 @@ function oppgaveHtml(q, svar, { kolonne = false, brei = false } = {}) {
   const a = valt == null ? null : q.alternativ[valt];
   let melding = "";
   if (a?.rett) melding = `<p class="melding rett">${tekst(q.forklaring)}</p>`;
-  else if (a) melding = `<p class="melding feil"><b>Svaret ditt tyder på at du tenkjer:</b> ${tekst(a.misoppfatning)}</p>`;
+  else if (a) melding = `<p class="melding feil"><b>Vanleg felle:</b> ${tekst(a.misoppfatning)} Prøv ein gong til.</p>`;
   return `<div class="kort${brei ? " brei" : ""}">
     <p>${tekst(q.stamme)}</p>
     ${q.tabell ? tabellHtml(q.tabell) : ""}
@@ -126,7 +126,8 @@ const erRett = (q, svar) => q.alternativ[svar[q.id]]?.rett === true;
 
 // ---------- start page and topic pages ----------
 
-const stegnamn = { kontrast: "Start med kontrast", generalisering: "Start med generalisering", fusjon: "Eksamensoppgåve" };
+// Plain words for the pupil. The terms from variation theory stay in the code and the authoring guide.
+const stegnamn = { kontrast: "Ca. 5 min · to like oppgåver", generalisering: "Ca. 5 min · fleire av same slag", fusjon: "Eksamensoppgåve" };
 
 function visStart() {
   vis = null;
@@ -156,7 +157,7 @@ function visStart() {
     .join("");
   teikn(
     `<h1>Tren til eksamen</h1>
-    <p class="leie">${harKart ? "Vald ut frå kartlegginga di." : `Vil du ha forslag som passar deg? <a href="./">Ta kartlegginga</a>.`}</p>
+    <p class="leie">${harKart ? "Eitt steg om gongen. Start med det øvste." : `Vil du ha forslag som passar deg? <a href="./">Sjekk kvar du står</a> (5 min).`}</p>
     ${kort ? `<h2 class="sr">Neste for deg</h2><ul class="liste">${kort}</ul>` : `<p class="melding rett">Du har gjort alt som ligg her no.</p>`}
     <h2>Alle tema</h2><ul class="temarutenett">${temakort}</ul>`,
     true,
@@ -186,11 +187,15 @@ function visTema(id, spor) {
         const klart = fus.filter((f) => framgang.fusjon[f.id]).length;
         return `<li><a class="rad" href="#node/${encodeURIComponent(n)}">${prikk(visstatus(n))}
           <span class="rad-namn">${esc(nodenamn(n))}</span>
-          <span class="merkelapp${klart && klart === fus.length ? " ok" : ""}">${klart}/${fus.length}</span></a></li>`;
+          ${klart ? `<span class="merkelapp${klart === fus.length ? " ok" : ""}">${klart}/${fus.length}</span>` : ""}</a></li>`;
       })
       .join("");
   }
-  teikn(`<a class="tilbake" href="#">← Oversikt</a><h1>${esc(t.namn)}</h1>${faner(t, spor)}<ul class="liste">${rader}</ul>`, true);
+  // Not mapped yet: offer the short check first, so training starts at the right place.
+  const sjekk = t.nodar.some((n) => kartstatus(n) !== "ukjend")
+    ? ""
+    : `<p class="leie">Usikker på kvar du står? <a href="./#kartlegg/${encodeURIComponent(t.id)}">Sjekk med nokre spørsmål</a> (5 min).</p>`;
+  teikn(`<a class="tilbake" href="#">← Oversikt</a><h1>${esc(t.namn)}</h1>${sjekk}${faner(t, spor)}<ul class="liste">${rader}</ul>`, true);
 }
 
 // ---------- track 1: sub-skills ----------
@@ -211,9 +216,9 @@ function teiknNode(tilTopp = false) {
   const { tema, node, steg, i } = vis;
   const no = steg[i];
   const typar = [
-    ["kontrast", "Kontrast", "Éin ting er ulik"],
-    ["generalisering", "Generalisering", "Alt anna er ulikt"],
-    ["fusjon", "Fusjon", "Eksamensoppgåve"],
+    ["kontrast", "Sjå skilnaden", "Éin ting er ulik"],
+    ["generalisering", "Prøv fleire", "Alt anna er ulikt"],
+    ["fusjon", "Eksamen", "Som på eksamen"],
   ].filter(([t]) => steg.some((s) => s.type === t));
   const stegrad = typar
     .map(
@@ -284,7 +289,7 @@ function fusjonHtml() {
     .join("");
   const hjelp = vis.del === 1 ? "Utan hjelpemiddel" : "Kalkulator, notat og bøker";
   let etter = "";
-  if (a && !a.rett && a.aspekt) etter = `<div class="panel"><div class="panel-rad"><span>Tren på akkurat dette.</span><button class="sekundar" data-h="kontrast:${a.aspekt}">Sjå kontrastparet</button></div></div>`;
+  if (a && !a.rett && a.aspekt) etter = `<div class="panel"><div class="panel-rad"><span>Tren på akkurat dette.</span><button class="sekundar" data-h="kontrast:${a.aspekt}">Sjå skilnaden</button></div></div>`;
   if (a?.rett) {
     const att = alle.find((f) => !framgang.fusjon[f.id]);
     const no = visstatus(vis.node);
@@ -353,7 +358,7 @@ function teiknStor(tilTopp = false) {
     const a = valt == null ? null : alternativ[valt];
     rett = a?.rett === true;
     if (rett) melding = `<p class="melding rett">${grep.key === "svar" ? tekst(oppg.svar.forklaring) : "Ja."}</p>`;
-    else if (a) melding = `<p class="melding feil">${grep.key === "svar" ? `<b>Svaret ditt tyder på at du tenkjer:</b> ${tekst(a.misoppfatning)}` : tekst(a.hint)}</p>`;
+    else if (a) melding = `<p class="melding feil">${grep.key === "svar" ? `<b>Vanleg felle:</b> ${tekst(a.misoppfatning)} Prøv ein gong til.` : tekst(a.hint)}</p>`;
     if (a && !a.rett && a.aspekt) melding += `<p><button class="sekundar" data-h="kontrast:${a.aspekt}">Tren på delferdigheita</button></p>`;
   }
   const framdrift = GREP.map((_, i) => `<span class="${i < g || (i === g && rett) ? "ferdig" : i === g ? "no" : ""}"></span>`).join("");

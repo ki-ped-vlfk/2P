@@ -1,9 +1,9 @@
 // Adaptive engine for the 2P competence mapper. Pure functions, no DOM.
 //
 // Strategy per topic:
-//  1. The first question is in the middle of the chain, so a weak student does not start
-//     with the hardest question. After that, ask the untested node with most untested
-//     prerequisites.
+//  1. The first question is the easiest in the topic (a node at the bottom of the chain), so
+//     every student is likely to start with a success. The second is in the middle of the
+//     chain. After that, ask the untested node with most untested prerequisites.
 //  2. Correct and sure: the node is "heilt". Its prerequisites in the same topic become
 //     "truleg" (probably known), a weaker state that is shown lighter, is not counted as
 //     known and is not exported. Questions marked `utlei: false` (recall) infer nothing.
@@ -13,12 +13,15 @@
 //     question; a correct answer then lifts it to "delvis".
 //  5. When nothing untested is left, one "truleg" node is spot-checked per topic.
 //  6. Nodes whose prerequisite failed are not asked; they stay unknown.
+//  7. A topic is one short portion: at most `maxPerTema` questions, and it ends after
+//     `maxUtanRett` questions in a row without a correct answer. Then we know where to start.
 
 export const VERDIAR = ["ikkje", "delvis", "heilt"];
 
 export function createSession(bank, temaIds, opts = {}) {
   const rng = opts.rng ?? Math.random;
-  const maxPerTema = opts.maxPerTema ?? 14;
+  const maxPerTema = opts.maxPerTema ?? 8;
+  const maxUtanRett = opts.maxUtanRett ?? 3;
   const byNode = {};
   for (const q of bank.sporsmal) (byNode[q.node] ??= []).push(q);
   // A different question first each time when a node has several.
@@ -27,15 +30,19 @@ export function createSession(bank, temaIds, opts = {}) {
     bank,
     rng,
     maxPerTema,
+    maxUtanRett,
     byNode,
     temaQueue: temaIds.filter((id) => bank.tema.some((t) => t.id === id)),
     temaIdx: 0,
-    status: {}, // node -> { verdi, kjelde: "testa" | "utleidd", sikker?, misoppfatning? }
+    // node -> { verdi, kjelde: "testa" | "utleidd", sikker?, misoppfatning? }
+    // `kjend` (tested results from earlier portions) lets a topic be continued instead of started over.
+    status: Object.fromEntries(Object.entries(opts.kjend ?? {}).filter(([, st]) => st?.kjelde === "testa").map(([n, st]) => [n, { ...st }])),
     asked: {}, // node -> number of questions asked
     stack: [], // pending steps: { node, confirm?: boolean }
     svar: [], // answer log
     current: null,
     perTema: {},
+    utanRett: {}, // tema -> questions in a row without a correct answer
     stikk: {}, // tema -> spot check done
   };
 }
@@ -92,7 +99,12 @@ function pickStart(s, temaId) {
 
   if (cands.length) {
     if (!s.perTema[temaId]) {
-      // First question: the node nearest the middle of the longest chain.
+      // First question: the easiest of the topic's own nodes, the one with least untested below it.
+      // Prerequisites from outside the topic are only asked when something in the topic fails.
+      const eigne = (n) => (order(n) < 0 ? 1 : 0);
+      cands.sort((a, b) => eigne(a) - eigne(b) || score(a) - score(b) || order(a) - order(b));
+    } else if (s.perTema[temaId] === 1) {
+      // Second question: the node nearest the middle of the longest chain.
       const maks = Math.max(...cands.map(score));
       const mal = Math.round(maks / 2);
       cands.sort((a, b) => Math.abs(score(a) - mal) - Math.abs(score(b) - mal) || order(a) - order(b));
@@ -125,6 +137,11 @@ export function currentTema(s) {
   return s.temaQueue[s.temaIdx] ?? null;
 }
 
+// How many nodes of the topic can still be asked, given what the session knows.
+export function ledige(s, temaId) {
+  return scope(s, temaId).filter((n) => !s.status[n] && !blocked(s, n) && questionFor(s, n)).length;
+}
+
 // Returns the next question (with shuffled alternatives) or null when done.
 export function next(s) {
   while (s.temaIdx < s.temaQueue.length) {
@@ -132,7 +149,7 @@ export function next(s) {
     const count = s.perTema[temaId] ?? 0;
     let node = null;
     let confirm = false;
-    if (count < s.maxPerTema) {
+    if (count < s.maxPerTema && (s.utanRett[temaId] ?? 0) < s.maxUtanRett) {
       while (s.stack.length && !node) {
         const step = s.stack.pop();
         const st = s.status[step.node];
@@ -175,6 +192,7 @@ export function answer(s, altIndex, sikker) {
   const rett = !!alt?.rett;
   s.asked[node] = (s.asked[node] ?? 0) + 1;
   s.perTema[tema] = (s.perTema[tema] ?? 0) + 1;
+  s.utanRett[tema] = rett ? 0 : (s.utanRett[tema] ?? 0) + 1;
   s.svar.push({ id: q.id, node, tema, altIndex, rett, sikker: !!sikker, misoppfatning: alt?.misoppfatning ?? null });
 
   if (confirm) {
