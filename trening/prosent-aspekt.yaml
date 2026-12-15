@@ -1,0 +1,43 @@
+# Kritiske aspekt for Prosent og vekst. Tekstane er dei same som `kritisk_aspekt` i sporsmal/prosent.yaml
+# der spørsmålsbanken har aspektet frå før.
+tema: prosent
+aspekt:
+  - id: pe-startverdi
+    node: 2P/prosentvis-endring
+    tekst: 'Den prosentvise endringa blir rekna av startverdien.'
+  - id: pp-differanse
+    node: 2P/prosentpoeng
+    tekst: 'Prosentpoeng er differansen mellom to prosenttal, prosent er endringa i forhold til startverdien.'
+  - id: vf-ein-pluss-minus
+    node: 2P/vekstfaktor
+    tekst: 'Vekstfaktoren er $1$ pluss eller minus endringa som desimaltal.'
+  - id: vf-opphavleg
+    node: 2P/vekstfaktor
+    tekst: 'Den opphavlege verdien finn du ved å dele den nye verdien på vekstfaktoren.'
+  - id: fe-gonge
+    node: 2P/fleire-endringar
+    tekst: 'Fleire prosentvise endringar gongar ein saman som vekstfaktorar, ein legg ikkje saman prosentane.'
+  - id: fe-potens
+    node: 2P/fleire-endringar
+    tekst: 'Same endring $n$ gonger gir vekstfaktoren opphøgd i $n$.'
+  - id: le-differanse-forhold
+    node: 2P/lineaer-mot-eksponentiell
+    tekst: 'Lineær vekst har fast differanse, eksponentiell vekst har fast forhold mellom verdiane.'
+  - id: em-a-og-b
+    node: 2P/eksponentiell-modell
+    tekst: 'I $a \cdot b^x$ er $a$ startverdien og $b$ vekstfaktoren.'
+  - id: em-under-ein
+    node: 2P/eksponentiell-modell
+    tekst: 'Vekstfaktoren under $1$ fortel kor mange prosent som forsvinn kvar periode.'
+  - id: er-les-b
+    node: 2P/eksponentiell-regresjon
+    tekst: 'Prosentvis vekst les du av $b$ som $(b - 1) \cdot 100\,\%$.'
+  - id: ft-eksponent
+    node: 2P/finne-tid-eller-prosent
+    tekst: 'Når tida er ukjend, står ho i eksponenten, og ein må løyse ei likning.'
+  - id: ft-rot
+    node: 2P/finne-tid-eller-prosent
+    tekst: 'Når vekstfaktoren er ukjend, tek du $n$-te rota av den samla vekstfaktoren.'
+  - id: lp-runde-print
+    node: 2P/lese-program
+    tekst: 'Gå gjennom løkka runde for runde, og sjå kvar `print` står.'

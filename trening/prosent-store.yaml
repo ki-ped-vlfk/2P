@@ -1,0 +1,219 @@
+tema: prosent
+store:
+  - id: s-pro-2
+    del: 1
+    nodar: [2P/prosentpoeng, 2P/prosentvis-endring]
+    tekst:
+      - {t: 'Ei undersøking ved ein vidaregåande skule viste at '}
+      - {t: '$20\,\%$ av elevane brukte skjermen meir enn fire timar kvar kveld i 2023', rolle: fakta}
+      - {t: '. I 2025 var delen '}
+      - {t: '$25\,\%$', rolle: fakta}
+      - {t: '. '}
+      - {t: 'Det var $400$ elevar med i undersøkinga båe åra. ', rolle: stoy}
+      - {t: 'Elevrådet vil ned til $15\,\%$ innan 2027. ', rolle: stoy}
+      - {t: 'Kor mange prosent har delen auka med frå 2023 til 2025?', rolle: sporsmal}
+    grep:
+      sporsmal:
+        alternativ:
+          - {tekst: 'Prosentvis auke i delen frå 2023 til 2025', rett: true}
+          - {tekst: 'Kor mange elevar som brukar skjermen mykje', hint: 'Spørsmålet gjeld delen, ikkje talet på elevar.'}
+          - {tekst: 'Kor mykje delen må ned for å nå målet', hint: 'Sjå kva åra i spørsmålet er.'}
+      greia:
+        alternativ:
+          - {tekst: 'Prosentvis endring', rett: true}
+          - {tekst: 'Prosentpoeng', hint: 'Spørsmålet seier «kor mange prosent».'}
+          - {tekst: 'Vekstfaktor over fleire år', hint: 'Her er det berre to år å samanlikne.'}
+      plan:
+        alternativ:
+          - {tekst: '$25 - 20$, og så delt på $20$', rett: true}
+          - {tekst: '$25 - 20$, og så delt på $25$', hint: 'Delen i 2023 er startverdien.'}
+          - {tekst: 'Berre $25 - 20$', hint: 'Då får du endringa, ikkje prosenten.'}
+    svar:
+      alternativ:
+        - tekst: '$25\,\%$'
+          rett: true
+        - tekst: '$5\,\%$'
+          misoppfatning: 'At differansen mellom prosenttala er auken i prosent. Han er $5$ prosentpoeng.'
+          aspekt: pp-differanse
+        - tekst: '$20\,\%$'
+          misoppfatning: 'At ein deler endringa på den nye delen. Ein skal dele på startverdien.'
+          aspekt: pe-startverdi
+        - tekst: '$125\,\%$'
+          misoppfatning: 'At forholdet $\frac{25}{20}$ er auken. Det er vekstfaktoren, og auken er $1{,}25 - 1 = 0{,}25$.'
+          aspekt: vf-ein-pluss-minus
+      forklaring: 'Delen auka med $25 - 20 = 5$ prosentpoeng. Prosentvis auke: $\frac{5}{20} = 0{,}25 = 25\,\%$.'
+
+  - id: s-pro-3
+    del: 1
+    nodar: [2P/vekstfaktor]
+    tekst:
+      - {t: 'Ein nettbutikk gir '}
+      - {t: '$25\,\%$ avslag', rolle: fakta}
+      - {t: ' på ei jakke. Etter avslaget kostar ho '}
+      - {t: '$600$ kr', rolle: fakta}
+      - {t: '. '}
+      - {t: 'Frakta er $79$ kr. ', rolle: stoy}
+      - {t: 'Ei lue i same sal har fått $40\,\%$ avslag. ', rolle: stoy}
+      - {t: 'Kva kosta jakka før avslaget?', rolle: sporsmal}
+    grep:
+      sporsmal:
+        alternativ:
+          - {tekst: 'Prisen på jakka før avslaget', rett: true}
+          - {tekst: 'Kor mykje avslaget var i kroner', hint: 'Spørsmålet gjeld heile prisen, ikkje berre avslaget.'}
+          - {tekst: 'Prisen på lua før avslaget', hint: 'Sjekk kva for ei vare spørsmålet gjeld.'}
+      greia:
+        alternativ:
+          - {tekst: 'Vekstfaktor', rett: true}
+          - {tekst: 'Prosentpoeng', hint: 'Her er det ikkje to prosenttal å samanlikne.'}
+          - {tekst: 'Fast auke per år', hint: 'Teksten nemner ingen år.'}
+      plan:
+        alternativ:
+          - {tekst: '$600 : 0{,}75$', rett: true}
+          - {tekst: '$600 \cdot 1{,}25$', hint: 'Avslaget er rekna av den gamle prisen.'}
+          - {tekst: '$600 : 0{,}6$', hint: 'Sjekk kva for ei vare avslaget gjeld.'}
+    svar:
+      alternativ:
+        - tekst: '$800$ kr'
+          rett: true
+        - tekst: '$750$ kr'
+          misoppfatning: 'At ein legg $25\,\%$ til den nye prisen. Avslaget er $25\,\%$ av den opphavlege prisen, så ein må dele på $0{,}75$.'
+          aspekt: vf-opphavleg
+        - tekst: '$1000$ kr'
+          misoppfatning: 'At avslaget på lua, $40\,\%$, gjeld jakka. Vekstfaktoren $0{,}6$ høyrer til lua.'
+        - tekst: '$625$ kr'
+          misoppfatning: 'At ein legg til $25$ kr fordi avslaget er $25\,\%$. Prosent er ikkje kroner.'
+          aspekt: vf-ein-pluss-minus
+      forklaring: 'Vekstfaktoren for $25\,\%$ avslag er $1 - 0{,}25 = 0{,}75$. Opphavleg pris: $600 : 0{,}75 = 800$ kr.'
+
+  - id: s-pro-4
+    del: 2
+    nodar: [2P/fleire-endringar, 2P/vekstfaktor]
+    tekst:
+      - {t: 'Ei jente starta ein videokanal og hadde '}
+      - {t: '$8000$ følgjarar ved nyttår 2023', rolle: fakta}
+      - {t: '. Talet auka med '}
+      - {t: '$30\,\%$ i 2023', rolle: fakta}
+      - {t: ', gjekk ned med '}
+      - {t: '$10\,\%$ i 2024', rolle: fakta}
+      - {t: ' og auka med '}
+      - {t: '$20\,\%$ i 2025', rolle: fakta}
+      - {t: '. '}
+      - {t: 'Ho la ut $120$ videoar i 2024. ', rolle: stoy}
+      - {t: 'Målet hennar er $12\,000$ følgjarar. ', rolle: stoy}
+      - {t: 'Kor mange følgjarar hadde ho ved utgangen av 2025?', rolle: sporsmal}
+    grep:
+      sporsmal:
+        alternativ:
+          - {tekst: 'Talet på følgjarar ved utgangen av 2025', rett: true}
+          - {tekst: 'Kor mange følgjarar som manglar til målet', hint: 'Spørsmålet nemner ikkje målet.'}
+          - {tekst: 'Kor mange prosent talet auka totalt', hint: 'Spørsmålet ber om eit tal på følgjarar.'}
+      greia:
+        alternativ:
+          - {tekst: 'Fleire vekstfaktorar etter kvarandre', rett: true}
+          - {tekst: 'Prosentpoeng', hint: 'Alle endringane er prosent av talet før.'}
+          - {tekst: 'Fast auke per år', hint: 'Endringane er ulike frå år til år.'}
+      plan:
+        alternativ:
+          - {tekst: '$8000 \cdot 1{,}3 \cdot 0{,}9 \cdot 1{,}2$', rett: true}
+          - {tekst: '$8000 \cdot 1{,}4$, fordi $30 - 10 + 20 = 40$', hint: 'Kvar prosent gjeld talet frå året før.'}
+          - {tekst: '$12\,000 \cdot 1{,}3 \cdot 0{,}9 \cdot 1{,}2$', hint: 'Kva var startverdien?'}
+    svar:
+      alternativ:
+        - tekst: '$11\,232$'
+          rett: true
+        - tekst: '$11\,200$'
+          misoppfatning: 'At ein legg saman prosentane: $30 - 10 + 20 = 40$. Vekstfaktorane må gongast.'
+          aspekt: fe-gonge
+        - tekst: '$13\,728$'
+          misoppfatning: 'At nedgangen på $10\,\%$ gir vekstfaktoren $1{,}1$. Han gir $1 - 0{,}10 = 0{,}9$.'
+          aspekt: vf-ein-pluss-minus
+        - tekst: '$16\,848$'
+          misoppfatning: 'At målet, $12\,000$, er startverdien. Startverdien er $8000$.'
+      forklaring: 'Samla vekstfaktor: $1{,}3 \cdot 0{,}9 \cdot 1{,}2 = 1{,}404$. $8000 \cdot 1{,}404 = 11\,232$ følgjarar.'
+
+  - id: s-pro-5
+    del: 2
+    nodar: [2P/eksponentiell-modell]
+    tekst:
+      - {t: 'Ein elsparkesykkel kosta '}
+      - {t: '$12\,000$ kr ny', rolle: stoy}
+      - {t: '. Ei jente kjøpte sparkesykkelen brukt, og verdien er gitt ved '}
+      - {t: '$V(x) = 9000 \cdot 0{,}85^x$', rolle: fakta}
+      - {t: ' kroner, der $x$ er talet på år etter kjøpet. '}
+      - {t: 'Ho betaler $600$ kr i året i forsikring.', rolle: stoy}
+      - {t: ' Ho vil selje sykkelen '}
+      - {t: '$4$ år etter kjøpet', rolle: fakta}
+      - {t: '. '}
+      - {t: 'Kva er verdien av sykkelen då?', rolle: sporsmal}
+    grep:
+      sporsmal:
+        alternativ:
+          - {tekst: 'Verdien av sykkelen etter $4$ år', rett: true}
+          - {tekst: 'Kor mykje verdien fell kvart år', hint: 'Spørsmålet gjeld éin bestemt verdi.'}
+          - {tekst: 'Kva sykkelen kosta ny', hint: 'Teksten spør om verdien når han skal seljast.'}
+      greia:
+        alternativ:
+          - {tekst: 'Eksponentiell modell', rett: true}
+          - {tekst: 'Lineær modell', hint: 'Funksjonen har $x$ i eksponenten.'}
+          - {tekst: 'Prosentpoeng', hint: 'Ingen prosenttal blir samanlikna her.'}
+      plan:
+        alternativ:
+          - {tekst: 'Set $x = 4$ i $V(x)$', rett: true}
+          - {tekst: 'Set $x = 4$ i $V(x)$, men bruk $12\,000$ i staden for $9000$', hint: 'Kva er startverdien i modellen?'}
+          - {tekst: '$9000$ minus $4$ gonger $15\,\%$ av $9000$', hint: 'Modellen tek potens, ikkje fast frådrag.'}
+    svar:
+      alternativ:
+        - tekst: '$4698$ kr'
+          rett: true
+        - tekst: '$3600$ kr'
+          misoppfatning: 'At verdien fell med like mykje kvart år. Han fell med same prosent, så fallet blir mindre.'
+          aspekt: le-differanse-forhold
+        - tekst: '$6264$ kr'
+          misoppfatning: 'At nyprisen, $12\,000$, er startverdien. Startverdien $a$ er $9000$.'
+          aspekt: em-a-og-b
+        - tekst: '$30\,600$ kr'
+          misoppfatning: 'At $0{,}85^4$ er det same som $0{,}85 \cdot 4$. Fire år gir $0{,}85 \cdot 0{,}85 \cdot 0{,}85 \cdot 0{,}85$.'
+          aspekt: fe-potens
+      forklaring: '$V(4) = 9000 \cdot 0{,}85^4 \approx 9000 \cdot 0{,}522 \approx 4698$ kr.'
+
+  - id: s-pro-6
+    del: 2
+    nodar: [2P/finne-tid-eller-prosent]
+    tekst:
+      - {t: 'Ei hybelleige var '}
+      - {t: '$4500$ kr i månaden i 2015', rolle: fakta}
+      - {t: ' og '}
+      - {t: '$6300$ kr i 2025', rolle: fakta}
+      - {t: '. Ho har auka med same prosent kvart år. '}
+      - {t: 'I same tidsrom auka studiestøtta med $20\,\%$. ', rolle: stoy}
+      - {t: 'Ein typisk hybel er $18\,\mathrm{m}^2$. ', rolle: stoy}
+      - {t: 'Kor mange prosent har leiga auka med per år?', rolle: sporsmal}
+    grep:
+      sporsmal:
+        alternativ:
+          - {tekst: 'Den årlege prosentvise auken i leiga', rett: true}
+          - {tekst: 'Kor mange prosent leiga auka totalt', hint: 'Spørsmålet gjeld auken per år.'}
+          - {tekst: 'Kor mykje studiestøtta auka', hint: 'Sjekk kva spørsmålet gjeld.'}
+      greia:
+        alternativ:
+          - {tekst: 'Vekstfaktor', rett: true}
+          - {tekst: 'Fast auke per år', hint: 'Teksten seier «same prosent kvart år».'}
+          - {tekst: 'Prosentpoeng', hint: 'Det er ikkje to prosenttal å samanlikne.'}
+      plan:
+        alternativ:
+          - {tekst: '$\sqrt[10]{6300 : 4500}$, og så trekkje frå $1$', rett: true}
+          - {tekst: '$(6300 - 4500) : 4500$, delt på $10$', hint: 'Prosenten blir lagd på for kvart år.'}
+          - {tekst: '$\sqrt[10]{1{,}2}$, og så trekkje frå $1$', hint: 'Kva for ei opplysning gjeld leiga?'}
+    svar:
+      alternativ:
+        - tekst: '$3{,}4\,\%$'
+          rett: true
+        - tekst: '$4{,}0\,\%$'
+          misoppfatning: 'At ein kan dele den samla auken på $10$ år. Prosenten kjem oppå kvart år, så ein må ta tiande rota.'
+          aspekt: ft-rot
+        - tekst: '$40\,\%$'
+          misoppfatning: 'At den samla auken er auken per år. Han gjeld alle $10$ åra.'
+          aspekt: ft-rot
+        - tekst: '$1{,}8\,\%$'
+          misoppfatning: 'At auken i studiestøtta, $20\,\%$, kan brukast. Han seier ingenting om leiga.'
+      forklaring: 'Samla vekstfaktor: $\frac{6300}{4500} = 1{,}4$. Årleg vekstfaktor: $\sqrt[10]{1{,}4} \approx 1{,}034$. Auken er $3{,}4\,\%$ per år.'

@@ -1,0 +1,321 @@
+# Trening: finne tid eller prosent, og lese program. Sjå trening/README.md for formatet.
+tema: prosent
+sett:
+  - aspekt: ft-eksponent
+    kontrast:
+      leietekst: 'Same konto, same tal. Kva er ulikt?'
+      par:
+        - id: ft-eksponent-k1
+          stamme: 'Ein konto har $10\,000$ kr og renta er $5\,\%$ per år. Kor mykje står på kontoen etter $8$ år?'
+          alternativ:
+            - tekst: 'Om lag $14\,775$ kr'
+              rett: true
+            - tekst: '$14\,000$ kr'
+              misoppfatning: 'At kontoen aukar med like mange kroner kvart år. $5\,\%$ av $10\,000$ er $500$ kr berre fyrste året, så auken blir større og større.'
+            - tekst: '$84\,000$ kr'
+              misoppfatning: 'At ein kan gonge startverdien med $1{,}05 \cdot 8$. Talet på år står i eksponenten: $1{,}05^8$.'
+          forklaring: '$10\,000 \cdot 1{,}05^8 \approx 14\,775$ kr.'
+        - id: ft-eksponent-k2
+          stamme: 'Ein konto har $10\,000$ kr og renta er $5\,\%$ per år. Etter kor mange år står det om lag $14\,800$ kr?'
+          alternativ:
+            - tekst: '$8$ år'
+              rett: true
+            - tekst: '$10$ år'
+              misoppfatning: 'At kontoen aukar med $500$ kr kvart år. Auken er større for kvart år, så det går raskare enn $\frac{4800}{500} \approx 10$ år.'
+            - tekst: '$1{,}4$ år'
+              misoppfatning: 'At ein kan finne tida ved å dele. $14\,800 : 10\,000 : 1{,}05 \approx 1{,}4$ er ikkje eit tal på år. Tida står i eksponenten.'
+          forklaring: 'Prøv deg fram: $10\,000 \cdot 1{,}05^7 \approx 14\,071$ og $10\,000 \cdot 1{,}05^8 \approx 14\,775$. Det blir $8$ år.'
+      kvifor:
+        stamme: 'Same konto og same rente. Kvifor er framgangsmåten ulik?'
+        alternativ:
+          - tekst: 'I den andre står tida i eksponenten og er ukjend, så ein må prøve seg fram.'
+            rett: true
+          - tekst: 'Renta er ulik i dei to oppgåvene.'
+            hint: 'Renta er $5\,\%$ begge gonger.'
+          - tekst: 'Den andre kan løysast ved å dele sluttverdien på startverdien.'
+            hint: 'Då får du $1{,}48$, og det er ikkje talet på år.'
+    generalisering:
+      leietekst: 'Tre situasjonar. Kor lang tid tek det?'
+      oppgaver:
+        - id: ft-eksponent-g1
+          stamme: 'Ei bygd har $2000$ innbyggjarar og veks $4\,\%$ per år. Etter kor mange år er folketalet over $3000$?'
+          alternativ:
+            - tekst: '$11$ år'
+              rett: true
+            - tekst: '$13$ år'
+              misoppfatning: 'At folketalet aukar med $80$ per år. $4\,\%$ av $2000$ er $80$ berre fyrste året, så auken blir større.'
+            - tekst: '$1{,}4$ år'
+              misoppfatning: 'At ein kan finne tida ved å dele. $1{,}5 : 1{,}04 \approx 1{,}4$ er ikkje tida. Tida står i eksponenten.'
+          forklaring: '$2000 \cdot 1{,}04^{10} \approx 2960$ og $2000 \cdot 1{,}04^{11} \approx 3079$. Det tek $11$ år.'
+        - id: ft-eksponent-g2
+          stamme: 'Tabellen viser verdien til ein bil. Når er verdien fyrste gong under $120\,000$ kr?'
+          tabell:
+            hovud: ['År', 'Verdi (kr)']
+            rader: [['$0$', '$200\,000$'], ['$1$', '$180\,000$'], ['$2$', '$162\,000$'], ['$3$', '$145\,800$'], ['$4$', '$131\,220$'], ['$5$', '$118\,098$'], ['$6$', '$106\,288$']]
+          alternativ:
+            - tekst: 'Etter $5$ år'
+              rett: true
+            - tekst: 'Etter $4$ år'
+              misoppfatning: 'At verdien fell med $20\,000$ kr kvart år. Fallet blir mindre for kvart år, så $80\,000 : 20\,000 = 4$ stemmer ikkje.'
+            - tekst: 'Etter $0{,}6$ år'
+              misoppfatning: 'At ein kan dele $120\,000$ på $200\,000$ og få tida. Tida les ein av i tabellen eller finn ved å prøve.'
+          forklaring: 'Etter $4$ år er verdien $131\,220$ kr, etter $5$ år $118\,098$ kr.'
+        - id: ft-eksponent-g3
+          stamme: 'Ein app har $B(x) = 500 \cdot 1{,}2^x$ brukarar etter $x$ veker. Når er det over $1500$ brukarar?'
+          alternativ:
+            - tekst: 'Etter $7$ veker'
+              rett: true
+            - tekst: 'Etter $10$ veker'
+              misoppfatning: 'At talet aukar med $100$ per veke. $20\,\%$ av $500$ er $100$ berre fyrste veka, så auken blir større.'
+            - tekst: 'Etter $6$ veker'
+              misoppfatning: 'At ein kan runde av. $B(6) \approx 1493$ er litt under $1500$, så grensa er ikkje nådd.'
+          forklaring: '$B(6) \approx 1493$ og $B(7) \approx 1792$. Det blir $7$ veker.'
+  - aspekt: ft-rot
+    kontrast:
+      leietekst: 'Same følgjarar, same tal. Kva er ulikt?'
+      par:
+        - id: ft-rot-k1
+          stamme: 'Talet på følgjarar doblast på $10$ månader. Veksten er eksponentiell, med same prosent kvar månad. Kor mange prosent aukar talet per månad?'
+          alternativ:
+            - tekst: '$7{,}2\,\%$'
+              rett: true
+            - tekst: '$10\,\%$'
+              misoppfatning: 'At ein kan dele $100\,\%$ på $10$ månader. Det gjeld berre om auken er like stor kvar månad.'
+            - tekst: '$20\,\%$'
+              misoppfatning: 'At ein kan dele vekstfaktoren $2$ på $10$ og få $0{,}2$. Ein skal ta $10$-te rota av $2$.'
+          forklaring: '$b^{10} = 2$, så $b = \sqrt[10]{2} \approx 1{,}072$. Det er $7{,}2\,\%$ per månad.'
+        - id: ft-rot-k2
+          stamme: 'Talet på følgjarar doblast på $10$ månader. Veksten er lineær, med like mange nye følgjarar kvar månad. Kor mange prosent av startverdien kjem til per månad?'
+          alternativ:
+            - tekst: '$10\,\%$'
+              rett: true
+            - tekst: '$7{,}2\,\%$'
+              misoppfatning: 'At ein tek $10$-te rota òg ved fast auke. Rot høyrer til når prosenten er lik kvar månad.'
+            - tekst: '$100\,\%$'
+              misoppfatning: 'At heile auken er svaret. $100\,\%$ er auken på alle $10$ månadene til saman.'
+          forklaring: 'Auken er $100\,\%$ av startverdien på $10$ månader, altså $100\,\% : 10 = 10\,\%$ per månad.'
+      kvifor:
+        stamme: 'Begge dobla seg på $10$ månader. Kvifor er svara ulike?'
+        alternativ:
+          - tekst: 'Eksponentiell vekst gir ei rot. Lineær vekst gir ei deling på $10$.'
+            rett: true
+          - tekst: 'Talet $10$ er ulikt i dei to oppgåvene.'
+            hint: 'Det er $10$ månader begge gonger.'
+          - tekst: 'Det eine svaret må vere rekna feil.'
+            hint: 'Begge er rette. Sjå på kva slags vekst det er.'
+    generalisering:
+      leietekst: 'Tre situasjonar. Finn prosenten eller vekstfaktoren per periode.'
+      oppgaver:
+        - id: ft-rot-g1
+          stamme: 'Ein bil fell frå $300\,000$ kr til $150\,000$ kr på $5$ år, med same prosent kvart år. Kor mange prosent fell verdien per år?'
+          alternativ:
+            - tekst: '$12{,}9\,\%$'
+              rett: true
+            - tekst: '$10\,\%$'
+              misoppfatning: 'At ein kan dele $50\,\%$ på $5$ år. Det gjeld berre ved like stort fall i kroner kvart år.'
+            - tekst: '$87{,}1\,\%$'
+              misoppfatning: 'At vekstfaktoren er nedgangen. $0{,}871$ er det som er att kvart år.'
+          forklaring: '$b^5 = 0{,}5$, så $b = \sqrt[5]{0{,}5} \approx 0{,}871$. Fallet er $1 - 0{,}871 = 0{,}129 = 12{,}9\,\%$.'
+        - id: ft-rot-g2
+          stamme: 'Tabellen viser folketalet i ei bygd. Veksten er eksponentiell. Kor mange prosent aukar folketalet per år?'
+          tabell:
+            hovud: ['År', 'Folketal']
+            rader: [['2015', '$5000$'], ['2025', '$6500$']]
+          alternativ:
+            - tekst: '$2{,}7\,\%$'
+              rett: true
+            - tekst: '$3\,\%$'
+              misoppfatning: 'At ein kan dele $30\,\%$ på $10$ år. Det gjeld berre ved like stor auke i tal kvart år.'
+            - tekst: '$30\,\%$'
+              misoppfatning: 'At auken på ti år er auken per år.'
+          forklaring: '$b^{10} = \frac{6500}{5000} = 1{,}3$, så $b \approx 1{,}027$. Det er $2{,}7\,\%$ per år.'
+        - id: ft-rot-g3
+          stamme: 'Ein sparesum på $20\,000$ kr blir $25\,000$ kr på $3$ år. Det gir $20\,000 \cdot b^3 = 25\,000$. Kva er $b$?'
+          alternativ:
+            - tekst: '$b \approx 1{,}077$'
+              rett: true
+            - tekst: '$b \approx 1{,}083$'
+              misoppfatning: 'At ein kan dele $25\,\%$ på $3$ år. Ein skal ta tredjerota av $1{,}25$.'
+            - tekst: '$b \approx 1{,}953$'
+              misoppfatning: 'At ein opphøgjer i tredje i staden for å ta tredjerota. $1{,}25^3 \approx 1{,}953$.'
+          forklaring: '$b = \sqrt[3]{1{,}25} \approx 1{,}077$.'
+  - aspekt: lp-runde-print
+    kontrast:
+      leietekst: 'Same program, same tal. Kva er ulikt?'
+      par:
+        - id: lp-runde-print-k1
+          stamme: 'Kva skriv programmet ut?'
+          kode: |
+            b = 100
+            for i in range(3):
+                b = b * 1.5
+                print(b)
+          alternativ:
+            - tekst: '`150.0`, `225.0` og `337.5` på kvar si linje'
+              rett: true
+            - tekst: '`337.5`'
+              misoppfatning: 'At berre sluttverdien blir skriven ut. `print` står inne i løkka og køyrer kvar runde.'
+            - tekst: '`150.0`, `300.0` og `450.0` på kvar si linje'
+              misoppfatning: 'At $b$ aukar med $50$ kvar runde. Kvar runde blir $b$ gonga med $1{,}5$.'
+          forklaring: 'Rundane gir $150$, $225$ og $337{,}5$. `print` står inne i løkka, så alle tre blir skrivne ut.'
+        - id: lp-runde-print-k2
+          stamme: 'Kva skriv programmet ut?'
+          kode: |
+            b = 100
+            for i in range(3):
+                b = b * 1.5
+            print(b)
+          alternativ:
+            - tekst: '`337.5`'
+              rett: true
+            - tekst: '`150.0`, `225.0` og `337.5` på kvar si linje'
+              misoppfatning: 'At `print` skriv ut kvar runde. Han står etter løkka og køyrer ein gong.'
+            - tekst: '`506.25`'
+              misoppfatning: 'At `range(3)` gir fire rundar. Han gir tre.'
+          forklaring: 'Tre rundar gir $100 \cdot 1{,}5^3 = 337{,}5$. `print` står etter løkka, så berre sluttverdien blir skriven ut.'
+      kvifor:
+        stamme: 'Same tal og same løkke. Kvifor er utskrifta ulik?'
+        alternativ:
+          - tekst: 'Plasseringa av `print`. Inne i løkka køyrer han kvar runde, etter løkka berre ein gong.'
+            rett: true
+          - tekst: 'Startverdien til `b` er ulik.'
+            hint: 'Begge startar på $100$. Sjå på innrykket til `print`.'
+          - tekst: 'Programma har ulikt tal rundar.'
+            hint: 'Begge har `range(3)`.'
+    generalisering:
+      leietekst: 'Tre program. Følg løkka runde for runde.'
+      oppgaver:
+        - id: lp-runde-print-g1
+          stamme: 'Kva skriv programmet ut?'
+          kode: |
+            pris = 1000
+            for aar in range(2):
+                pris = pris * 0.8
+                print(pris)
+          alternativ:
+            - tekst: '`800.0` og `640.0` på kvar si linje'
+              rett: true
+            - tekst: '`640.0`'
+              misoppfatning: 'At berre sluttverdien blir skriven ut. `print` står inne i løkka.'
+            - tekst: '`800.0` og `600.0` på kvar si linje'
+              misoppfatning: 'At prisen fell med like mange kroner kvar runde. Kvar runde blir prisen gonga med $0{,}8$.'
+          forklaring: '$1000 \cdot 0{,}8 = 800$ og $800 \cdot 0{,}8 = 640$. Begge blir skrivne ut.'
+        - id: lp-runde-print-g2
+          stamme: 'Kva skriv programmet ut?'
+          kode: |
+            folk = 100
+            aar = 0
+            while folk < 150:
+                folk = folk * 1.2
+                aar = aar + 1
+            print(aar)
+          alternativ:
+            - tekst: '`3`'
+              rett: true
+            - tekst: '`2`'
+              misoppfatning: 'At løkka stoppar før grensa. Etter to rundar er `folk` lik $144$, som er under $150$, så løkka køyrer ein gong til.'
+            - tekst: '`172.8`'
+              misoppfatning: 'At `print` skriv ut `folk`. Han skriv ut `aar`.'
+          forklaring: 'Verdiane er $120$, $144$ og $172{,}8$. Etter tre rundar er `folk` over $150$, og `aar` er $3$.'
+        - id: lp-runde-print-g3
+          stamme: 'Programmet skal skrive ut løna etter kvart av dei tre åra. Kva må endrast?'
+          kode: |
+            lonn = 400000
+            for aar in range(3):
+                lonn = lonn * 1.03
+            print(round(lonn))
+          alternativ:
+            - tekst: 'Flytte `print` inn i løkka'
+              rett: true
+            - tekst: 'Endre `range(3)` til `range(4)`'
+              misoppfatning: 'At fleire rundar gir utskrift for kvar. Utskrifta kjem frå `print`, ikkje frå talet på rundar.'
+            - tekst: 'Skrive `print(round(lonn))` éin gong til etter løkka'
+              misoppfatning: 'At ein ny `print` etter løkka viser tidlegare år. Han viser same sluttverdi igjen.'
+          forklaring: 'Berre ein `print` inne i løkka køyrer ein gong per runde.'
+fusjon:
+  - id: f-ft-1
+    node: 2P/finne-tid-eller-prosent
+    del: 1
+    aspekt: [ft-rot, ft-eksponent]
+    stamme: 'Ein verdi er $100$ i 2020 og $900$ i 2022. Veksten er eksponentiell, med same prosent kvart år. Kva år er verdien fyrste gong over $5000$ ved same vekst?'
+    alternativ:
+      - tekst: '2024'
+        rett: true
+      - tekst: '2023'
+        misoppfatning: 'At vekstfaktoren er $9 : 2 = 4{,}5$. Då er verdien over $5000$ etter tre år. Ein skal ta kvadratrota av $9$, som er $3$.'
+        aspekt: ft-rot
+      - tekst: '2033'
+        misoppfatning: 'At verdien aukar med $400$ per år. Veksten er eksponentiell, så auken blir større.'
+        aspekt: le-differanse-forhold
+    forklaring: '$b^2 = 9$, så $b = 3$. $100 \cdot 3^3 = 2700$ og $100 \cdot 3^4 = 8100$. Det tek $4$ år, altså 2024.'
+  - id: f-ft-2
+    node: 2P/finne-tid-eller-prosent
+    del: 2
+    aspekt: [ft-rot, ft-eksponent]
+    stamme: 'Ein kommune hadde $18\,400$ innbyggjarar i 2014 og $21\,300$ i 2024. Folketalet veks eksponentielt. Kva år passerer det $26\,000$ ved same vekst?'
+    alternativ:
+      - tekst: '2038'
+        rett: true
+      - tekst: '2037'
+        misoppfatning: 'At veksten per år er den samla auken delt på $10$. Då blir vekstfaktoren $1{,}0158$ og ikkje $1{,}0147$.'
+        aspekt: ft-rot
+      - tekst: '2041'
+        misoppfatning: 'At folketalet aukar med $290$ per år. Veksten er eksponentiell, så auken blir større.'
+        aspekt: le-differanse-forhold
+    forklaring: '$b = \sqrt[10]{\frac{21\,300}{18\,400}} \approx 1{,}0147$. $18\,400 \cdot 1{,}0147^{23} \approx 25\,764$ og $18\,400 \cdot 1{,}0147^{24} \approx 26\,144$. Det tek $24$ år frå 2014, altså 2038.'
+    sjekkliste:
+      - 'Vekstfaktoren er rekna med tiande rota'
+      - 'Du har prøvd deg fram med ulike år'
+      - 'Svaret er eit årstal, ikkje talet på år'
+  - id: f-lp-1
+    node: 2P/lese-program
+    del: 1
+    aspekt: [lp-runde-print, ft-eksponent]
+    stamme: 'Kva skriv programmet ut?'
+    kode: |
+      v = 50
+      n = 0
+      while v < 300:
+          v = v * 2
+          n = n + 1
+      print(n)
+      print(v)
+    alternativ:
+      - tekst: '`3` og `400` på kvar si linje'
+        rett: true
+      - tekst: '`2` og `200` på kvar si linje'
+        misoppfatning: 'At løkka stoppar før grensa. Etter to rundar er `v` lik $200$, som er under $300$, så løkka køyrer ein gong til.'
+        aspekt: lp-runde-print
+      - tekst: '`3` og `300` på kvar si linje'
+        misoppfatning: 'At `v` stoppar nøyaktig på grensa. Siste runde dobler $200$ til $400$.'
+        aspekt: lp-runde-print
+      - tekst: '`400` og `3` på kvar si linje'
+        misoppfatning: 'At rekkjefølgja på `print` ikkje spelar rolle. Fyrste `print` skriv ut `n`.'
+        aspekt: lp-runde-print
+    forklaring: 'Rundane gir $v = 100$, $200$ og $400$, og $n = 3$. Då er $v$ over $300$. Fyrst blir `n` skriven ut, så `v`.'
+  - id: f-lp-2
+    node: 2P/lese-program
+    del: 2
+    aspekt: [lp-runde-print, ft-eksponent]
+    stamme: 'Programmet viser ei sparing med $3\,\%$ rente. Kva skriv det ut?'
+    kode: |
+      kr = 25000
+      aar = 0
+      while kr < 40000:
+          kr = kr * 1.03
+          aar = aar + 1
+      print(aar)
+    alternativ:
+      - tekst: '`16`'
+        rett: true
+      - tekst: '`15`'
+        misoppfatning: 'At løkka stoppar før grensa. Etter $15$ år er `kr` om lag $38\,949$, som er under $40\,000$, så løkka køyrer ein gong til.'
+        aspekt: lp-runde-print
+      - tekst: '`20`'
+        misoppfatning: 'At sparinga aukar med $750$ kr per år. $15\,000 : 750 = 20$. Auken blir større for kvart år.'
+        aspekt: le-differanse-forhold
+    forklaring: '$25\,000 \cdot 1{,}03^{15} \approx 38\,949$ og $25\,000 \cdot 1{,}03^{16} \approx 40\,118$. Då er `kr` over $40\,000$, og `aar` er $16$.'
+    sjekkliste:
+      - 'Du har skrive ned `kr` etter fleire runder'
+      - 'Du har sjekka når vilkåret `kr < 40000` blir usant'
+      - 'Du har skrive ned kva `print` viser'
