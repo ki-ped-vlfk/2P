@@ -1,6 +1,8 @@
 import { createSession, next, answer, result, overlegg, currentTema, scope } from "./engine.js";
 import { IKON, IKONSTREK } from "./ikon.js";
 import { teiknKart } from "./kart.js";
+import { lagKode } from "./kode.js";
+import { nodeFerdig } from "./trening.js";
 
 const VERSJON = "0.4.0";
 const LAGRING = "kartleggar-2P-status";
@@ -130,7 +132,8 @@ function oversikt() {
       ${forklaring()}
       ${
         harResultat
-          ? `<div class="fot-knappar"><button class="sekundar liten" id="eksport">Til fagkartet</button>
+          ? `<div class="fot-knappar"><button class="sekundar liten" id="del">Del med lærar</button>
+             <button class="sekundar liten" id="eksport">Til fagkartet</button>
              <button class="sekundar liten" id="slett">Slett resultata</button></div>`
           : ""
       }
@@ -183,6 +186,7 @@ function bind() {
       sporsmalSkjerm();
     };
   });
+  document.getElementById("del")?.addEventListener("click", delDialog);
   document.getElementById("eksport")?.addEventListener("click", eksportDialog);
   document.getElementById("slett")?.addEventListener("click", slettDialog);
 }
@@ -260,6 +264,44 @@ function eksportDialog() {
       b.textContent = "Kopiert";
     } catch {
       b.textContent = "Kunne ikkje kopiere";
+    }
+  };
+}
+
+// Nodes the pupil has finished in the trainer (read-only here; the trainer owns the data).
+async function trenaFerdig() {
+  try {
+    const framgang = JSON.parse(localStorage.getItem("trening-2P-framgang") ?? "null");
+    if (!framgang?.fusjon || !Object.keys(framgang.fusjon).length) return [];
+    const trening = await (await fetch("data/trening.json")).json();
+    return trening.tema.flatMap((t) => t.nodar.filter((n) => nodeFerdig(t, n, framgang)));
+  } catch {
+    return [];
+  }
+}
+
+// A code with status per node and nothing else. The pupil hands it to the teacher.
+async function delDialog() {
+  const trena = await trenaFerdig();
+  const kode = lagKode(lagra.status, trena);
+  const t = teljing(Object.keys(lagra.status));
+  const linje = (v) => (t[v] ? `<li>${prikk(v)}${ETIKETT[v]}: ${t[v]}</li>` : "");
+  const d = opne(`
+    <div class="dialog-topp"><h2>Del med lærar</h2><button class="lukk" aria-label="Lukk">×</button></div>
+    <p>Lim koden inn der læraren ber om det. Namnet ditt er ikkje med.</p>
+    <output class="delkode">${esc(kode)}</output>
+    <div class="knapperad"><button class="primar" id="kopier">Kopier koden</button></div>
+    <details><summary>Sjå kva som blir delt</summary>
+      <ul class="forklaring">${["heilt", "truleg", "delvis", "ikkje"].map(linje).join("")}</ul>
+      <p>Koden seier kva status kvar ting i kartet har${trena.length ? `, og at du er ferdig med ${trena.length} i trenaren` : ""}. Svara dine og tida du brukte er ikkje med.</p>
+    </details>`);
+  d.querySelector("#kopier").onclick = async (e) => {
+    const b = e.currentTarget;
+    try {
+      await navigator.clipboard.writeText(kode);
+      b.textContent = "Kopiert";
+    } catch {
+      b.textContent = "Merk koden og kopier";
     }
   };
 }
