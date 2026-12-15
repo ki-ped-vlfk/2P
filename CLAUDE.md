@@ -10,6 +10,7 @@ Forenkla fagkart med adaptiv kompetansekartleggar (og seinare eksamenstrening) f
 - **Eigne spørsmål** i stilen til eksamen. Udir-oppgåver ordrett berre etter rettssjekk.
 - `data/2P.json` blir ikkje redigert her, berre kopiert inn frå fagkart-dev.
 - **Profil: Vestland fylkeskommune / Nettskulen.** Fargar, fontar og logo ligg i `site/profil/` (`profil.css` med dei tolv profilfargane `--v-*` og rollevariablar `--t-*`). Alle sider lenkjer inn `profil/profil.css`. Ikkje finn opp nye fargar. Blåfargen i fylkesvåpenet (`#0070A1`) blir berre brukt i logoen. Profilfargane er lyse: på kvit botn er dei flater med mørk tekst, aldri tekst. Ingen Lektorodd-merke.
+- **`site/kodeindeks.js` blir berre utvida i slutten.** Rekkjefølgja er plassen til kvar node i resultatkoden eleven deler med læraren (`site/kode.js`). Lærarsida (`site/laerar.html`) lagrar og sender ingenting.
 - Lite tekst i UI: kort tekst på skjermen, detaljar berre når eleven trykkjer.
 
 ## Kommandoar

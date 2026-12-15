@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="nn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2P: for læraren</title>
+  <meta name="claude:search" content="Lærarside for matematikk 2P. Lim inn resultatkodane frå klassen og sjå kven som bør få hjelp først, kva klassen står fast på og kven som kan arbeide saman. Alt skjer i nettlesaren.">
+  <link rel="stylesheet" href="profil/profil.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="laerar.css">
+  <script type="module" src="laerar.js"></script>
+</head>
+<body>
+  <header class="topp">
+    <a class="merke" href="./">2P</a><span class="appnamn">For læraren</span>
+    <a class="topplenkje" href="./">Kart og kartlegging</a>
+    <span class="logo"><img class="v-logo v-logo-lys" src="profil/logo-nettskulen-vestland.svg" alt="Nettskulen Vestland"><img class="v-logo v-logo-mork" src="profil/logo-nettskulen-vestland-kvit.svg" alt="Nettskulen Vestland"></span>
+  </header>
+  <main>
+    <h1>Klassen</h1>
+    <section class="innlim">
+      <label for="kodar">Lim inn kodane frå elevane</label>
+      <textarea id="kodar" rows="6" spellcheck="false" autocomplete="off" placeholder="Kari  2P.1.…&#10;Ola  2P.1.…"></textarea>
+      <div class="knapperad">
+        <button class="primar" id="vis">Vis klassen</button>
+        <button class="sekundar" id="doeme">Prøv med døme</button>
+        <button class="sekundar" id="tom" hidden>Tøm</button>
+      </div>
+      <p class="meta">Alt blir i nettlesaren din. Ingenting blir sendt eller lagra.</p>
+      <details>
+        <summary>Slik gjer du</summary>
+        <ol>
+          <li>Elevane kartlegg seg og trykkjer «Del med lærar».</li>
+          <li>Dei leverer koden der du ber om det, til dømes i ei oppgåve i itslearning.</li>
+          <li>Du limer inn alt her. Står namnet på same linje som koden, eller på linja over, blir det med.</li>
+        </ol>
+      </details>
+    </section>
+    <div id="ut" aria-live="polite"></div>
+  </main>
+</body>
+</html>

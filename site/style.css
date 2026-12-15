@@ -193,3 +193,10 @@ dialog details p { margin: .4rem 0; }
   body { background: #fff; color: #000; }
   .knapperad, .fot-knappar, .topp { display: none; }
 }
+
+/* Result code the pupil shares with the teacher */
+.delkode { display: block; margin-top: .75rem; padding: .6rem .75rem; border: 1px solid var(--t-kant-sterk); border-radius: var(--t-r);
+  background: var(--t-roleg); font: .875rem/1.5 var(--t-font-mono); overflow-wrap: anywhere; user-select: all; }
+.botn { max-width: 58rem; margin: 0 auto; padding: 0 1.25rem 2rem; font-size: .875rem; }
+.botn a { display: inline-flex; align-items: center; min-height: 44px; }
+@media print { .botn { display: none; } }

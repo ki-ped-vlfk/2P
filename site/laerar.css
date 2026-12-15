@@ -1,0 +1,52 @@
+/* Teacher page. Uses the role tokens from profil.css and the shared rules in style.css. */
+.innlim { margin-top: 1rem; }
+.innlim label { display: block; font-weight: 600; margin-bottom: .4rem; }
+.innlim textarea { width: 100%; box-sizing: border-box; padding: .6rem .75rem; border: 1px solid var(--t-kant-sterk); border-radius: var(--t-r);
+  background: var(--t-flate); color: var(--t-tekst); font: .875rem/1.5 var(--t-font-mono); resize: vertical; }
+.innlim textarea:focus-visible { outline: 3px solid var(--t-fokus); outline-offset: 2px; }
+.innlim .meta { margin: .75rem 0 0; }
+.innlim details, .bolk details { margin-top: .5rem; }
+.innlim summary, .bolk summary { cursor: pointer; font-weight: 600; min-height: 44px; display: flex; align-items: center; }
+.innlim ol { margin: 0; padding-left: 1.25rem; }
+
+.merknad-feil { margin-top: 1rem; padding: .6rem .75rem; border-radius: var(--t-r); background: var(--t-ov-mjuk); }
+.bolk { margin-top: 2rem; }
+.bolk > .meta { margin: -.4rem 0 .75rem; }
+.to { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 0 2rem; }
+
+.liste { list-style: none; margin: 0; padding: 0; }
+.liste li { display: flex; flex-wrap: wrap; align-items: baseline; gap: .15rem .75rem; padding: .55rem 0; border-top: 1px solid var(--t-kant); }
+.liste li:first-child { border-top: 0; }
+.liste b { flex: 0 0 9rem; color: var(--t-tekst-sterk); }
+.liste .kva { flex: 1 1 12rem; display: flex; flex-wrap: wrap; gap: .3rem .5rem; }
+.liste .tal { margin-left: auto; }
+ol.liste { counter-reset: rang; }
+ol.liste li::before { counter-increment: rang; content: counter(rang); flex: 0 0 1.5rem; font-family: var(--t-font-mono); color: var(--t-dempa); }
+
+.merke-node { display: inline-flex; align-items: center; gap: .35rem; padding: .1rem .55rem .1rem .3rem; border-radius: var(--t-r-pill); font-size: .875rem; }
+.merke-node.m-ikkje { background: var(--t-ov-mjuk); }
+.merke-node.m-delvis { background: var(--t-delvis-mjuk); }
+
+.soyle { flex: 0 0 6rem; height: .6rem; border-radius: var(--t-r-pill); background: var(--t-roleg); overflow: hidden; align-self: center; }
+.soyle i { display: block; height: 100%; background: var(--t-ov); }
+
+.grupper { display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: .75rem; }
+.gruppe { border: 1px solid var(--t-kant); border-radius: var(--t-r); padding: .75rem; background: var(--t-flate); break-inside: avoid; }
+.gruppe h3 { font-size: 1rem; margin: 0 0 .35rem; }
+.gruppe p { margin: 0; }
+
+.matrise th, .matrise td { padding: .3rem .35rem; }
+.matrise thead th { vertical-align: bottom; font-weight: 500; font-size: .75rem; }
+.matrise thead th span { writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; max-height: 11rem; overflow: hidden; text-overflow: ellipsis; }
+.matrise tbody th { text-align: left; white-space: nowrap; font-weight: 500; position: sticky; left: 0; background: var(--t-flate); border-left: 0; }
+.matrise tbody tr { border-top: 1px solid var(--t-kant); }
+.matrise .trena { box-shadow: 0 0 0 2px var(--t-flate), 0 0 0 4px var(--t-tekst); }
+
+@media print {
+  .innlim, body::before { display: none; }
+  .bolk details > summary { display: none; }
+  .bolk { break-inside: avoid-page; }
+}
+
+/* The pupil pages show "ikkje enno" as a calm ring. The teacher needs it to stand out. */
+#ut .p-ikkje { background: var(--t-ov); box-shadow: none; color: var(--v-mork); }
