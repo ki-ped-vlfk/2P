@@ -8,21 +8,23 @@ sporsmal:
     node: 2P/frekvens
     del: 1
     kritisk_aspekt: 'Når gruppene er ulike store, samanliknar ein relativ frekvens, ikkje tal.'
-    stamme: 'I klasse A fekk $7$ av $25$ elevar karakteren 3. I klasse B fekk $6$ av $20$ elevar karakteren 3. Kva klasse har størst del elevar med karakteren 3?'
+    stamme: 'I klasse A fekk $7$ av $25$ elevar karakteren $3$. I klasse B fekk $6$ av $20$ elevar karakteren $3$. Kva klasse har størst del elevar med karakteren $3$?'
     alternativ:
       - tekst: 'Klasse B, fordi $30\,\%$ er meir enn $28\,\%$.'
         rett: true
       - tekst: 'Klasse A, fordi $7$ er meir enn $6$.'
         misoppfatning: 'At flest i tal betyr størst del. Når klassane er ulike store, må ein samanlikne relativ frekvens.'
-      - tekst: 'Ein kan ikkje samanlikne når klassane er ulike store.'
-        misoppfatning: 'At ulik storleik hindrar samanlikning. Relativ frekvens gjer at ein kan samanlikne.'
+      - tekst: 'Klasse A, fordi $\frac{25}{7}$ er større enn $\frac{20}{6}$.'
+        misoppfatning: 'At ein deler talet på elevar på dei som fekk $3$. Delen er dei som fekk $3$ delt på alle: $\frac{7}{25}$.'
+      - tekst: 'Like stor del, fordi begge er om lag $\frac{1}{3}$.'
+        misoppfatning: 'At ein kan runde så grovt at skilnaden forsvinn. $28\,\%$ og $30\,\%$ er ulike.'
     forklaring: 'A: $\frac{7}{25} = 0{,}28 = 28\,\%$. B: $\frac{6}{20} = 0{,}30 = 30\,\%$.'
 
   - id: s02
     node: 2P/kumulativ-frekvens
     del: 1
     kritisk_aspekt: 'Kumulativ frekvens er summen av frekvensane til og med verdien.'
-    stamme: 'Tabellen viser karakterane på ein prøve. Kva er den kumulative frekvensen for karakteren 4?'
+    stamme: 'Tabellen viser karakterane på ein prøve. Kva er den kumulative frekvensen for karakteren $4$?'
     tabell:
       hovud: ['Karakter', '$1$', '$2$', '$3$', '$4$', '$5$', '$6$']
       rader:
@@ -31,16 +33,18 @@ sporsmal:
       - tekst: '$12$'
         rett: true
       - tekst: '$6$'
-        misoppfatning: 'At kumulativ frekvens er det same som frekvensen. Han er summen av frekvensane til og med karakteren 4.'
+        misoppfatning: 'At kumulativ frekvens er det same som frekvensen. Han er summen av frekvensane til og med karakteren $4$.'
+      - tekst: '$20$'
+        misoppfatning: 'At kumulativ frekvens alltid er talet på alle observasjonar. Det gjeld berre for den største verdien.'
       - tekst: '$14$'
         misoppfatning: 'At ein summerer frå og med verdien og oppover. Kumulativ frekvens summerer frå den minste verdien.'
-    forklaring: '$1 + 2 + 3 + 6 = 12$ elevar fekk 4 eller lågare.'
+    forklaring: '$1 + 2 + 3 + 6 = 12$ elevar fekk $4$ eller lågare.'
 
   - id: s03
     node: 2P/frekvenstabell
     del: 1
     kritisk_aspekt: 'Ein frekvenstabell viser kor mange som har kvar verdi, og ein kan summere delar av han.'
-    stamme: 'Same tabell som før. Kor mange elevar fekk 4 eller betre?'
+    stamme: 'Tabellen viser karakterane på ein prøve. Kor mange elevar fekk $4$ eller betre?'
     tabell:
       hovud: ['Karakter', '$1$', '$2$', '$3$', '$4$', '$5$', '$6$']
       rader:
@@ -49,12 +53,12 @@ sporsmal:
       - tekst: '$14$'
         rett: true
       - tekst: '$6$'
-        misoppfatning: 'At ein berre skal ta med frekvensen for 4. «4 eller betre» tek med 4, 5 og 6.'
+        misoppfatning: 'At ein berre skal ta med frekvensen for $4$. «$4$ eller betre» tek med $4$, $5$ og $6$.'
       - tekst: '$12$'
-        misoppfatning: 'At ein summerer frå den lågaste karakteren. Då får ein 4 eller dårlegare.'
+        misoppfatning: 'At ein summerer frå den lågaste karakteren. Då får ein $4$ eller dårlegare.'
       - tekst: '$8$'
-        misoppfatning: 'At ein kan trekkje kumulativ frekvens for 4 frå $n$. Då manglar dei som fekk 4.'
-    forklaring: '$6 + 5 + 3 = 14$ elevar fekk 4, 5 eller 6.'
+        misoppfatning: 'At ein kan trekkje kumulativ frekvens for $4$ frå $n$. Då manglar dei som fekk $4$.'
+    forklaring: '$6 + 5 + 3 = 14$ elevar fekk $4$, $5$ eller $6$.'
 
   - id: s04
     node: 2P/sentralmaal
@@ -112,7 +116,7 @@ sporsmal:
     node: 2P/sentralmaal-fraa-tabell
     del: 1
     kritisk_aspekt: 'Gjennomsnittet frå tabell: gong kvar verdi med frekvensen og del på talet på observasjonar.'
-    stamme: 'Same tabell. Kva er gjennomsnittskarakteren?'
+    stamme: 'Tabellen viser karakterane til $20$ elevar. Kva er gjennomsnittskarakteren?'
     tabell:
       hovud: ['Karakter', '$1$', '$2$', '$3$', '$4$', '$5$', '$6$']
       rader:
@@ -154,8 +158,10 @@ sporsmal:
         rett: true
       - tekst: 'Dei er like, fordi gjennomsnittet er det same.'
         misoppfatning: 'At to datasett med same gjennomsnitt er like. Variasjonsbreidda er $0$ i A og $8$ i B.'
-      - tekst: 'B har høgast gjennomsnitt, fordi han har det største talet.'
+      - tekst: 'B har høgast gjennomsnitt, fordi det har det største talet.'
         misoppfatning: 'At den største verdien bestemmer gjennomsnittet. Begge har gjennomsnitt $4$.'
+      - tekst: 'Begge har spreiing $4$, fordi gjennomsnittet er $4$.'
+        misoppfatning: 'At spreiinga er det same som gjennomsnittet. Spreiinga seier kor langt frå kvarandre tala ligg.'
     forklaring: 'Begge har gjennomsnitt $4$. Variasjonsbreidda er $0$ i A og $8 - 0 = 8$ i B.'
 
   - id: s10
@@ -202,15 +208,16 @@ sporsmal:
         misoppfatning: 'At eit stort standardavvik betyr at verdiane er store. Det seier berre noko om spreiinga.'
       - tekst: 'Karakterane i A er meir spreidde, fordi standardavviket er mindre.'
         misoppfatning: 'At lite standardavvik betyr stor spreiing. Det er motsett: lite standardavvik betyr tett samla verdiar.'
-      - tekst: 'Ein kan ikkje seie noko utan å sjå alle karakterane.'
-        misoppfatning: 'At standardavviket ikkje fortel noko åleine. Det seier kor spreidde verdiane er.'
+      - tekst: 'Klasse B har fleire elevar enn klasse A.'
+        misoppfatning: 'At standardavviket seier kor mange det er. Det seier kor spreidde verdiane er.'
     forklaring: 'Større standardavvik betyr at verdiane ligg lenger frå gjennomsnittet. B har mest spreiing.'
 
   - id: s13
     node: 2P/statistikk-digitalt
     del: 2
+    utlei: false
     kritisk_aspekt: 'Rekneark har innebygde funksjonar for sentralmål og spreiingsmål.'
-    stamme: 'Du har $30$ målingar i cellene A2 til A31 i eit rekneark. Kva formel gir gjennomsnittet?'
+    stamme: 'Du har $30$ målingar i cellene `A2` til `A31` i eit rekneark. Kva formel gir gjennomsnittet?'
     alternativ:
       - tekst: '`=GJENNOMSNITT(A2:A31)`'
         rett: true
@@ -250,13 +257,14 @@ sporsmal:
         misoppfatning: 'At nedre klassegrense representerer klassen. Ein brukar midtpunktet.'
       - tekst: '$170$'
         misoppfatning: 'At øvre klassegrense representerer klassen. Ein brukar midtpunktet.'
-      - tekst: '$10$'
-        misoppfatning: 'At klassebreidda representerer klassen. Ein brukar midtpunktet.'
+      - tekst: '$330$'
+        misoppfatning: 'At ein summerer grensene. Ein må dele summen på $2$.'
     forklaring: 'Klassemidtpunktet er $\frac{160 + 170}{2} = 165$.'
 
   - id: s16
     node: 2P/histogram
     del: 1
+    utlei: false
     kritisk_aspekt: 'I eit histogram viser arealet av søyla kor mange observasjonar klassen har.'
     stamme: 'I eit histogram har klassane ulik breidd. Kva viser kor mange observasjonar det er i ein klasse?'
     alternativ:
@@ -266,6 +274,8 @@ sporsmal:
         misoppfatning: 'At høgda alltid er frekvensen. Ved ulik klassebreidd er det arealet som viser frekvensen.'
       - tekst: 'Breidda på søyla.'
         misoppfatning: 'At breidda viser frekvensen. Breidda er klassebreidda.'
+      - tekst: 'Høgda delt på breidda.'
+        misoppfatning: 'At ein deler høgda på breidda. Det er frekvensen som blir delt på breidda for å finne høgda.'
     forklaring: 'Areal = klassebreidd $\cdot$ høgd. Høgda er frekvensen delt på klassebreidda.'
 
   - id: s17
@@ -292,16 +302,18 @@ sporsmal:
     node: 2P/median-gruppert
     del: 1
     kritisk_aspekt: 'Finn klassen der kumulativ frekvens passerer halvparten, og rekn ut kvar i klassen midten ligg.'
-    stamme: 'Same tabell. Kva er den tilnærma medianen?'
+    stamme: 'Tabellen viser kor mange minutt $10$ elevar brukar på leksene. Kva er den tilnærma medianen?'
     tabell:
       hovud: ['Minutt', '$[0, 10\rangle$', '$[10, 20\rangle$', '$[20, 30\rangle$']
       rader:
-        - ['Frekvens', '$4$', '$10$', '$6$']
+        - ['Frekvens', '$2$', '$4$', '$4$']
     alternativ:
-      - tekst: '$16$ minutt'
+      - tekst: '$17{,}5$ minutt'
         rett: true
       - tekst: '$15$ minutt'
         misoppfatning: 'At medianen er midtpunktet i medianklassen. Det stemmer berre når halvparten av klassen ligg under midtpunktet.'
-      - tekst: '$10$ minutt'
-        misoppfatning: 'At $\frac{n}{2} = 10$ er medianen. $10$ er plassnummeret, ikkje verdien.'
-    forklaring: 'Kumulativ frekvens: $4,\ 14,\ 20$. Midten (observasjon $10$) ligg i $[10, 20\rangle$, $6$ av $10$ inn i klassen: $10 + \frac{6}{10} \cdot 10 = 16$.'
+      - tekst: '$5$ minutt'
+        misoppfatning: 'At $\frac{n}{2} = 5$ er medianen. $5$ er plassnummeret, ikkje verdien.'
+      - tekst: '$17$ minutt'
+        misoppfatning: 'At medianen og gjennomsnittet er det same. $17$ er gjennomsnittet.'
+    forklaring: 'Kumulativ frekvens: $2,\ 6,\ 10$. Midten (observasjon $5$) ligg i $[10, 20\rangle$, $3$ av $4$ inn i klassen: $10 + \frac{3}{4} \cdot 10 = 17{,}5$.'

@@ -117,6 +117,7 @@ def build(kart: dict, tema_filer: list[dict]) -> tuple[dict, list[str], list[str
                     for a in alt
                 ],
                 "forklaring": q.get("forklaring"),
+                **({"utlei": False} if q.get("utlei") is False else {}),
             })
 
         utan = [n for n in tema_nodar if not any(s["node"] == n for s in sporsmal)]
