@@ -236,14 +236,24 @@ function resultatSkjerm() {
     </section>
     <section class="kort">
       <h2>Ta med resultatet vidare</h2>
-      <p>Last ned fila og opne ho i fagkartet for 2P under «Eigenvurdering». Fila har ikkje namnet ditt i seg.</p>
+      <p>Last ned fila og opne ho i fagkartet for 2P under «Eigenvurdering». Om nedlastinga ikkje verkar, kopier innhaldet og lagra det som ei .json-fil. Fila har ikkje namnet ditt i seg.</p>
       <div class="knapperad">
         <button class="primar" id="last-ned">Last ned til fagkartet</button>
+        <button class="sekundar" id="kopier">Kopier fila</button>
         <button class="sekundar" id="pa-nytt">Ta kartlegginga på nytt</button>
       </div>
     </section>`);
 
   document.getElementById("last-ned").onclick = lastNed;
+  document.getElementById("kopier").onclick = async (e) => {
+    const b = e.currentTarget;
+    try {
+      await navigator.clipboard.writeText(JSON.stringify(overlegg(session, new Date(), VERSJON), null, 2));
+      b.textContent = "Kopiert";
+    } catch {
+      b.textContent = "Kunne ikkje kopiere";
+    }
+  };
   document.getElementById("pa-nytt").onclick = startSkjerm;
 }
 
