@@ -16,6 +16,7 @@ code { font-family: var(--t-font-mono); font-size: .9em; background: var(--t-rol
 
 .topp { border-bottom: 1px solid var(--t-kant); padding: .6rem 1.25rem; display: flex; align-items: center; flex-wrap: wrap; gap: .4rem 1rem; }
 .topp .logo { margin-left: auto; display: inline-flex; }
+.topplenkje { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
 .merke { font-family: var(--t-font-tittel); font-weight: var(--t-tittel-vekt); color: var(--t-tekst-sterk); font-size: 1.1rem; }
 .appnamn { color: var(--t-dempa); font-size: .95rem; }
 main { max-width: 58rem; margin: 0 auto; padding: 1.5rem 1.25rem 3rem; }
