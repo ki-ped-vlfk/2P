@@ -96,3 +96,15 @@
 .temastrek .s-ferdig, .temastrek .s-heilt, .temastrek .s-ovd { background: var(--t-kan); }
 .temastrek .s-delvis { background: var(--t-delvis); }
 .temarutenett, .liste + h2 { margin-top: 0; } .liste + h2 { margin-top: 2rem; }
+
+/* A whole Del 1: no feedback until the set is handed in */
+.valknapp.valt { border-color: var(--t-aksent); background: var(--t-aksent-mjuk); }
+.nr-rad { display: flex; flex-wrap: wrap; gap: .35rem; margin-bottom: 1rem; }
+.nr { min-width: 2.75rem; min-height: 2.75rem; padding: 0; border-radius: var(--t-r); background: var(--t-flate); color: var(--t-tekst-sterk);
+  border: 1px solid var(--t-kant-sterk); font: 600 .875rem/1 var(--t-font-mono); }
+.nr.svart { background: var(--t-aksent-mjuk); border-color: var(--t-aksent); }
+.nr[aria-current="step"] { outline: 2px solid var(--t-tekst-sterk); outline-offset: 1px; }
+.del1-nav { margin-top: 1rem; }
+.del1-sist { margin-top: 1.25rem; }
+.del1-tid { font-weight: 400; }
+details.kort > summary { font-weight: 600; color: var(--t-tekst-sterk); cursor: pointer; min-height: 32px; }
