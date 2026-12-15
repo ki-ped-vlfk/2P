@@ -1,0 +1,245 @@
+# Spørsmål til kartleggaren: Personleg økonomi (klynge `personleg-okonomi`)
+# Sjå sporsmal/README.md for formatet. Eigne spørsmål i stilen til Del 1, ingen eksamensoppgåver ordrett.
+tema: personleg-okonomi
+namn: Personleg økonomi
+sporsmal:
+
+  - id: o01
+    node: 2P/rekneark-formlar
+    del: 1
+    kritisk_aspekt: 'Ein formel reknar med innhaldet i cellene han viser til.'
+    stamme: 'Celle B5 har formelen `=B1-SUMMER(B2:B4)`. Kva står det i B5?'
+    tabell:
+      hovud: ['Rad', 'A', 'B']
+      rader:
+        - ['1', 'Inntekt', '$20\,000$']
+        - ['2', 'Mat', '$6\,000$']
+        - ['3', 'Transport', '$2\,000$']
+        - ['4', 'Klede', '$3\,000$']
+        - ['5', 'Rest', '?']
+    alternativ:
+      - tekst: '$9\,000$'
+        rett: true
+      - tekst: '$11\,000$'
+        misoppfatning: 'At formelen berre gir summen av kostnadene. Formelen trekkjer òg summen frå B1.'
+      - tekst: '$31\,000$'
+        misoppfatning: 'At formelen legg saman alle cellene han nemner. Minustegnet gjer at kostnadene blir trekte frå B1.'
+      - tekst: '$12\,000$'
+        misoppfatning: 'At området B2:B4 berre går til og med B3. Området tek med alle cellene frå B2 til og med B4.'
+    forklaring: '$\text{SUMMER(B2:B4)} = 6\,000 + 2\,000 + 3\,000 = 11\,000$. Så $20\,000 - 11\,000 = 9\,000$.'
+
+  - id: o02
+    node: 2P/budsjett-og-rekneskap
+    del: 1
+    kritisk_aspekt: 'Overskotet er inntekter minus kostnader.'
+    stamme: 'Ein elev har $18\,000$ kr i lønn og $2\,000$ kr i stipend i månaden. Kostnadene er $17\,000$ kr. Kva er overskotet?'
+    alternativ:
+      - tekst: '$3\,000$ kr'
+        rett: true
+      - tekst: '$1\,000$ kr'
+        misoppfatning: 'At berre lønna tel som inntekt. Stipendet er òg ei inntekt.'
+      - tekst: '$37\,000$ kr'
+        misoppfatning: 'At ein legg saman inntekter og kostnader. Overskotet er inntekter minus kostnader.'
+      - tekst: '$-3\,000$ kr'
+        misoppfatning: 'At ein trekkjer inntektene frå kostnadene. Overskotet er inntekter minus kostnader, ikkje omvendt.'
+    forklaring: 'Inntekter: $18\,000 + 2\,000 = 20\,000$ kr. Overskot: $20\,000 - 17\,000 = 3\,000$ kr.'
+
+  - id: o03
+    node: 2P/budsjett-og-rekneskap
+    del: 1
+    kritisk_aspekt: 'Budsjettet er planen, rekneskapen er det som skjedde, og avviket er skilnaden.'
+    stamme: 'Budsjettet for mat var $3\,000$ kr. Rekneskapen viser at det vart brukt $3\,600$ kr. Kva stemmer?'
+    alternativ:
+      - tekst: 'Rekneskapen er $600$ kr høgare enn budsjettet.'
+        rett: true
+      - tekst: 'Budsjettet er $600$ kr høgare enn rekneskapen.'
+        misoppfatning: 'At budsjettet er det som vart brukt. Budsjettet er planen, og rekneskapen er det som skjedde.'
+      - tekst: 'Avviket er $3\,600$ kr.'
+        misoppfatning: 'At avviket er rekneskapen. Avviket er skilnaden mellom rekneskap og budsjett.'
+      - tekst: 'Avviket er $6\,600$ kr.'
+        misoppfatning: 'At avviket er budsjettet og rekneskapen lagde saman. Avviket er skilnaden, så ein trekkjer frå.'
+    forklaring: 'Avviket er $3\,600 - 3\,000 = 600$ kr. Det vart brukt $600$ kr meir enn planlagt.'
+
+  - id: o04
+    node: 2P/sparing-og-rente
+    del: 1
+    kritisk_aspekt: 'Renta blir rekna av saldoen, så beløpet veks meir for kvart år.'
+    stamme: 'Du set inn $10\,000$ kr med $10\,\%$ rente per år. Kor mykje står på kontoen etter to år?'
+    alternativ:
+      - tekst: '$12\,100$ kr'
+        rett: true
+      - tekst: '$12\,000$ kr'
+        misoppfatning: 'At ein får like mykje i rente kvart år. Andre året blir renta rekna av saldoen, som no er $11\,000$ kr.'
+      - tekst: '$11\,000$ kr'
+        misoppfatning: 'At renta berre blir lagd til éin gong. Det går to år, så vekstfaktoren $1{,}1$ blir brukt to gonger.'
+    forklaring: 'Etter eitt år: $10\,000 \cdot 1{,}1 = 11\,000$ kr. Etter to år: $11\,000 \cdot 1{,}1 = 12\,100$ kr.'
+
+  - id: o05
+    node: 2P/sparing-i-rekneark
+    del: 1
+    kritisk_aspekt: 'Kvar rad tek saldoen frå året før, legg til innskotet og gongar med vekstfaktoren.'
+    stamme: 'Du sparer $10\,000$ kr i starten av kvart år med $10\,\%$ rente. Formelen i B3 er `=(B2+10000)*1,1`. Kva står det i B3?'
+    tabell:
+      hovud: ['Rad', 'A', 'B']
+      rader:
+        - ['1', 'År', 'Saldo']
+        - ['2', '$1$', '$11\,000$']
+        - ['3', '$2$', '?']
+    alternativ:
+      - tekst: '$23\,100$ kr'
+        rett: true
+      - tekst: '$22\,100$ kr'
+        misoppfatning: 'At det nye innskotet ikkje får rente same året. I formelen står innskotet inni parentesen, så det blir gonga med $1{,}1$.'
+      - tekst: '$21\,000$ kr'
+        misoppfatning: 'At ein berre legg til innskotet. Summen i parentesen skal òg gongast med vekstfaktoren $1{,}1$.'
+      - tekst: '$12\,100$ kr'
+        misoppfatning: 'At ein gløymer innskotet. Formelen legg til $10\,000$ før han gongar.'
+    forklaring: '$(11\,000 + 10\,000) \cdot 1{,}1 = 21\,000 \cdot 1{,}1 = 23\,100$ kr.'
+
+  - id: o06
+    node: 2P/rente-og-lan
+    del: 1
+    kritisk_aspekt: 'Renta blir rekna av restlånet, og renta per månad er årsrenta delt på $12$.'
+    stamme: 'Eit lån på $200\,000$ kr har $6\,\%$ rente per år og månadlege terminar. Avdraget i første termin er $2\,000$ kr. Kva er renta i andre termin?'
+    alternativ:
+      - tekst: '$990$ kr'
+        rett: true
+      - tekst: '$1\,000$ kr'
+        misoppfatning: 'At renta framleis blir rekna av heile lånet. Renta blir rekna av restlånet, som no er $198\,000$ kr.'
+      - tekst: '$11\,880$ kr'
+        misoppfatning: 'At årsrenta kan brukast for ein månad. Renta for ein månad er årsrenta delt på $12$.'
+    forklaring: 'Restlånet er $200\,000 - 2\,000 = 198\,000$ kr. Renta per månad er $6\,\% : 12 = 0{,}5\,\%$, og $198\,000 \cdot 0{,}005 = 990$ kr.'
+
+  - id: o07
+    node: 2P/terminbelop
+    del: 1
+    kritisk_aspekt: 'Terminbeløpet er avdrag, renter og gebyr. Berre avdraget minkar lånet.'
+    stamme: 'Terminbeløpet er $5\,000$ kr. Av dette er $800$ kr renter og $50$ kr gebyr. Kor mykje minkar restlånet?'
+    alternativ:
+      - tekst: '$4\,150$ kr'
+        rett: true
+      - tekst: '$5\,000$ kr'
+        misoppfatning: 'At heile terminbeløpet går til å betale ned lånet. Renter og gebyr minkar ikkje restlånet.'
+      - tekst: '$4\,200$ kr'
+        misoppfatning: 'At berre rentene skal trekkjast frå. Gebyret er heller ikkje avdrag.'
+      - tekst: '$4\,950$ kr'
+        misoppfatning: 'At berre gebyret skal trekkjast frå. Rentene går òg til banken og minkar ikkje lånet.'
+    forklaring: 'Avdraget er $5\,000 - 800 - 50 = 4\,150$ kr. Berre avdraget minkar restlånet.'
+
+  - id: o08
+    node: 2P/serielan
+    del: 1
+    kritisk_aspekt: 'I eit serielån er avdraget lånet delt på talet på terminar, og det er likt kvar gong.'
+    stamme: 'Eit serielån på $120\,000$ kr har $6$ årlege terminar og $5\,\%$ rente. Kor stort er avdraget i termin $3$?'
+    alternativ:
+      - tekst: '$20\,000$ kr'
+        rett: true
+      - tekst: '$40\,000$ kr'
+        misoppfatning: 'At ein deler lånet på terminnummeret. Ein deler på det totale talet på terminar, $6$.'
+      - tekst: '$26\,000$ kr'
+        misoppfatning: 'At avdraget er heile terminbeløpet i første termin. Det beløpet inneheld òg renter, $6\,000$ kr.'
+    forklaring: '$120\,000 : 6 = 20\,000$ kr. Avdraget er det same i alle terminane.'
+
+  - id: o09
+    node: 2P/serielan
+    del: 1
+    kritisk_aspekt: 'Renta blir rekna av restlånet, så terminbeløpet minkar for kvar termin.'
+    stamme: 'Eit serielån på $100\,000$ kr har $5$ årlege terminar og $10\,\%$ rente. Kva er terminbeløpet i termin $2$?'
+    alternativ:
+      - tekst: '$28\,000$ kr'
+        rett: true
+      - tekst: '$30\,000$ kr'
+        misoppfatning: 'At terminbeløpet er likt kvar gong. I eit serielån er avdraget likt, men renta minkar.'
+      - tekst: '$20\,000$ kr'
+        misoppfatning: 'At terminbeløpet berre er avdraget. Terminbeløpet er avdrag pluss renter.'
+      - tekst: '$26\,000$ kr'
+        misoppfatning: 'At renta blir rekna av restlånet etter terminen. Renta blir rekna av restlånet i starten av terminen.'
+    forklaring: 'Avdraget er $100\,000 : 5 = 20\,000$ kr. Restlånet i starten av termin $2$ er $80\,000$ kr, så renta er $8\,000$ kr. Terminbeløpet er $20\,000 + 8\,000 = 28\,000$ kr.'
+
+  - id: o10
+    node: 2P/annuitetslan
+    del: 2
+    kritisk_aspekt: 'I eit annuitetslån er terminbeløpet likt. Rentedelen minkar, og avdragsdelen veks.'
+    stamme: 'Eit annuitetslån på $100\,000$ kr har $10\,\%$ rente og tre årlege terminar på $40\,211$ kr. Kor stort er avdraget i termin $2$?'
+    alternativ:
+      - tekst: '$33\,232$ kr'
+        rett: true
+      - tekst: '$30\,211$ kr'
+        misoppfatning: 'At avdraget er likt kvar gong fordi terminbeløpet er likt. Rentedelen minkar, så avdragsdelen veks.'
+      - tekst: '$6\,979$ kr'
+        misoppfatning: 'At ein har rekna ut rentedelen og ikkje avdraget. Avdraget er terminbeløpet minus renta.'
+      - tekst: '$40\,211$ kr'
+        misoppfatning: 'At heile terminbeløpet er avdrag. Ein del av det går til renter.'
+    forklaring: 'Termin $1$: renter $10\,000$ kr, avdrag $40\,211 - 10\,000 = 30\,211$ kr, restlån $69\,789$ kr. Termin $2$: renter $69\,789 \cdot 0{,}1 \approx 6\,979$ kr, avdrag $40\,211 - 6\,979 = 33\,232$ kr.'
+
+  - id: o11
+    node: 2P/serie-mot-annuitet
+    del: 1
+    kritisk_aspekt: 'Serielån har høgare første terminar, men mindre renter til saman.'
+    stamme: 'To lån på $100\,000$ kr har $10\,\%$ rente og fire årlege terminar. Kva lån har minst renter til saman?'
+    tabell:
+      hovud: ['Termin', 'Serielån', 'Annuitetslån']
+      rader:
+        - ['$1$', '$35\,000$ kr', '$31\,547$ kr']
+        - ['$2$', '$32\,500$ kr', '$31\,547$ kr']
+        - ['$3$', '$30\,000$ kr', '$31\,547$ kr']
+        - ['$4$', '$27\,500$ kr', '$31\,547$ kr']
+    alternativ:
+      - tekst: 'Serielånet'
+        rett: true
+      - tekst: 'Annuitetslånet'
+        misoppfatning: 'At lånet med lågast første terminbeløp er billigast. Ein må leggje saman alle terminane.'
+      - tekst: 'Dei har like mykje renter'
+        misoppfatning: 'At same rente og same lån gir same kostnad. Renta blir rekna av restlånet, og det minkar raskare i serielånet.'
+    forklaring: 'Serielån: $35\,000 + 32\,500 + 30\,000 + 27\,500 = 125\,000$ kr. Annuitetslån: $4 \cdot 31\,547 = 126\,188$ kr. Serielånet har mindre renter til saman.'
+
+  - id: o12
+    node: 2P/serie-mot-annuitet
+    del: 1
+    kritisk_aspekt: 'Lågare terminbeløp over lengre tid gir større samla kostnad.'
+    stamme: 'To annuitetslån på $100\,000$ kr har $5\,\%$ rente per år og årlege terminar. Kva lån er billigast samla?'
+    tabell:
+      hovud: ['Lån', 'Terminar', 'Terminbeløp']
+      rader:
+        - ['A', '$5$', 'om lag $23\,100$ kr']
+        - ['B', '$10$', 'om lag $12\,950$ kr']
+    alternativ:
+      - tekst: 'Lån A'
+        rett: true
+      - tekst: 'Lån B'
+        misoppfatning: 'At lånet med lågast terminbeløp er billigast. Lån B har fleire terminar, så ein betaler meir til saman.'
+      - tekst: 'Dei kostar like mykje'
+        misoppfatning: 'At same lån og same rente gir same kostnad. Lengre tid gir meir renter.'
+    forklaring: 'Lån A: $5 \cdot 23\,100 \approx 115\,500$ kr. Lån B: $10 \cdot 12\,950 \approx 129\,500$ kr. Lån A er billigast.'
+
+  - id: o13
+    node: 2P/kredittkort
+    del: 2
+    kritisk_aspekt: 'Effektiv rente per år er vekstfaktoren per månad opphøgd i $12$, ikkje $12$ gonger månadsrenta.'
+    stamme: 'Eit kredittkort har $2\,\%$ rente per månad. Kva er den effektive renta per år?'
+    alternativ:
+      - tekst: '$26{,}8\,\%$'
+        rett: true
+      - tekst: '$24\,\%$'
+        misoppfatning: 'At ein kan gonge månadsrenta med $12$. Renta blir lagd til kvar månad, så det blir renter på renter.'
+      - tekst: '$126{,}8\,\%$'
+        misoppfatning: 'At vekstfaktoren er den effektive renta. Du må trekkje frå $1$: $1{,}268 - 1 = 0{,}268$.'
+      - tekst: '$2\,\%$'
+        misoppfatning: 'At renta per månad er lik renta per år. Over eit år blir renta lagd til $12$ gonger.'
+    forklaring: 'Vekstfaktoren per månad er $1{,}02$. Over eit år: $1{,}02^{12} \approx 1{,}268$. Effektiv rente: $1{,}268 - 1 = 0{,}268 = 26{,}8\,\%$.'
+
+  - id: o14
+    node: 2P/kredittkort
+    del: 1
+    kritisk_aspekt: 'Kostnaden med eit lån er alt du betaler minus det du lånte.'
+    stamme: 'Du lånar $80\,000$ kr og betaler tilbake $18\,000$ kr kvart år i fem år. Kva er kostnaden med lånet?'
+    alternativ:
+      - tekst: '$10\,000$ kr'
+        rett: true
+      - tekst: '$90\,000$ kr'
+        misoppfatning: 'At kostnaden er alt du betaler. Du må trekkje frå beløpet du lånte.'
+      - tekst: '$18\,000$ kr'
+        misoppfatning: 'At kostnaden er éin termin. Kostnaden er samla betaling minus lånebeløpet.'
+      - tekst: '$170\,000$ kr'
+        misoppfatning: 'At lånebeløpet kjem i tillegg til det du betaler. Du skal trekkje frå det du lånte.'
+    forklaring: 'Samla betaling: $5 \cdot 18\,000 = 90\,000$ kr. Kostnad: $90\,000 - 80\,000 = 10\,000$ kr.'

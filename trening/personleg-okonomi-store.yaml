@@ -1,0 +1,264 @@
+tema: personleg-okonomi
+store:
+  - id: s-pok-1
+    del: 1
+    nodar: [2P/budsjett-og-rekneskap]
+    tekst:
+      - {t: 'I eit månadsbudsjett var det sett av '}
+      - {t: '$4000$ kr til mat', rolle: fakta}
+      - {t: '. Rekneskapen viste at det vart brukt '}
+      - {t: '$4600$ kr', rolle: fakta}
+      - {t: '. '}
+      - {t: 'Lønna var $18\,000$ kr. ', rolle: stoy}
+      - {t: 'Husleiga var $7000$ kr. ', rolle: stoy}
+      - {t: 'Kva er avviket for mat?', rolle: sporsmal}
+    grep:
+      sporsmal:
+        alternativ:
+          - {tekst: 'Skilnaden mellom rekneskap og budsjett for mat', rett: true}
+          - {tekst: 'Kor mykje som er att av lønna', hint: 'Spørsmålet gjeld berre posten mat.'}
+          - {tekst: 'Kor mykje som vart brukt til saman', hint: 'Spørsmålet gjeld skilnaden, ikkje summen.'}
+      greia:
+        alternativ:
+          - {tekst: 'Avvik i budsjett', rett: true}
+          - {tekst: 'Overskot', hint: 'Spørsmålet gjeld éin post, ikkje alle inntekter og kostnader.'}
+          - {tekst: 'Sparing med renters rente', hint: 'Teksten nemner ingen rente.'}
+      plan:
+        alternativ:
+          - {tekst: '$4600 - 4000$', rett: true}
+          - {tekst: '$18\,000 - 4600$', hint: 'Då finn du kor mykje som er att, ikkje avviket.'}
+          - {tekst: '$4000 + 4600$', hint: 'Avviket er ein differanse.'}
+    svar:
+      alternativ:
+        - tekst: '$600$ kr'
+          rett: true
+        - tekst: '$4600$ kr'
+          misoppfatning: 'At avviket er det som vart brukt. Avviket er skilnaden mellom rekneskapen og budsjettet.'
+          aspekt: br-avvik
+        - tekst: '$8600$ kr'
+          misoppfatning: 'At ein legg saman budsjettet og rekneskapen. Avviket er skilnaden mellom dei.'
+          aspekt: br-avvik
+        - tekst: '$13\,400$ kr'
+          misoppfatning: 'At ein reknar ut kva som er att av lønna. Det er ikkje avviket for posten mat.'
+          aspekt: br-overskot
+      forklaring: 'Avvik = rekneskap minus budsjett: $4600 - 4000 = 600$ kr. Det vart brukt $600$ kr meir enn planlagt.'
+
+  - id: s-pok-2
+    del: 1
+    nodar: [2P/sparing-og-rente]
+    tekst:
+      - {t: 'Ei jente set inn '}
+      - {t: '$10\,000$ kr', rolle: fakta}
+      - {t: ' på ein sparekonto med '}
+      - {t: '$10\,\%$ rente per år', rolle: fakta}
+      - {t: '. Ho let pengane stå i '}
+      - {t: '$2$ år', rolle: fakta}
+      - {t: ' utan å ta ut noko. '}
+      - {t: 'Ein annan konto gir $4\,\%$ rente. ', rolle: stoy}
+      - {t: 'Ho har sparemål på $15\,000$ kr. ', rolle: stoy}
+      - {t: 'Kor mykje står på kontoen etter $2$ år?', rolle: sporsmal}
+    grep:
+      sporsmal:
+        alternativ:
+          - {tekst: 'Saldoen på kontoen etter $2$ år', rett: true}
+          - {tekst: 'Kor mykje ho tener i renter', hint: 'Spørsmålet gjeld heile saldoen.'}
+          - {tekst: 'Kor mykje som manglar til sparemålet', hint: 'Spørsmålet nemner ikkje målet.'}
+      greia:
+        alternativ:
+          - {tekst: 'Sparing med renters rente', rett: true}
+          - {tekst: 'Serielån', hint: 'Her er det sparing, ikkje lån.'}
+          - {tekst: 'Avvik i budsjett', hint: 'Det er ikkje noko budsjett i teksten.'}
+      plan:
+        alternativ:
+          - {tekst: '$10\,000 \cdot 1{,}1 \cdot 1{,}1$', rett: true}
+          - {tekst: '$10\,000 + 2 \cdot 10\,\%$ av $10\,000$', hint: 'Renta på år $2$ blir rekna av saldoen etter år $1$.'}
+          - {tekst: '$10\,000 \cdot 1{,}1$', hint: 'Pengane står i to år.'}
+    svar:
+      alternativ:
+        - tekst: '$12\,100$ kr'
+          rett: true
+        - tekst: '$12\,000$ kr'
+          misoppfatning: 'At renta er like stor kvart år. Renta i år $2$ blir rekna av saldoen etter år $1$, altså $11\,000$ kr.'
+          aspekt: sr-renters-rente
+        - tekst: '$11\,000$ kr'
+          misoppfatning: 'At ein berre rekner med eitt år.'
+        - tekst: '$2100$ kr'
+          misoppfatning: 'At ein oppgir berre rentene i staden for saldoen. Saldoen er innskotet pluss rentene.'
+      forklaring: 'Etter år $1$: $10\,000 \cdot 1{,}1 = 11\,000$. Etter år $2$: $11\,000 \cdot 1{,}1 = 12\,100$ kr.'
+
+  - id: s-pok-3
+    del: 1
+    nodar: [2P/serielan]
+    tekst:
+      - {t: 'Ein mann tek opp eit serielån på '}
+      - {t: '$100\,000$ kr', rolle: fakta}
+      - {t: ' med '}
+      - {t: '$5\,\%$ rente per år', rolle: fakta}
+      - {t: '. Lånet blir betalt ned over '}
+      - {t: '$4$ årlege terminar', rolle: fakta}
+      - {t: '. '}
+      - {t: 'Han har spart $20\,000$ kr. ', rolle: stoy}
+      - {t: 'Ein bil han vurderer, kostar $120\,000$ kr. ', rolle: stoy}
+      - {t: 'Kor stort er terminbeløpet i termin $2$?', rolle: sporsmal}
+    grep:
+      sporsmal:
+        alternativ:
+          - {tekst: 'Terminbeløpet (avdrag pluss renter) i termin $2$', rett: true}
+          - {tekst: 'Berre avdraget i termin $2$', hint: 'Terminbeløpet er avdrag og renter.'}
+          - {tekst: 'Kor mykje han betaler til saman', hint: 'Spørsmålet gjeld éin termin.'}
+      greia:
+        alternativ:
+          - {tekst: 'Serielån', rett: true}
+          - {tekst: 'Annuitetslån', hint: 'Terminbeløpet er ikkje oppgitt og skal ikkje vere fast.'}
+          - {tekst: 'Sparing med renters rente', hint: 'Her er det eit lån som blir nedbetalt.'}
+      plan:
+        alternativ:
+          - {tekst: '$25\,000 + 5\,\%$ av $75\,000$', rett: true}
+          - {tekst: '$25\,000 + 5\,\%$ av $100\,000$', hint: 'Renta blir rekna av restlånet ved starten av termin $2$.'}
+          - {tekst: '$25\,000 + 5\,\%$ av $50\,000$', hint: 'Kva er restlånet etter termin $1$?'}
+    svar:
+      alternativ:
+        - tekst: '$28\,750$ kr'
+          rett: true
+        - tekst: '$25\,000$ kr'
+          misoppfatning: 'At terminbeløpet er det same som avdraget. Terminbeløpet er avdrag pluss renter.'
+          aspekt: tb-delar
+        - tekst: '$30\,000$ kr'
+          misoppfatning: 'At renta blir rekna av heile lånet kvar termin. Det gir terminbeløpet i termin $1$. Renta minkar med restlånet.'
+          aspekt: sl-minkande
+        - tekst: '$27\,500$ kr'
+          misoppfatning: 'At ein rekner renta av restlånet etter termin $2$. Renta skal reknast av restlånet ved starten av terminen.'
+          aspekt: sl-minkande
+      forklaring: 'Avdrag: $100\,000 : 4 = 25\,000$. Restlån ved start av termin $2$: $75\,000$. Renter: $0{,}05 \cdot 75\,000 = 3750$. Terminbeløp: $25\,000 + 3750 = 28\,750$ kr.'
+
+  - id: s-pok-4
+    del: 2
+    nodar: [2P/annuitetslan, 2P/terminbelop]
+    tekst:
+      - {t: 'Ei kvinne tek opp eit annuitetslån på '}
+      - {t: '$60\,000$ kr', rolle: fakta}
+      - {t: ' med '}
+      - {t: '$1\,\%$ rente per månad', rolle: fakta}
+      - {t: '. Terminbeløpet er '}
+      - {t: '$5331$ kr', rolle: fakta}
+      - {t: ' (renter og avdrag), og i tillegg kjem eit gebyr på '}
+      - {t: '$50$ kr kvar månad', rolle: fakta}
+      - {t: '. '}
+      - {t: 'Lånet skal betalast ned på $12$ månader. ', rolle: stoy}
+      - {t: 'Ho tener $15\,000$ kr i månaden. ', rolle: stoy}
+      - {t: 'Kor stort er restlånet etter første termin?', rolle: sporsmal}
+    grep:
+      sporsmal:
+        alternativ:
+          - {tekst: 'Restlånet etter at første termin er betalt', rett: true}
+          - {tekst: 'Kor mykje ho betaler i første termin', hint: 'Spørsmålet gjeld kva som står att av lånet.'}
+          - {tekst: 'Kor mykje ho betaler til saman', hint: 'Spørsmålet gjeld berre første termin.'}
+      greia:
+        alternativ:
+          - {tekst: 'Annuitetslån', rett: true}
+          - {tekst: 'Serielån', hint: 'Terminbeløpet er fast og oppgitt.'}
+          - {tekst: 'Samla kostnad med lån', hint: 'Spørsmålet gjeld restlånet etter éin termin.'}
+      plan:
+        alternativ:
+          - {tekst: '$60\,000 - (5331 - 600)$', rett: true}
+          - {tekst: '$60\,000 - 5331$', hint: 'Terminbeløpet inneheld òg renter.'}
+          - {tekst: '$60\,000 - (5331 + 50 - 600)$', hint: 'Gebyret kjem i tillegg og er ikkje ein del av terminbeløpet.'}
+    svar:
+      alternativ:
+        - tekst: '$55\,269$ kr'
+          rett: true
+        - tekst: '$54\,669$ kr'
+          misoppfatning: 'At heile terminbeløpet er avdrag. Renta, $600$ kr, må trekkjast frå først.'
+          aspekt: tb-delar
+        - tekst: '$54\,619$ kr'
+          misoppfatning: 'At både renter og gebyr er avdrag. Berre avdraget minkar lånet.'
+          aspekt: tb-delar
+        - tekst: '$55\,319$ kr'
+          misoppfatning: 'At gebyret er ein del av terminbeløpet og må trekkjast frå avdraget. Gebyret kjem i tillegg og påverkar ikkje lånet.'
+          aspekt: tb-delar
+      forklaring: 'Renter: $0{,}01 \cdot 60\,000 = 600$ kr. Avdrag: $5331 - 600 = 4731$ kr. Restlån: $60\,000 - 4731 = 55\,269$ kr.'
+
+  - id: s-pok-5
+    del: 2
+    nodar: [2P/serie-mot-annuitet]
+    tekst:
+      - {t: 'To bankar tilbyr lån på '}
+      - {t: '$90\,000$ kr', rolle: fakta}
+      - {t: '. Tilbod A: '}
+      - {t: '$3000$ kr i månaden i $36$ månader', rolle: fakta}
+      - {t: '. Tilbod B: '}
+      - {t: '$2400$ kr i månaden i $48$ månader', rolle: fakta}
+      - {t: '. '}
+      - {t: 'Lånet skal finansiere ein bil til $110\,000$ kr. ', rolle: stoy}
+      - {t: 'Kva lån er billegast til saman?', rolle: sporsmal}
+    grep:
+      sporsmal:
+        alternativ:
+          - {tekst: 'Kva tilbod som gir lågast samla betaling', rett: true}
+          - {tekst: 'Kva tilbod som har lågast terminbeløp', hint: 'Spørsmålet gjeld alt ho betaler til saman.'}
+          - {tekst: 'Kva tilbod som blir ferdig først', hint: 'Spørsmålet gjeld kostnaden, ikkje tida.'}
+      greia:
+        alternativ:
+          - {tekst: 'Samla kostnad med lån', rett: true}
+          - {tekst: 'Serielån', hint: 'Teksten seier ikkje kva lånetype det er.'}
+          - {tekst: 'Avvik i budsjett', hint: 'Her er det ikkje noko budsjett.'}
+      plan:
+        alternativ:
+          - {tekst: '$3000 \cdot 36$ mot $2400 \cdot 48$', rett: true}
+          - {tekst: 'Samanlikn $3000$ og $2400$', hint: 'Løpetida må med.'}
+          - {tekst: '$110\,000 - 3000 \cdot 36$ mot $110\,000 - 2400 \cdot 48$', hint: 'Bilprisen er ikkje lånebeløpet.'}
+    svar:
+      alternativ:
+        - tekst: 'Tilbod A, med $108\,000$ kr til saman'
+          rett: true
+        - tekst: 'Tilbod B, fordi terminbeløpet er lågast'
+          misoppfatning: 'At det lågaste terminbeløpet gir billegaste lån. Lågare terminbeløp over lengre tid gir høgare samla betaling, her $115\,200$ kr.'
+          aspekt: sma-lengd
+        - tekst: 'Dei er like dyre, fordi lånebeløpet er likt'
+          misoppfatning: 'At same lånebeløp gir same kostnad. Kostnaden er samla betaling minus lånet, og han er ulik.'
+          aspekt: kk-kostnad
+      forklaring: 'A: $3000 \cdot 36 = 108\,000$ kr. B: $2400 \cdot 48 = 115\,200$ kr. A er billegast, med $7200$ kr lågare kostnad.'
+
+  - id: s-pok-6
+    del: 2
+    nodar: [2P/kredittkort]
+    tekst:
+      - {t: 'Ein gut kjøper ein mobil for '}
+      - {t: '$12\,000$ kr', rolle: fakta}
+      - {t: ' på kreditt. Han betaler '}
+      - {t: '$1100$ kr', rolle: fakta}
+      - {t: ' kvar månad i '}
+      - {t: '$12$ månader', rolle: fakta}
+      - {t: '. '}
+      - {t: 'Eit anna kort har $2\,\%$ rente per månad. ', rolle: stoy}
+      - {t: 'Mobilen vart kjøpt i ein kampanje med $10\,\%$ rabatt på tilbehør. ', rolle: stoy}
+      - {t: 'Kor mykje kostar kreditten?', rolle: sporsmal}
+    grep:
+      sporsmal:
+        alternativ:
+          - {tekst: 'Samla betaling minus kjøpesummen', rett: true}
+          - {tekst: 'Kor mykje han betaler til saman', hint: 'Kjøpesummen er ein del av det han betaler.'}
+          - {tekst: 'Kor mykje han betaler kvar månad', hint: 'Spørsmålet gjeld kostnaden til saman.'}
+      greia:
+        alternativ:
+          - {tekst: 'Samla kostnad med lån', rett: true}
+          - {tekst: 'Effektiv årsrente', hint: 'Spørsmålet gjeld kroner, ikkje ei rente.'}
+          - {tekst: 'Serielån', hint: 'Teksten gir ikkje avdrag og restlån.'}
+      plan:
+        alternativ:
+          - {tekst: '$1100 \cdot 12 - 12\,000$', rett: true}
+          - {tekst: '$1100 \cdot 12$', hint: 'Kjøpesummen må trekkjast frå.'}
+          - {tekst: '$12\,000 \cdot 0{,}02 \cdot 12$', hint: 'Den renta høyrer til eit anna kort.'}
+    svar:
+      alternativ:
+        - tekst: '$1200$ kr'
+          rett: true
+        - tekst: '$13\,200$ kr'
+          misoppfatning: 'At kostnaden er alt han betaler. Kostnaden er samla betaling minus det han kjøpte for.'
+          aspekt: kk-kostnad
+        - tekst: '$1100$ kr'
+          misoppfatning: 'At månadsbeløpet er kostnaden. Kostnaden gjeld alle $12$ månadene, minus kjøpesummen.'
+          aspekt: kk-kostnad
+        - tekst: '$2880$ kr'
+          misoppfatning: 'At renta på det andre kortet, $2\,\%$ per månad, gjeld dette kjøpet.'
+      forklaring: 'Samla betaling: $1100 \cdot 12 = 13\,200$ kr. Kostnad: $13\,200 - 12\,000 = 1200$ kr.'

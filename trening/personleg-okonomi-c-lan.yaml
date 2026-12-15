@@ -1,0 +1,285 @@
+# Trening: serielån og annuitetslån. Sjå trening/README.md for formatet.
+tema: personleg-okonomi
+sett:
+  - aspekt: sl-fast-avdrag
+    kontrast:
+      leietekst: 'Same serielån, same rente. Kva er ulikt?'
+      par:
+        - id: sl-fast-avdrag-k1
+          stamme: 'Eit serielån på $100\,000$ kr har $5\,\%$ rente og $5$ årlege terminar. Kor stort er avdraget per termin?'
+          alternativ:
+            - tekst: '$20\,000$ kr'
+              rett: true
+            - tekst: '$25\,000$ kr'
+              misoppfatning: 'At avdraget er heile terminbeløpet i termin 1. Avdraget er lånet delt på talet på terminar, utan renter.'
+            - tekst: '$5000$ kr'
+              misoppfatning: 'At avdraget er renta av lånet. Renta er $5\,\%$ av $100\,000$ kr, men avdraget er lånet delt på $5$.'
+          forklaring: 'Avdraget er lånet delt på talet på terminar: $\frac{100\,000}{5} = 20\,000$ kr.'
+        - id: sl-fast-avdrag-k2
+          stamme: 'Eit serielån på $100\,000$ kr har $5\,\%$ rente og $10$ årlege terminar. Kor stort er avdraget per termin?'
+          alternativ:
+            - tekst: '$10\,000$ kr'
+              rett: true
+            - tekst: '$15\,000$ kr'
+              misoppfatning: 'At avdraget er heile terminbeløpet i termin 1. Avdraget er lånet delt på talet på terminar, utan renter.'
+            - tekst: '$5000$ kr'
+              misoppfatning: 'At avdraget er renta av lånet. Renta er $5\,\%$ av $100\,000$ kr, men avdraget er lånet delt på $10$.'
+          forklaring: 'Avdraget er lånet delt på talet på terminar: $\frac{100\,000}{10} = 10\,000$ kr.'
+      kvifor:
+        stamme: 'Lånet er $100\,000$ kr begge gonger. Kvifor er avdraget ulikt?'
+        alternativ:
+          - tekst: 'Lånet blir delt på ulikt tal på terminar.'
+            rett: true
+          - tekst: 'Renta er ulik i dei to låna.'
+            hint: 'Renta er $5\,\%$ i begge. Kva er ulikt i teksten?'
+          - tekst: 'Det største lånet har størst avdrag.'
+            hint: 'Lånet er like stort begge gonger.'
+    generalisering:
+      leietekst: 'Tre serielån. Kor stort er avdraget?'
+      oppgaver:
+        - id: sl-fast-avdrag-g1
+          stamme: 'Eit serielån på $200\,000$ kr skal betalast ned på $4$ årlege terminar. Kor stort er avdraget per termin?'
+          alternativ:
+            - tekst: '$50\,000$ kr'
+              rett: true
+            - tekst: '$800\,000$ kr'
+              misoppfatning: 'At ein gongar lånet med talet på terminar. Ein deler lånet på talet på terminar.'
+            - tekst: '$4$ kr'
+              misoppfatning: 'At ein deler talet på terminar på lånet. Ein deler lånet på talet på terminar.'
+          forklaring: '$\frac{200\,000}{4} = 50\,000$ kr.'
+        - id: sl-fast-avdrag-g2
+          stamme: 'Tabellen viser ein del av nedbetalingsplanen for eit serielån. Kor stort er avdraget i termin $3$?'
+          tabell:
+            hovud: ['Termin', 'Avdrag', 'Renter', 'Terminbeløp']
+            rader: [['$1$', '$25\,000$', '$10\,000$', '$35\,000$'], ['$2$', '$25\,000$', '$7500$', '$32\,500$'], ['$3$', '?', '$5000$', '$30\,000$']]
+          alternativ:
+            - tekst: '$25\,000$ kr'
+              rett: true
+            - tekst: '$30\,000$ kr'
+              misoppfatning: 'At avdraget er heile terminbeløpet i termin 3. Terminbeløpet er avdrag pluss renter.'
+            - tekst: '$5000$ kr'
+              misoppfatning: 'At avdraget er det som står under renter. Avdraget er likt kvar termin.'
+          forklaring: 'Avdraget er likt kvar termin: $25\,000$ kr. Kontroll: $30\,000 - 5000 = 25\,000$ kr.'
+        - id: sl-fast-avdrag-g3
+          stamme: 'Eit lån på $90\,000$ kr med $4\,\%$ rente blir betalt som serielån på $6$ årlege terminar. Kor stort er avdraget per termin?'
+          alternativ:
+            - tekst: '$15\,000$ kr'
+              rett: true
+            - tekst: '$18\,600$ kr'
+              misoppfatning: 'At avdraget er heile terminbeløpet i termin 1. Terminbeløpet er avdrag pluss renter.'
+            - tekst: '$3600$ kr'
+              misoppfatning: 'At avdraget er renta av lånet. Renta er $4\,\%$ av $90\,000$ kr, men avdraget er lånet delt på $6$.'
+          forklaring: '$\frac{90\,000}{6} = 15\,000$ kr. Renter høyrer ikkje med.'
+  - aspekt: sl-minkande
+    kontrast:
+      leietekst: 'Same serielån. Kva er ulikt?'
+      par:
+        - id: sl-minkande-k1
+          stamme: 'Eit serielån på $100\,000$ kr har $5\,\%$ rente og $10$ årlege terminar. Kva er terminbeløpet i termin $1$?'
+          alternativ:
+            - tekst: '$15\,000$ kr'
+              rett: true
+            - tekst: '$10\,000$ kr'
+              misoppfatning: 'At terminbeløpet berre er avdraget. Terminbeløpet er avdrag pluss renter.'
+            - tekst: '$5000$ kr'
+              misoppfatning: 'At terminbeløpet berre er rentene. Terminbeløpet er avdrag pluss renter.'
+          forklaring: 'Avdrag: $\frac{100\,000}{10} = 10\,000$ kr. Renter: $100\,000 \cdot 0{,}05 = 5000$ kr. Terminbeløp: $15\,000$ kr.'
+        - id: sl-minkande-k2
+          stamme: 'Eit serielån på $100\,000$ kr har $5\,\%$ rente og $10$ årlege terminar. Kva er terminbeløpet i termin $2$?'
+          alternativ:
+            - tekst: '$14\,500$ kr'
+              rett: true
+            - tekst: '$15\,000$ kr'
+              misoppfatning: 'At terminbeløpet er likt kvar termin. Renta blir rekna av restlånet, som er blitt mindre.'
+            - tekst: '$4500$ kr'
+              misoppfatning: 'At terminbeløpet berre er rentene. Terminbeløpet er avdrag pluss renter.'
+          forklaring: 'Restlånet er $90\,000$ kr. Renter: $90\,000 \cdot 0{,}05 = 4500$ kr. Terminbeløp: $10\,000 + 4500 = 14\,500$ kr.'
+      kvifor:
+        stamme: 'Lånet, renta og avdraget er like. Kvifor er terminbeløpet lågare i termin $2$?'
+        alternativ:
+          - tekst: 'Renta blir rekna av eit mindre restlån.'
+            rett: true
+          - tekst: 'Avdraget er mindre i termin $2$.'
+            hint: 'Avdraget er likt kvar termin. Kva endrar seg?'
+          - tekst: 'Renteprosenten er lågare i termin $2$.'
+            hint: 'Renta er $5\,\%$ båe gonger. Kva blir ho rekna av?'
+    generalisering:
+      leietekst: 'Tre serielån. Kva er terminbeløpet?'
+      oppgaver:
+        - id: sl-minkande-g1
+          stamme: 'Eit serielån på $200\,000$ kr har $4\,\%$ rente og $4$ årlege terminar. Kva er terminbeløpet i termin $2$?'
+          alternativ:
+            - tekst: '$56\,000$ kr'
+              rett: true
+            - tekst: '$58\,000$ kr'
+              misoppfatning: 'At renta i termin 2 blir rekna av heile lånet. Ho blir rekna av restlånet, $150\,000$ kr.'
+            - tekst: '$6000$ kr'
+              misoppfatning: 'At terminbeløpet berre er rentene. Terminbeløpet er avdrag pluss renter.'
+          forklaring: 'Avdrag: $50\,000$ kr. Restlån: $150\,000$ kr. Renter: $150\,000 \cdot 0{,}04 = 6000$ kr. Terminbeløp: $56\,000$ kr.'
+        - id: sl-minkande-g2
+          stamme: 'Tabellen viser ein del av nedbetalingsplanen for eit serielån. Kva er terminbeløpet i termin $3$?'
+          tabell:
+            hovud: ['Termin', 'Restlån', 'Avdrag', 'Renter', 'Terminbeløp']
+            rader: [['$1$', '$80\,000$', '$20\,000$', '$4000$', '$24\,000$'], ['$2$', '$60\,000$', '$20\,000$', '$3000$', '$23\,000$'], ['$3$', '$40\,000$', '$20\,000$', '$2000$', '?']]
+          alternativ:
+            - tekst: '$22\,000$ kr'
+              rett: true
+            - tekst: '$24\,000$ kr'
+              misoppfatning: 'At terminbeløpet er likt kvar termin. Renta minkar med restlånet.'
+            - tekst: '$2000$ kr'
+              misoppfatning: 'At terminbeløpet berre er rentene. Legg til avdraget.'
+          forklaring: 'Terminbeløp er avdrag pluss renter: $20\,000 + 2000 = 22\,000$ kr.'
+        - id: sl-minkande-g3
+          stamme: 'Eit serielån på $50\,000$ kr har $10\,\%$ rente og $5$ årlege terminar. Kva er terminbeløpet i termin $3$?'
+          alternativ:
+            - tekst: '$13\,000$ kr'
+              rett: true
+            - tekst: '$15\,000$ kr'
+              misoppfatning: 'At renta i termin 3 blir rekna av heile lånet. Ho blir rekna av restlånet ved starten av termin 3, $30\,000$ kr.'
+            - tekst: '$12\,000$ kr'
+              misoppfatning: 'At renta blir rekna av restlånet etter termin 3. Ho blir rekna av restlånet ved starten av terminen.'
+          forklaring: 'Avdrag: $10\,000$ kr. Restlån ved start av termin 3: $50\,000 - 2 \cdot 10\,000 = 30\,000$ kr. Renter: $3000$ kr. Terminbeløp: $13\,000$ kr.'
+  - aspekt: al-fast-termin
+    kontrast:
+      leietekst: 'Same annuitetslån. Kva er ulikt?'
+      par:
+        - id: al-fast-termin-k1
+          stamme: 'Eit annuitetslån på $100\,000$ kr har $10\,\%$ rente og $2$ årlege terminar på $57\,619$ kr. Kor stort er avdraget i termin $1$?'
+          alternativ:
+            - tekst: '$47\,619$ kr'
+              rett: true
+            - tekst: '$57\,619$ kr'
+              misoppfatning: 'At avdraget er heile terminbeløpet. Renter på $10\,000$ kr må trekkjast frå.'
+            - tekst: '$10\,000$ kr'
+              misoppfatning: 'At avdraget er renta av lånet. Avdraget er terminbeløpet minus renter.'
+          forklaring: 'Renter: $100\,000 \cdot 0{,}10 = 10\,000$ kr. Avdrag: $57\,619 - 10\,000 = 47\,619$ kr.'
+        - id: al-fast-termin-k2
+          stamme: 'Eit annuitetslån på $100\,000$ kr har $10\,\%$ rente og $2$ årlege terminar på $57\,619$ kr. Kor stort er avdraget i termin $2$?'
+          alternativ:
+            - tekst: '$52\,381$ kr'
+              rett: true
+            - tekst: '$47\,619$ kr'
+              misoppfatning: 'At avdraget er likt kvar termin. Berre terminbeløpet er likt, og rentedelen minkar.'
+            - tekst: '$5238$ kr'
+              misoppfatning: 'At avdraget er renta i termin 2. Avdraget er terminbeløpet minus renter.'
+          forklaring: 'Restlån etter termin 1: $100\,000 - 47\,619 = 52\,381$ kr. Renter: $52\,381 \cdot 0{,}10 \approx 5238$ kr. Avdrag: $57\,619 - 5238 = 52\,381$ kr.'
+      kvifor:
+        stamme: 'Terminbeløpet er $57\,619$ kr begge gonger. Kvifor er avdraget ulikt?'
+        alternativ:
+          - tekst: 'Renta er mindre i termin $2$, så meir av terminbeløpet går til avdrag.'
+            rett: true
+          - tekst: 'Terminbeløpet blir større i termin $2$.'
+            hint: 'Terminbeløpet er likt kvar gong. Kva endrar seg?'
+          - tekst: 'Det eine svaret må vere feil.'
+            hint: 'Begge er rette. Kva er renta rekna av?'
+    generalisering:
+      leietekst: 'Tre annuitetslån. Finn rentene, avdraget eller restlånet.'
+      oppgaver:
+        - id: al-fast-termin-g1
+          stamme: 'Tabellen viser ein del av nedbetalingsplanen for eit annuitetslån med terminbeløp $46\,195$ kr og $5\,\%$ rente. Kor stort er avdraget i termin $3$?'
+          tabell:
+            hovud: ['Termin', 'Restlån', 'Renter', 'Avdrag']
+            rader: [['$1$', '$200\,000$', '$10\,000$', '$36\,195$'], ['$2$', '$163\,805$', '$8190$', '$38\,005$'], ['$3$', '$125\,800$', '$6290$', '?']]
+          alternativ:
+            - tekst: '$39\,905$ kr'
+              rett: true
+            - tekst: '$38\,005$ kr'
+              misoppfatning: 'At avdraget er likt som i termin 2. Avdraget veks når rentene minkar.'
+            - tekst: '$46\,195$ kr'
+              misoppfatning: 'At avdraget er heile terminbeløpet. Rentene på $6290$ kr må trekkjast frå.'
+          forklaring: 'Avdrag er terminbeløp minus renter: $46\,195 - 6290 = 39\,905$ kr.'
+        - id: al-fast-termin-g2
+          stamme: 'Eit annuitetslån på $100\,000$ kr har $5\,\%$ rente og $2$ årlege terminar på $53\,780$ kr. Kor stort er restlånet etter termin $1$?'
+          alternativ:
+            - tekst: '$51\,220$ kr'
+              rett: true
+            - tekst: '$95\,000$ kr'
+              misoppfatning: 'At rentene er avdraget. Avdraget er terminbeløpet minus renter, $48\,780$ kr.'
+            - tekst: '$46\,220$ kr'
+              misoppfatning: 'At heile terminbeløpet minkar lånet. Berre avdraget minkar lånet.'
+          forklaring: 'Renter: $5000$ kr. Avdrag: $53\,780 - 5000 = 48\,780$ kr. Restlån: $100\,000 - 48\,780 = 51\,220$ kr.'
+        - id: al-fast-termin-g3
+          stamme: 'Eit annuitetslån på $150\,000$ kr har $4\,\%$ rente og $3$ årlege terminar på $54\,052$ kr. Restlånet etter termin $1$ er $101\,948$ kr. Kor store er rentene i termin $2$?'
+          alternativ:
+            - tekst: '$4078$ kr'
+              rett: true
+            - tekst: '$6000$ kr'
+              misoppfatning: 'At rentene er likt kvar termin. Renta blir rekna av restlånet, som er blitt mindre.'
+            - tekst: '$49\,974$ kr'
+              misoppfatning: 'At rentene er det som er att av terminbeløpet. Då finn ein avdraget.'
+          forklaring: 'Renter: $101\,948 \cdot 0{,}04 \approx 4078$ kr.'
+fusjon:
+  - id: f-sl-1
+    node: 2P/serielan
+    del: 1
+    aspekt: [sl-fast-avdrag, sl-minkande]
+    stamme: 'Eit serielån på $200\,000$ kr har $5\,\%$ rente og $4$ årlege terminar. Kva er terminbeløpet i termin $2$?'
+    alternativ:
+      - tekst: '$57\,500$ kr'
+        rett: true
+      - tekst: '$60\,000$ kr'
+        misoppfatning: 'At terminbeløpet er likt kvar termin. Renta i termin 2 blir rekna av restlånet på $150\,000$ kr.'
+        aspekt: sl-minkande
+      - tekst: '$7500$ kr'
+        misoppfatning: 'At terminbeløpet berre er rentene. Legg til avdraget på $50\,000$ kr.'
+        aspekt: sl-fast-avdrag
+    forklaring: 'Avdrag: $\frac{200\,000}{4} = 50\,000$ kr. Restlån: $150\,000$ kr. Renter: $150\,000 \cdot 0{,}05 = 7500$ kr. Terminbeløp: $57\,500$ kr.'
+  - id: f-sl-2
+    node: 2P/serielan
+    del: 2
+    aspekt: [sl-fast-avdrag, sl-minkande]
+    stamme: 'Eit serielån på $90\,000$ kr har $1{,}5\,\%$ rente per månad og $12$ månadlege terminar. Kva er terminbeløpet i termin $4$?'
+    alternativ:
+      - tekst: '$8512{,}50$ kr'
+        rett: true
+      - tekst: '$8850$ kr'
+        misoppfatning: 'At terminbeløpet er likt som i termin 1. Renta blir rekna av restlånet ved starten av termin 4.'
+        aspekt: sl-minkande
+      - tekst: '$8400$ kr'
+        misoppfatning: 'At renta blir rekna av restlånet etter termin 4. Ho blir rekna av restlånet ved starten av terminen.'
+        aspekt: sl-minkande
+      - tekst: '$1012{,}50$ kr'
+        misoppfatning: 'At terminbeløpet berre er rentene. Legg til avdraget.'
+        aspekt: sl-fast-avdrag
+    forklaring: 'Avdrag: $\frac{90\,000}{12} = 7500$ kr. Restlån ved start av termin 4: $90\,000 - 3 \cdot 7500 = 67\,500$ kr. Renter: $67\,500 \cdot 0{,}015 = 1012{,}50$ kr. Terminbeløp: $8512{,}50$ kr.'
+    sjekkliste:
+      - 'Avdraget er lånet delt på $12$'
+      - 'Restlånet ved start av termin 4 står på papiret'
+      - 'Svaret har eining og svarsetning'
+  - id: f-al-1
+    node: 2P/annuitetslan
+    del: 1
+    aspekt: [al-fast-termin, tb-delar]
+    stamme: 'Eit annuitetslån på $300\,000$ kr har $5\,\%$ rente og terminbeløp $84\,604$ kr. Kor stort er restlånet etter termin $1$?'
+    alternativ:
+      - tekst: '$230\,396$ kr'
+        rett: true
+      - tekst: '$215\,396$ kr'
+        misoppfatning: 'At heile terminbeløpet minkar lånet. Berre avdraget minkar lånet.'
+        aspekt: tb-delar
+      - tekst: '$285\,000$ kr'
+        misoppfatning: 'At rentene er avdraget. Avdraget er terminbeløpet minus renter.'
+        aspekt: al-fast-termin
+    forklaring: 'Renter: $300\,000 \cdot 0{,}05 = 15\,000$ kr. Avdrag: $84\,604 - 15\,000 = 69\,604$ kr. Restlån: $300\,000 - 69\,604 = 230\,396$ kr.'
+  - id: f-al-2
+    node: 2P/annuitetslan
+    del: 2
+    aspekt: [al-fast-termin, rl-restlan]
+    stamme: 'Eit annuitetslån på $80\,000$ kr har $1{,}5\,\%$ rente per månad og $12$ månadlege terminar på $7334$ kr. Kor stort er avdraget i termin $2$?'
+    alternativ:
+      - tekst: '$6226$ kr'
+        rett: true
+      - tekst: '$6134$ kr'
+        misoppfatning: 'At avdraget er likt kvar termin. Rentedelen minkar, så avdraget veks.'
+        aspekt: al-fast-termin
+      - tekst: '$1108$ kr'
+        misoppfatning: 'At avdraget er renta i termin 2. Avdraget er terminbeløpet minus renter.'
+        aspekt: al-fast-termin
+      - tekst: '$7334$ kr'
+        misoppfatning: 'At avdraget er heile terminbeløpet. Rentene må trekkjast frå.'
+        aspekt: rl-restlan
+    forklaring: 'Termin 1: renter $1200$ kr, avdrag $6134$ kr, restlån $73\,866$ kr. Termin 2: renter $73\,866 \cdot 0{,}015 \approx 1108$ kr, avdrag $7334 - 1108 = 6226$ kr.'
+    sjekkliste:
+      - 'Renter og avdrag i termin 1 står på papiret'
+      - 'Restlånet etter termin 1 er brukt til å rekne renter i termin 2'
+      - 'Svaret har eining og svarsetning'
