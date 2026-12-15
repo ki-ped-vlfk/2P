@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { startsteg, stegFor, finnSteg, nodeForAspekt, faktaVurdering } from "../site/trening.js";
+import { startsteg, stegFor, finnSteg, nodeForAspekt, faktaVurdering, nodeFerdig, forslag } from "../site/trening.js";
 
 const bank = JSON.parse(readFileSync(new URL("../site/data/trening.json", import.meta.url)));
 const tema = bank.tema[0];
@@ -41,4 +41,27 @@ test("facts are done when all facts and no noise are picked", () => {
   assert.deepEqual(faktaVurdering(tekst, new Set()), { manglar: 2, stoy: 0, ferdig: false });
   assert.deepEqual(faktaVurdering(tekst, new Set([1, 2, 3])), { manglar: 0, stoy: 1, ferdig: false });
   assert.deepEqual(faktaVurdering(tekst, new Set([1, 3])), { manglar: 0, stoy: 0, ferdig: true });
+});
+
+test("the start page suggests at most three things, one of them a large task", () => {
+  const f = forslag(bank, () => "ukjend", { fusjon: {}, stor: {} });
+  assert.equal(f.length, 3);
+  assert.deepEqual(f.map((x) => x.slag), ["node", "node", "stor"]);
+  assert.deepEqual(f.slice(0, 2).map((x) => x.node), tema.nodar.slice(0, 2));
+});
+
+test("suggestions follow the mapping: practise before partly before the rest", () => {
+  const status = (n) => ({ "2P/vekstfaktor": "delvis", "2P/eksponentiell-modell": "ikkje", "2P/prosentvis-endring": "heilt" })[n] ?? "ukjend";
+  const f = forslag(bank, status, { fusjon: {}, stor: {} });
+  assert.deepEqual(f.slice(0, 2).map((x) => x.node), ["2P/eksponentiell-modell", "2P/vekstfaktor"]);
+});
+
+test("the sub-skill in progress comes first, and finished ones are left out", () => {
+  const fusjon = Object.fromEntries(tema.fusjon.filter((x) => x.node === tema.nodar[0]).map((x) => [x.id, true]));
+  assert.equal(nodeFerdig(tema, tema.nodar[0], { fusjon }), true);
+  const stor = Object.fromEntries(tema.store.map((s) => [s.id, true]));
+  const f = forslag(bank, () => "ukjend", { fusjon, stor, sist: "2P/prosentpoeng" });
+  assert.equal(f.length, 3);
+  assert.equal(f[0].node, "2P/prosentpoeng");
+  assert.ok(f.every((x) => x.slag === "node" && x.node !== tema.nodar[0]));
 });

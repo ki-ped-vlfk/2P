@@ -18,7 +18,7 @@ Opne <http://localhost:8000>. Sida er statisk og kan liggje på kva vevtenar som
 
 ## Eksamenstrenaren
 
-`site/tren.html` er ein trenar med to spor: delferdigheiter (kontrast, generalisering og fusjon etter variasjonsteori) og «Bryt ned oppgåva» for store tekstoppgåver. Han les kartleggingsresultatet frå nettlesaren for å velje startsteg, og lagrar berre eiga framgang lokalt.
+`site/tren.html` er ein trenar med to spor: delferdigheiter (kontrast, generalisering og fusjon etter variasjonsteori) og «Bryt ned oppgåva» for store tekstoppgåver. Startsida viser maks tre forslag («neste for deg») og eitt kort per tema, slik at eleven aldri må velje frå heile faget. Han les kartleggingsresultatet frå nettlesaren for å velje forslag og startsteg, og lagrar berre eiga framgang lokalt.
 
 ```sh
 python3 scripts/bygg_trening.py   # sjekkar trening/*.yaml og lagar site/data/trening.json

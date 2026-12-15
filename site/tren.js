@@ -1,11 +1,11 @@
-import { startsteg, stegFor, finnSteg, nodeForAspekt, faktaVurdering } from "./trening.js";
+import { startsteg, stegFor, finnSteg, nodeForAspekt, faktaVurdering, nodeFerdig, forslag } from "./trening.js";
 
 const KARTLEGGING = "kartleggar-2P-status"; // written by the mapper, read-only here
 const FRAMGANG = "trening-2P-framgang";
 const app = document.getElementById("app");
 
 let bank;
-let framgang = { fusjon: {}, stor: {} };
+let framgang = { fusjon: {}, stor: {}, sist: null };
 let vis = null; // state of the open view
 
 // ---------- helpers ----------
@@ -36,14 +36,16 @@ function teikn(html, tilTopp = false) {
 const ETIKETT = { heilt: "Kan", truleg: "Truleg", delvis: "Delvis", ikkje: "Øv på", ukjend: "Ikkje kartlagt" };
 const TEIKN = { heilt: "✓", truleg: "✓", delvis: "~", ikkje: "!", ukjend: "" };
 
-function kartstatus(node) {
+function kartdata() {
   try {
-    const d = JSON.parse(localStorage.getItem(KARTLEGGING) ?? "null");
-    const v = d?.status?.[node]?.verdi;
-    return v in ETIKETT ? v : "ukjend";
+    return JSON.parse(localStorage.getItem(KARTLEGGING) ?? "null")?.status ?? {};
   } catch {
-    return "ukjend";
+    return {};
   }
+}
+function kartstatus(node) {
+  const v = kartdata()[node]?.verdi;
+  return v in ETIKETT ? v : "ukjend";
 }
 const prikk = (v) => `<span class="prikk p-${v}" aria-hidden="true">${TEIKN[v]}</span><span class="sr">${ETIKETT[v]}</span>`;
 
@@ -57,7 +59,7 @@ function lagre() {
 function les() {
   try {
     const d = JSON.parse(localStorage.getItem(FRAMGANG) ?? "null");
-    if (d && typeof d.fusjon === "object" && typeof d.stor === "object") framgang = { fusjon: d.fusjon, stor: d.stor };
+    if (d && typeof d.fusjon === "object" && typeof d.stor === "object") framgang = { fusjon: d.fusjon, stor: d.stor, sist: typeof d.sist === "string" ? d.sist : null };
   } catch {
     /* ignore */
   }
@@ -66,9 +68,11 @@ function les() {
 const temaForNode = (node) => bank.tema.find((t) => t.nodar.includes(node));
 const nodenamn = (id) => bank.nodar[id]?.namn ?? id;
 
-function faner(aktiv) {
-  const f = (id, namn) => `<a class="fane" href="#${id}"${aktiv === id ? ' aria-current="page"' : ""}>${namn}</a>`;
-  return `<nav class="faner" aria-label="Spor">${f("delar", "Delferdigheiter")}${f("store", "Bryt ned oppgåva")}</nav>`;
+const temaHash = (tema, spor = "delar") => `#tema/${encodeURIComponent(tema.id)}${spor === "store" ? "/store" : ""}`;
+
+function faner(tema, aktiv) {
+  const f = (id, namn) => `<a class="fane" href="${temaHash(tema, id)}"${aktiv === id ? ' aria-current="page"' : ""}>${namn}</a>`;
+  return `<nav class="faner" aria-label="Spor">${f("delar", "Delferdigheiter")}${tema.store.length ? f("store", "Bryt ned oppgåva") : ""}</nav>`;
 }
 
 // One multiple-choice task. `svar` maps task id to the chosen alternative index.
@@ -103,54 +107,85 @@ function tabellHtml(t) {
 
 const erRett = (q, svar) => q.alternativ[svar[q.id]]?.rett === true;
 
-// ---------- overview ----------
+// ---------- start page and topic pages ----------
 
-function visDelar() {
+const stegnamn = { kontrast: "Start med kontrast", generalisering: "Start med generalisering", fusjon: "Eksamensoppgåve" };
+
+function visStart() {
   vis = null;
-  const rader = bank.tema
-    .map((t) => {
-      const nodar = t.nodar.filter((n) => stegFor(t, n).length);
-      return `<h2>${esc(t.namn)}</h2><ul class="liste">${nodar
-        .map((n) => {
-          const fus = t.fusjon.filter((f) => f.node === n);
-          const klart = fus.filter((f) => framgang.fusjon[f.id]).length;
-          return `<li><a class="rad" href="#node/${encodeURIComponent(n)}">${prikk(kartstatus(n))}
-            <span class="rad-namn">${esc(nodenamn(n))}</span>
-            <span class="merkelapp${klart && klart === fus.length ? " ok" : ""}">${klart}/${fus.length}</span></a></li>`;
-        })
-        .join("")}</ul>`;
+  const harKart = Object.keys(kartdata()).length > 0;
+  const kort = forslag(bank, kartstatus, framgang)
+    .map((f, i) => {
+      const tema = bank.tema.find((t) => t.id === f.tema);
+      const go = `<span class="neste-go${i === 0 ? " primar" : ""}">${i === 0 ? "Start" : "Opne"}</span>`;
+      if (f.slag === "stor")
+        return `<li><a class="neste${i === 0 ? " hovud" : ""}" href="#stor/${encodeURIComponent(f.id)}"><span class="prikk p-ukjend" aria-hidden="true"></span>
+          <span class="neste-tekst"><b>Bryt ned ei oppgåve</b><small>${esc(tema.namn)} · Del ${f.del}</small></span>${go}</a></li>`;
+      const held = f.node === framgang.sist ? "Hald fram" : stegnamn[startsteg(f.verdi)];
+      return `<li><a class="neste${i === 0 ? " hovud" : ""}" href="#node/${encodeURIComponent(f.node)}">${prikk(f.verdi)}
+        <span class="neste-tekst"><b>${esc(nodenamn(f.node))}</b><small>${esc(tema.namn)} · ${held}</small></span>${go}</a></li>`;
     })
     .join("");
-  teikn(`<h1>Tren til eksamen</h1>${faner("delar")}${rader}`, true);
+  const temakort = bank.tema
+    .map((t) => {
+      const nodar = t.nodar.filter((n) => stegFor(t, n).length);
+      const klart = nodar.filter((n) => nodeFerdig(t, n, framgang)).length;
+      const strek = nodar.map((n) => `<i class="s-${nodeFerdig(t, n, framgang) ? "ferdig" : kartstatus(n)}"></i>`).join("");
+      return `<li><a class="temakort" href="${temaHash(t)}"><b>${esc(t.namn)}</b>
+        <span class="temastrek" aria-hidden="true">${strek}</span>
+        <span class="meta">${klart}/${nodar.length}<span class="sr"> delferdigheiter ferdige</span></span></a></li>`;
+    })
+    .join("");
+  teikn(
+    `<h1>Tren til eksamen</h1>
+    <p class="leie">${harKart ? "Vald ut frå kartlegginga di." : `Vil du ha forslag som passar deg? <a href="./">Ta kartlegginga</a>.`}</p>
+    ${kort ? `<h2 class="sr">Neste for deg</h2><ul class="liste">${kort}</ul>` : `<p class="melding rett">Du har gjort alt som ligg her no.</p>`}
+    <h2>Alle tema</h2><ul class="temarutenett">${temakort}</ul>`,
+    true,
+  );
 }
 
-function visStore() {
+function visTema(id, spor) {
   vis = null;
-  const rader = bank.tema
-    .filter((t) => t.store.length)
-    .map(
-      (t) => `<h2>${esc(t.namn)}</h2><ul class="liste">${t.store
-        .map(
-          (s, i) => `<li><a class="rad" href="#stor/${encodeURIComponent(s.id)}">
-            <span class="rad-namn">Oppgåve ${i + 1}</span>
-            <span class="merkelapp">Del ${s.del}</span>
-            ${framgang.stor[s.id] ? '<span class="merkelapp ok">✓<span class="sr"> Løyst</span></span>' : ""}</a></li>`,
-        )
-        .join("")}</ul>`,
-    )
-    .join("");
-  teikn(`<h1>Tren til eksamen</h1>${faner("store")}${rader}`, true);
+  const t = bank.tema.find((x) => x.id === id);
+  if (!t) return visStart();
+  let rader;
+  if (spor === "store" && t.store.length) {
+    rader = t.store
+      .map(
+        (s, i) => `<li><a class="rad" href="#stor/${encodeURIComponent(s.id)}">
+          <span class="rad-namn">Oppgåve ${i + 1}</span>
+          <span class="merkelapp">Del ${s.del}</span>
+          ${framgang.stor[s.id] ? '<span class="merkelapp ok">✓<span class="sr"> Løyst</span></span>' : ""}</a></li>`,
+      )
+      .join("");
+  } else {
+    spor = "delar";
+    rader = t.nodar
+      .filter((n) => stegFor(t, n).length)
+      .map((n) => {
+        const fus = t.fusjon.filter((f) => f.node === n);
+        const klart = fus.filter((f) => framgang.fusjon[f.id]).length;
+        return `<li><a class="rad" href="#node/${encodeURIComponent(n)}">${prikk(kartstatus(n))}
+          <span class="rad-namn">${esc(nodenamn(n))}</span>
+          <span class="merkelapp${klart && klart === fus.length ? " ok" : ""}">${klart}/${fus.length}</span></a></li>`;
+      })
+      .join("");
+  }
+  teikn(`<a class="tilbake" href="#">← Oversikt</a><h1>${esc(t.namn)}</h1>${faner(t, spor)}<ul class="liste">${rader}</ul>`, true);
 }
 
 // ---------- track 1: sub-skills ----------
 
 function opneNode(node, type, aspekt) {
   const tema = temaForNode(node);
-  if (!tema) return visDelar();
+  if (!tema) return visStart();
   const steg = stegFor(tema, node);
-  if (!steg.length) return visDelar();
+  if (!steg.length) return visStart();
   const status = kartstatus(node);
   vis = { slag: "node", tema, node, steg, i: finnSteg(steg, type ?? startsteg(status), aspekt), svar: {}, kvifor: {}, del: 1, status };
+  framgang.sist = node;
+  lagre();
   teiknNode(true);
 }
 
@@ -173,7 +208,7 @@ function teiknNode(tilTopp = false) {
   else if (no.type === "generalisering") innhald = generaliseringHtml();
   else innhald = fusjonHtml();
   teikn(
-    `<a class="tilbake" href="#delar">← Alle delferdigheiter</a>
+    `<a class="tilbake" href="${temaHash(tema)}">← ${esc(tema.namn)}</a>
     <div class="tren-topp"><div><p class="meta">${esc(tema.namn)}</p><h1>${esc(nodenamn(node))}</h1></div>
       <p class="status-merke">${prikk(vis.status)} ${ETIKETT[vis.status]}</p></div>
     <div class="stegrad">${stegrad}</div>${innhald}`,
@@ -185,7 +220,7 @@ const settFor = (aspekt) => vis.tema.sett.find((s) => s.aspekt === aspekt);
 
 function nesteKnapp() {
   const siste = vis.i >= vis.steg.length - 1;
-  if (siste) return `<a class="knapp primar" href="#delar">Ferdig</a>`;
+  if (siste) return `<a class="knapp primar" href="#">Ferdig</a>`;
   const neste = vis.steg[vis.i + 1];
   const namn = neste.type === "fusjon" ? "Til eksamensoppgåva" : "Neste steg";
   return `<button class="primar" data-h="neste">${namn}</button>`;
@@ -232,7 +267,7 @@ function fusjonHtml() {
   const hjelp = vis.del === 1 ? "Utan hjelpemiddel" : "Kalkulator, notat og bøker";
   let etter = "";
   if (a && !a.rett && a.aspekt) etter = `<div class="panel"><div class="panel-rad"><span>Tren på akkurat dette.</span><button class="sekundar" data-h="kontrast:${a.aspekt}">Sjå kontrastparet</button></div></div>`;
-  if (a?.rett) etter = `<div class="panel"><div class="panel-rad"><span class="melding rett">Rett. Dette er eksamensnivå.</span><a class="knapp primar" href="#delar">Fleire delferdigheiter</a></div></div>`;
+  if (a?.rett) etter = `<div class="panel"><div class="panel-rad"><span class="melding rett">Rett. Dette er eksamensnivå.</span><a class="knapp primar" href="#">Vidare</a></div></div>`;
   const sjekk = q.sjekkliste
     ? `<div class="panel"><p><b>Dette skal stå på papiret</b></p><ul class="sjekkliste">${q.sjekkliste
         .map((p) => `<li><label><input type="checkbox"><span>${tekst(p)}</span></label></li>`)
@@ -254,7 +289,7 @@ const GREP = [
 
 function opneStor(id) {
   const tema = bank.tema.find((t) => t.store.some((s) => s.id === id));
-  if (!tema) return visStore();
+  if (!tema) return visStart();
   vis = { slag: "stor", tema, oppg: tema.store.find((s) => s.id === id), g: 0, val: {}, fakta: new Set() };
   teiknStor(true);
 }
@@ -295,10 +330,10 @@ function teiknStor(tilTopp = false) {
   const hjelp = oppg.del === 1 ? "Del 1 · utan hjelpemiddel" : "Del 2 · med kalkulator";
   let vidare = "";
   if (rett && g < GREP.length - 1) vidare = `<div><button class="primar" data-h="vidare">Vidare</button></div>`;
-  if (rett && g === GREP.length - 1) vidare = `<div><a class="knapp primar" href="#store">Fleire oppgåver</a></div>`;
+  if (rett && g === GREP.length - 1) vidare = `<div><a class="knapp primar" href="#">Vidare</a></div>`;
 
   teikn(
-    `<div class="stor"><a class="tilbake" href="#store">← Alle oppgåver</a>
+    `<div class="stor"><a class="tilbake" href="${temaHash(vis.tema, "store")}">← ${esc(vis.tema.namn)}</a>
     <div class="tren-topp"><h1>${hjelp}</h1>
       <div class="framdrift" role="img" aria-label="Grep ${g + 1} av ${GREP.length}">${framdrift}</div></div>
     <p class="oppgavetekst">${tekstHtml}</p>
@@ -356,12 +391,13 @@ app.addEventListener("click", (e) => {
 });
 
 // Node ids contain a slash ("2P/prosentpoeng") and are URL-encoded: #node/<id>[/type[/aspekt]].
+// Other routes: #tema/<id>[/store], #stor/<id>; anything else is the start page.
 function route() {
   const [slag, id, type, aspekt] = location.hash.slice(1).split("/").map((d) => (d ? decodeURIComponent(d) : undefined));
   if (slag === "node" && id) opneNode(id, type, aspekt);
   else if (slag === "stor" && id) opneStor(id);
-  else if (slag === "store") visStore();
-  else visDelar();
+  else if (slag === "tema" && id) visTema(id, type);
+  else visStart();
 }
 
 fetch("data/trening.json")
