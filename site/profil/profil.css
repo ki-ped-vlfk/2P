@@ -83,3 +83,9 @@
 }
 :root[data-theme="dark"] .v-logo-lys { display: none; }
 :root[data-theme="dark"] .v-logo-mork { display: inline-block; }
+
+/* Banner on every page while the site is a draft. One place for all pages: remove this rule
+   (and the line at the top of README.md) when the site is ready. */
+body::before { content: "Skisse: under arbeid 🚧"; display: block; padding: .2rem 1rem; text-align: center;
+  font: 500 .8125rem/1.5 var(--t-font); background: var(--v-gul); color: var(--v-mork); }
+@media print { body::before { display: none; } }

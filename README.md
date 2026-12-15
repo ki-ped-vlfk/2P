@@ -1,5 +1,7 @@
 # 2P: forenkla fagkart og kartleggar
 
+> **Skisse: under arbeid 🚧** Sidene og innhaldet er uferdige og kan endre seg.
+
 Eit forenkla fagkart for matematikk 2P, med ein adaptiv kartleggar inni. Kartet viser det alle må kunne, tema for tema. Eleven svarar på eitt fleirvalsspørsmål om gongen.
 Kartleggaren startar høgt i kvart tema og går nedover i føresetnadene når eleven svarer feil, til han
 finn kvar det stoppar. Kvart feilsvar er knytt til ei misoppfatning. Resultatet kan lastast ned som
