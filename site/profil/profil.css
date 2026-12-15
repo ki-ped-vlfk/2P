@@ -73,9 +73,13 @@
 :root[data-theme="light"] { color-scheme: light; }
 :root[data-theme="dark"] { color-scheme: dark; }
 
-/* The logo keeps its own colours. On a dark page it sits on a white plate so the
-   dark wordmark and the coat-of-arms blue stay readable. */
+/* Logo: dark wordmark on light pages, white wordmark on dark pages. Put both images in
+   the page (classes v-logo v-logo-lys and v-logo v-logo-mork); CSS shows the right one. */
 .v-logo { display: inline-block; height: 2rem; width: auto; vertical-align: middle; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .v-logo-plate { background: var(--v-kvit); } }
-:root[data-theme="dark"] .v-logo-plate { background: var(--v-kvit); }
-.v-logo-plate { display: inline-flex; align-items: center; padding: .25rem .5rem; border-radius: var(--t-r-sm); }
+.v-logo-mork { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .v-logo-lys { display: none; }
+  :root:not([data-theme="light"]) .v-logo-mork { display: inline-block; }
+}
+:root[data-theme="dark"] .v-logo-lys { display: none; }
+:root[data-theme="dark"] .v-logo-mork { display: inline-block; }
