@@ -1,0 +1,303 @@
+# Trening: eksponentiell modell og eksponentiell regresjon. Sjå trening/README.md for formatet.
+tema: prosent
+sett:
+  - aspekt: em-a-og-b
+    kontrast:
+      leietekst: 'Same modell, to ulike spørsmål. Kva er ulikt?'
+      par:
+        - id: em-a-og-b-k1
+          stamme: 'Modellen $f(x) = 3500 \cdot 1{,}04^x$ viser talet på følgjarar $x$ månader etter oppstart. Kva er startverdien?'
+          alternativ:
+            - tekst: '$3500$'
+              rett: true
+            - tekst: '$1{,}04$'
+              misoppfatning: 'At talet i potensen er startverdien. $1{,}04$ er vekstfaktoren, $a = 3500$ er startverdien.'
+            - tekst: '$3640$'
+              misoppfatning: 'At startverdien er $a \cdot b$. Ved start er $x = 0$ og $1{,}04^0 = 1$, så startverdien er $3500$.'
+          forklaring: 'Ved $x = 0$ er $f(0) = 3500 \cdot 1 = 3500$.'
+        - id: em-a-og-b-k2
+          stamme: 'Modellen $f(x) = 3500 \cdot 1{,}04^x$ viser talet på følgjarar $x$ månader etter oppstart. Kva er vekstfaktoren?'
+          alternativ:
+            - tekst: '$1{,}04$'
+              rett: true
+            - tekst: '$3500$'
+              misoppfatning: 'At det fyrste talet er vekstfaktoren. $3500$ er startverdien $a$.'
+            - tekst: '$0{,}04$'
+              misoppfatning: 'At vekstfaktoren er auken som desimaltal. Vekstfaktoren er $1 + 0{,}04 = 1{,}04$.'
+            - tekst: '$4$'
+              misoppfatning: 'At vekstfaktoren er prosenttalet. Auken er $4\,\%$, og vekstfaktoren er $1{,}04$.'
+          forklaring: 'I $a \cdot b^x$ er $b$ vekstfaktoren. Her er $b = 1{,}04$.'
+      kvifor:
+        stamme: 'Same modell begge gonger. Kvifor er svara ulike?'
+        alternativ:
+          - tekst: '$a$ er talet ved start, $b$ er faktoren det blir gonga med kvar månad.'
+            rett: true
+          - tekst: 'Begge tala er startverdien, men skrivne ulikt.'
+            hint: 'Kva skjer med $1{,}04^x$ når $x = 0$?'
+          - tekst: 'Det store talet er alltid vekstfaktoren.'
+            hint: 'Vekstfaktoren er den som står i potensen.'
+    generalisering:
+      leietekst: 'Tre ulike modellar. Finn det spørsmålet stiller etter.'
+      oppgaver:
+        - id: em-a-og-b-g1
+          stamme: 'Modellen $g(x) = 1200 \cdot 1{,}15^x$ viser talet på lyttarar av ein podkast $x$ veker etter lansering. Kva er vekstfaktoren per veke?'
+          alternativ:
+            - tekst: '$1{,}15$'
+              rett: true
+            - tekst: '$1200$'
+              misoppfatning: 'At det fyrste talet er vekstfaktoren. $1200$ er startverdien.'
+            - tekst: '$0{,}15$'
+              misoppfatning: 'At vekstfaktoren er auken som desimaltal. Vekstfaktoren er $1 + 0{,}15 = 1{,}15$.'
+          forklaring: 'I $a \cdot b^x$ er $b = 1{,}15$ vekstfaktoren.'
+        - id: em-a-og-b-g2
+          stamme: 'Tabellen viser talet på abonnentar på ein kanal. Kva modell passar, når $x$ er tal på månader?'
+          tabell:
+            hovud: ['$x$', '$0$', '$1$', '$2$']
+            rader: [['Abonnentar', '$800$', '$880$', '$968$']]
+          alternativ:
+            - tekst: '$800 \cdot 1{,}1^x$'
+              rett: true
+            - tekst: '$800 \cdot 80^x$'
+              misoppfatning: 'At auken i tal er vekstfaktoren. Ein deler $880$ på $800$ og får $1{,}1$.'
+            - tekst: '$880 \cdot 1{,}1^x$'
+              misoppfatning: 'At startverdien er den fyrste verdien etter start. Startverdien er verdien når $x = 0$.'
+            - tekst: '$1{,}1 \cdot 800^x$'
+              misoppfatning: 'At $a$ og $b$ kan bytte plass. Startverdien $a$ står framfor potensen.'
+          forklaring: 'Startverdien er $800$. $\frac{880}{800} = 1{,}1$ og $\frac{968}{880} = 1{,}1$.'
+        - id: em-a-og-b-g3
+          stamme: 'Ei bedrift hadde $2500$ kundar ved start. Talet veks med $6\,\%$ per månad. Kva modell gir talet på kundar etter $x$ månader?'
+          alternativ:
+            - tekst: '$2500 \cdot 1{,}06^x$'
+              rett: true
+            - tekst: '$1{,}06 \cdot 2500^x$'
+              misoppfatning: 'At startverdien og vekstfaktoren kan bytte plass. Startverdien står framfor potensen.'
+            - tekst: '$2500 \cdot 6^x$'
+              misoppfatning: 'At prosenttalet er vekstfaktoren. Vekstfaktoren er $1 + 0{,}06 = 1{,}06$.'
+          forklaring: 'Startverdien er $2500$ og vekstfaktoren $1{,}06$.'
+  - aspekt: em-under-ein
+    kontrast:
+      leietekst: 'Same modell, berre vekstfaktoren er ulik. Kva skjer?'
+      par:
+        - id: em-under-ein-k1
+          stamme: 'Modellen $f(x) = 6000 \cdot 1{,}08^x$ viser talet på besøkjande på ei nettside $x$ månader etter lansering. Kva skjer med talet per månad?'
+          alternativ:
+            - tekst: 'Det aukar med $8\,\%$.'
+              rett: true
+            - tekst: 'Det aukar med $1{,}08\,\%$.'
+              misoppfatning: 'At vekstfaktoren er prosenten. Auken er $1{,}08 - 1 = 0{,}08 = 8\,\%$.'
+            - tekst: 'Det aukar med $108\,\%$.'
+              misoppfatning: 'At vekstfaktoren gonga med $100$ er auken. $108\,\%$ er den nye verdien i prosent av den gamle.'
+          forklaring: '$b = 1{,}08 = 1 + 0{,}08$, så auken er $8\,\%$ per månad.'
+        - id: em-under-ein-k2
+          stamme: 'Modellen $f(x) = 6000 \cdot 0{,}92^x$ viser talet på besøkjande på ei nettside $x$ månader etter lansering. Kva skjer med talet per månad?'
+          alternativ:
+            - tekst: 'Det minkar med $8\,\%$.'
+              rett: true
+            - tekst: 'Det minkar med $92\,\%$.'
+              misoppfatning: 'At vekstfaktoren er nedgangen. $0{,}92$ betyr at $92\,\%$ er att, så nedgangen er $8\,\%$.'
+            - tekst: 'Det minkar med $0{,}92\,\%$.'
+              misoppfatning: 'At vekstfaktoren er prosenten. Nedgangen er $1 - 0{,}92 = 0{,}08 = 8\,\%$.'
+            - tekst: 'Det aukar med $92\,\%$.'
+              misoppfatning: 'At eit positivt tal alltid gir auke. Ein vekstfaktor under $1$ gir nedgang.'
+          forklaring: '$b = 0{,}92 = 1 - 0{,}08$, så nedgangen er $8\,\%$ per månad.'
+      kvifor:
+        stamme: 'Berre vekstfaktoren er ulik. Kvifor går talet ulik veg?'
+        alternativ:
+          - tekst: 'Over $1$ gir auke. Under $1$ gir nedgang, og $1 - b$ er prosenten som forsvinn.'
+            rett: true
+          - tekst: 'Begge gir auke, men $0{,}92$ aukar saktare.'
+            hint: 'Kva skjer når du gongar med eit tal mindre enn $1$?'
+          - tekst: 'Vekstfaktoren er prosenten, så det er $108\,\%$ og $92\,\%$.'
+            hint: 'Sjå på kor mykje vekstfaktoren skil seg frå $1$.'
+    generalisering:
+      leietekst: 'Tre ulike modellar med nedgang. Kor mange prosent minkar det?'
+      oppgaver:
+        - id: em-under-ein-g1
+          stamme: 'Modellen $V(x) = 250\,000 \cdot 0{,}85^x$ viser verdien til ein bil $x$ år etter kjøp. Kor mange prosent minkar verdien per år?'
+          alternativ:
+            - tekst: '$15\,\%$'
+              rett: true
+            - tekst: '$85\,\%$'
+              misoppfatning: 'At vekstfaktoren er nedgangen. $85\,\%$ er det som er att kvart år.'
+            - tekst: '$0{,}85\,\%$'
+              misoppfatning: 'At vekstfaktoren er prosenten. Nedgangen er $1 - 0{,}85 = 0{,}15 = 15\,\%$.'
+          forklaring: '$1 - 0{,}85 = 0{,}15 = 15\,\%$.'
+        - id: em-under-ein-g2
+          stamme: 'Tabellen viser fire modellar for talet på sal av ei vare. Kva modell minkar med $3\,\%$ per år?'
+          tabell:
+            hovud: ['Modell', 'Formel']
+            rader: [['A', '$300 \cdot 0{,}03^x$'], ['B', '$300 \cdot 0{,}97^x$'], ['C', '$300 \cdot 1{,}03^x$'], ['D', '$300 \cdot 0{,}3^x$']]
+          alternativ:
+            - tekst: 'B'
+              rett: true
+            - tekst: 'A'
+              misoppfatning: 'At vekstfaktoren er nedgangen som desimaltal. Vekstfaktoren er $1 - 0{,}03 = 0{,}97$.'
+            - tekst: 'C'
+              misoppfatning: 'At ein vekstfaktor over $1$ kan gi nedgang. $1{,}03$ gir ein auke på $3\,\%$.'
+            - tekst: 'D'
+              misoppfatning: 'At $3\,\%$ blir skrive som $0{,}3$. $3\,\% = 0{,}03$, og vekstfaktoren er $1 - 0{,}03$.'
+          forklaring: 'Nedgang på $3\,\%$ gir vekstfaktoren $1 - 0{,}03 = 0{,}97$.'
+        - id: em-under-ein-g3
+          stamme: 'Modellen $B(x) = 100 \cdot 0{,}975^x$ viser kor mange prosent batteri ein mobil har att etter $x$ timar. Kor mange prosent minkar batteriet per time?'
+          alternativ:
+            - tekst: '$2{,}5\,\%$'
+              rett: true
+            - tekst: '$97{,}5\,\%$'
+              misoppfatning: 'At vekstfaktoren er nedgangen. $97{,}5\,\%$ er det som er att kvar time.'
+            - tekst: '$0{,}025\,\%$'
+              misoppfatning: 'At desimaltalet $0{,}025$ er prosenten. Det må gongast med $100$.'
+          forklaring: '$1 - 0{,}975 = 0{,}025 = 2{,}5\,\%$.'
+  - aspekt: er-les-b
+    kontrast:
+      leietekst: 'Nesten same $b$. Kva er skilnaden i vekst?'
+      par:
+        - id: er-les-b-k1
+          stamme: 'Regresjon på tal frå ei strøymeteneste gav modellen $f(x) = 420 \cdot 1{,}058^x$, der $x$ er år etter oppstart. Kor mange prosent aukar talet på abonnentar per år?'
+          alternativ:
+            - tekst: '$5{,}8\,\%$'
+              rett: true
+            - tekst: '$1{,}058\,\%$'
+              misoppfatning: 'At $b = 1{,}058$ betyr $1{,}058\,\%$. Veksten er $b - 1 = 0{,}058 = 5{,}8\,\%$.'
+            - tekst: '$105{,}8\,\%$'
+              misoppfatning: 'At $b$ gonga med $100$ er veksten. $105{,}8\,\%$ er den nye verdien i prosent av den gamle.'
+            - tekst: '$0{,}058\,\%$'
+              misoppfatning: 'At desimaltalet er prosenten. $0{,}058$ må gongast med $100$.'
+          forklaring: '$1{,}058 - 1 = 0{,}058 = 5{,}8\,\%$.'
+        - id: er-les-b-k2
+          stamme: 'Regresjon på tal frå ei strøymeteneste gav modellen $f(x) = 420 \cdot 1{,}58^x$, der $x$ er år etter oppstart. Kor mange prosent aukar talet på abonnentar per år?'
+          alternativ:
+            - tekst: '$58\,\%$'
+              rett: true
+            - tekst: '$1{,}58\,\%$'
+              misoppfatning: 'At $b = 1{,}58$ betyr $1{,}58\,\%$. Veksten er $b - 1 = 0{,}58 = 58\,\%$.'
+            - tekst: '$158\,\%$'
+              misoppfatning: 'At $b$ gonga med $100$ er veksten. $158\,\%$ er den nye verdien i prosent av den gamle.'
+            - tekst: '$5{,}8\,\%$'
+              misoppfatning: 'At $1{,}58$ er det same som $1{,}058$. Sjå på nullen: $0{,}58$ er $58\,\%$.'
+          forklaring: '$1{,}58 - 1 = 0{,}58 = 58\,\%$.'
+      kvifor:
+        stamme: 'Tala ser nesten like ut. Kvifor er veksten så ulik?'
+        alternativ:
+          - tekst: 'Veksten er $b - 1$: $0{,}058$ er $5{,}8\,\%$, men $0{,}58$ er $58\,\%$.'
+            rett: true
+          - tekst: 'Ein null mellom komma og åttetalet endrar ikkje veksten.'
+            hint: 'Trekk $1$ frå begge tala og gong med $100$.'
+          - tekst: 'Veksten er $b$ gonga med $100$, så begge er over $100\,\%$.'
+            hint: 'Veksten er $b$ minus $1$, ikkje $b$ sjølv.'
+    generalisering:
+      leietekst: 'Tre modellar frå regresjon. Les prosenten av $b$.'
+      oppgaver:
+        - id: er-les-b-g1
+          stamme: 'Regresjon på prisar gav $b \approx 1{,}072$ for prisen på bustader i ein kommune. Kor mange prosent aukar prisen per år?'
+          alternativ:
+            - tekst: '$7{,}2\,\%$'
+              rett: true
+            - tekst: '$1{,}072\,\%$'
+              misoppfatning: 'At $b$ er prosenten. Veksten er $b - 1 = 0{,}072 = 7{,}2\,\%$.'
+            - tekst: '$107{,}2\,\%$'
+              misoppfatning: 'At $b$ gonga med $100$ er veksten. $107{,}2\,\%$ er den nye prisen i prosent av den gamle.'
+          forklaring: '$1{,}072 - 1 = 0{,}072 = 7{,}2\,\%$.'
+        - id: er-les-b-g2
+          stamme: 'Tabellen viser resultatet av regresjon på talet på elbilar i ein kommune. Kor mange prosent aukar talet per år?'
+          tabell:
+            hovud: ['Modell', '$a$', '$b$']
+            rader: [['Eksponentiell', '$3150$', '$1{,}034$']]
+          alternativ:
+            - tekst: '$3{,}4\,\%$'
+              rett: true
+            - tekst: '$1{,}034\,\%$'
+              misoppfatning: 'At $b$ er prosenten. Veksten er $b - 1 = 0{,}034 = 3{,}4\,\%$.'
+            - tekst: '$3150\,\%$'
+              misoppfatning: 'At $a$ fortel veksten. $a$ er startverdien, og veksten kjem av $b$.'
+            - tekst: '$0{,}034\,\%$'
+              misoppfatning: 'At desimaltalet er prosenten. $0{,}034$ må gongast med $100$.'
+          forklaring: '$b - 1 = 0{,}034 = 3{,}4\,\%$.'
+        - id: er-les-b-g3
+          stamme: 'Regresjon gav $f(x) = 1800 \cdot 0{,}953^x$ for talet på bokutlån frå eit bibliotek $x$ år etter 2015. Kor mange prosent minkar utlåna per år?'
+          alternativ:
+            - tekst: '$4{,}7\,\%$'
+              rett: true
+            - tekst: '$95{,}3\,\%$'
+              misoppfatning: 'At $b$ gonga med $100$ er nedgangen. $95{,}3\,\%$ er det som er att kvart år.'
+            - tekst: '$0{,}953\,\%$'
+              misoppfatning: 'At $b$ er prosenten. Nedgangen er $1 - 0{,}953 = 0{,}047 = 4{,}7\,\%$.'
+          forklaring: '$b - 1 = -0{,}047$, altså ein nedgang på $4{,}7\,\%$.'
+fusjon:
+  - id: f-em-1
+    node: 2P/eksponentiell-modell
+    del: 1
+    aspekt: [em-a-og-b, em-under-ein]
+    stamme: 'Ein sykkel kostar $10\,000$ kr ny og taper $20\,\%$ av verdien per år. Kva modell gir verdien $V(x)$ etter $x$ år?'
+    alternativ:
+      - tekst: '$V(x) = 10\,000 \cdot 0{,}8^x$'
+        rett: true
+      - tekst: '$V(x) = 10\,000 \cdot 0{,}2^x$'
+        misoppfatning: 'At nedgangen som desimaltal er vekstfaktoren. Vekstfaktoren er $1 - 0{,}2 = 0{,}8$.'
+        aspekt: em-under-ein
+      - tekst: '$V(x) = 10\,000 \cdot 1{,}2^x$'
+        misoppfatning: 'At ein alltid legg til endringa. Ved nedgang trekkjer ein ho frå $1$.'
+        aspekt: em-under-ein
+      - tekst: '$V(x) = 0{,}8 \cdot 10\,000^x$'
+        misoppfatning: 'At startverdien og vekstfaktoren kan bytte plass. Startverdien står framfor potensen.'
+        aspekt: em-a-og-b
+    forklaring: 'Startverdien er $10\,000$ og vekstfaktoren er $1 - 0{,}20 = 0{,}8$.'
+  - id: f-em-2
+    node: 2P/eksponentiell-modell
+    del: 2
+    aspekt: [em-a-og-b, em-under-ein, fe-potens]
+    stamme: 'Ein fiskebestand på $18\,000$ fisk minkar med $12\,\%$ per år. Kor mange fisk er det att etter $5$ år?'
+    alternativ:
+      - tekst: 'Om lag $9499$ fisk'
+        rett: true
+      - tekst: 'Om lag $31\,722$ fisk'
+        misoppfatning: 'At ein legg til endringa i vekstfaktoren: $1{,}12^5$. Ved nedgang er vekstfaktoren $1 - 0{,}12 = 0{,}88$.'
+        aspekt: em-under-ein
+      - tekst: 'Om lag $7200$ fisk'
+        misoppfatning: 'At nedgangen er like stor i tal kvart år. Prosenten blir rekna av ein stadig mindre bestand.'
+      - tekst: 'Om lag $79\,200$ fisk'
+        misoppfatning: 'At $b^x$ er det same som $b \cdot x$. Her blir $18\,000 \cdot 0{,}88 \cdot 5$ rekna i staden for $18\,000 \cdot 0{,}88^5$.'
+        aspekt: fe-potens
+    forklaring: 'Modellen er $f(x) = 18\,000 \cdot 0{,}88^x$. $f(5) = 18\,000 \cdot 0{,}88^5 \approx 9499$.'
+    sjekkliste:
+      - 'Modellen $f(x) = a \cdot b^x$ står på papiret'
+      - 'Vekstfaktoren er $1 - 0{,}12 = 0{,}88$'
+      - 'Svaret har svarsetning'
+  - id: f-er-1
+    node: 2P/eksponentiell-regresjon
+    del: 1
+    aspekt: [er-les-b, em-a-og-b]
+    stamme: 'Ei gruppe har brukt regresjon og fått $f(x) = 40 \cdot 1{,}25^x$ for talet på ladestasjonar i ein kommune $x$ år etter 2020. Kva fortel modellen?'
+    alternativ:
+      - tekst: 'Det var $40$ stasjonar i 2020, og talet aukar med $25\,\%$ per år.'
+        rett: true
+      - tekst: 'Det var $40$ stasjonar i 2020, og talet aukar med $1{,}25\,\%$ per år.'
+        misoppfatning: 'At $b = 1{,}25$ betyr $1{,}25\,\%$. Veksten er $b - 1 = 0{,}25 = 25\,\%$.'
+        aspekt: er-les-b
+      - tekst: 'Det var $40$ stasjonar i 2020, og talet aukar med $125\,\%$ per år.'
+        misoppfatning: 'At $b$ gonga med $100$ er veksten. $125\,\%$ er den nye verdien i prosent av den gamle.'
+        aspekt: er-les-b
+      - tekst: 'Det var $1{,}25$ stasjonar i 2020, og talet aukar med $40\,\%$ per år.'
+        misoppfatning: 'At $a$ og $b$ bytte plass. Startverdien $a = 40$ står framfor potensen.'
+        aspekt: em-a-og-b
+    forklaring: '$a = 40$ er talet når $x = 0$. $b - 1 = 0{,}25 = 25\,\%$ per år.'
+  - id: f-er-2
+    node: 2P/eksponentiell-regresjon
+    del: 2
+    aspekt: [er-les-b, em-a-og-b, fe-potens]
+    stamme: 'Regresjon gav $f(x) = 1520 \cdot 1{,}043^x$ for talet på medlemer i ein klubb $x$ år etter 2018. I 2023 hadde klubben $1900$ medlemer. Kva gir modellen for 2023, og kor mykje ligg han frå det faktiske talet?'
+    alternativ:
+      - tekst: 'Om lag $1876$, altså $24$ under'
+        rett: true
+      - tekst: 'Om lag $7927$, altså $6027$ over'
+        misoppfatning: 'At $b^x$ er det same som $b \cdot x$. Her blir $1520 \cdot 1{,}043 \cdot 5$ rekna i staden for $1520 \cdot 1{,}043^5$.'
+        aspekt: fe-potens
+      - tekst: 'Om lag $1847$, altså $53$ under'
+        misoppfatning: 'At fem år med $4{,}3\,\%$ gir $5 \cdot 4{,}3\,\% = 21{,}5\,\%$. Veksten kjem på toppen av ein veksande verdi.'
+        aspekt: fe-potens
+      - tekst: 'Om lag $1876$, altså $24$ over'
+        misoppfatning: 'At ein kan trekkje frå i den retninga ein vil. Modellen $1876$ er mindre enn $1900$, så han ligg under.'
+    forklaring: '$x = 2023 - 2018 = 5$. $f(5) = 1520 \cdot 1{,}043^5 \approx 1876$, og $1900 - 1876 = 24$.'
+    sjekkliste:
+      - '$x = 5$ står på papiret'
+      - 'Du har rekna ut $1520 \cdot 1{,}043^5$ med kalkulator'
+      - 'Du har samanlikna med $1900$'

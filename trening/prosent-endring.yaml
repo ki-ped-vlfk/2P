@@ -1,0 +1,151 @@
+# Trening: prosentvis endring. Sjå trening/README.md for formatet.
+tema: prosent
+sett:
+  - aspekt: pe-startverdi
+    kontrast:
+      leietekst: 'Same jakke, same tal. Kva er ulikt?'
+      par:
+        - id: pe-startverdi-k1
+          stamme: 'Ei jakke kostar $1200$ kr og blir sett ned til $900$ kr. Kor mange prosent er prisen sett ned?'
+          alternativ:
+            - tekst: '$25\,\%$'
+              rett: true
+            - tekst: '$33{,}3\,\%$'
+              misoppfatning: 'At ein kan dele endringa på den nye prisen. Ein deler på startverdien, $1200$ kr.'
+            - tekst: '$75\,\%$'
+              misoppfatning: 'At den nye prisen sin del av den gamle er nedgangen. $75\,\%$ er det som er att.'
+          forklaring: 'Endringa er $300$ kr. $\frac{300}{1200} = 0{,}25 = 25\,\%$.'
+        - id: pe-startverdi-k2
+          stamme: 'Ei jakke kostar $900$ kr og blir sett opp til $1200$ kr. Kor mange prosent er prisen sett opp?'
+          alternativ:
+            - tekst: '$33{,}3\,\%$'
+              rett: true
+            - tekst: '$25\,\%$'
+              misoppfatning: 'At ein kan dele endringa på den nye prisen. Ein deler på startverdien, $900$ kr.'
+            - tekst: '$133\,\%$'
+              misoppfatning: 'At ny pris delt på gammal pris er auken. $133\,\%$ er den nye prisen i prosent av den gamle.'
+          forklaring: 'Endringa er $300$ kr. $\frac{300}{900} \approx 0{,}333 = 33{,}3\,\%$.'
+      kvifor:
+        stamme: 'Endringa er $300$ kr begge gonger. Kvifor er prosenten ulik?'
+        alternativ:
+          - tekst: 'Startverdien er ulik: $300$ av $1200$ og $300$ av $900$.'
+            rett: true
+          - tekst: 'Ein auke gir alltid større prosent enn ein nedgang.'
+            hint: 'Sjå på kva tal du delte på i kvar oppgåve.'
+          - tekst: 'Det eine svaret må vere feil.'
+            hint: 'Begge er rette. Kva delte du på?'
+    generalisering:
+      leietekst: 'Tre ulike situasjonar. Kor mange prosent er auken?'
+      oppgaver:
+        - id: pe-startverdi-g1
+          stamme: 'Elevtalet ved ein skule aukar frå $400$ til $500$. Kor mange prosent er auken?'
+          alternativ:
+            - tekst: '$25\,\%$'
+              rett: true
+            - tekst: '$20\,\%$'
+              misoppfatning: 'At ein kan dele endringa på den nye verdien. Ein deler på startverdien $400$.'
+            - tekst: '$100\,\%$'
+              misoppfatning: 'At auken i tal kan lesast som prosent. $100$ elevar må setjast i forhold til $400$.'
+          forklaring: '$\frac{100}{400} = 0{,}25 = 25\,\%$.'
+        - id: pe-startverdi-g2
+          stamme: 'Tabellen viser folketalet i ei bygd. Kor mange prosent auka folketalet frå 2015 til 2025?'
+          tabell:
+            hovud: ['År', 'Folketal']
+            rader: [['2015', '$8000$'], ['2025', '$10\,000$']]
+          alternativ:
+            - tekst: '$25\,\%$'
+              rett: true
+            - tekst: '$20\,\%$'
+              misoppfatning: 'At ein kan dele endringa på den nye verdien. Ein deler på folketalet i 2015.'
+            - tekst: '$125\,\%$'
+              misoppfatning: 'At ny verdi delt på gammal verdi er auken. $125\,\%$ er folketalet i 2025 i prosent av 2015.'
+          forklaring: '$\frac{2000}{8000} = 0{,}25 = 25\,\%$.'
+        - id: pe-startverdi-g3
+          stamme: 'Ei timeløn går frå $160$ kr til $200$ kr. Kor mange prosent er auken?'
+          alternativ:
+            - tekst: '$25\,\%$'
+              rett: true
+            - tekst: '$20\,\%$'
+              misoppfatning: 'At ein kan dele endringa på den nye verdien. Ein deler på startverdien $160$ kr.'
+            - tekst: '$40\,\%$'
+              misoppfatning: 'At auken i kroner kan lesast som prosent. $40$ kr må setjast i forhold til $160$ kr.'
+          forklaring: '$\frac{40}{160} = 0{,}25 = 25\,\%$.'
+fusjon:
+  - id: f-pe-1
+    node: 2P/prosentvis-endring
+    del: 1
+    aspekt: [pe-startverdi, fe-gonge]
+    stamme: 'Ei vare kostar $800$ kr. Prisen blir fyrst sett opp $25\,\%$ og så sett ned $25\,\%$. Kva kostar vara no?'
+    alternativ:
+      - tekst: '$750$ kr'
+        rett: true
+      - tekst: '$800$ kr'
+        misoppfatning: 'At $25\,\%$ opp og $25\,\%$ ned går opp i opp. Nedgangen blir rekna av den nye prisen, $1000$ kr.'
+        aspekt: pe-startverdi
+      - tekst: '$600$ kr'
+        misoppfatning: 'At berre nedgangen tel. Prisen går fyrst opp til $1000$ kr.'
+      - tekst: '$1000$ kr'
+        misoppfatning: 'At oppgåva stoppar etter auken. Prisen skal ned $25\,\%$ etterpå.'
+    forklaring: '$800 \cdot 1{,}25 = 1000$ og $1000 \cdot 0{,}75 = 750$ kr.'
+  - id: f-pe-2
+    node: 2P/prosentvis-endring
+    del: 2
+    aspekt: [pe-startverdi, pp-differanse]
+    stamme: 'I 2020 hadde eit parti $1840$ av $9200$ røyster i ein kommune. I 2024 hadde partiet $2530$ av $11\,000$ røyster. Kor mange prosent auka røystetalet til partiet?'
+    alternativ:
+      - tekst: '$37{,}5\,\%$'
+        rett: true
+      - tekst: '$27{,}3\,\%$'
+        misoppfatning: 'At ein kan dele endringa på den nye verdien. Ein deler på røystetalet i 2020.'
+        aspekt: pe-startverdi
+      - tekst: '$3\,\%$'
+        misoppfatning: 'At endringa i oppslutning er svaret. Oppslutninga gjekk frå $20\,\%$ til $23\,\%$, som er $3$ prosentpoeng.'
+        aspekt: pp-differanse
+      - tekst: '$15\,\%$'
+        misoppfatning: 'At ein skal rekne endringa i oppslutninga i prosent. Spørsmålet gjeld røystetalet, ikkje oppslutninga.'
+    forklaring: 'Røystetalet auka med $2530 - 1840 = 690$. $\frac{690}{1840} = 0{,}375 = 37{,}5\,\%$.'
+    sjekkliste:
+      - 'Endringa i røystetal står på papiret'
+      - 'Du har delt på røystetalet i 2020'
+      - 'Svaret har prosentteikn og svarsetning'
+store:
+  - id: s-pro-1
+    del: 2
+    nodar: [2P/vekstfaktor, 2P/lineaer-mot-eksponentiell]
+    tekst:
+      - {t: 'Eit idrettslag hadde '}
+      - {t: '$240$ medlemer i 2020', rolle: fakta}
+      - {t: ' og '}
+      - {t: '$300$ i 2024', rolle: fakta}
+      - {t: '. '}
+      - {t: 'Kontingenten var $500$ kr i 2020 og $650$ kr i 2024.', rolle: stoy}
+      - {t: ' Laget reknar med at medlemstalet veks '}
+      - {t: 'like mykje i prosent', rolle: fakta}
+      - {t: ' dei neste fire åra. '}
+      - {t: 'Kor mange medlemer har laget i 2028?', rolle: sporsmal}
+    grep:
+      sporsmal:
+        alternativ:
+          - {tekst: 'Medlemstalet i 2028', rett: true}
+          - {tekst: 'Kontingenten i 2028', hint: 'Les siste setninga ein gong til.'}
+          - {tekst: 'Kor mange prosent medlemstalet auka', hint: 'Det er eit steg på vegen, ikkje svaret.'}
+      greia:
+        alternativ:
+          - {tekst: 'Vekstfaktor', rett: true}
+          - {tekst: 'Fast auke per år', hint: 'Teksten seier «like mykje i prosent».'}
+          - {tekst: 'Prosentpoeng', hint: 'Her er det ingen prosenttal å samanlikne.'}
+      plan:
+        alternativ:
+          - {tekst: '$300 : 240$, og så $300$ gonga med svaret', rett: true}
+          - {tekst: '$300 - 240$, og så $300$ pluss svaret', hint: 'Det gir same auke i tal, ikkje i prosent.'}
+          - {tekst: '$650 : 500$, og så $300$ gonga med svaret', hint: 'Kontingenten seier ingenting om medlemstalet.'}
+    svar:
+      alternativ:
+        - tekst: '$375$'
+          rett: true
+        - tekst: '$360$'
+          misoppfatning: 'At laget får $60$ nye medlemer ein gong til. Same prosent gir fleire nye når laget er større.'
+          aspekt: le-differanse-forhold
+        - tekst: '$390$'
+          misoppfatning: 'At vekstfaktoren for kontingenten kan brukast. $1{,}3$ gjeld kontingenten, ikkje medlemstalet.'
+      forklaring: 'Vekstfaktoren for fire år er $\frac{300}{240} = 1{,}25$. $300 \cdot 1{,}25 = 375$ medlemer.'

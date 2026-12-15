@@ -1,0 +1,292 @@
+# Trening: fleire endringar og lineær mot eksponentiell vekst. Sjå trening/README.md for formatet.
+tema: prosent
+sett:
+  - aspekt: fe-gonge
+    kontrast:
+      leietekst: 'Same bukse, same prosentar. Kva er ulikt?'
+      par:
+        - id: fe-gonge-k1
+          stamme: 'Ei bukse kostar $1000$ kr. Prisen blir sett ned $20\,\%$ og så $10\,\%$ til. Kva kostar buksa no?'
+          alternativ:
+            - tekst: '$720$ kr'
+              rett: true
+            - tekst: '$700$ kr'
+              misoppfatning: 'At ein kan leggje saman prosentane til $30\,\%$. Den andre nedgangen blir rekna av $800$ kr, ikkje av $1000$ kr.'
+            - tekst: '$980$ kr'
+              misoppfatning: 'At ein gongar prosentane, $0{,}2 \cdot 0{,}1 = 0{,}02$. Ein gongar vekstfaktorane $0{,}8$ og $0{,}9$.'
+          forklaring: '$1000 \cdot 0{,}8 \cdot 0{,}9 = 720$ kr.'
+        - id: fe-gonge-k2
+          stamme: 'Ei bukse kostar $1000$ kr. Prisen blir sett ned $30\,\%$ i éin omgang. Kva kostar buksa no?'
+          alternativ:
+            - tekst: '$700$ kr'
+              rett: true
+            - tekst: '$720$ kr'
+              misoppfatning: 'At $30\,\%$ er det same som $20\,\%$ og så $10\,\%$ til. Ein nedgang i to steg er rekna av ein lågare pris.'
+            - tekst: '$300$ kr'
+              misoppfatning: 'At nedgangen i kroner er den nye prisen. Nedgangen er $300$ kr, og prisen er $1000 - 300$.'
+          forklaring: '$1000 \cdot 0{,}7 = 700$ kr.'
+      kvifor:
+        stamme: 'Same bukse og same prosentar. Kvifor er svara ulike?'
+        alternativ:
+          - tekst: 'Den andre nedgangen på $10\,\%$ blir rekna av $800$ kr, ikkje av $1000$ kr.'
+            rett: true
+          - tekst: 'Prosentar kan ikkje delast opp i to steg.'
+            hint: 'Tenk på kva prisen er før den andre nedgangen.'
+          - tekst: 'Det eine svaret må vere feil.'
+            hint: 'Begge er rette. Kva er grunnlaget for $10\,\%$?'
+    generalisering:
+      leietekst: 'Tre ulike situasjonar. Kor stor er den samla endringa?'
+      oppgaver:
+        - id: fe-gonge-g1
+          stamme: 'Ein profil får $50\,\%$ fleire følgjarar i mai og så $20\,\%$ fleire i juni. Kor mange prosent er auken til saman?'
+          alternativ:
+            - tekst: '$80\,\%$'
+              rett: true
+            - tekst: '$70\,\%$'
+              misoppfatning: 'At ein kan leggje saman prosentane. Juni-auken blir rekna av eit høgare tal enn før mai.'
+            - tekst: '$10\,\%$'
+              misoppfatning: 'At ein gongar prosentane, $0{,}5 \cdot 0{,}2 = 0{,}1$. Ein gongar vekstfaktorane $1{,}5$ og $1{,}2$.'
+          forklaring: '$1{,}5 \cdot 1{,}2 = 1{,}8$, så auken er $80\,\%$.'
+        - id: fe-gonge-g2
+          stamme: 'Tabellen viser prisendringar for ein månadspass. Kor stor er den samla endringa frå 2023 til slutten av 2024?'
+          tabell:
+            hovud: ['År', 'Endring']
+            rader: [['2023', '$+10\,\%$'], ['2024', '$-10\,\%$']]
+          alternativ:
+            - tekst: '$-1\,\%$'
+              rett: true
+            - tekst: '$0\,\%$'
+              misoppfatning: 'At $+10\,\%$ og $-10\,\%$ tek ut kvarandre. Nedgangen blir rekna av ein høgare pris.'
+            - tekst: '$99\,\%$'
+              misoppfatning: 'At faktoren $0{,}99$ er endringa. Endringa er $0{,}99 - 1 = -0{,}01$.'
+          forklaring: '$1{,}1 \cdot 0{,}9 = 0{,}99$, så prisen har gått ned $1\,\%$.'
+        - id: fe-gonge-g3
+          stamme: 'Ein mobil kostar $8000$ kr. Han mister $30\,\%$ av verdien fyrste året og $20\,\%$ andre året. Kva uttrykk gir verdien etter to år?'
+          alternativ:
+            - tekst: '$8000 \cdot 0{,}7 \cdot 0{,}8$'
+              rett: true
+            - tekst: '$8000 \cdot 0{,}5$'
+              misoppfatning: 'At ein kan leggje saman prosentane til $50\,\%$. Andre året blir rekna av ein lågare verdi.'
+            - tekst: '$8000 \cdot 0{,}3 \cdot 0{,}2$'
+              misoppfatning: 'At prosentsatsane er vekstfaktorane. Ved $30\,\%$ nedgang er faktoren $0{,}7$.'
+          forklaring: 'Faktorane er $0{,}7$ og $0{,}8$. Verdien er $8000 \cdot 0{,}7 \cdot 0{,}8 = 4480$ kr.'
+  - aspekt: fe-potens
+    kontrast:
+      leietekst: 'Same profil, same vekst. Kva er ulikt?'
+      par:
+        - id: fe-potens-k1
+          stamme: 'Ein profil har $5000$ følgjarar og veks $20\,\%$ per veke. Kor mange følgjarar er det etter $2$ veker?'
+          alternativ:
+            - tekst: '$7200$'
+              rett: true
+            - tekst: '$7000$'
+              misoppfatning: 'At $2$ veker med $20\,\%$ er $40\,\%$ av $5000$. Veke to blir rekna av eit høgare tal.'
+            - tekst: '$12\,000$'
+              misoppfatning: 'At $b^n$ er det same som $b \cdot n$. To veker gir $1{,}2 \cdot 1{,}2$.'
+          forklaring: '$5000 \cdot 1{,}2^2 = 7200$.'
+        - id: fe-potens-k2
+          stamme: 'Ein profil har $5000$ følgjarar og veks $20\,\%$ per veke. Kor mange følgjarar er det etter $3$ veker?'
+          alternativ:
+            - tekst: '$8640$'
+              rett: true
+            - tekst: '$8000$'
+              misoppfatning: 'At $3$ veker med $20\,\%$ er $60\,\%$ av $5000$. Kvar veke blir rekna av eit høgare tal.'
+            - tekst: '$18\,000$'
+              misoppfatning: 'At $b^n$ er det same som $b \cdot n$. Tre veker gir $1{,}2 \cdot 1{,}2 \cdot 1{,}2$.'
+          forklaring: '$5000 \cdot 1{,}2^3 = 8640$.'
+      kvifor:
+        stamme: 'Kvifor aukar ikkje talet med like mykje frå $2$ til $3$ veker som frå $0$ til $1$ veke?'
+        alternativ:
+          - tekst: 'Kvar ny veke gir ein ny faktor $1{,}2$ på eit større tal.'
+            rett: true
+          - tekst: 'Kvar veke legg til like mange følgjarar.'
+            hint: 'Då ville det vore lineær vekst. Kva er $5000 \cdot 0{,}2$ og $7200 \cdot 0{,}2$?'
+          - tekst: 'Faktoren $1{,}2$ blir større for kvar veke.'
+            hint: 'Faktoren er den same. Det er talet han blir gonga med som veks.'
+    generalisering:
+      leietekst: 'Tre ulike situasjonar. Same endring fleire gonger.'
+      oppgaver:
+        - id: fe-potens-g1
+          stamme: 'Ein ungdomsklubb har $80$ medlemer og mistar $10\,\%$ per år. Kor mange medlemer har klubben om $3$ år?'
+          alternativ:
+            - tekst: '$58$'
+              rett: true
+            - tekst: '$56$'
+              misoppfatning: 'At $3$ år med $10\,\%$ er $30\,\%$ av $80$. Kvart år blir rekna av eit lågare tal.'
+            - tekst: '$216$'
+              misoppfatning: 'At $b^n$ er det same som $b \cdot n$. Tre år gir $0{,}9 \cdot 0{,}9 \cdot 0{,}9$.'
+          forklaring: '$80 \cdot 0{,}9^3 = 58{,}32 \approx 58$.'
+        - id: fe-potens-g2
+          stamme: 'Tabellen viser brukarar av ein app. Talet veks like mange prosent kvar månad. Kor mange brukarar er det i månad $3$?'
+          tabell:
+            hovud: ['Månad', 'Brukarar']
+            rader: [['$0$', '$400$'], ['$1$', '$500$']]
+          alternativ:
+            - tekst: '$781$'
+              rett: true
+            - tekst: '$700$'
+              misoppfatning: 'At auken på $100$ held fram kvar månad. Det er same prosent, så auken i tal blir større.'
+            - tekst: '$1500$'
+              misoppfatning: 'At $b^n$ er det same som $b \cdot n$. Tre månader gir $1{,}25 \cdot 1{,}25 \cdot 1{,}25$.'
+          forklaring: 'Vekstfaktoren er $\frac{500}{400} = 1{,}25$. $400 \cdot 1{,}25^3 \approx 781$.'
+        - id: fe-potens-g3
+          stamme: 'Ei strøymeteneste kostar $120$ kr i månaden og blir $8\,\%$ dyrare kvart år. Kva uttrykk gir prisen etter $4$ år?'
+          alternativ:
+            - tekst: '$120 \cdot 1{,}08^4$'
+              rett: true
+            - tekst: '$120 \cdot (1 + 4 \cdot 0{,}08)$'
+              misoppfatning: 'At ein kan leggje saman prosentane til $32\,\%$. Kvart år blir rekna av ein høgare pris.'
+            - tekst: '$120 \cdot 0{,}08^4$'
+              misoppfatning: 'At prosentsatsen er vekstfaktoren. Ved $8\,\%$ auke er faktoren $1{,}08$.'
+          forklaring: 'Faktoren er $1{,}08$ per år. Etter $4$ år: $120 \cdot 1{,}08^4 \approx 163$ kr.'
+  - aspekt: le-differanse-forhold
+    kontrast:
+      leietekst: 'To tabellar med same start. Kva er ulikt?'
+      par:
+        - id: le-differanse-forhold-k1
+          stamme: 'Tabellen viser kor mange tusen som har sett ein video. Kor mange har sett han på dag $3$?'
+          tabell:
+            hovud: ['Dag', '$0$', '$1$', '$2$']
+            rader: [['Sett', '$200$', '$300$', '$400$']]
+          alternativ:
+            - tekst: '$500$'
+              rett: true
+            - tekst: '$675$'
+              misoppfatning: 'At verdiane gongar med $1{,}5$ kvar dag, fordi $\frac{300}{200} = 1{,}5$. Frå $300$ til $400$ er forholdet ikkje $1{,}5$.'
+            - tekst: '$600$'
+              misoppfatning: 'At forholdet $1{,}5$ frå fyrste steg held fram. Differansen er fast, $100$ per dag.'
+          forklaring: 'Auken er $100$ kvar dag. På dag $3$ er det $400 + 100 = 500$.'
+        - id: le-differanse-forhold-k2
+          stamme: 'Tabellen viser kor mange tusen som har sett ein video. Kor mange har sett han på dag $3$?'
+          tabell:
+            hovud: ['Dag', '$0$', '$1$', '$2$']
+            rader: [['Sett', '$200$', '$300$', '$450$']]
+          alternativ:
+            - tekst: '$675$'
+              rett: true
+            - tekst: '$550$'
+              misoppfatning: 'At auken på $100$ frå fyrste steg held fram. Her aukar differansen, medan forholdet er fast.'
+            - tekst: '$600$'
+              misoppfatning: 'At den siste auken på $150$ held fram. Auken blir større når forholdet er fast.'
+          forklaring: 'Forholdet er $1{,}5$ kvar dag. På dag $3$ er det $450 \cdot 1{,}5 = 675$.'
+      kvifor:
+        stamme: 'Same start og same fyrste steg. Kva avgjer svaret?'
+        alternativ:
+          - tekst: 'Frå dag $1$ til $2$ er det fast tillegg i den eine og fast faktor i den andre.'
+            rett: true
+          - tekst: 'Det er dag $2$ som avgjer, og då er $450$ alltid større enn $400$.'
+            hint: 'Spørsmålet er kva som held fram. Sjå på differansen og forholdet.'
+          - tekst: 'Begge tabellane er lineære, men med ulik stigning.'
+            hint: 'Er differansen den same frå dag $0$ til $1$ og frå dag $1$ til $2$ i den siste?'
+    generalisering:
+      leietekst: 'Tre ulike situasjonar. Lineær eller eksponentiell?'
+      oppgaver:
+        - id: le-differanse-forhold-g1
+          stamme: 'Tabellen viser prisen på ei aksje. Kva type vekst er dette?'
+          tabell:
+            hovud: ['Dag', '$0$', '$1$', '$2$', '$3$']
+            rader: [['Pris (kr)', '$50$', '$60$', '$72$', '$86{,}4$']]
+          alternativ:
+            - tekst: 'Eksponentiell, fordi forholdet er $1{,}2$ kvar dag.'
+              rett: true
+            - tekst: 'Lineær, fordi auken fyrste dag er $10$ kr.'
+              misoppfatning: 'At ein berre sjekkar fyrste steg. Differansane er $10$, $12$ og $14{,}4$, så dei er ikkje like.'
+            - tekst: 'Lineær, fordi prisen alltid aukar.'
+              misoppfatning: 'At all vekst er lineær. Lineær vekst har fast differanse.'
+          forklaring: '$\frac{60}{50} = \frac{72}{60} = \frac{86{,}4}{72} = 1{,}2$. Forholdet er fast.'
+        - id: le-differanse-forhold-g2
+          stamme: 'Ei klasse sparer $400$ kr i veka til ein tur. Kva uttrykk gir summen etter $x$ veker?'
+          alternativ:
+            - tekst: '$400x$'
+              rett: true
+            - tekst: '$400^x$'
+              misoppfatning: 'At gjentatt sparing gir ein potens. Same tal lagt til kvar veke gir $400 \cdot x$.'
+            - tekst: '$400 \cdot 1{,}01^x$'
+              misoppfatning: 'At alle vekstmodellar har faktor og eksponent. Fast tillegg gir lineær vekst.'
+          forklaring: 'Fast tillegg på $400$ kr per veke gir lineær vekst: $400x$.'
+        - id: le-differanse-forhold-g3
+          stamme: 'Folketalet i to bygder er $f(x) = 2000 + 80x$ og $g(x) = 2000 \cdot 1{,}04^x$. Kva stemmer?'
+          alternativ:
+            - tekst: '$f$ er lineær og $g$ er eksponentiell.'
+              rett: true
+            - tekst: 'Begge er lineære, fordi begge byrjar på $2000$.'
+              misoppfatning: 'At same startverdi gir same type vekst. Skilnaden ligg i kva som skjer kvart år.'
+            - tekst: 'Begge er eksponentielle, fordi folketalet aukar i begge.'
+              misoppfatning: 'At fast prosent og fast auke er det same. $f$ legg til $80$ kvart år, og $g$ gonger med $1{,}04$.'
+          forklaring: '$f$ legg til $80$ kvart år (fast differanse). $g$ gongar med $1{,}04$ kvart år (fast forhold).'
+fusjon:
+  - id: f-fe-1
+    node: 2P/fleire-endringar
+    del: 1
+    aspekt: [fe-potens, fe-gonge]
+    stamme: 'Ei månadsløn på $30\,000$ kr aukar $10\,\%$ to år på rad. Kva er lønna etter to år?'
+    alternativ:
+      - tekst: '$36\,300$ kr'
+        rett: true
+      - tekst: '$36\,000$ kr'
+        misoppfatning: 'At to gonger $10\,\%$ er $20\,\%$. Andre året blir rekna av $33\,000$ kr.'
+        aspekt: fe-gonge
+      - tekst: '$66\,000$ kr'
+        misoppfatning: 'At $b^n$ er det same som $b \cdot n$. To år gir $1{,}1 \cdot 1{,}1$.'
+        aspekt: fe-potens
+      - tekst: '$33\,000$ kr'
+        misoppfatning: 'At berre eitt år tel. Lønna aukar ein gong til året etter.'
+    forklaring: '$30\,000 \cdot 1{,}1^2 = 30\,000 \cdot 1{,}21 = 36\,300$ kr.'
+  - id: f-fe-2
+    node: 2P/fleire-endringar
+    del: 2
+    aspekt: [fe-gonge, vf-ein-pluss-minus]
+    stamme: 'Medlemstalet i ein klubb gjekk ned $8\,\%$ i 2023 og opp $14\,\%$ i 2024. Kor mange prosent er den samla endringa over dei to åra?'
+    alternativ:
+      - tekst: '$4{,}9\,\%$ auke'
+        rett: true
+      - tekst: '$6\,\%$ auke'
+        misoppfatning: 'At ein kan leggje saman prosentane, $-8 + 14$. Auken i 2024 blir rekna av eit lågare tal.'
+        aspekt: fe-gonge
+      - tekst: '$104{,}9\,\%$ auke'
+        misoppfatning: 'At vekstfaktoren $1{,}049$ er endringa. Endringa er $1{,}049 - 1$.'
+        aspekt: vf-ein-pluss-minus
+      - tekst: '$1{,}1\,\%$ auke'
+        misoppfatning: 'At ein gongar prosentane, $0{,}08 \cdot 0{,}14$. Ein gongar vekstfaktorane $0{,}92$ og $1{,}14$.'
+        aspekt: fe-gonge
+    forklaring: '$0{,}92 \cdot 1{,}14 = 1{,}0488$, så medlemstalet auka med $4{,}9\,\%$.'
+    sjekkliste:
+      - 'Begge vekstfaktorane står på papiret'
+      - 'Du har gonga faktorane, ikkje lagt saman prosentane'
+      - 'Svaret er gitt som endring i prosent'
+  - id: f-le-1
+    node: 2P/lineaer-mot-eksponentiell
+    del: 1
+    aspekt: [le-differanse-forhold, fe-potens]
+    stamme: 'Ola har $1000$ kr og legg til $100$ kr kvar månad. Mia har $1000$ kr og får $10\,\%$ rente per månad. Kven har mest etter $2$ månader?'
+    alternativ:
+      - tekst: 'Mia, med $1210$ kr mot $1200$ kr'
+        rett: true
+      - tekst: 'Like mykje, med $1200$ kr kvar'
+        misoppfatning: 'At $10\,\%$ av $1000$ kr gir $100$ kr kvar månad. Andre månaden er renta $10\,\%$ av $1100$ kr.'
+        aspekt: le-differanse-forhold
+      - tekst: 'Ola, med $1200$ kr mot $1100$ kr'
+        misoppfatning: 'At renta berre kjem ein gong. Mia får rente to gonger, og $1{,}1^2 = 1{,}21$.'
+        aspekt: fe-potens
+    forklaring: 'Ola: $1000 + 2 \cdot 100 = 1200$ kr. Mia: $1000 \cdot 1{,}1^2 = 1210$ kr.'
+  - id: f-le-2
+    node: 2P/lineaer-mot-eksponentiell
+    del: 2
+    aspekt: [le-differanse-forhold, fe-potens]
+    stamme: 'Bygd A har $3200$ innbyggjarar og får $85$ fleire kvart år. Bygd B har $3200$ innbyggjarar og veks $3\,\%$ per år. Kor mange fleire innbyggjarar har B enn A etter $10$ år?'
+    alternativ:
+      - tekst: '$251$'
+        rett: true
+      - tekst: '$110$'
+        misoppfatning: 'At B òg veks med fast tal, $3\,\%$ av $3200$ kvart år. Prosenten blir rekna av eit større tal kvart år.'
+        aspekt: le-differanse-forhold
+      - tekst: '$28\,910$'
+        misoppfatning: 'At $b^n$ er det same som $b \cdot n$. Då reknar ein $3200 \cdot 1{,}03 \cdot 10$ i staden for $3200 \cdot 1{,}03^{10}$.'
+        aspekt: fe-potens
+      - tekst: '$4301$'
+        misoppfatning: 'At folketalet i B er svaret. Spørsmålet gjeld skilnaden mellom B og A.'
+    forklaring: 'A: $3200 + 10 \cdot 85 = 4050$. B: $3200 \cdot 1{,}03^{10} \approx 4301$. Skilnaden er $4301 - 4050 = 251$.'
+    sjekkliste:
+      - 'Du har rekna folketalet i A og B kvar for seg'
+      - 'B er rekna med $1{,}03^{10}$'
+      - 'Svaret er skilnaden, med svarsetning'

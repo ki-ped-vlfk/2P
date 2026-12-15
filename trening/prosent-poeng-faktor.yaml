@@ -1,0 +1,292 @@
+# Trening: prosentpoeng og vekstfaktor. Sjå trening/README.md for formatet.
+tema: prosent
+sett:
+  - aspekt: pp-differanse
+    kontrast:
+      leietekst: 'Same tal, to ulike spørsmål. Kva er ulikt?'
+      par:
+        - id: pp-differanse-k1
+          stamme: 'Delen elevar som syklar til skulen går frå $40\,\%$ til $50\,\%$. Kor stor er auken i prosentpoeng?'
+          alternativ:
+            - tekst: '$10$ prosentpoeng'
+              rett: true
+            - tekst: '$25$ prosentpoeng'
+              misoppfatning: 'At prosentpoeng er den relative endringa. Prosentpoeng er differansen $50 - 40$.'
+            - tekst: '$20$ prosentpoeng'
+              misoppfatning: 'At ein kan dele endringa på den nye delen og kalle det prosentpoeng. Prosentpoeng er berre differansen.'
+          forklaring: 'Differansen er $50 - 40 = 10$ prosentpoeng.'
+        - id: pp-differanse-k2
+          stamme: 'Delen elevar som syklar til skulen går frå $40\,\%$ til $50\,\%$. Kor mange prosent har delen auka?'
+          alternativ:
+            - tekst: '$25\,\%$'
+              rett: true
+            - tekst: '$10\,\%$'
+              misoppfatning: 'At differansen mellom prosenttala er auken i prosent. Differansen er $10$ prosentpoeng.'
+            - tekst: '$20\,\%$'
+              misoppfatning: 'At ein kan dele endringa på den nye delen. Ein deler på startverdien $40$.'
+          forklaring: 'Auken er $10$ prosentpoeng. $\frac{10}{40} = 0{,}25 = 25\,\%$.'
+      kvifor:
+        stamme: 'Same tal, ulike svar. Kvifor?'
+        alternativ:
+          - tekst: 'Prosentpoeng er differansen $50 - 40$. Prosent set differansen i forhold til $40$.'
+            rett: true
+          - tekst: 'Prosentpoeng er ei strengare utgåve av prosent.'
+            hint: 'Sjå på kva ein deler på i kvar oppgåve.'
+          - tekst: 'Det eine svaret må vere feil.'
+            hint: 'Begge er rette. Spørsmåla er ulike.'
+    generalisering:
+      leietekst: 'Tre situasjonar. Kva er endringa i prosentpoeng?'
+      oppgaver:
+        - id: pp-differanse-g1
+          stamme: 'Ein bankrente går frå $3{,}5\,\%$ til $2{,}0\,\%$. Kor mange prosentpoeng er nedgangen?'
+          alternativ:
+            - tekst: '$1{,}5$ prosentpoeng'
+              rett: true
+            - tekst: '$42{,}9$ prosentpoeng'
+              misoppfatning: 'At prosentpoeng er den relative endringa, $\frac{1{,}5}{3{,}5}$. Prosentpoeng er differansen.'
+            - tekst: '$5{,}5$ prosentpoeng'
+              misoppfatning: 'At ein legg saman prosenttala. Prosentpoeng er differansen mellom dei.'
+          forklaring: 'Differansen er $3{,}5 - 2{,}0 = 1{,}5$ prosentpoeng.'
+        - id: pp-differanse-g2
+          stamme: 'Tabellen viser valdeltakinga ved to val. Kor mange prosentpoeng auka ho?'
+          tabell:
+            hovud: ['År', 'Valdeltaking']
+            rader: [['2019', '$56\,\%$'], ['2023', '$62\,\%$']]
+          alternativ:
+            - tekst: '$6$ prosentpoeng'
+              rett: true
+            - tekst: '$10{,}7$ prosentpoeng'
+              misoppfatning: 'At prosentpoeng er den relative endringa, $\frac{6}{56}$. Prosentpoeng er differansen.'
+            - tekst: '$9{,}7$ prosentpoeng'
+              misoppfatning: 'At ein deler differansen på den nye verdien. Prosentpoeng er berre differansen $62 - 56$.'
+          forklaring: 'Differansen er $62 - 56 = 6$ prosentpoeng.'
+        - id: pp-differanse-g3
+          stamme: 'Delen som brukar TikTok dagleg går frå $30\,\%$ til $45\,\%$. Kva er rett?'
+          alternativ:
+            - tekst: 'Auke på $15$ prosentpoeng, som er $50\,\%$.'
+              rett: true
+            - tekst: 'Auke på $15\,\%$, som er $15$ prosentpoeng.'
+              misoppfatning: 'At prosent og prosentpoeng betyr det same.'
+            - tekst: 'Auke på $50$ prosentpoeng, som er $15\,\%$.'
+              misoppfatning: 'At prosentpoeng er den relative endringa. Prosentpoeng er differansen $45 - 30$.'
+            - tekst: 'Auke på $15$ prosentpoeng, som er $33\,\%$.'
+              misoppfatning: 'At ein kan dele endringa på den nye verdien. Ein deler på startverdien $30$.'
+          forklaring: 'Differansen er $15$ prosentpoeng. $\frac{15}{30} = 0{,}5 = 50\,\%$.'
+  - aspekt: vf-ein-pluss-minus
+    kontrast:
+      leietekst: 'Same prosent, same pris. Kva er ulikt?'
+      par:
+        - id: vf-ein-pluss-minus-k1
+          stamme: 'Ein konsertbillett kostar $250$ kr og prisen går opp $12\,\%$. Kva kostar billetten no?'
+          alternativ:
+            - tekst: '$280$ kr'
+              rett: true
+            - tekst: '$30$ kr'
+              misoppfatning: 'At vekstfaktoren er prosenten som desimaltal, $0{,}12$. Han er $1 + 0{,}12$.'
+            - tekst: '$220$ kr'
+              misoppfatning: 'At ein alltid trekkjer frå, $1 - 0{,}12$. Ved auke legg ein til.'
+          forklaring: 'Vekstfaktoren er $1 + 0{,}12 = 1{,}12$. $250 \cdot 1{,}12 = 280$ kr.'
+        - id: vf-ein-pluss-minus-k2
+          stamme: 'Ein konsertbillett kostar $250$ kr og prisen går ned $12\,\%$. Kva kostar billetten no?'
+          alternativ:
+            - tekst: '$220$ kr'
+              rett: true
+            - tekst: '$30$ kr'
+              misoppfatning: 'At vekstfaktoren er prosenten som desimaltal, $0{,}12$. Han er $1 - 0{,}12$.'
+            - tekst: '$280$ kr'
+              misoppfatning: 'At ein alltid legg til, $1 + 0{,}12$. Ved nedgang trekkjer ein frå.'
+          forklaring: 'Vekstfaktoren er $1 - 0{,}12 = 0{,}88$. $250 \cdot 0{,}88 = 220$ kr.'
+      kvifor:
+        stamme: 'Same prosent, ulike svar. Kvifor?'
+        alternativ:
+          - tekst: 'Auke gir vekstfaktor $1 + 0{,}12$, nedgang gir $1 - 0{,}12$.'
+            rett: true
+          - tekst: 'Vekstfaktoren er $1{,}12$ i begge tilfella.'
+            hint: 'Sjå på om prisen går opp eller ned.'
+          - tekst: 'Ein nedgang gir større endring enn ein auke.'
+            hint: 'Endringa er $30$ kr begge gonger.'
+    generalisering:
+      leietekst: 'Tre situasjonar. Kva er vekstfaktoren?'
+      oppgaver:
+        - id: vf-ein-pluss-minus-g1
+          stamme: 'Folketalet i ein kommune aukar med $5\,\%$. Kva er vekstfaktoren?'
+          alternativ:
+            - tekst: '$1{,}05$'
+              rett: true
+            - tekst: '$0{,}05$'
+              misoppfatning: 'At vekstfaktoren er prosenten som desimaltal. Ein må leggje til $1$.'
+            - tekst: '$1{,}5$'
+              misoppfatning: 'At $5\,\%$ er $0{,}5$. Det er $0{,}05$, så faktoren er $1{,}05$.'
+          forklaring: '$1 + 0{,}05 = 1{,}05$.'
+        - id: vf-ein-pluss-minus-g2
+          stamme: 'Tabellen viser prisendringa på to abonnement. Kva er vekstfaktoren for mobilabonnementet?'
+          tabell:
+            hovud: ['Abonnement', 'Endring']
+            rader: [['Streaming', '$+4\,\%$'], ['Mobil', '$-15\,\%$']]
+          alternativ:
+            - tekst: '$0{,}85$'
+              rett: true
+            - tekst: '$1{,}15$'
+              misoppfatning: 'At vekstfaktoren alltid er over $1$. Ved nedgang trekkjer ein frå.'
+            - tekst: '$0{,}15$'
+              misoppfatning: 'At vekstfaktoren er prosenten som desimaltal. Han er $1 - 0{,}15$.'
+          forklaring: '$1 - 0{,}15 = 0{,}85$.'
+        - id: vf-ein-pluss-minus-g3
+          stamme: 'Ein sykkel kostar $K$ kr og blir sett ned $35\,\%$. Kva uttrykk gir ny pris?'
+          alternativ:
+            - tekst: '$K \cdot 0{,}65$'
+              rett: true
+            - tekst: '$K \cdot 0{,}35$'
+              misoppfatning: 'At vekstfaktoren er prosenten som desimaltal. Han er $1 - 0{,}35$.'
+            - tekst: '$K \cdot 1{,}35$'
+              misoppfatning: 'At ein alltid legg til. Ved nedgang trekkjer ein frå $1$.'
+          forklaring: 'Vekstfaktoren er $1 - 0{,}35 = 0{,}65$, så ny pris er $K \cdot 0{,}65$.'
+  - aspekt: vf-opphavleg
+    kontrast:
+      leietekst: 'Same tal, to ulike spørsmål. Kva er ulikt?'
+      par:
+        - id: vf-opphavleg-k1
+          stamme: 'Ein sko kostar $600$ kr. Han får $25\,\%$ avslag. Kva kostar skoen etter avslaget?'
+          alternativ:
+            - tekst: '$450$ kr'
+              rett: true
+            - tekst: '$150$ kr'
+              misoppfatning: 'At avslaget i kroner er den nye prisen. Ein skal trekkje det frå $600$ kr.'
+            - tekst: '$750$ kr'
+              misoppfatning: 'At ein skal leggje til avslaget. Ved avslag går prisen ned.'
+          forklaring: 'Vekstfaktoren er $0{,}75$. $600 \cdot 0{,}75 = 450$ kr.'
+        - id: vf-opphavleg-k2
+          stamme: 'Ein sko kostar $600$ kr etter $25\,\%$ avslag. Kva kosta skoen før avslaget?'
+          alternativ:
+            - tekst: '$800$ kr'
+              rett: true
+            - tekst: '$450$ kr'
+              misoppfatning: 'At ein gongar den nye prisen med vekstfaktoren. Ein deler på $0{,}75$.'
+            - tekst: '$750$ kr'
+              misoppfatning: 'At ein finn den opphavlege prisen ved å leggje $25\,\%$ til den nye. Avslaget er rekna av den opphavlege prisen.'
+          forklaring: 'Vekstfaktoren er $0{,}75$. $\frac{600}{0{,}75} = 800$ kr.'
+      kvifor:
+        stamme: 'Same tal, ulike svar. Kvifor?'
+        alternativ:
+          - tekst: 'I fyrste er $600$ kr startverdien, og ein gongar. I andre er $600$ kr den nye verdien, og ein deler.'
+            rett: true
+          - tekst: 'Ein gongar med $0{,}75$ i begge oppgåvene.'
+            hint: 'Kva veit du frå før i kvar oppgåve?'
+          - tekst: 'Avslaget er ulikt i dei to oppgåvene.'
+            hint: 'Avslaget er $25\,\%$ begge gonger.'
+    generalisering:
+      leietekst: 'Tre situasjonar. Finn verdien før endringa.'
+      oppgaver:
+        - id: vf-opphavleg-g1
+          stamme: 'Etter ein lønsauke på $4\,\%$ er månadslønna $31\,200$ kr. Kva var lønna før auken?'
+          alternativ:
+            - tekst: '$30\,000$ kr'
+              rett: true
+            - tekst: '$29\,952$ kr'
+              misoppfatning: 'At ein trekkjer $4\,\%$ frå den nye lønna. Auken er rekna av den gamle lønna, så ein deler på $1{,}04$.'
+            - tekst: '$780\,000$ kr'
+              misoppfatning: 'At ein deler på prosentsatsen $0{,}04$. Ein deler på vekstfaktoren $1{,}04$.'
+          forklaring: '$\frac{31\,200}{1{,}04} = 30\,000$ kr.'
+        - id: vf-opphavleg-g2
+          stamme: 'Tabellen viser ein prisauke og den nye prisen. Kva var prisen før auken?'
+          tabell:
+            hovud: ['Vare', 'Auke', 'Ny pris']
+            rader: [['Togbillett', '$10\,\%$', '$330$ kr']]
+          alternativ:
+            - tekst: '$300$ kr'
+              rett: true
+            - tekst: '$297$ kr'
+              misoppfatning: 'At ein trekkjer $10\,\%$ frå den nye prisen. Auken er rekna av den gamle prisen, så ein deler på $1{,}1$.'
+            - tekst: '$363$ kr'
+              misoppfatning: 'At ein gongar den nye prisen med vekstfaktoren. Ein deler på $1{,}1$.'
+          forklaring: '$\frac{330}{1{,}1} = 300$ kr.'
+        - id: vf-opphavleg-g3
+          stamme: 'Ein mobil har mist $20\,\%$ av verdien og er no verd $2400$ kr. Kva likning gir den opphavlege verdien $x$?'
+          alternativ:
+            - tekst: '$0{,}8x = 2400$'
+              rett: true
+            - tekst: '$1{,}2x = 2400$'
+              misoppfatning: 'At ein skal leggje til $20\,\%$ for å gå tilbake. Verdien har gått ned, så vekstfaktoren er $0{,}8$.'
+            - tekst: '$0{,}2x = 2400$'
+              misoppfatning: 'At vekstfaktoren er prosenten som desimaltal. Han er $1 - 0{,}2$.'
+          forklaring: 'Ny verdi er $0{,}8 \cdot x = 2400$, så $x = \frac{2400}{0{,}8} = 3000$ kr.'
+fusjon:
+  - id: f-pp-1
+    node: 2P/prosentpoeng
+    del: 1
+    aspekt: [pp-differanse, pe-startverdi]
+    stamme: 'Delen elevar som er med i eit idrettslag går frå $60\,\%$ til $45\,\%$. Kva er rett?'
+    alternativ:
+      - tekst: 'Nedgang på $15$ prosentpoeng, som er $25\,\%$.'
+        rett: true
+      - tekst: 'Nedgang på $15\,\%$, som er $15$ prosentpoeng.'
+        misoppfatning: 'At prosent og prosentpoeng betyr det same.'
+        aspekt: pp-differanse
+      - tekst: 'Nedgang på $25$ prosentpoeng, som er $15\,\%$.'
+        misoppfatning: 'At prosentpoeng er den relative endringa. Prosentpoeng er differansen $60 - 45$.'
+        aspekt: pp-differanse
+      - tekst: 'Nedgang på $15$ prosentpoeng, som er $33\,\%$.'
+        misoppfatning: 'At ein kan dele endringa på den nye verdien. Ein deler på startverdien $60$.'
+        aspekt: pe-startverdi
+    forklaring: 'Differansen er $60 - 45 = 15$ prosentpoeng. $\frac{15}{60} = 0{,}25 = 25\,\%$.'
+  - id: f-pp-2
+    node: 2P/prosentpoeng
+    del: 2
+    aspekt: [pp-differanse, pe-startverdi]
+    stamme: 'Ein bank auka renta på eit lån frå $4{,}6\,\%$ til $5{,}5\,\%$. Kor mange prosent har renta auka?'
+    alternativ:
+      - tekst: '$19{,}6\,\%$'
+        rett: true
+      - tekst: '$0{,}9\,\%$'
+        misoppfatning: 'At differansen mellom prosenttala er auken i prosent. Differansen er $0{,}9$ prosentpoeng.'
+        aspekt: pp-differanse
+      - tekst: '$16{,}4\,\%$'
+        misoppfatning: 'At ein kan dele endringa på den nye renta. Ein deler på startverdien $4{,}6$.'
+        aspekt: pe-startverdi
+      - tekst: '$119{,}6\,\%$'
+        misoppfatning: 'At ny rente delt på gammal rente er auken. $119{,}6\,\%$ er den nye renta i prosent av den gamle.'
+    forklaring: 'Auken er $5{,}5 - 4{,}6 = 0{,}9$ prosentpoeng. $\frac{0{,}9}{4{,}6} \approx 0{,}196 = 19{,}6\,\%$.'
+    sjekkliste:
+      - 'Differansen i prosentpoeng står på papiret'
+      - 'Du har delt på den gamle renta'
+      - 'Svaret har prosentteikn og svarsetning'
+  - id: f-vf-1
+    node: 2P/vekstfaktor
+    del: 1
+    aspekt: [vf-ein-pluss-minus, vf-opphavleg]
+    stamme: 'Prisen på ein mobil blir sett opp $10\,\%$, og han kostar no $2200$ kr. Kva kosta han før?'
+    alternativ:
+      - tekst: '$2000$ kr'
+        rett: true
+      - tekst: '$1980$ kr'
+        misoppfatning: 'At ein trekkjer $10\,\%$ frå den nye prisen. Auken er rekna av den gamle prisen, så ein deler på $1{,}1$.'
+        aspekt: vf-opphavleg
+      - tekst: '$2420$ kr'
+        misoppfatning: 'At ein gongar den nye prisen med vekstfaktoren. Ein deler på $1{,}1$.'
+        aspekt: vf-opphavleg
+      - tekst: '$220$ kr'
+        misoppfatning: 'At vekstfaktoren er prosenten som desimaltal, $0{,}1$. Han er $1 + 0{,}1$.'
+        aspekt: vf-ein-pluss-minus
+    forklaring: 'Vekstfaktoren er $1 + 0{,}1 = 1{,}1$. $\frac{2200}{1{,}1} = 2000$ kr.'
+  - id: f-vf-2
+    node: 2P/vekstfaktor
+    del: 2
+    aspekt: [vf-ein-pluss-minus, vf-opphavleg]
+    stamme: 'Ein elbil mista $14\,\%$ av verdien det fyrste året og er då verd $288\,100$ kr. Kva kosta bilen ny?'
+    alternativ:
+      - tekst: '$335\,000$ kr'
+        rett: true
+      - tekst: '$328\,434$ kr'
+        misoppfatning: 'At ein legg $14\,\%$ til den nye verdien. Nedgangen er rekna av nypris, så ein deler på $0{,}86$.'
+        aspekt: vf-opphavleg
+      - tekst: '$252\,719$ kr'
+        misoppfatning: 'At ein bruker $1{,}14$ som vekstfaktor ved nedgang. Han er $1 - 0{,}14 = 0{,}86$.'
+        aspekt: vf-ein-pluss-minus
+      - tekst: '$247\,766$ kr'
+        misoppfatning: 'At ein gongar den nye verdien med vekstfaktoren $0{,}86$. Ein deler på han.'
+        aspekt: vf-opphavleg
+    forklaring: 'Vekstfaktoren er $1 - 0{,}14 = 0{,}86$. $\frac{288\,100}{0{,}86} = 335\,000$ kr.'
+    sjekkliste:
+      - 'Vekstfaktoren står på papiret'
+      - 'Du har delt, ikkje gonga'
+      - 'Svaret har eining og svarsetning'

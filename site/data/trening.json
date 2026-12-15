@@ -1,0 +1,3443 @@
+{
+ "format": "trening/1",
+ "kart": {
+  "kode": "2P",
+  "versjon": "2026.1"
+ },
+ "tema": [
+  {
+   "id": "prosent",
+   "nodar": [
+    "2P/prosentvis-endring",
+    "2P/prosentpoeng",
+    "2P/vekstfaktor",
+    "2P/fleire-endringar",
+    "2P/lineaer-mot-eksponentiell",
+    "2P/eksponentiell-modell",
+    "2P/eksponentiell-regresjon",
+    "2P/lese-program",
+    "2P/finne-tid-eller-prosent"
+   ],
+   "aspekt": [
+    {
+     "id": "pe-startverdi",
+     "node": "2P/prosentvis-endring",
+     "tekst": "Den prosentvise endringa blir rekna av startverdien."
+    },
+    {
+     "id": "pp-differanse",
+     "node": "2P/prosentpoeng",
+     "tekst": "Prosentpoeng er differansen mellom to prosenttal, prosent er endringa i forhold til startverdien."
+    },
+    {
+     "id": "vf-ein-pluss-minus",
+     "node": "2P/vekstfaktor",
+     "tekst": "Vekstfaktoren er $1$ pluss eller minus endringa som desimaltal."
+    },
+    {
+     "id": "vf-opphavleg",
+     "node": "2P/vekstfaktor",
+     "tekst": "Den opphavlege verdien finn du ved å dele den nye verdien på vekstfaktoren."
+    },
+    {
+     "id": "fe-gonge",
+     "node": "2P/fleire-endringar",
+     "tekst": "Fleire prosentvise endringar gongar ein saman som vekstfaktorar, ein legg ikkje saman prosentane."
+    },
+    {
+     "id": "fe-potens",
+     "node": "2P/fleire-endringar",
+     "tekst": "Same endring $n$ gonger gir vekstfaktoren opphøgd i $n$."
+    },
+    {
+     "id": "le-differanse-forhold",
+     "node": "2P/lineaer-mot-eksponentiell",
+     "tekst": "Lineær vekst har fast differanse, eksponentiell vekst har fast forhold mellom verdiane."
+    },
+    {
+     "id": "em-a-og-b",
+     "node": "2P/eksponentiell-modell",
+     "tekst": "I $a \\cdot b^x$ er $a$ startverdien og $b$ vekstfaktoren."
+    },
+    {
+     "id": "em-under-ein",
+     "node": "2P/eksponentiell-modell",
+     "tekst": "Vekstfaktoren under $1$ fortel kor mange prosent som forsvinn kvar periode."
+    },
+    {
+     "id": "er-les-b",
+     "node": "2P/eksponentiell-regresjon",
+     "tekst": "Prosentvis vekst les du av $b$ som $(b - 1) \\cdot 100\\,\\%$."
+    },
+    {
+     "id": "ft-eksponent",
+     "node": "2P/finne-tid-eller-prosent",
+     "tekst": "Når tida er ukjend, står ho i eksponenten, og ein må løyse ei likning."
+    },
+    {
+     "id": "ft-rot",
+     "node": "2P/finne-tid-eller-prosent",
+     "tekst": "Når vekstfaktoren er ukjend, tek du $n$-te rota av den samla vekstfaktoren."
+    },
+    {
+     "id": "lp-runde-print",
+     "node": "2P/lese-program",
+     "tekst": "Gå gjennom løkka runde for runde, og sjå kvar `print` står."
+    }
+   ],
+   "sett": [
+    {
+     "aspekt": "pe-startverdi",
+     "node": "2P/prosentvis-endring",
+     "kontrast": {
+      "leietekst": "Same jakke, same tal. Kva er ulikt?",
+      "par": [
+       {
+        "id": "pe-startverdi-k1",
+        "node": "2P/prosentvis-endring",
+        "del": 1,
+        "stamme": "Ei jakke kostar $1200$ kr og blir sett ned til $900$ kr. Kor mange prosent er prisen sett ned?",
+        "alternativ": [
+         {
+          "tekst": "$25\\,\\%$",
+          "rett": true
+         },
+         {
+          "tekst": "$33{,}3\\,\\%$",
+          "misoppfatning": "At ein kan dele endringa på den nye prisen. Ein deler på startverdien, $1200$ kr."
+         },
+         {
+          "tekst": "$75\\,\\%$",
+          "misoppfatning": "At den nye prisen sin del av den gamle er nedgangen. $75\\,\\%$ er det som er att."
+         }
+        ],
+        "forklaring": "Endringa er $300$ kr. $\\frac{300}{1200} = 0{,}25 = 25\\,\\%$."
+       },
+       {
+        "id": "pe-startverdi-k2",
+        "node": "2P/prosentvis-endring",
+        "del": 1,
+        "stamme": "Ei jakke kostar $900$ kr og blir sett opp til $1200$ kr. Kor mange prosent er prisen sett opp?",
+        "alternativ": [
+         {
+          "tekst": "$33{,}3\\,\\%$",
+          "rett": true
+         },
+         {
+          "tekst": "$25\\,\\%$",
+          "misoppfatning": "At ein kan dele endringa på den nye prisen. Ein deler på startverdien, $900$ kr."
+         },
+         {
+          "tekst": "$133\\,\\%$",
+          "misoppfatning": "At ny pris delt på gammal pris er auken. $133\\,\\%$ er den nye prisen i prosent av den gamle."
+         }
+        ],
+        "forklaring": "Endringa er $300$ kr. $\\frac{300}{900} \\approx 0{,}333 = 33{,}3\\,\\%$."
+       }
+      ],
+      "kvifor": {
+       "stamme": "Endringa er $300$ kr begge gonger. Kvifor er prosenten ulik?",
+       "alternativ": [
+        {
+         "tekst": "Startverdien er ulik: $300$ av $1200$ og $300$ av $900$.",
+         "rett": true
+        },
+        {
+         "tekst": "Ein auke gir alltid større prosent enn ein nedgang.",
+         "hint": "Sjå på kva tal du delte på i kvar oppgåve."
+        },
+        {
+         "tekst": "Det eine svaret må vere feil.",
+         "hint": "Begge er rette. Kva delte du på?"
+        }
+       ]
+      }
+     },
+     "generalisering": {
+      "leietekst": "Tre ulike situasjonar. Kor mange prosent er auken?",
+      "oppgaver": [
+       {
+        "id": "pe-startverdi-g1",
+        "node": "2P/prosentvis-endring",
+        "del": 1,
+        "stamme": "Elevtalet ved ein skule aukar frå $400$ til $500$. Kor mange prosent er auken?",
+        "alternativ": [
+         {
+          "tekst": "$25\\,\\%$",
+          "rett": true
+         },
+         {
+          "tekst": "$20\\,\\%$",
+          "misoppfatning": "At ein kan dele endringa på den nye verdien. Ein deler på startverdien $400$."
+         },
+         {
+          "tekst": "$100\\,\\%$",
+          "misoppfatning": "At auken i tal kan lesast som prosent. $100$ elevar må setjast i forhold til $400$."
+         }
+        ],
+        "forklaring": "$\\frac{100}{400} = 0{,}25 = 25\\,\\%$."
+       },
+       {
+        "id": "pe-startverdi-g2",
+        "node": "2P/prosentvis-endring",
+        "del": 1,
+        "stamme": "Tabellen viser folketalet i ei bygd. Kor mange prosent auka folketalet frå 2015 til 2025?",
+        "tabell": {
+         "hovud": [
+          "År",
+          "Folketal"
+         ],
+         "rader": [
+          [
+           "2015",
+           "$8000$"
+          ],
+          [
+           "2025",
+           "$10\\,000$"
+          ]
+         ]
+        },
+        "alternativ": [
+         {
+          "tekst": "$25\\,\\%$",
+          "rett": true
+         },
+         {
+          "tekst": "$20\\,\\%$",
+          "misoppfatning": "At ein kan dele endringa på den nye verdien. Ein deler på folketalet i 2015."
+         },
+         {
+          "tekst": "$125\\,\\%$",
+          "misoppfatning": "At ny verdi delt på gammal verdi er auken. $125\\,\\%$ er folketalet i 2025 i prosent av 2015."
+         }
+        ],
+        "forklaring": "$\\frac{2000}{8000} = 0{,}25 = 25\\,\\%$."
+       },
+       {
+        "id": "pe-startverdi-g3",
+        "node": "2P/prosentvis-endring",
+        "del": 1,
+        "stamme": "Ei timeløn går frå $160$ kr til $200$ kr. Kor mange prosent er auken?",
+        "alternativ": [
+         {
+          "tekst": "$25\\,\\%$",
+          "rett": true
+         },
+         {
+          "tekst": "$20\\,\\%$",
+          "misoppfatning": "At ein kan dele endringa på den nye verdien. Ein deler på startverdien $160$ kr."
+         },
+         {
+          "tekst": "$40\\,\\%$",
+          "misoppfatning": "At auken i kroner kan lesast som prosent. $40$ kr må setjast i forhold til $160$ kr."
+         }
+        ],
+        "forklaring": "$\\frac{40}{160} = 0{,}25 = 25\\,\\%$."
+       }
+      ]
+     }
+    },
+    {
+     "aspekt": "em-a-og-b",
+     "node": "2P/eksponentiell-modell",
+     "kontrast": {
+      "leietekst": "Same modell, to ulike spørsmål. Kva er ulikt?",
+      "par": [
+       {
+        "id": "em-a-og-b-k1",
+        "node": "2P/eksponentiell-modell",
+        "del": 1,
+        "stamme": "Modellen $f(x) = 3500 \\cdot 1{,}04^x$ viser talet på følgjarar $x$ månader etter oppstart. Kva er startverdien?",
+        "alternativ": [
+         {
+          "tekst": "$3500$",
+          "rett": true
+         },
+         {
+          "tekst": "$1{,}04$",
+          "misoppfatning": "At talet i potensen er startverdien. $1{,}04$ er vekstfaktoren, $a = 3500$ er startverdien."
+         },
+         {
+          "tekst": "$3640$",
+          "misoppfatning": "At startverdien er $a \\cdot b$. Ved start er $x = 0$ og $1{,}04^0 = 1$, så startverdien er $3500$."
+         }
+        ],
+        "forklaring": "Ved $x = 0$ er $f(0) = 3500 \\cdot 1 = 3500$."
+       },
+       {
+        "id": "em-a-og-b-k2",
+        "node": "2P/eksponentiell-modell",
+        "del": 1,
+        "stamme": "Modellen $f(x) = 3500 \\cdot 1{,}04^x$ viser talet på følgjarar $x$ månader etter oppstart. Kva er vekstfaktoren?",
+        "alternativ": [
+         {
+          "tekst": "$1{,}04$",
+          "rett": true
+         },
+         {
+          "tekst": "$3500$",
+          "misoppfatning": "At det fyrste talet er vekstfaktoren. $3500$ er startverdien $a$."
+         },
+         {
+          "tekst": "$0{,}04$",
+          "misoppfatning": "At vekstfaktoren er auken som desimaltal. Vekstfaktoren er $1 + 0{,}04 = 1{,}04$."
+         },
+         {
+          "tekst": "$4$",
+          "misoppfatning": "At vekstfaktoren er prosenttalet. Auken er $4\\,\\%$, og vekstfaktoren er $1{,}04$."
+         }
+        ],
+        "forklaring": "I $a \\cdot b^x$ er $b$ vekstfaktoren. Her er $b = 1{,}04$."
+       }
+      ],
+      "kvifor": {
+       "stamme": "Same modell begge gonger. Kvifor er svara ulike?",
+       "alternativ": [
+        {
+         "tekst": "$a$ er talet ved start, $b$ er faktoren det blir gonga med kvar månad.",
+         "rett": true
+        },
+        {
+         "tekst": "Begge tala er startverdien, men skrivne ulikt.",
+         "hint": "Kva skjer med $1{,}04^x$ når $x = 0$?"
+        },
+        {
+         "tekst": "Det store talet er alltid vekstfaktoren.",
+         "hint": "Vekstfaktoren er den som står i potensen."
+        }
+       ]
+      }
+     },
+     "generalisering": {
+      "leietekst": "Tre ulike modellar. Finn det spørsmålet stiller etter.",
+      "oppgaver": [
+       {
+        "id": "em-a-og-b-g1",
+        "node": "2P/eksponentiell-modell",
+        "del": 1,
+        "stamme": "Modellen $g(x) = 1200 \\cdot 1{,}15^x$ viser talet på lyttarar av ein podkast $x$ veker etter lansering. Kva er vekstfaktoren per veke?",
+        "alternativ": [
+         {
+          "tekst": "$1{,}15$",
+          "rett": true
+         },
+         {
+          "tekst": "$1200$",
+          "misoppfatning": "At det fyrste talet er vekstfaktoren. $1200$ er startverdien."
+         },
+         {
+          "tekst": "$0{,}15$",
+          "misoppfatning": "At vekstfaktoren er auken som desimaltal. Vekstfaktoren er $1 + 0{,}15 = 1{,}15$."
+         }
+        ],
+        "forklaring": "I $a \\cdot b^x$ er $b = 1{,}15$ vekstfaktoren."
+       },
+       {
+        "id": "em-a-og-b-g2",
+        "node": "2P/eksponentiell-modell",
+        "del": 1,
+        "stamme": "Tabellen viser talet på abonnentar på ein kanal. Kva modell passar, når $x$ er tal på månader?",
+        "tabell": {
+         "hovud": [
+          "$x$",
+          "$0$",
+          "$1$",
+          "$2$"
+         ],
+         "rader": [
+          [
+           "Abonnentar",
+           "$800$",
+           "$880$",
+           "$968$"
+          ]
+         ]
+        },
+        "alternativ": [
+         {
+          "tekst": "$800 \\cdot 1{,}1^x$",
+          "rett": true
+         },
+         {
+          "tekst": "$800 \\cdot 80^x$",
+          "misoppfatning": "At auken i tal er vekstfaktoren. Ein deler $880$ på $800$ og får $1{,}1$."
+         },
+         {
+          "tekst": "$880 \\cdot 1{,}1^x$",
+          "misoppfatning": "At startverdien er den fyrste verdien etter start. Startverdien er verdien når $x = 0$."
+         },
+         {
+          "tekst": "$1{,}1 \\cdot 800^x$",
+          "misoppfatning": "At $a$ og $b$ kan bytte plass. Startverdien $a$ står framfor potensen."
+         }
+        ],
+        "forklaring": "Startverdien er $800$. $\\frac{880}{800} = 1{,}1$ og $\\frac{968}{880} = 1{,}1$."
+       },
+       {
+        "id": "em-a-og-b-g3",
+        "node": "2P/eksponentiell-modell",
+        "del": 1,
+        "stamme": "Ei bedrift hadde $2500$ kundar ved start. Talet veks med $6\\,\\%$ per månad. Kva modell gir talet på kundar etter $x$ månader?",
+        "alternativ": [
+         {
+          "tekst": "$2500 \\cdot 1{,}06^x$",
+          "rett": true
+         },
+         {
+          "tekst": "$1{,}06 \\cdot 2500^x$",
+          "misoppfatning": "At startverdien og vekstfaktoren kan bytte plass. Startverdien står framfor potensen."
+         },
+         {
+          "tekst": "$2500 \\cdot 6^x$",
+          "misoppfatning": "At prosenttalet er vekstfaktoren. Vekstfaktoren er $1 + 0{,}06 = 1{,}06$."
+         }
+        ],
+        "forklaring": "Startverdien er $2500$ og vekstfaktoren $1{,}06$."
+       }
+      ]
+     }
+    },
+    {
+     "aspekt": "em-under-ein",
+     "node": "2P/eksponentiell-modell",
+     "kontrast": {
+      "leietekst": "Same modell, berre vekstfaktoren er ulik. Kva skjer?",
+      "par": [
+       {
+        "id": "em-under-ein-k1",
+        "node": "2P/eksponentiell-modell",
+        "del": 1,
+        "stamme": "Modellen $f(x) = 6000 \\cdot 1{,}08^x$ viser talet på besøkjande på ei nettside $x$ månader etter lansering. Kva skjer med talet per månad?",
+        "alternativ": [
+         {
+          "tekst": "Det aukar med $8\\,\\%$.",
+          "rett": true
+         },
+         {
+          "tekst": "Det aukar med $1{,}08\\,\\%$.",
+          "misoppfatning": "At vekstfaktoren er prosenten. Auken er $1{,}08 - 1 = 0{,}08 = 8\\,\\%$."
+         },
+         {
+          "tekst": "Det aukar med $108\\,\\%$.",
+          "misoppfatning": "At vekstfaktoren gonga med $100$ er auken. $108\\,\\%$ er den nye verdien i prosent av den gamle."
+         }
+        ],
+        "forklaring": "$b = 1{,}08 = 1 + 0{,}08$, så auken er $8\\,\\%$ per månad."
+       },
+       {
+        "id": "em-under-ein-k2",
+        "node": "2P/eksponentiell-modell",
+        "del": 1,
+        "stamme": "Modellen $f(x) = 6000 \\cdot 0{,}92^x$ viser talet på besøkjande på ei nettside $x$ månader etter lansering. Kva skjer med talet per månad?",
+        "alternativ": [
+         {
+          "tekst": "Det minkar med $8\\,\\%$.",
+          "rett": true
+         },
+         {
+          "tekst": "Det minkar med $92\\,\\%$.",
+          "misoppfatning": "At vekstfaktoren er nedgangen. $0{,}92$ betyr at $92\\,\\%$ er att, så nedgangen er $8\\,\\%$."
+         },
+         {
+          "tekst": "Det minkar med $0{,}92\\,\\%$.",
+          "misoppfatning": "At vekstfaktoren er prosenten. Nedgangen er $1 - 0{,}92 = 0{,}08 = 8\\,\\%$."
+         },
+         {
+          "tekst": "Det aukar med $92\\,\\%$.",
+          "misoppfatning": "At eit positivt tal alltid gir auke. Ein vekstfaktor under $1$ gir nedgang."
+         }
+        ],
+        "forklaring": "$b = 0{,}92 = 1 - 0{,}08$, så nedgangen er $8\\,\\%$ per månad."
+       }
+      ],
+      "kvifor": {
+       "stamme": "Berre vekstfaktoren er ulik. Kvifor går talet ulik veg?",
+       "alternativ": [
+        {
+         "tekst": "Over $1$ gir auke. Under $1$ gir nedgang, og $1 - b$ er prosenten som forsvinn.",
+         "rett": true
+        },
+        {
+         "tekst": "Begge gir auke, men $0{,}92$ aukar saktare.",
+         "hint": "Kva skjer når du gongar med eit tal mindre enn $1$?"
+        },
+        {
+         "tekst": "Vekstfaktoren er prosenten, så det er $108\\,\\%$ og $92\\,\\%$.",
+         "hint": "Sjå på kor mykje vekstfaktoren skil seg frå $1$."
+        }
+       ]
+      }
+     },
+     "generalisering": {
+      "leietekst": "Tre ulike modellar med nedgang. Kor mange prosent minkar det?",
+      "oppgaver": [
+       {
+        "id": "em-under-ein-g1",
+        "node": "2P/eksponentiell-modell",
+        "del": 1,
+        "stamme": "Modellen $V(x) = 250\\,000 \\cdot 0{,}85^x$ viser verdien til ein bil $x$ år etter kjøp. Kor mange prosent minkar verdien per år?",
+        "alternativ": [
+         {
+          "tekst": "$15\\,\\%$",
+          "rett": true
+         },
+         {
+          "tekst": "$85\\,\\%$",
+          "misoppfatning": "At vekstfaktoren er nedgangen. $85\\,\\%$ er det som er att kvart år."
+         },
+         {
+          "tekst": "$0{,}85\\,\\%$",
+          "misoppfatning": "At vekstfaktoren er prosenten. Nedgangen er $1 - 0{,}85 = 0{,}15 = 15\\,\\%$."
+         }
+        ],
+        "forklaring": "$1 - 0{,}85 = 0{,}15 = 15\\,\\%$."
+       },
+       {
+        "id": "em-under-ein-g2",
+        "node": "2P/eksponentiell-modell",
+        "del": 1,
+        "stamme": "Tabellen viser fire modellar for talet på sal av ei vare. Kva modell minkar med $3\\,\\%$ per år?",
+        "tabell": {
+         "hovud": [
+          "Modell",
+          "Formel"
+         ],
+         "rader": [
+          [
+           "A",
+           "$300 \\cdot 0{,}03^x$"
+          ],
+          [
+           "B",
+           "$300 \\cdot 0{,}97^x$"
+          ],
+          [
+           "C",
+           "$300 \\cdot 1{,}03^x$"
+          ],
+          [
+           "D",
+           "$300 \\cdot 0{,}3^x$"
+          ]
+         ]
+        },
+        "alternativ": [
+         {
+          "tekst": "B",
+          "rett": true
+         },
+         {
+          "tekst": "A",
+          "misoppfatning": "At vekstfaktoren er nedgangen som desimaltal. Vekstfaktoren er $1 - 0{,}03 = 0{,}97$."
+         },
+         {
+          "tekst": "C",
+          "misoppfatning": "At ein vekstfaktor over $1$ kan gi nedgang. $1{,}03$ gir ein auke på $3\\,\\%$."
+         },
+         {
+          "tekst": "D",
+          "misoppfatning": "At $3\\,\\%$ blir skrive som $0{,}3$. $3\\,\\% = 0{,}03$, og vekstfaktoren er $1 - 0{,}03$."
+         }
+        ],
+        "forklaring": "Nedgang på $3\\,\\%$ gir vekstfaktoren $1 - 0{,}03 = 0{,}97$."
+       },
+       {
+        "id": "em-under-ein-g3",
+        "node": "2P/eksponentiell-modell",
+        "del": 1,
+        "stamme": "Modellen $B(x) = 100 \\cdot 0{,}975^x$ viser kor mange prosent batteri ein mobil har att etter $x$ timar. Kor mange prosent minkar batteriet per time?",
+        "alternativ": [
+         {
+          "tekst": "$2{,}5\\,\\%$",
+          "rett": true
+         },
+         {
+          "tekst": "$97{,}5\\,\\%$",
+          "misoppfatning": "At vekstfaktoren er nedgangen. $97{,}5\\,\\%$ er det som er att kvar time."
+         },
+         {
+          "tekst": "$0{,}025\\,\\%$",
+          "misoppfatning": "At desimaltalet $0{,}025$ er prosenten. Det må gongast med $100$."
+         }
+        ],
+        "forklaring": "$1 - 0{,}975 = 0{,}025 = 2{,}5\\,\\%$."
+       }
+      ]
+     }
+    },
+    {
+     "aspekt": "er-les-b",
+     "node": "2P/eksponentiell-regresjon",
+     "kontrast": {
+      "leietekst": "Nesten same $b$. Kva er skilnaden i vekst?",
+      "par": [
+       {
+        "id": "er-les-b-k1",
+        "node": "2P/eksponentiell-regresjon",
+        "del": 1,
+        "stamme": "Regresjon på tal frå ei strøymeteneste gav modellen $f(x) = 420 \\cdot 1{,}058^x$, der $x$ er år etter oppstart. Kor mange prosent aukar talet på abonnentar per år?",
+        "alternativ": [
+         {
+          "tekst": "$5{,}8\\,\\%$",
+          "rett": true
+         },
+         {
+          "tekst": "$1{,}058\\,\\%$",
+          "misoppfatning": "At $b = 1{,}058$ betyr $1{,}058\\,\\%$. Veksten er $b - 1 = 0{,}058 = 5{,}8\\,\\%$."
+         },
+         {
+          "tekst": "$105{,}8\\,\\%$",
+          "misoppfatning": "At $b$ gonga med $100$ er veksten. $105{,}8\\,\\%$ er den nye verdien i prosent av den gamle."
+         },
+         {
+          "tekst": "$0{,}058\\,\\%$",
+          "misoppfatning": "At desimaltalet er prosenten. $0{,}058$ må gongast med $100$."
+         }
+        ],
+        "forklaring": "$1{,}058 - 1 = 0{,}058 = 5{,}8\\,\\%$."
+       },
+       {
+        "id": "er-les-b-k2",
+        "node": "2P/eksponentiell-regresjon",
+        "del": 1,
+        "stamme": "Regresjon på tal frå ei strøymeteneste gav modellen $f(x) = 420 \\cdot 1{,}58^x$, der $x$ er år etter oppstart. Kor mange prosent aukar talet på abonnentar per år?",
+        "alternativ": [
+         {
+          "tekst": "$58\\,\\%$",
+          "rett": true
+         },
+         {
+          "tekst": "$1{,}58\\,\\%$",
+          "misoppfatning": "At $b = 1{,}58$ betyr $1{,}58\\,\\%$. Veksten er $b - 1 = 0{,}58 = 58\\,\\%$."
+         },
+         {
+          "tekst": "$158\\,\\%$",
+          "misoppfatning": "At $b$ gonga med $100$ er veksten. $158\\,\\%$ er den nye verdien i prosent av den gamle."
+         },
+         {
+          "tekst": "$5{,}8\\,\\%$",
+          "misoppfatning": "At $1{,}58$ er det same som $1{,}058$. Sjå på nullen: $0{,}58$ er $58\\,\\%$."
+         }
+        ],
+        "forklaring": "$1{,}58 - 1 = 0{,}58 = 58\\,\\%$."
+       }
+      ],
+      "kvifor": {
+       "stamme": "Tala ser nesten like ut. Kvifor er veksten så ulik?",
+       "alternativ": [
+        {
+         "tekst": "Veksten er $b - 1$: $0{,}058$ er $5{,}8\\,\\%$, men $0{,}58$ er $58\\,\\%$.",
+         "rett": true
+        },
+        {
+         "tekst": "Ein null mellom komma og åttetalet endrar ikkje veksten.",
+         "hint": "Trekk $1$ frå begge tala og gong med $100$."
+        },
+        {
+         "tekst": "Veksten er $b$ gonga med $100$, så begge er over $100\\,\\%$.",
+         "hint": "Veksten er $b$ minus $1$, ikkje $b$ sjølv."
+        }
+       ]
+      }
+     },
+     "generalisering": {
+      "leietekst": "Tre modellar frå regresjon. Les prosenten av $b$.",
+      "oppgaver": [
+       {
+        "id": "er-les-b-g1",
+        "node": "2P/eksponentiell-regresjon",
+        "del": 1,
+        "stamme": "Regresjon på prisar gav $b \\approx 1{,}072$ for prisen på bustader i ein kommune. Kor mange prosent aukar prisen per år?",
+        "alternativ": [
+         {
+          "tekst": "$7{,}2\\,\\%$",
+          "rett": true
+         },
+         {
+          "tekst": "$1{,}072\\,\\%$",
+          "misoppfatning": "At $b$ er prosenten. Veksten er $b - 1 = 0{,}072 = 7{,}2\\,\\%$."
+         },
+         {
+          "tekst": "$107{,}2\\,\\%$",
+          "misoppfatning": "At $b$ gonga med $100$ er veksten. $107{,}2\\,\\%$ er den nye prisen i prosent av den gamle."
+         }
+        ],
+        "forklaring": "$1{,}072 - 1 = 0{,}072 = 7{,}2\\,\\%$."
+       },
+       {
+        "id": "er-les-b-g2",
+        "node": "2P/eksponentiell-regresjon",
+        "del": 1,
+        "stamme": "Tabellen viser resultatet av regresjon på talet på elbilar i ein kommune. Kor mange prosent aukar talet per år?",
+        "tabell": {
+         "hovud": [
+          "Modell",
+          "$a$",
+          "$b$"
+         ],
+         "rader": [
+          [
+           "Eksponentiell",
+           "$3150$",
+           "$1{,}034$"
+          ]
+         ]
+        },
+        "alternativ": [
+         {
+          "tekst": "$3{,}4\\,\\%$",
+          "rett": true
+         },
+         {
+          "tekst": "$1{,}034\\,\\%$",
+          "misoppfatning": "At $b$ er prosenten. Veksten er $b - 1 = 0{,}034 = 3{,}4\\,\\%$."
+         },
+         {
+          "tekst": "$3150\\,\\%$",
+          "misoppfatning": "At $a$ fortel veksten. $a$ er startverdien, og veksten kjem av $b$."
+         },
+         {
+          "tekst": "$0{,}034\\,\\%$",
+          "misoppfatning": "At desimaltalet er prosenten. $0{,}034$ må gongast med $100$."
+         }
+        ],
+        "forklaring": "$b - 1 = 0{,}034 = 3{,}4\\,\\%$."
+       },
+       {
+        "id": "er-les-b-g3",
+        "node": "2P/eksponentiell-regresjon",
+        "del": 1,
+        "stamme": "Regresjon gav $f(x) = 1800 \\cdot 0{,}953^x$ for talet på bokutlån frå eit bibliotek $x$ år etter 2015. Kor mange prosent minkar utlåna per år?",
+        "alternativ": [
+         {
+          "tekst": "$4{,}7\\,\\%$",
+          "rett": true
+         },
+         {
+          "tekst": "$95{,}3\\,\\%$",
+          "misoppfatning": "At $b$ gonga med $100$ er nedgangen. $95{,}3\\,\\%$ er det som er att kvart år."
+         },
+         {
+          "tekst": "$0{,}953\\,\\%$",
+          "misoppfatning": "At $b$ er prosenten. Nedgangen er $1 - 0{,}953 = 0{,}047 = 4{,}7\\,\\%$."
+         }
+        ],
+        "forklaring": "$b - 1 = -0{,}047$, altså ein nedgang på $4{,}7\\,\\%$."
+       }
+      ]
+     }
+    },
+    {
+     "aspekt": "pp-differanse",
+     "node": "2P/prosentpoeng",
+     "kontrast": {
+      "leietekst": "Same tal, to ulike spørsmål. Kva er ulikt?",
+      "par": [
+       {
+        "id": "pp-differanse-k1",
+        "node": "2P/prosentpoeng",
+        "del": 1,
+        "stamme": "Delen elevar som syklar til skulen går frå $40\\,\\%$ til $50\\,\\%$. Kor stor er auken i prosentpoeng?",
+        "alternativ": [
+         {
+          "tekst": "$10$ prosentpoeng",
+          "rett": true
+         },
+         {
+          "tekst": "$25$ prosentpoeng",
+          "misoppfatning": "At prosentpoeng er den relative endringa. Prosentpoeng er differansen $50 - 40$."
+         },
+         {
+          "tekst": "$20$ prosentpoeng",
+          "misoppfatning": "At ein kan dele endringa på den nye delen og kalle det prosentpoeng. Prosentpoeng er berre differansen."
+         }
+        ],
+        "forklaring": "Differansen er $50 - 40 = 10$ prosentpoeng."
+       },
+       {
+        "id": "pp-differanse-k2",
+        "node": "2P/prosentpoeng",
+        "del": 1,
+        "stamme": "Delen elevar som syklar til skulen går frå $40\\,\\%$ til $50\\,\\%$. Kor mange prosent har delen auka?",
+        "alternativ": [
+         {
+          "tekst": "$25\\,\\%$",
+          "rett": true
+         },
+         {
+          "tekst": "$10\\,\\%$",
+          "misoppfatning": "At differansen mellom prosenttala er auken i prosent. Differansen er $10$ prosentpoeng."
+         },
+         {
+          "tekst": "$20\\,\\%$",
+          "misoppfatning": "At ein kan dele endringa på den nye delen. Ein deler på startverdien $40$."
+         }
+        ],
+        "forklaring": "Auken er $10$ prosentpoeng. $\\frac{10}{40} = 0{,}25 = 25\\,\\%$."
+       }
+      ],
+      "kvifor": {
+       "stamme": "Same tal, ulike svar. Kvifor?",
+       "alternativ": [
+        {
+         "tekst": "Prosentpoeng er differansen $50 - 40$. Prosent set differansen i forhold til $40$.",
+         "rett": true
+        },
+        {
+         "tekst": "Prosentpoeng er ei strengare utgåve av prosent.",
+         "hint": "Sjå på kva ein deler på i kvar oppgåve."
+        },
+        {
+         "tekst": "Det eine svaret må vere feil.",
+         "hint": "Begge er rette. Spørsmåla er ulike."
+        }
+       ]
+      }
+     },
+     "generalisering": {
+      "leietekst": "Tre situasjonar. Kva er endringa i prosentpoeng?",
+      "oppgaver": [
+       {
+        "id": "pp-differanse-g1",
+        "node": "2P/prosentpoeng",
+        "del": 1,
+        "stamme": "Ein bankrente går frå $3{,}5\\,\\%$ til $2{,}0\\,\\%$. Kor mange prosentpoeng er nedgangen?",
+        "alternativ": [
+         {
+          "tekst": "$1{,}5$ prosentpoeng",
+          "rett": true
+         },
+         {
+          "tekst": "$42{,}9$ prosentpoeng",
+          "misoppfatning": "At prosentpoeng er den relative endringa, $\\frac{1{,}5}{3{,}5}$. Prosentpoeng er differansen."
+         },
+         {
+          "tekst": "$5{,}5$ prosentpoeng",
+          "misoppfatning": "At ein legg saman prosenttala. Prosentpoeng er differansen mellom dei."
+         }
+        ],
+        "forklaring": "Differansen er $3{,}5 - 2{,}0 = 1{,}5$ prosentpoeng."
+       },
+       {
+        "id": "pp-differanse-g2",
+        "node": "2P/prosentpoeng",
+        "del": 1,
+        "stamme": "Tabellen viser valdeltakinga ved to val. Kor mange prosentpoeng auka ho?",
+        "tabell": {
+         "hovud": [
+          "År",
+          "Valdeltaking"
+         ],
+         "rader": [
+          [
+           "2019",
+           "$56\\,\\%$"
+          ],
+          [
+           "2023",
+           "$62\\,\\%$"
+          ]
+         ]
+        },
+        "alternativ": [
+         {
+          "tekst": "$6$ prosentpoeng",
+          "rett": true
+         },
+         {
+          "tekst": "$10{,}7$ prosentpoeng",
+          "misoppfatning": "At prosentpoeng er den relative endringa, $\\frac{6}{56}$. Prosentpoeng er differansen."
+         },
+         {
+          "tekst": "$9{,}7$ prosentpoeng",
+          "misoppfatning": "At ein deler differansen på den nye verdien. Prosentpoeng er berre differansen $62 - 56$."
+         }
+        ],
+        "forklaring": "Differansen er $62 - 56 = 6$ prosentpoeng."
+       },
+       {
+        "id": "pp-differanse-g3",
+        "node": "2P/prosentpoeng",
+        "del": 1,
+        "stamme": "Delen som brukar TikTok dagleg går frå $30\\,\\%$ til $45\\,\\%$. Kva er rett?",
+        "alternativ": [
+         {
+          "tekst": "Auke på $15$ prosentpoeng, som er $50\\,\\%$.",
+          "rett": true
+         },
+         {
+          "tekst": "Auke på $15\\,\\%$, som er $15$ prosentpoeng.",
+          "misoppfatning": "At prosent og prosentpoeng betyr det same."
+         },
+         {
+          "tekst": "Auke på $50$ prosentpoeng, som er $15\\,\\%$.",
+          "misoppfatning": "At prosentpoeng er den relative endringa. Prosentpoeng er differansen $45 - 30$."
+         },
+         {
+          "tekst": "Auke på $15$ prosentpoeng, som er $33\\,\\%$.",
+          "misoppfatning": "At ein kan dele endringa på den nye verdien. Ein deler på startverdien $30$."
+         }
+        ],
+        "forklaring": "Differansen er $15$ prosentpoeng. $\\frac{15}{30} = 0{,}5 = 50\\,\\%$."
+       }
+      ]
+     }
+    },
+    {
+     "aspekt": "vf-ein-pluss-minus",
+     "node": "2P/vekstfaktor",
+     "kontrast": {
+      "leietekst": "Same prosent, same pris. Kva er ulikt?",
+      "par": [
+       {
+        "id": "vf-ein-pluss-minus-k1",
+        "node": "2P/vekstfaktor",
+        "del": 1,
+        "stamme": "Ein konsertbillett kostar $250$ kr og prisen går opp $12\\,\\%$. Kva kostar billetten no?",
+        "alternativ": [
+         {
+          "tekst": "$280$ kr",
+          "rett": true
+         },
+         {
+          "tekst": "$30$ kr",
+          "misoppfatning": "At vekstfaktoren er prosenten som desimaltal, $0{,}12$. Han er $1 + 0{,}12$."
+         },
+         {
+          "tekst": "$220$ kr",
+          "misoppfatning": "At ein alltid trekkjer frå, $1 - 0{,}12$. Ved auke legg ein til."
+         }
+        ],
+        "forklaring": "Vekstfaktoren er $1 + 0{,}12 = 1{,}12$. $250 \\cdot 1{,}12 = 280$ kr."
+       },
+       {
+        "id": "vf-ein-pluss-minus-k2",
+        "node": "2P/vekstfaktor",
+        "del": 1,
+        "stamme": "Ein konsertbillett kostar $250$ kr og prisen går ned $12\\,\\%$. Kva kostar billetten no?",
+        "alternativ": [
+         {
+          "tekst": "$220$ kr",
+          "rett": true
+         },
+         {
+          "tekst": "$30$ kr",
+          "misoppfatning": "At vekstfaktoren er prosenten som desimaltal, $0{,}12$. Han er $1 - 0{,}12$."
+         },
+         {
+          "tekst": "$280$ kr",
+          "misoppfatning": "At ein alltid legg til, $1 + 0{,}12$. Ved nedgang trekkjer ein frå."
+         }
+        ],
+        "forklaring": "Vekstfaktoren er $1 - 0{,}12 = 0{,}88$. $250 \\cdot 0{,}88 = 220$ kr."
+       }
+      ],
+      "kvifor": {
+       "stamme": "Same prosent, ulike svar. Kvifor?",
+       "alternativ": [
+        {
+         "tekst": "Auke gir vekstfaktor $1 + 0{,}12$, nedgang gir $1 - 0{,}12$.",
+         "rett": true
+        },
+        {
+         "tekst": "Vekstfaktoren er $1{,}12$ i begge tilfella.",
+         "hint": "Sjå på om prisen går opp eller ned."
+        },
+        {
+         "tekst": "Ein nedgang gir større endring enn ein auke.",
+         "hint": "Endringa er $30$ kr begge gonger."
+        }
+       ]
+      }
+     },
+     "generalisering": {
+      "leietekst": "Tre situasjonar. Kva er vekstfaktoren?",
+      "oppgaver": [
+       {
+        "id": "vf-ein-pluss-minus-g1",
+        "node": "2P/vekstfaktor",
+        "del": 1,
+        "stamme": "Folketalet i ein kommune aukar med $5\\,\\%$. Kva er vekstfaktoren?",
+        "alternativ": [
+         {
+          "tekst": "$1{,}05$",
+          "rett": true
+         },
+         {
+          "tekst": "$0{,}05$",
+          "misoppfatning": "At vekstfaktoren er prosenten som desimaltal. Ein må leggje til $1$."
+         },
+         {
+          "tekst": "$1{,}5$",
+          "misoppfatning": "At $5\\,\\%$ er $0{,}5$. Det er $0{,}05$, så faktoren er $1{,}05$."
+         }
+        ],
+        "forklaring": "$1 + 0{,}05 = 1{,}05$."
+       },
+       {
+        "id": "vf-ein-pluss-minus-g2",
+        "node": "2P/vekstfaktor",
+        "del": 1,
+        "stamme": "Tabellen viser prisendringa på to abonnement. Kva er vekstfaktoren for mobilabonnementet?",
+        "tabell": {
+         "hovud": [
+          "Abonnement",
+          "Endring"
+         ],
+         "rader": [
+          [
+           "Streaming",
+           "$+4\\,\\%$"
+          ],
+          [
+           "Mobil",
+           "$-15\\,\\%$"
+          ]
+         ]
+        },
+        "alternativ": [
+         {
+          "tekst": "$0{,}85$",
+          "rett": true
+         },
+         {
+          "tekst": "$1{,}15$",
+          "misoppfatning": "At vekstfaktoren alltid er over $1$. Ved nedgang trekkjer ein frå."
+         },
+         {
+          "tekst": "$0{,}15$",
+          "misoppfatning": "At vekstfaktoren er prosenten som desimaltal. Han er $1 - 0{,}15$."
+         }
+        ],
+        "forklaring": "$1 - 0{,}15 = 0{,}85$."
+       },
+       {
+        "id": "vf-ein-pluss-minus-g3",
+        "node": "2P/vekstfaktor",
+        "del": 1,
+        "stamme": "Ein sykkel kostar $K$ kr og blir sett ned $35\\,\\%$. Kva uttrykk gir ny pris?",
+        "alternativ": [
+         {
+          "tekst": "$K \\cdot 0{,}65$",
+          "rett": true
+         },
+         {
+          "tekst": "$K \\cdot 0{,}35$",
+          "misoppfatning": "At vekstfaktoren er prosenten som desimaltal. Han er $1 - 0{,}35$."
+         },
+         {
+          "tekst": "$K \\cdot 1{,}35$",
+          "misoppfatning": "At ein alltid legg til. Ved nedgang trekkjer ein frå $1$."
+         }
+        ],
+        "forklaring": "Vekstfaktoren er $1 - 0{,}35 = 0{,}65$, så ny pris er $K \\cdot 0{,}65$."
+       }
+      ]
+     }
+    },
+    {
+     "aspekt": "vf-opphavleg",
+     "node": "2P/vekstfaktor",
+     "kontrast": {
+      "leietekst": "Same tal, to ulike spørsmål. Kva er ulikt?",
+      "par": [
+       {
+        "id": "vf-opphavleg-k1",
+        "node": "2P/vekstfaktor",
+        "del": 1,
+        "stamme": "Ein sko kostar $600$ kr. Han får $25\\,\\%$ avslag. Kva kostar skoen etter avslaget?",
+        "alternativ": [
+         {
+          "tekst": "$450$ kr",
+          "rett": true
+         },
+         {
+          "tekst": "$150$ kr",
+          "misoppfatning": "At avslaget i kroner er den nye prisen. Ein skal trekkje det frå $600$ kr."
+         },
+         {
+          "tekst": "$750$ kr",
+          "misoppfatning": "At ein skal leggje til avslaget. Ved avslag går prisen ned."
+         }
+        ],
+        "forklaring": "Vekstfaktoren er $0{,}75$. $600 \\cdot 0{,}75 = 450$ kr."
+       },
+       {
+        "id": "vf-opphavleg-k2",
+        "node": "2P/vekstfaktor",
+        "del": 1,
+        "stamme": "Ein sko kostar $600$ kr etter $25\\,\\%$ avslag. Kva kosta skoen før avslaget?",
+        "alternativ": [
+         {
+          "tekst": "$800$ kr",
+          "rett": true
+         },
+         {
+          "tekst": "$450$ kr",
+          "misoppfatning": "At ein gongar den nye prisen med vekstfaktoren. Ein deler på $0{,}75$."
+         },
+         {
+          "tekst": "$750$ kr",
+          "misoppfatning": "At ein finn den opphavlege prisen ved å leggje $25\\,\\%$ til den nye. Avslaget er rekna av den opphavlege prisen."
+         }
+        ],
+        "forklaring": "Vekstfaktoren er $0{,}75$. $\\frac{600}{0{,}75} = 800$ kr."
+       }
+      ],
+      "kvifor": {
+       "stamme": "Same tal, ulike svar. Kvifor?",
+       "alternativ": [
+        {
+         "tekst": "I fyrste er $600$ kr startverdien, og ein gongar. I andre er $600$ kr den nye verdien, og ein deler.",
+         "rett": true
+        },
+        {
+         "tekst": "Ein gongar med $0{,}75$ i begge oppgåvene.",
+         "hint": "Kva veit du frå før i kvar oppgåve?"
+        },
+        {
+         "tekst": "Avslaget er ulikt i dei to oppgåvene.",
+         "hint": "Avslaget er $25\\,\\%$ begge gonger."
+        }
+       ]
+      }
+     },
+     "generalisering": {
+      "leietekst": "Tre situasjonar. Finn verdien før endringa.",
+      "oppgaver": [
+       {
+        "id": "vf-opphavleg-g1",
+        "node": "2P/vekstfaktor",
+        "del": 1,
+        "stamme": "Etter ein lønsauke på $4\\,\\%$ er månadslønna $31\\,200$ kr. Kva var lønna før auken?",
+        "alternativ": [
+         {
+          "tekst": "$30\\,000$ kr",
+          "rett": true
+         },
+         {
+          "tekst": "$29\\,952$ kr",
+          "misoppfatning": "At ein trekkjer $4\\,\\%$ frå den nye lønna. Auken er rekna av den gamle lønna, så ein deler på $1{,}04$."
+         },
+         {
+          "tekst": "$780\\,000$ kr",
+          "misoppfatning": "At ein deler på prosentsatsen $0{,}04$. Ein deler på vekstfaktoren $1{,}04$."
+         }
+        ],
+        "forklaring": "$\\frac{31\\,200}{1{,}04} = 30\\,000$ kr."
+       },
+       {
+        "id": "vf-opphavleg-g2",
+        "node": "2P/vekstfaktor",
+        "del": 1,
+        "stamme": "Tabellen viser ein prisauke og den nye prisen. Kva var prisen før auken?",
+        "tabell": {
+         "hovud": [
+          "Vare",
+          "Auke",
+          "Ny pris"
+         ],
+         "rader": [
+          [
+           "Togbillett",
+           "$10\\,\\%$",
+           "$330$ kr"
+          ]
+         ]
+        },
+        "alternativ": [
+         {
+          "tekst": "$300$ kr",
+          "rett": true
+         },
+         {
+          "tekst": "$297$ kr",
+          "misoppfatning": "At ein trekkjer $10\\,\\%$ frå den nye prisen. Auken er rekna av den gamle prisen, så ein deler på $1{,}1$."
+         },
+         {
+          "tekst": "$363$ kr",
+          "misoppfatning": "At ein gongar den nye prisen med vekstfaktoren. Ein deler på $1{,}1$."
+         }
+        ],
+        "forklaring": "$\\frac{330}{1{,}1} = 300$ kr."
+       },
+       {
+        "id": "vf-opphavleg-g3",
+        "node": "2P/vekstfaktor",
+        "del": 1,
+        "stamme": "Ein mobil har mist $20\\,\\%$ av verdien og er no verd $2400$ kr. Kva likning gir den opphavlege verdien $x$?",
+        "alternativ": [
+         {
+          "tekst": "$0{,}8x = 2400$",
+          "rett": true
+         },
+         {
+          "tekst": "$1{,}2x = 2400$",
+          "misoppfatning": "At ein skal leggje til $20\\,\\%$ for å gå tilbake. Verdien har gått ned, så vekstfaktoren er $0{,}8$."
+         },
+         {
+          "tekst": "$0{,}2x = 2400$",
+          "misoppfatning": "At vekstfaktoren er prosenten som desimaltal. Han er $1 - 0{,}2$."
+         }
+        ],
+        "forklaring": "Ny verdi er $0{,}8 \\cdot x = 2400$, så $x = \\frac{2400}{0{,}8} = 3000$ kr."
+       }
+      ]
+     }
+    },
+    {
+     "aspekt": "ft-eksponent",
+     "node": "2P/finne-tid-eller-prosent",
+     "kontrast": {
+      "leietekst": "Same konto, same tal. Kva er ulikt?",
+      "par": [
+       {
+        "id": "ft-eksponent-k1",
+        "node": "2P/finne-tid-eller-prosent",
+        "del": 1,
+        "stamme": "Ein konto har $10\\,000$ kr og renta er $5\\,\\%$ per år. Kor mykje står på kontoen etter $8$ år?",
+        "alternativ": [
+         {
+          "tekst": "Om lag $14\\,775$ kr",
+          "rett": true
+         },
+         {
+          "tekst": "$14\\,000$ kr",
+          "misoppfatning": "At kontoen aukar med like mange kroner kvart år. $5\\,\\%$ av $10\\,000$ er $500$ kr berre fyrste året, så auken blir større og større."
+         },
+         {
+          "tekst": "$84\\,000$ kr",
+          "misoppfatning": "At ein kan gonge startverdien med $1{,}05 \\cdot 8$. Talet på år står i eksponenten: $1{,}05^8$."
+         }
+        ],
+        "forklaring": "$10\\,000 \\cdot 1{,}05^8 \\approx 14\\,775$ kr."
+       },
+       {
+        "id": "ft-eksponent-k2",
+        "node": "2P/finne-tid-eller-prosent",
+        "del": 1,
+        "stamme": "Ein konto har $10\\,000$ kr og renta er $5\\,\\%$ per år. Etter kor mange år står det om lag $14\\,800$ kr?",
+        "alternativ": [
+         {
+          "tekst": "$8$ år",
+          "rett": true
+         },
+         {
+          "tekst": "$10$ år",
+          "misoppfatning": "At kontoen aukar med $500$ kr kvart år. Auken er større for kvart år, så det går raskare enn $\\frac{4800}{500} \\approx 10$ år."
+         },
+         {
+          "tekst": "$1{,}4$ år",
+          "misoppfatning": "At ein kan finne tida ved å dele. $14\\,800 : 10\\,000 : 1{,}05 \\approx 1{,}4$ er ikkje eit tal på år. Tida står i eksponenten."
+         }
+        ],
+        "forklaring": "Prøv deg fram: $10\\,000 \\cdot 1{,}05^7 \\approx 14\\,071$ og $10\\,000 \\cdot 1{,}05^8 \\approx 14\\,775$. Det blir $8$ år."
+       }
+      ],
+      "kvifor": {
+       "stamme": "Same konto og same rente. Kvifor er framgangsmåten ulik?",
+       "alternativ": [
+        {
+         "tekst": "I den andre står tida i eksponenten og er ukjend, så ein må prøve seg fram.",
+         "rett": true
+        },
+        {
+         "tekst": "Renta er ulik i dei to oppgåvene.",
+         "hint": "Renta er $5\\,\\%$ begge gonger."
+        },
+        {
+         "tekst": "Den andre kan løysast ved å dele sluttverdien på startverdien.",
+         "hint": "Då får du $1{,}48$, og det er ikkje talet på år."
+        }
+       ]
+      }
+     },
+     "generalisering": {
+      "leietekst": "Tre situasjonar. Kor lang tid tek det?",
+      "oppgaver": [
+       {
+        "id": "ft-eksponent-g1",
+        "node": "2P/finne-tid-eller-prosent",
+        "del": 1,
+        "stamme": "Ei bygd har $2000$ innbyggjarar og veks $4\\,\\%$ per år. Etter kor mange år er folketalet over $3000$?",
+        "alternativ": [
+         {
+          "tekst": "$11$ år",
+          "rett": true
+         },
+         {
+          "tekst": "$13$ år",
+          "misoppfatning": "At folketalet aukar med $80$ per år. $4\\,\\%$ av $2000$ er $80$ berre fyrste året, så auken blir større."
+         },
+         {
+          "tekst": "$1{,}4$ år",
+          "misoppfatning": "At ein kan finne tida ved å dele. $1{,}5 : 1{,}04 \\approx 1{,}4$ er ikkje tida. Tida står i eksponenten."
+         }
+        ],
+        "forklaring": "$2000 \\cdot 1{,}04^{10} \\approx 2960$ og $2000 \\cdot 1{,}04^{11} \\approx 3079$. Det tek $11$ år."
+       },
+       {
+        "id": "ft-eksponent-g2",
+        "node": "2P/finne-tid-eller-prosent",
+        "del": 1,
+        "stamme": "Tabellen viser verdien til ein bil. Når er verdien fyrste gong under $120\\,000$ kr?",
+        "tabell": {
+         "hovud": [
+          "År",
+          "Verdi (kr)"
+         ],
+         "rader": [
+          [
+           "$0$",
+           "$200\\,000$"
+          ],
+          [
+           "$1$",
+           "$180\\,000$"
+          ],
+          [
+           "$2$",
+           "$162\\,000$"
+          ],
+          [
+           "$3$",
+           "$145\\,800$"
+          ],
+          [
+           "$4$",
+           "$131\\,220$"
+          ],
+          [
+           "$5$",
+           "$118\\,098$"
+          ],
+          [
+           "$6$",
+           "$106\\,288$"
+          ]
+         ]
+        },
+        "alternativ": [
+         {
+          "tekst": "Etter $5$ år",
+          "rett": true
+         },
+         {
+          "tekst": "Etter $4$ år",
+          "misoppfatning": "At verdien fell med $20\\,000$ kr kvart år. Fallet blir mindre for kvart år, så $80\\,000 : 20\\,000 = 4$ stemmer ikkje."
+         },
+         {
+          "tekst": "Etter $0{,}6$ år",
+          "misoppfatning": "At ein kan dele $120\\,000$ på $200\\,000$ og få tida. Tida les ein av i tabellen eller finn ved å prøve."
+         }
+        ],
+        "forklaring": "Etter $4$ år er verdien $131\\,220$ kr, etter $5$ år $118\\,098$ kr."
+       },
+       {
+        "id": "ft-eksponent-g3",
+        "node": "2P/finne-tid-eller-prosent",
+        "del": 1,
+        "stamme": "Ein app har $B(x) = 500 \\cdot 1{,}2^x$ brukarar etter $x$ veker. Når er det over $1500$ brukarar?",
+        "alternativ": [
+         {
+          "tekst": "Etter $7$ veker",
+          "rett": true
+         },
+         {
+          "tekst": "Etter $10$ veker",
+          "misoppfatning": "At talet aukar med $100$ per veke. $20\\,\\%$ av $500$ er $100$ berre fyrste veka, så auken blir større."
+         },
+         {
+          "tekst": "Etter $6$ veker",
+          "misoppfatning": "At ein kan runde av. $B(6) \\approx 1493$ er litt under $1500$, så grensa er ikkje nådd."
+         }
+        ],
+        "forklaring": "$B(6) \\approx 1493$ og $B(7) \\approx 1792$. Det blir $7$ veker."
+       }
+      ]
+     }
+    },
+    {
+     "aspekt": "ft-rot",
+     "node": "2P/finne-tid-eller-prosent",
+     "kontrast": {
+      "leietekst": "Same følgjarar, same tal. Kva er ulikt?",
+      "par": [
+       {
+        "id": "ft-rot-k1",
+        "node": "2P/finne-tid-eller-prosent",
+        "del": 1,
+        "stamme": "Talet på følgjarar doblast på $10$ månader. Veksten er eksponentiell, med same prosent kvar månad. Kor mange prosent aukar talet per månad?",
+        "alternativ": [
+         {
+          "tekst": "$7{,}2\\,\\%$",
+          "rett": true
+         },
+         {
+          "tekst": "$10\\,\\%$",
+          "misoppfatning": "At ein kan dele $100\\,\\%$ på $10$ månader. Det gjeld berre om auken er like stor kvar månad."
+         },
+         {
+          "tekst": "$20\\,\\%$",
+          "misoppfatning": "At ein kan dele vekstfaktoren $2$ på $10$ og få $0{,}2$. Ein skal ta $10$-te rota av $2$."
+         }
+        ],
+        "forklaring": "$b^{10} = 2$, så $b = \\sqrt[10]{2} \\approx 1{,}072$. Det er $7{,}2\\,\\%$ per månad."
+       },
+       {
+        "id": "ft-rot-k2",
+        "node": "2P/finne-tid-eller-prosent",
+        "del": 1,
+        "stamme": "Talet på følgjarar doblast på $10$ månader. Veksten er lineær, med like mange nye følgjarar kvar månad. Kor mange prosent av startverdien kjem til per månad?",
+        "alternativ": [
+         {
+          "tekst": "$10\\,\\%$",
+          "rett": true
+         },
+         {
+          "tekst": "$7{,}2\\,\\%$",
+          "misoppfatning": "At ein tek $10$-te rota òg ved fast auke. Rot høyrer til når prosenten er lik kvar månad."
+         },
+         {
+          "tekst": "$100\\,\\%$",
+          "misoppfatning": "At heile auken er svaret. $100\\,\\%$ er auken på alle $10$ månadene til saman."
+         }
+        ],
+        "forklaring": "Auken er $100\\,\\%$ av startverdien på $10$ månader, altså $100\\,\\% : 10 = 10\\,\\%$ per månad."
+       }
+      ],
+      "kvifor": {
+       "stamme": "Begge dobla seg på $10$ månader. Kvifor er svara ulike?",
+       "alternativ": [
+        {
+         "tekst": "Eksponentiell vekst gir ei rot. Lineær vekst gir ei deling på $10$.",
+         "rett": true
+        },
+        {
+         "tekst": "Talet $10$ er ulikt i dei to oppgåvene.",
+         "hint": "Det er $10$ månader begge gonger."
+        },
+        {
+         "tekst": "Det eine svaret må vere rekna feil.",
+         "hint": "Begge er rette. Sjå på kva slags vekst det er."
+        }
+       ]
+      }
+     },
+     "generalisering": {
+      "leietekst": "Tre situasjonar. Finn prosenten eller vekstfaktoren per periode.",
+      "oppgaver": [
+       {
+        "id": "ft-rot-g1",
+        "node": "2P/finne-tid-eller-prosent",
+        "del": 1,
+        "stamme": "Ein bil fell frå $300\\,000$ kr til $150\\,000$ kr på $5$ år, med same prosent kvart år. Kor mange prosent fell verdien per år?",
+        "alternativ": [
+         {
+          "tekst": "$12{,}9\\,\\%$",
+          "rett": true
+         },
+         {
+          "tekst": "$10\\,\\%$",
+          "misoppfatning": "At ein kan dele $50\\,\\%$ på $5$ år. Det gjeld berre ved like stort fall i kroner kvart år."
+         },
+         {
+          "tekst": "$87{,}1\\,\\%$",
+          "misoppfatning": "At vekstfaktoren er nedgangen. $0{,}871$ er det som er att kvart år."
+         }
+        ],
+        "forklaring": "$b^5 = 0{,}5$, så $b = \\sqrt[5]{0{,}5} \\approx 0{,}871$. Fallet er $1 - 0{,}871 = 0{,}129 = 12{,}9\\,\\%$."
+       },
+       {
+        "id": "ft-rot-g2",
+        "node": "2P/finne-tid-eller-prosent",
+        "del": 1,
+        "stamme": "Tabellen viser folketalet i ei bygd. Veksten er eksponentiell. Kor mange prosent aukar folketalet per år?",
+        "tabell": {
+         "hovud": [
+          "År",
+          "Folketal"
+         ],
+         "rader": [
+          [
+           "2015",
+           "$5000$"
+          ],
+          [
+           "2025",
+           "$6500$"
+          ]
+         ]
+        },
+        "alternativ": [
+         {
+          "tekst": "$2{,}7\\,\\%$",
+          "rett": true
+         },
+         {
+          "tekst": "$3\\,\\%$",
+          "misoppfatning": "At ein kan dele $30\\,\\%$ på $10$ år. Det gjeld berre ved like stor auke i tal kvart år."
+         },
+         {
+          "tekst": "$30\\,\\%$",
+          "misoppfatning": "At auken på ti år er auken per år."
+         }
+        ],
+        "forklaring": "$b^{10} = \\frac{6500}{5000} = 1{,}3$, så $b \\approx 1{,}027$. Det er $2{,}7\\,\\%$ per år."
+       },
+       {
+        "id": "ft-rot-g3",
+        "node": "2P/finne-tid-eller-prosent",
+        "del": 1,
+        "stamme": "Ein sparesum på $20\\,000$ kr blir $25\\,000$ kr på $3$ år. Det gir $20\\,000 \\cdot b^3 = 25\\,000$. Kva er $b$?",
+        "alternativ": [
+         {
+          "tekst": "$b \\approx 1{,}077$",
+          "rett": true
+         },
+         {
+          "tekst": "$b \\approx 1{,}083$",
+          "misoppfatning": "At ein kan dele $25\\,\\%$ på $3$ år. Ein skal ta tredjerota av $1{,}25$."
+         },
+         {
+          "tekst": "$b \\approx 1{,}953$",
+          "misoppfatning": "At ein opphøgjer i tredje i staden for å ta tredjerota. $1{,}25^3 \\approx 1{,}953$."
+         }
+        ],
+        "forklaring": "$b = \\sqrt[3]{1{,}25} \\approx 1{,}077$."
+       }
+      ]
+     }
+    },
+    {
+     "aspekt": "lp-runde-print",
+     "node": "2P/lese-program",
+     "kontrast": {
+      "leietekst": "Same program, same tal. Kva er ulikt?",
+      "par": [
+       {
+        "id": "lp-runde-print-k1",
+        "node": "2P/lese-program",
+        "del": 1,
+        "stamme": "Kva skriv programmet ut?",
+        "kode": "b = 100\nfor i in range(3):\n    b = b * 1.5\n    print(b)",
+        "alternativ": [
+         {
+          "tekst": "`150.0`, `225.0` og `337.5` på kvar si linje",
+          "rett": true
+         },
+         {
+          "tekst": "`337.5`",
+          "misoppfatning": "At berre sluttverdien blir skriven ut. `print` står inne i løkka og køyrer kvar runde."
+         },
+         {
+          "tekst": "`150.0`, `300.0` og `450.0` på kvar si linje",
+          "misoppfatning": "At $b$ aukar med $50$ kvar runde. Kvar runde blir $b$ gonga med $1{,}5$."
+         }
+        ],
+        "forklaring": "Rundane gir $150$, $225$ og $337{,}5$. `print` står inne i løkka, så alle tre blir skrivne ut."
+       },
+       {
+        "id": "lp-runde-print-k2",
+        "node": "2P/lese-program",
+        "del": 1,
+        "stamme": "Kva skriv programmet ut?",
+        "kode": "b = 100\nfor i in range(3):\n    b = b * 1.5\nprint(b)",
+        "alternativ": [
+         {
+          "tekst": "`337.5`",
+          "rett": true
+         },
+         {
+          "tekst": "`150.0`, `225.0` og `337.5` på kvar si linje",
+          "misoppfatning": "At `print` skriv ut kvar runde. Han står etter løkka og køyrer ein gong."
+         },
+         {
+          "tekst": "`506.25`",
+          "misoppfatning": "At `range(3)` gir fire rundar. Han gir tre."
+         }
+        ],
+        "forklaring": "Tre rundar gir $100 \\cdot 1{,}5^3 = 337{,}5$. `print` står etter løkka, så berre sluttverdien blir skriven ut."
+       }
+      ],
+      "kvifor": {
+       "stamme": "Same tal og same løkke. Kvifor er utskrifta ulik?",
+       "alternativ": [
+        {
+         "tekst": "Plasseringa av `print`. Inne i løkka køyrer han kvar runde, etter løkka berre ein gong.",
+         "rett": true
+        },
+        {
+         "tekst": "Startverdien til `b` er ulik.",
+         "hint": "Begge startar på $100$. Sjå på innrykket til `print`."
+        },
+        {
+         "tekst": "Programma har ulikt tal rundar.",
+         "hint": "Begge har `range(3)`."
+        }
+       ]
+      }
+     },
+     "generalisering": {
+      "leietekst": "Tre program. Følg løkka runde for runde.",
+      "oppgaver": [
+       {
+        "id": "lp-runde-print-g1",
+        "node": "2P/lese-program",
+        "del": 1,
+        "stamme": "Kva skriv programmet ut?",
+        "kode": "pris = 1000\nfor aar in range(2):\n    pris = pris * 0.8\n    print(pris)",
+        "alternativ": [
+         {
+          "tekst": "`800.0` og `640.0` på kvar si linje",
+          "rett": true
+         },
+         {
+          "tekst": "`640.0`",
+          "misoppfatning": "At berre sluttverdien blir skriven ut. `print` står inne i løkka."
+         },
+         {
+          "tekst": "`800.0` og `600.0` på kvar si linje",
+          "misoppfatning": "At prisen fell med like mange kroner kvar runde. Kvar runde blir prisen gonga med $0{,}8$."
+         }
+        ],
+        "forklaring": "$1000 \\cdot 0{,}8 = 800$ og $800 \\cdot 0{,}8 = 640$. Begge blir skrivne ut."
+       },
+       {
+        "id": "lp-runde-print-g2",
+        "node": "2P/lese-program",
+        "del": 1,
+        "stamme": "Kva skriv programmet ut?",
+        "kode": "folk = 100\naar = 0\nwhile folk < 150:\n    folk = folk * 1.2\n    aar = aar + 1\nprint(aar)",
+        "alternativ": [
+         {
+          "tekst": "`3`",
+          "rett": true
+         },
+         {
+          "tekst": "`2`",
+          "misoppfatning": "At løkka stoppar før grensa. Etter to rundar er `folk` lik $144$, som er under $150$, så løkka køyrer ein gong til."
+         },
+         {
+          "tekst": "`172.8`",
+          "misoppfatning": "At `print` skriv ut `folk`. Han skriv ut `aar`."
+         }
+        ],
+        "forklaring": "Verdiane er $120$, $144$ og $172{,}8$. Etter tre rundar er `folk` over $150$, og `aar` er $3$."
+       },
+       {
+        "id": "lp-runde-print-g3",
+        "node": "2P/lese-program",
+        "del": 1,
+        "stamme": "Programmet skal skrive ut løna etter kvart av dei tre åra. Kva må endrast?",
+        "kode": "lonn = 400000\nfor aar in range(3):\n    lonn = lonn * 1.03\nprint(round(lonn))",
+        "alternativ": [
+         {
+          "tekst": "Flytte `print` inn i løkka",
+          "rett": true
+         },
+         {
+          "tekst": "Endre `range(3)` til `range(4)`",
+          "misoppfatning": "At fleire rundar gir utskrift for kvar. Utskrifta kjem frå `print`, ikkje frå talet på rundar."
+         },
+         {
+          "tekst": "Skrive `print(round(lonn))` éin gong til etter løkka",
+          "misoppfatning": "At ein ny `print` etter løkka viser tidlegare år. Han viser same sluttverdi igjen."
+         }
+        ],
+        "forklaring": "Berre ein `print` inne i løkka køyrer ein gong per runde."
+       }
+      ]
+     }
+    },
+    {
+     "aspekt": "fe-gonge",
+     "node": "2P/fleire-endringar",
+     "kontrast": {
+      "leietekst": "Same bukse, same prosentar. Kva er ulikt?",
+      "par": [
+       {
+        "id": "fe-gonge-k1",
+        "node": "2P/fleire-endringar",
+        "del": 1,
+        "stamme": "Ei bukse kostar $1000$ kr. Prisen blir sett ned $20\\,\\%$ og så $10\\,\\%$ til. Kva kostar buksa no?",
+        "alternativ": [
+         {
+          "tekst": "$720$ kr",
+          "rett": true
+         },
+         {
+          "tekst": "$700$ kr",
+          "misoppfatning": "At ein kan leggje saman prosentane til $30\\,\\%$. Den andre nedgangen blir rekna av $800$ kr, ikkje av $1000$ kr."
+         },
+         {
+          "tekst": "$980$ kr",
+          "misoppfatning": "At ein gongar prosentane, $0{,}2 \\cdot 0{,}1 = 0{,}02$. Ein gongar vekstfaktorane $0{,}8$ og $0{,}9$."
+         }
+        ],
+        "forklaring": "$1000 \\cdot 0{,}8 \\cdot 0{,}9 = 720$ kr."
+       },
+       {
+        "id": "fe-gonge-k2",
+        "node": "2P/fleire-endringar",
+        "del": 1,
+        "stamme": "Ei bukse kostar $1000$ kr. Prisen blir sett ned $30\\,\\%$ i éin omgang. Kva kostar buksa no?",
+        "alternativ": [
+         {
+          "tekst": "$700$ kr",
+          "rett": true
+         },
+         {
+          "tekst": "$720$ kr",
+          "misoppfatning": "At $30\\,\\%$ er det same som $20\\,\\%$ og så $10\\,\\%$ til. Ein nedgang i to steg er rekna av ein lågare pris."
+         },
+         {
+          "tekst": "$300$ kr",
+          "misoppfatning": "At nedgangen i kroner er den nye prisen. Nedgangen er $300$ kr, og prisen er $1000 - 300$."
+         }
+        ],
+        "forklaring": "$1000 \\cdot 0{,}7 = 700$ kr."
+       }
+      ],
+      "kvifor": {
+       "stamme": "Same bukse og same prosentar. Kvifor er svara ulike?",
+       "alternativ": [
+        {
+         "tekst": "Den andre nedgangen på $10\\,\\%$ blir rekna av $800$ kr, ikkje av $1000$ kr.",
+         "rett": true
+        },
+        {
+         "tekst": "Prosentar kan ikkje delast opp i to steg.",
+         "hint": "Tenk på kva prisen er før den andre nedgangen."
+        },
+        {
+         "tekst": "Det eine svaret må vere feil.",
+         "hint": "Begge er rette. Kva er grunnlaget for $10\\,\\%$?"
+        }
+       ]
+      }
+     },
+     "generalisering": {
+      "leietekst": "Tre ulike situasjonar. Kor stor er den samla endringa?",
+      "oppgaver": [
+       {
+        "id": "fe-gonge-g1",
+        "node": "2P/fleire-endringar",
+        "del": 1,
+        "stamme": "Ein profil får $50\\,\\%$ fleire følgjarar i mai og så $20\\,\\%$ fleire i juni. Kor mange prosent er auken til saman?",
+        "alternativ": [
+         {
+          "tekst": "$80\\,\\%$",
+          "rett": true
+         },
+         {
+          "tekst": "$70\\,\\%$",
+          "misoppfatning": "At ein kan leggje saman prosentane. Juni-auken blir rekna av eit høgare tal enn før mai."
+         },
+         {
+          "tekst": "$10\\,\\%$",
+          "misoppfatning": "At ein gongar prosentane, $0{,}5 \\cdot 0{,}2 = 0{,}1$. Ein gongar vekstfaktorane $1{,}5$ og $1{,}2$."
+         }
+        ],
+        "forklaring": "$1{,}5 \\cdot 1{,}2 = 1{,}8$, så auken er $80\\,\\%$."
+       },
+       {
+        "id": "fe-gonge-g2",
+        "node": "2P/fleire-endringar",
+        "del": 1,
+        "stamme": "Tabellen viser prisendringar for ein månadspass. Kor stor er den samla endringa frå 2023 til slutten av 2024?",
+        "tabell": {
+         "hovud": [
+          "År",
+          "Endring"
+         ],
+         "rader": [
+          [
+           "2023",
+           "$+10\\,\\%$"
+          ],
+          [
+           "2024",
+           "$-10\\,\\%$"
+          ]
+         ]
+        },
+        "alternativ": [
+         {
+          "tekst": "$-1\\,\\%$",
+          "rett": true
+         },
+         {
+          "tekst": "$0\\,\\%$",
+          "misoppfatning": "At $+10\\,\\%$ og $-10\\,\\%$ tek ut kvarandre. Nedgangen blir rekna av ein høgare pris."
+         },
+         {
+          "tekst": "$99\\,\\%$",
+          "misoppfatning": "At faktoren $0{,}99$ er endringa. Endringa er $0{,}99 - 1 = -0{,}01$."
+         }
+        ],
+        "forklaring": "$1{,}1 \\cdot 0{,}9 = 0{,}99$, så prisen har gått ned $1\\,\\%$."
+       },
+       {
+        "id": "fe-gonge-g3",
+        "node": "2P/fleire-endringar",
+        "del": 1,
+        "stamme": "Ein mobil kostar $8000$ kr. Han mister $30\\,\\%$ av verdien fyrste året og $20\\,\\%$ andre året. Kva uttrykk gir verdien etter to år?",
+        "alternativ": [
+         {
+          "tekst": "$8000 \\cdot 0{,}7 \\cdot 0{,}8$",
+          "rett": true
+         },
+         {
+          "tekst": "$8000 \\cdot 0{,}5$",
+          "misoppfatning": "At ein kan leggje saman prosentane til $50\\,\\%$. Andre året blir rekna av ein lågare verdi."
+         },
+         {
+          "tekst": "$8000 \\cdot 0{,}3 \\cdot 0{,}2$",
+          "misoppfatning": "At prosentsatsane er vekstfaktorane. Ved $30\\,\\%$ nedgang er faktoren $0{,}7$."
+         }
+        ],
+        "forklaring": "Faktorane er $0{,}7$ og $0{,}8$. Verdien er $8000 \\cdot 0{,}7 \\cdot 0{,}8 = 4480$ kr."
+       }
+      ]
+     }
+    },
+    {
+     "aspekt": "fe-potens",
+     "node": "2P/fleire-endringar",
+     "kontrast": {
+      "leietekst": "Same profil, same vekst. Kva er ulikt?",
+      "par": [
+       {
+        "id": "fe-potens-k1",
+        "node": "2P/fleire-endringar",
+        "del": 1,
+        "stamme": "Ein profil har $5000$ følgjarar og veks $20\\,\\%$ per veke. Kor mange følgjarar er det etter $2$ veker?",
+        "alternativ": [
+         {
+          "tekst": "$7200$",
+          "rett": true
+         },
+         {
+          "tekst": "$7000$",
+          "misoppfatning": "At $2$ veker med $20\\,\\%$ er $40\\,\\%$ av $5000$. Veke to blir rekna av eit høgare tal."
+         },
+         {
+          "tekst": "$12\\,000$",
+          "misoppfatning": "At $b^n$ er det same som $b \\cdot n$. To veker gir $1{,}2 \\cdot 1{,}2$."
+         }
+        ],
+        "forklaring": "$5000 \\cdot 1{,}2^2 = 7200$."
+       },
+       {
+        "id": "fe-potens-k2",
+        "node": "2P/fleire-endringar",
+        "del": 1,
+        "stamme": "Ein profil har $5000$ følgjarar og veks $20\\,\\%$ per veke. Kor mange følgjarar er det etter $3$ veker?",
+        "alternativ": [
+         {
+          "tekst": "$8640$",
+          "rett": true
+         },
+         {
+          "tekst": "$8000$",
+          "misoppfatning": "At $3$ veker med $20\\,\\%$ er $60\\,\\%$ av $5000$. Kvar veke blir rekna av eit høgare tal."
+         },
+         {
+          "tekst": "$18\\,000$",
+          "misoppfatning": "At $b^n$ er det same som $b \\cdot n$. Tre veker gir $1{,}2 \\cdot 1{,}2 \\cdot 1{,}2$."
+         }
+        ],
+        "forklaring": "$5000 \\cdot 1{,}2^3 = 8640$."
+       }
+      ],
+      "kvifor": {
+       "stamme": "Kvifor aukar ikkje talet med like mykje frå $2$ til $3$ veker som frå $0$ til $1$ veke?",
+       "alternativ": [
+        {
+         "tekst": "Kvar ny veke gir ein ny faktor $1{,}2$ på eit større tal.",
+         "rett": true
+        },
+        {
+         "tekst": "Kvar veke legg til like mange følgjarar.",
+         "hint": "Då ville det vore lineær vekst. Kva er $5000 \\cdot 0{,}2$ og $7200 \\cdot 0{,}2$?"
+        },
+        {
+         "tekst": "Faktoren $1{,}2$ blir større for kvar veke.",
+         "hint": "Faktoren er den same. Det er talet han blir gonga med som veks."
+        }
+       ]
+      }
+     },
+     "generalisering": {
+      "leietekst": "Tre ulike situasjonar. Same endring fleire gonger.",
+      "oppgaver": [
+       {
+        "id": "fe-potens-g1",
+        "node": "2P/fleire-endringar",
+        "del": 1,
+        "stamme": "Ein ungdomsklubb har $80$ medlemer og mistar $10\\,\\%$ per år. Kor mange medlemer har klubben om $3$ år?",
+        "alternativ": [
+         {
+          "tekst": "$58$",
+          "rett": true
+         },
+         {
+          "tekst": "$56$",
+          "misoppfatning": "At $3$ år med $10\\,\\%$ er $30\\,\\%$ av $80$. Kvart år blir rekna av eit lågare tal."
+         },
+         {
+          "tekst": "$216$",
+          "misoppfatning": "At $b^n$ er det same som $b \\cdot n$. Tre år gir $0{,}9 \\cdot 0{,}9 \\cdot 0{,}9$."
+         }
+        ],
+        "forklaring": "$80 \\cdot 0{,}9^3 = 58{,}32 \\approx 58$."
+       },
+       {
+        "id": "fe-potens-g2",
+        "node": "2P/fleire-endringar",
+        "del": 1,
+        "stamme": "Tabellen viser brukarar av ein app. Talet veks like mange prosent kvar månad. Kor mange brukarar er det i månad $3$?",
+        "tabell": {
+         "hovud": [
+          "Månad",
+          "Brukarar"
+         ],
+         "rader": [
+          [
+           "$0$",
+           "$400$"
+          ],
+          [
+           "$1$",
+           "$500$"
+          ]
+         ]
+        },
+        "alternativ": [
+         {
+          "tekst": "$781$",
+          "rett": true
+         },
+         {
+          "tekst": "$700$",
+          "misoppfatning": "At auken på $100$ held fram kvar månad. Det er same prosent, så auken i tal blir større."
+         },
+         {
+          "tekst": "$1500$",
+          "misoppfatning": "At $b^n$ er det same som $b \\cdot n$. Tre månader gir $1{,}25 \\cdot 1{,}25 \\cdot 1{,}25$."
+         }
+        ],
+        "forklaring": "Vekstfaktoren er $\\frac{500}{400} = 1{,}25$. $400 \\cdot 1{,}25^3 \\approx 781$."
+       },
+       {
+        "id": "fe-potens-g3",
+        "node": "2P/fleire-endringar",
+        "del": 1,
+        "stamme": "Ei strøymeteneste kostar $120$ kr i månaden og blir $8\\,\\%$ dyrare kvart år. Kva uttrykk gir prisen etter $4$ år?",
+        "alternativ": [
+         {
+          "tekst": "$120 \\cdot 1{,}08^4$",
+          "rett": true
+         },
+         {
+          "tekst": "$120 \\cdot (1 + 4 \\cdot 0{,}08)$",
+          "misoppfatning": "At ein kan leggje saman prosentane til $32\\,\\%$. Kvart år blir rekna av ein høgare pris."
+         },
+         {
+          "tekst": "$120 \\cdot 0{,}08^4$",
+          "misoppfatning": "At prosentsatsen er vekstfaktoren. Ved $8\\,\\%$ auke er faktoren $1{,}08$."
+         }
+        ],
+        "forklaring": "Faktoren er $1{,}08$ per år. Etter $4$ år: $120 \\cdot 1{,}08^4 \\approx 163$ kr."
+       }
+      ]
+     }
+    },
+    {
+     "aspekt": "le-differanse-forhold",
+     "node": "2P/lineaer-mot-eksponentiell",
+     "kontrast": {
+      "leietekst": "To tabellar med same start. Kva er ulikt?",
+      "par": [
+       {
+        "id": "le-differanse-forhold-k1",
+        "node": "2P/lineaer-mot-eksponentiell",
+        "del": 1,
+        "stamme": "Tabellen viser kor mange tusen som har sett ein video. Kor mange har sett han på dag $3$?",
+        "tabell": {
+         "hovud": [
+          "Dag",
+          "$0$",
+          "$1$",
+          "$2$"
+         ],
+         "rader": [
+          [
+           "Sett",
+           "$200$",
+           "$300$",
+           "$400$"
+          ]
+         ]
+        },
+        "alternativ": [
+         {
+          "tekst": "$500$",
+          "rett": true
+         },
+         {
+          "tekst": "$675$",
+          "misoppfatning": "At verdiane gongar med $1{,}5$ kvar dag, fordi $\\frac{300}{200} = 1{,}5$. Frå $300$ til $400$ er forholdet ikkje $1{,}5$."
+         },
+         {
+          "tekst": "$600$",
+          "misoppfatning": "At forholdet $1{,}5$ frå fyrste steg held fram. Differansen er fast, $100$ per dag."
+         }
+        ],
+        "forklaring": "Auken er $100$ kvar dag. På dag $3$ er det $400 + 100 = 500$."
+       },
+       {
+        "id": "le-differanse-forhold-k2",
+        "node": "2P/lineaer-mot-eksponentiell",
+        "del": 1,
+        "stamme": "Tabellen viser kor mange tusen som har sett ein video. Kor mange har sett han på dag $3$?",
+        "tabell": {
+         "hovud": [
+          "Dag",
+          "$0$",
+          "$1$",
+          "$2$"
+         ],
+         "rader": [
+          [
+           "Sett",
+           "$200$",
+           "$300$",
+           "$450$"
+          ]
+         ]
+        },
+        "alternativ": [
+         {
+          "tekst": "$675$",
+          "rett": true
+         },
+         {
+          "tekst": "$550$",
+          "misoppfatning": "At auken på $100$ frå fyrste steg held fram. Her aukar differansen, medan forholdet er fast."
+         },
+         {
+          "tekst": "$600$",
+          "misoppfatning": "At den siste auken på $150$ held fram. Auken blir større når forholdet er fast."
+         }
+        ],
+        "forklaring": "Forholdet er $1{,}5$ kvar dag. På dag $3$ er det $450 \\cdot 1{,}5 = 675$."
+       }
+      ],
+      "kvifor": {
+       "stamme": "Same start og same fyrste steg. Kva avgjer svaret?",
+       "alternativ": [
+        {
+         "tekst": "Frå dag $1$ til $2$ er det fast tillegg i den eine og fast faktor i den andre.",
+         "rett": true
+        },
+        {
+         "tekst": "Det er dag $2$ som avgjer, og då er $450$ alltid større enn $400$.",
+         "hint": "Spørsmålet er kva som held fram. Sjå på differansen og forholdet."
+        },
+        {
+         "tekst": "Begge tabellane er lineære, men med ulik stigning.",
+         "hint": "Er differansen den same frå dag $0$ til $1$ og frå dag $1$ til $2$ i den siste?"
+        }
+       ]
+      }
+     },
+     "generalisering": {
+      "leietekst": "Tre ulike situasjonar. Lineær eller eksponentiell?",
+      "oppgaver": [
+       {
+        "id": "le-differanse-forhold-g1",
+        "node": "2P/lineaer-mot-eksponentiell",
+        "del": 1,
+        "stamme": "Tabellen viser prisen på ei aksje. Kva type vekst er dette?",
+        "tabell": {
+         "hovud": [
+          "Dag",
+          "$0$",
+          "$1$",
+          "$2$",
+          "$3$"
+         ],
+         "rader": [
+          [
+           "Pris (kr)",
+           "$50$",
+           "$60$",
+           "$72$",
+           "$86{,}4$"
+          ]
+         ]
+        },
+        "alternativ": [
+         {
+          "tekst": "Eksponentiell, fordi forholdet er $1{,}2$ kvar dag.",
+          "rett": true
+         },
+         {
+          "tekst": "Lineær, fordi auken fyrste dag er $10$ kr.",
+          "misoppfatning": "At ein berre sjekkar fyrste steg. Differansane er $10$, $12$ og $14{,}4$, så dei er ikkje like."
+         },
+         {
+          "tekst": "Lineær, fordi prisen alltid aukar.",
+          "misoppfatning": "At all vekst er lineær. Lineær vekst har fast differanse."
+         }
+        ],
+        "forklaring": "$\\frac{60}{50} = \\frac{72}{60} = \\frac{86{,}4}{72} = 1{,}2$. Forholdet er fast."
+       },
+       {
+        "id": "le-differanse-forhold-g2",
+        "node": "2P/lineaer-mot-eksponentiell",
+        "del": 1,
+        "stamme": "Ei klasse sparer $400$ kr i veka til ein tur. Kva uttrykk gir summen etter $x$ veker?",
+        "alternativ": [
+         {
+          "tekst": "$400x$",
+          "rett": true
+         },
+         {
+          "tekst": "$400^x$",
+          "misoppfatning": "At gjentatt sparing gir ein potens. Same tal lagt til kvar veke gir $400 \\cdot x$."
+         },
+         {
+          "tekst": "$400 \\cdot 1{,}01^x$",
+          "misoppfatning": "At alle vekstmodellar har faktor og eksponent. Fast tillegg gir lineær vekst."
+         }
+        ],
+        "forklaring": "Fast tillegg på $400$ kr per veke gir lineær vekst: $400x$."
+       },
+       {
+        "id": "le-differanse-forhold-g3",
+        "node": "2P/lineaer-mot-eksponentiell",
+        "del": 1,
+        "stamme": "Folketalet i to bygder er $f(x) = 2000 + 80x$ og $g(x) = 2000 \\cdot 1{,}04^x$. Kva stemmer?",
+        "alternativ": [
+         {
+          "tekst": "$f$ er lineær og $g$ er eksponentiell.",
+          "rett": true
+         },
+         {
+          "tekst": "Begge er lineære, fordi begge byrjar på $2000$.",
+          "misoppfatning": "At same startverdi gir same type vekst. Skilnaden ligg i kva som skjer kvart år."
+         },
+         {
+          "tekst": "Begge er eksponentielle, fordi folketalet aukar i begge.",
+          "misoppfatning": "At fast prosent og fast auke er det same. $f$ legg til $80$ kvart år, og $g$ gonger med $1{,}04$."
+         }
+        ],
+        "forklaring": "$f$ legg til $80$ kvart år (fast differanse). $g$ gongar med $1{,}04$ kvart år (fast forhold)."
+       }
+      ]
+     }
+    }
+   ],
+   "fusjon": [
+    {
+     "id": "f-pe-1",
+     "node": "2P/prosentvis-endring",
+     "del": 1,
+     "stamme": "Ei vare kostar $800$ kr. Prisen blir fyrst sett opp $25\\,\\%$ og så sett ned $25\\,\\%$. Kva kostar vara no?",
+     "alternativ": [
+      {
+       "tekst": "$750$ kr",
+       "rett": true
+      },
+      {
+       "tekst": "$800$ kr",
+       "misoppfatning": "At $25\\,\\%$ opp og $25\\,\\%$ ned går opp i opp. Nedgangen blir rekna av den nye prisen, $1000$ kr.",
+       "aspekt": "pe-startverdi"
+      },
+      {
+       "tekst": "$600$ kr",
+       "misoppfatning": "At berre nedgangen tel. Prisen går fyrst opp til $1000$ kr."
+      },
+      {
+       "tekst": "$1000$ kr",
+       "misoppfatning": "At oppgåva stoppar etter auken. Prisen skal ned $25\\,\\%$ etterpå."
+      }
+     ],
+     "forklaring": "$800 \\cdot 1{,}25 = 1000$ og $1000 \\cdot 0{,}75 = 750$ kr.",
+     "aspekt": [
+      "pe-startverdi",
+      "fe-gonge"
+     ]
+    },
+    {
+     "id": "f-pe-2",
+     "node": "2P/prosentvis-endring",
+     "del": 2,
+     "stamme": "I 2020 hadde eit parti $1840$ av $9200$ røyster i ein kommune. I 2024 hadde partiet $2530$ av $11\\,000$ røyster. Kor mange prosent auka røystetalet til partiet?",
+     "alternativ": [
+      {
+       "tekst": "$37{,}5\\,\\%$",
+       "rett": true
+      },
+      {
+       "tekst": "$27{,}3\\,\\%$",
+       "misoppfatning": "At ein kan dele endringa på den nye verdien. Ein deler på røystetalet i 2020.",
+       "aspekt": "pe-startverdi"
+      },
+      {
+       "tekst": "$3\\,\\%$",
+       "misoppfatning": "At endringa i oppslutning er svaret. Oppslutninga gjekk frå $20\\,\\%$ til $23\\,\\%$, som er $3$ prosentpoeng.",
+       "aspekt": "pp-differanse"
+      },
+      {
+       "tekst": "$15\\,\\%$",
+       "misoppfatning": "At ein skal rekne endringa i oppslutninga i prosent. Spørsmålet gjeld røystetalet, ikkje oppslutninga."
+      }
+     ],
+     "forklaring": "Røystetalet auka med $2530 - 1840 = 690$. $\\frac{690}{1840} = 0{,}375 = 37{,}5\\,\\%$.",
+     "aspekt": [
+      "pe-startverdi",
+      "pp-differanse"
+     ],
+     "sjekkliste": [
+      "Endringa i røystetal står på papiret",
+      "Du har delt på røystetalet i 2020",
+      "Svaret har prosentteikn og svarsetning"
+     ]
+    },
+    {
+     "id": "f-em-1",
+     "node": "2P/eksponentiell-modell",
+     "del": 1,
+     "stamme": "Ein sykkel kostar $10\\,000$ kr ny og taper $20\\,\\%$ av verdien per år. Kva modell gir verdien $V(x)$ etter $x$ år?",
+     "alternativ": [
+      {
+       "tekst": "$V(x) = 10\\,000 \\cdot 0{,}8^x$",
+       "rett": true
+      },
+      {
+       "tekst": "$V(x) = 10\\,000 \\cdot 0{,}2^x$",
+       "misoppfatning": "At nedgangen som desimaltal er vekstfaktoren. Vekstfaktoren er $1 - 0{,}2 = 0{,}8$.",
+       "aspekt": "em-under-ein"
+      },
+      {
+       "tekst": "$V(x) = 10\\,000 \\cdot 1{,}2^x$",
+       "misoppfatning": "At ein alltid legg til endringa. Ved nedgang trekkjer ein ho frå $1$.",
+       "aspekt": "em-under-ein"
+      },
+      {
+       "tekst": "$V(x) = 0{,}8 \\cdot 10\\,000^x$",
+       "misoppfatning": "At startverdien og vekstfaktoren kan bytte plass. Startverdien står framfor potensen.",
+       "aspekt": "em-a-og-b"
+      }
+     ],
+     "forklaring": "Startverdien er $10\\,000$ og vekstfaktoren er $1 - 0{,}20 = 0{,}8$.",
+     "aspekt": [
+      "em-a-og-b",
+      "em-under-ein"
+     ]
+    },
+    {
+     "id": "f-em-2",
+     "node": "2P/eksponentiell-modell",
+     "del": 2,
+     "stamme": "Ein fiskebestand på $18\\,000$ fisk minkar med $12\\,\\%$ per år. Kor mange fisk er det att etter $5$ år?",
+     "alternativ": [
+      {
+       "tekst": "Om lag $9499$ fisk",
+       "rett": true
+      },
+      {
+       "tekst": "Om lag $31\\,722$ fisk",
+       "misoppfatning": "At ein legg til endringa i vekstfaktoren: $1{,}12^5$. Ved nedgang er vekstfaktoren $1 - 0{,}12 = 0{,}88$.",
+       "aspekt": "em-under-ein"
+      },
+      {
+       "tekst": "Om lag $7200$ fisk",
+       "misoppfatning": "At nedgangen er like stor i tal kvart år. Prosenten blir rekna av ein stadig mindre bestand."
+      },
+      {
+       "tekst": "Om lag $79\\,200$ fisk",
+       "misoppfatning": "At $b^x$ er det same som $b \\cdot x$. Her blir $18\\,000 \\cdot 0{,}88 \\cdot 5$ rekna i staden for $18\\,000 \\cdot 0{,}88^5$.",
+       "aspekt": "fe-potens"
+      }
+     ],
+     "forklaring": "Modellen er $f(x) = 18\\,000 \\cdot 0{,}88^x$. $f(5) = 18\\,000 \\cdot 0{,}88^5 \\approx 9499$.",
+     "aspekt": [
+      "em-a-og-b",
+      "em-under-ein",
+      "fe-potens"
+     ],
+     "sjekkliste": [
+      "Modellen $f(x) = a \\cdot b^x$ står på papiret",
+      "Vekstfaktoren er $1 - 0{,}12 = 0{,}88$",
+      "Svaret har svarsetning"
+     ]
+    },
+    {
+     "id": "f-er-1",
+     "node": "2P/eksponentiell-regresjon",
+     "del": 1,
+     "stamme": "Ei gruppe har brukt regresjon og fått $f(x) = 40 \\cdot 1{,}25^x$ for talet på ladestasjonar i ein kommune $x$ år etter 2020. Kva fortel modellen?",
+     "alternativ": [
+      {
+       "tekst": "Det var $40$ stasjonar i 2020, og talet aukar med $25\\,\\%$ per år.",
+       "rett": true
+      },
+      {
+       "tekst": "Det var $40$ stasjonar i 2020, og talet aukar med $1{,}25\\,\\%$ per år.",
+       "misoppfatning": "At $b = 1{,}25$ betyr $1{,}25\\,\\%$. Veksten er $b - 1 = 0{,}25 = 25\\,\\%$.",
+       "aspekt": "er-les-b"
+      },
+      {
+       "tekst": "Det var $40$ stasjonar i 2020, og talet aukar med $125\\,\\%$ per år.",
+       "misoppfatning": "At $b$ gonga med $100$ er veksten. $125\\,\\%$ er den nye verdien i prosent av den gamle.",
+       "aspekt": "er-les-b"
+      },
+      {
+       "tekst": "Det var $1{,}25$ stasjonar i 2020, og talet aukar med $40\\,\\%$ per år.",
+       "misoppfatning": "At $a$ og $b$ bytte plass. Startverdien $a = 40$ står framfor potensen.",
+       "aspekt": "em-a-og-b"
+      }
+     ],
+     "forklaring": "$a = 40$ er talet når $x = 0$. $b - 1 = 0{,}25 = 25\\,\\%$ per år.",
+     "aspekt": [
+      "er-les-b",
+      "em-a-og-b"
+     ]
+    },
+    {
+     "id": "f-er-2",
+     "node": "2P/eksponentiell-regresjon",
+     "del": 2,
+     "stamme": "Regresjon gav $f(x) = 1520 \\cdot 1{,}043^x$ for talet på medlemer i ein klubb $x$ år etter 2018. I 2023 hadde klubben $1900$ medlemer. Kva gir modellen for 2023, og kor mykje ligg han frå det faktiske talet?",
+     "alternativ": [
+      {
+       "tekst": "Om lag $1876$, altså $24$ under",
+       "rett": true
+      },
+      {
+       "tekst": "Om lag $7927$, altså $6027$ over",
+       "misoppfatning": "At $b^x$ er det same som $b \\cdot x$. Her blir $1520 \\cdot 1{,}043 \\cdot 5$ rekna i staden for $1520 \\cdot 1{,}043^5$.",
+       "aspekt": "fe-potens"
+      },
+      {
+       "tekst": "Om lag $1847$, altså $53$ under",
+       "misoppfatning": "At fem år med $4{,}3\\,\\%$ gir $5 \\cdot 4{,}3\\,\\% = 21{,}5\\,\\%$. Veksten kjem på toppen av ein veksande verdi.",
+       "aspekt": "fe-potens"
+      },
+      {
+       "tekst": "Om lag $1876$, altså $24$ over",
+       "misoppfatning": "At ein kan trekkje frå i den retninga ein vil. Modellen $1876$ er mindre enn $1900$, så han ligg under."
+      }
+     ],
+     "forklaring": "$x = 2023 - 2018 = 5$. $f(5) = 1520 \\cdot 1{,}043^5 \\approx 1876$, og $1900 - 1876 = 24$.",
+     "aspekt": [
+      "er-les-b",
+      "em-a-og-b",
+      "fe-potens"
+     ],
+     "sjekkliste": [
+      "$x = 5$ står på papiret",
+      "Du har rekna ut $1520 \\cdot 1{,}043^5$ med kalkulator",
+      "Du har samanlikna med $1900$"
+     ]
+    },
+    {
+     "id": "f-pp-1",
+     "node": "2P/prosentpoeng",
+     "del": 1,
+     "stamme": "Delen elevar som er med i eit idrettslag går frå $60\\,\\%$ til $45\\,\\%$. Kva er rett?",
+     "alternativ": [
+      {
+       "tekst": "Nedgang på $15$ prosentpoeng, som er $25\\,\\%$.",
+       "rett": true
+      },
+      {
+       "tekst": "Nedgang på $15\\,\\%$, som er $15$ prosentpoeng.",
+       "misoppfatning": "At prosent og prosentpoeng betyr det same.",
+       "aspekt": "pp-differanse"
+      },
+      {
+       "tekst": "Nedgang på $25$ prosentpoeng, som er $15\\,\\%$.",
+       "misoppfatning": "At prosentpoeng er den relative endringa. Prosentpoeng er differansen $60 - 45$.",
+       "aspekt": "pp-differanse"
+      },
+      {
+       "tekst": "Nedgang på $15$ prosentpoeng, som er $33\\,\\%$.",
+       "misoppfatning": "At ein kan dele endringa på den nye verdien. Ein deler på startverdien $60$.",
+       "aspekt": "pe-startverdi"
+      }
+     ],
+     "forklaring": "Differansen er $60 - 45 = 15$ prosentpoeng. $\\frac{15}{60} = 0{,}25 = 25\\,\\%$.",
+     "aspekt": [
+      "pp-differanse",
+      "pe-startverdi"
+     ]
+    },
+    {
+     "id": "f-pp-2",
+     "node": "2P/prosentpoeng",
+     "del": 2,
+     "stamme": "Ein bank auka renta på eit lån frå $4{,}6\\,\\%$ til $5{,}5\\,\\%$. Kor mange prosent har renta auka?",
+     "alternativ": [
+      {
+       "tekst": "$19{,}6\\,\\%$",
+       "rett": true
+      },
+      {
+       "tekst": "$0{,}9\\,\\%$",
+       "misoppfatning": "At differansen mellom prosenttala er auken i prosent. Differansen er $0{,}9$ prosentpoeng.",
+       "aspekt": "pp-differanse"
+      },
+      {
+       "tekst": "$16{,}4\\,\\%$",
+       "misoppfatning": "At ein kan dele endringa på den nye renta. Ein deler på startverdien $4{,}6$.",
+       "aspekt": "pe-startverdi"
+      },
+      {
+       "tekst": "$119{,}6\\,\\%$",
+       "misoppfatning": "At ny rente delt på gammal rente er auken. $119{,}6\\,\\%$ er den nye renta i prosent av den gamle."
+      }
+     ],
+     "forklaring": "Auken er $5{,}5 - 4{,}6 = 0{,}9$ prosentpoeng. $\\frac{0{,}9}{4{,}6} \\approx 0{,}196 = 19{,}6\\,\\%$.",
+     "aspekt": [
+      "pp-differanse",
+      "pe-startverdi"
+     ],
+     "sjekkliste": [
+      "Differansen i prosentpoeng står på papiret",
+      "Du har delt på den gamle renta",
+      "Svaret har prosentteikn og svarsetning"
+     ]
+    },
+    {
+     "id": "f-vf-1",
+     "node": "2P/vekstfaktor",
+     "del": 1,
+     "stamme": "Prisen på ein mobil blir sett opp $10\\,\\%$, og han kostar no $2200$ kr. Kva kosta han før?",
+     "alternativ": [
+      {
+       "tekst": "$2000$ kr",
+       "rett": true
+      },
+      {
+       "tekst": "$1980$ kr",
+       "misoppfatning": "At ein trekkjer $10\\,\\%$ frå den nye prisen. Auken er rekna av den gamle prisen, så ein deler på $1{,}1$.",
+       "aspekt": "vf-opphavleg"
+      },
+      {
+       "tekst": "$2420$ kr",
+       "misoppfatning": "At ein gongar den nye prisen med vekstfaktoren. Ein deler på $1{,}1$.",
+       "aspekt": "vf-opphavleg"
+      },
+      {
+       "tekst": "$220$ kr",
+       "misoppfatning": "At vekstfaktoren er prosenten som desimaltal, $0{,}1$. Han er $1 + 0{,}1$.",
+       "aspekt": "vf-ein-pluss-minus"
+      }
+     ],
+     "forklaring": "Vekstfaktoren er $1 + 0{,}1 = 1{,}1$. $\\frac{2200}{1{,}1} = 2000$ kr.",
+     "aspekt": [
+      "vf-ein-pluss-minus",
+      "vf-opphavleg"
+     ]
+    },
+    {
+     "id": "f-vf-2",
+     "node": "2P/vekstfaktor",
+     "del": 2,
+     "stamme": "Ein elbil mista $14\\,\\%$ av verdien det fyrste året og er då verd $288\\,100$ kr. Kva kosta bilen ny?",
+     "alternativ": [
+      {
+       "tekst": "$335\\,000$ kr",
+       "rett": true
+      },
+      {
+       "tekst": "$328\\,434$ kr",
+       "misoppfatning": "At ein legg $14\\,\\%$ til den nye verdien. Nedgangen er rekna av nypris, så ein deler på $0{,}86$.",
+       "aspekt": "vf-opphavleg"
+      },
+      {
+       "tekst": "$252\\,719$ kr",
+       "misoppfatning": "At ein bruker $1{,}14$ som vekstfaktor ved nedgang. Han er $1 - 0{,}14 = 0{,}86$.",
+       "aspekt": "vf-ein-pluss-minus"
+      },
+      {
+       "tekst": "$247\\,766$ kr",
+       "misoppfatning": "At ein gongar den nye verdien med vekstfaktoren $0{,}86$. Ein deler på han.",
+       "aspekt": "vf-opphavleg"
+      }
+     ],
+     "forklaring": "Vekstfaktoren er $1 - 0{,}14 = 0{,}86$. $\\frac{288\\,100}{0{,}86} = 335\\,000$ kr.",
+     "aspekt": [
+      "vf-ein-pluss-minus",
+      "vf-opphavleg"
+     ],
+     "sjekkliste": [
+      "Vekstfaktoren står på papiret",
+      "Du har delt, ikkje gonga",
+      "Svaret har eining og svarsetning"
+     ]
+    },
+    {
+     "id": "f-ft-1",
+     "node": "2P/finne-tid-eller-prosent",
+     "del": 1,
+     "stamme": "Ein verdi er $100$ i 2020 og $900$ i 2022. Veksten er eksponentiell, med same prosent kvart år. Kva år er verdien fyrste gong over $5000$ ved same vekst?",
+     "alternativ": [
+      {
+       "tekst": "2024",
+       "rett": true
+      },
+      {
+       "tekst": "2023",
+       "misoppfatning": "At vekstfaktoren er $9 : 2 = 4{,}5$. Då er verdien over $5000$ etter tre år. Ein skal ta kvadratrota av $9$, som er $3$.",
+       "aspekt": "ft-rot"
+      },
+      {
+       "tekst": "2033",
+       "misoppfatning": "At verdien aukar med $400$ per år. Veksten er eksponentiell, så auken blir større.",
+       "aspekt": "le-differanse-forhold"
+      }
+     ],
+     "forklaring": "$b^2 = 9$, så $b = 3$. $100 \\cdot 3^3 = 2700$ og $100 \\cdot 3^4 = 8100$. Det tek $4$ år, altså 2024.",
+     "aspekt": [
+      "ft-rot",
+      "ft-eksponent"
+     ]
+    },
+    {
+     "id": "f-ft-2",
+     "node": "2P/finne-tid-eller-prosent",
+     "del": 2,
+     "stamme": "Ein kommune hadde $18\\,400$ innbyggjarar i 2014 og $21\\,300$ i 2024. Folketalet veks eksponentielt. Kva år passerer det $26\\,000$ ved same vekst?",
+     "alternativ": [
+      {
+       "tekst": "2038",
+       "rett": true
+      },
+      {
+       "tekst": "2037",
+       "misoppfatning": "At veksten per år er den samla auken delt på $10$. Då blir vekstfaktoren $1{,}0158$ og ikkje $1{,}0147$.",
+       "aspekt": "ft-rot"
+      },
+      {
+       "tekst": "2041",
+       "misoppfatning": "At folketalet aukar med $290$ per år. Veksten er eksponentiell, så auken blir større.",
+       "aspekt": "le-differanse-forhold"
+      }
+     ],
+     "forklaring": "$b = \\sqrt[10]{\\frac{21\\,300}{18\\,400}} \\approx 1{,}0147$. $18\\,400 \\cdot 1{,}0147^{23} \\approx 25\\,764$ og $18\\,400 \\cdot 1{,}0147^{24} \\approx 26\\,144$. Det tek $24$ år frå 2014, altså 2038.",
+     "aspekt": [
+      "ft-rot",
+      "ft-eksponent"
+     ],
+     "sjekkliste": [
+      "Vekstfaktoren er rekna med tiande rota",
+      "Du har prøvd deg fram med ulike år",
+      "Svaret er eit årstal, ikkje talet på år"
+     ]
+    },
+    {
+     "id": "f-lp-1",
+     "node": "2P/lese-program",
+     "del": 1,
+     "stamme": "Kva skriv programmet ut?",
+     "kode": "v = 50\nn = 0\nwhile v < 300:\n    v = v * 2\n    n = n + 1\nprint(n)\nprint(v)",
+     "alternativ": [
+      {
+       "tekst": "`3` og `400` på kvar si linje",
+       "rett": true
+      },
+      {
+       "tekst": "`2` og `200` på kvar si linje",
+       "misoppfatning": "At løkka stoppar før grensa. Etter to rundar er `v` lik $200$, som er under $300$, så løkka køyrer ein gong til.",
+       "aspekt": "lp-runde-print"
+      },
+      {
+       "tekst": "`3` og `300` på kvar si linje",
+       "misoppfatning": "At `v` stoppar nøyaktig på grensa. Siste runde dobler $200$ til $400$.",
+       "aspekt": "lp-runde-print"
+      },
+      {
+       "tekst": "`400` og `3` på kvar si linje",
+       "misoppfatning": "At rekkjefølgja på `print` ikkje spelar rolle. Fyrste `print` skriv ut `n`.",
+       "aspekt": "lp-runde-print"
+      }
+     ],
+     "forklaring": "Rundane gir $v = 100$, $200$ og $400$, og $n = 3$. Då er $v$ over $300$. Fyrst blir `n` skriven ut, så `v`.",
+     "aspekt": [
+      "lp-runde-print",
+      "ft-eksponent"
+     ]
+    },
+    {
+     "id": "f-lp-2",
+     "node": "2P/lese-program",
+     "del": 2,
+     "stamme": "Programmet viser ei sparing med $3\\,\\%$ rente. Kva skriv det ut?",
+     "kode": "kr = 25000\naar = 0\nwhile kr < 40000:\n    kr = kr * 1.03\n    aar = aar + 1\nprint(aar)",
+     "alternativ": [
+      {
+       "tekst": "`16`",
+       "rett": true
+      },
+      {
+       "tekst": "`15`",
+       "misoppfatning": "At løkka stoppar før grensa. Etter $15$ år er `kr` om lag $38\\,949$, som er under $40\\,000$, så løkka køyrer ein gong til.",
+       "aspekt": "lp-runde-print"
+      },
+      {
+       "tekst": "`20`",
+       "misoppfatning": "At sparinga aukar med $750$ kr per år. $15\\,000 : 750 = 20$. Auken blir større for kvart år.",
+       "aspekt": "le-differanse-forhold"
+      }
+     ],
+     "forklaring": "$25\\,000 \\cdot 1{,}03^{15} \\approx 38\\,949$ og $25\\,000 \\cdot 1{,}03^{16} \\approx 40\\,118$. Då er `kr` over $40\\,000$, og `aar` er $16$.",
+     "aspekt": [
+      "lp-runde-print",
+      "ft-eksponent"
+     ],
+     "sjekkliste": [
+      "Du har skrive ned `kr` etter fleire runder",
+      "Du har sjekka når vilkåret `kr < 40000` blir usant",
+      "Du har skrive ned kva `print` viser"
+     ]
+    },
+    {
+     "id": "f-fe-1",
+     "node": "2P/fleire-endringar",
+     "del": 1,
+     "stamme": "Ei månadsløn på $30\\,000$ kr aukar $10\\,\\%$ to år på rad. Kva er lønna etter to år?",
+     "alternativ": [
+      {
+       "tekst": "$36\\,300$ kr",
+       "rett": true
+      },
+      {
+       "tekst": "$36\\,000$ kr",
+       "misoppfatning": "At to gonger $10\\,\\%$ er $20\\,\\%$. Andre året blir rekna av $33\\,000$ kr.",
+       "aspekt": "fe-gonge"
+      },
+      {
+       "tekst": "$66\\,000$ kr",
+       "misoppfatning": "At $b^n$ er det same som $b \\cdot n$. To år gir $1{,}1 \\cdot 1{,}1$.",
+       "aspekt": "fe-potens"
+      },
+      {
+       "tekst": "$33\\,000$ kr",
+       "misoppfatning": "At berre eitt år tel. Lønna aukar ein gong til året etter."
+      }
+     ],
+     "forklaring": "$30\\,000 \\cdot 1{,}1^2 = 30\\,000 \\cdot 1{,}21 = 36\\,300$ kr.",
+     "aspekt": [
+      "fe-potens",
+      "fe-gonge"
+     ]
+    },
+    {
+     "id": "f-fe-2",
+     "node": "2P/fleire-endringar",
+     "del": 2,
+     "stamme": "Medlemstalet i ein klubb gjekk ned $8\\,\\%$ i 2023 og opp $14\\,\\%$ i 2024. Kor mange prosent er den samla endringa over dei to åra?",
+     "alternativ": [
+      {
+       "tekst": "$4{,}9\\,\\%$ auke",
+       "rett": true
+      },
+      {
+       "tekst": "$6\\,\\%$ auke",
+       "misoppfatning": "At ein kan leggje saman prosentane, $-8 + 14$. Auken i 2024 blir rekna av eit lågare tal.",
+       "aspekt": "fe-gonge"
+      },
+      {
+       "tekst": "$104{,}9\\,\\%$ auke",
+       "misoppfatning": "At vekstfaktoren $1{,}049$ er endringa. Endringa er $1{,}049 - 1$.",
+       "aspekt": "vf-ein-pluss-minus"
+      },
+      {
+       "tekst": "$1{,}1\\,\\%$ auke",
+       "misoppfatning": "At ein gongar prosentane, $0{,}08 \\cdot 0{,}14$. Ein gongar vekstfaktorane $0{,}92$ og $1{,}14$.",
+       "aspekt": "fe-gonge"
+      }
+     ],
+     "forklaring": "$0{,}92 \\cdot 1{,}14 = 1{,}0488$, så medlemstalet auka med $4{,}9\\,\\%$.",
+     "aspekt": [
+      "fe-gonge",
+      "vf-ein-pluss-minus"
+     ],
+     "sjekkliste": [
+      "Begge vekstfaktorane står på papiret",
+      "Du har gonga faktorane, ikkje lagt saman prosentane",
+      "Svaret er gitt som endring i prosent"
+     ]
+    },
+    {
+     "id": "f-le-1",
+     "node": "2P/lineaer-mot-eksponentiell",
+     "del": 1,
+     "stamme": "Ola har $1000$ kr og legg til $100$ kr kvar månad. Mia har $1000$ kr og får $10\\,\\%$ rente per månad. Kven har mest etter $2$ månader?",
+     "alternativ": [
+      {
+       "tekst": "Mia, med $1210$ kr mot $1200$ kr",
+       "rett": true
+      },
+      {
+       "tekst": "Like mykje, med $1200$ kr kvar",
+       "misoppfatning": "At $10\\,\\%$ av $1000$ kr gir $100$ kr kvar månad. Andre månaden er renta $10\\,\\%$ av $1100$ kr.",
+       "aspekt": "le-differanse-forhold"
+      },
+      {
+       "tekst": "Ola, med $1200$ kr mot $1100$ kr",
+       "misoppfatning": "At renta berre kjem ein gong. Mia får rente to gonger, og $1{,}1^2 = 1{,}21$.",
+       "aspekt": "fe-potens"
+      }
+     ],
+     "forklaring": "Ola: $1000 + 2 \\cdot 100 = 1200$ kr. Mia: $1000 \\cdot 1{,}1^2 = 1210$ kr.",
+     "aspekt": [
+      "le-differanse-forhold",
+      "fe-potens"
+     ]
+    },
+    {
+     "id": "f-le-2",
+     "node": "2P/lineaer-mot-eksponentiell",
+     "del": 2,
+     "stamme": "Bygd A har $3200$ innbyggjarar og får $85$ fleire kvart år. Bygd B har $3200$ innbyggjarar og veks $3\\,\\%$ per år. Kor mange fleire innbyggjarar har B enn A etter $10$ år?",
+     "alternativ": [
+      {
+       "tekst": "$251$",
+       "rett": true
+      },
+      {
+       "tekst": "$110$",
+       "misoppfatning": "At B òg veks med fast tal, $3\\,\\%$ av $3200$ kvart år. Prosenten blir rekna av eit større tal kvart år.",
+       "aspekt": "le-differanse-forhold"
+      },
+      {
+       "tekst": "$28\\,910$",
+       "misoppfatning": "At $b^n$ er det same som $b \\cdot n$. Då reknar ein $3200 \\cdot 1{,}03 \\cdot 10$ i staden for $3200 \\cdot 1{,}03^{10}$.",
+       "aspekt": "fe-potens"
+      },
+      {
+       "tekst": "$4301$",
+       "misoppfatning": "At folketalet i B er svaret. Spørsmålet gjeld skilnaden mellom B og A."
+      }
+     ],
+     "forklaring": "A: $3200 + 10 \\cdot 85 = 4050$. B: $3200 \\cdot 1{,}03^{10} \\approx 4301$. Skilnaden er $4301 - 4050 = 251$.",
+     "aspekt": [
+      "le-differanse-forhold",
+      "fe-potens"
+     ],
+     "sjekkliste": [
+      "Du har rekna folketalet i A og B kvar for seg",
+      "B er rekna med $1{,}03^{10}$",
+      "Svaret er skilnaden, med svarsetning"
+     ]
+    }
+   ],
+   "store": [
+    {
+     "id": "s-pro-1",
+     "del": 2,
+     "nodar": [
+      "2P/vekstfaktor",
+      "2P/lineaer-mot-eksponentiell"
+     ],
+     "tekst": [
+      {
+       "t": "Eit idrettslag hadde "
+      },
+      {
+       "t": "$240$ medlemer i 2020",
+       "rolle": "fakta"
+      },
+      {
+       "t": " og "
+      },
+      {
+       "t": "$300$ i 2024",
+       "rolle": "fakta"
+      },
+      {
+       "t": ". "
+      },
+      {
+       "t": "Kontingenten var $500$ kr i 2020 og $650$ kr i 2024.",
+       "rolle": "stoy"
+      },
+      {
+       "t": " Laget reknar med at medlemstalet veks "
+      },
+      {
+       "t": "like mykje i prosent",
+       "rolle": "fakta"
+      },
+      {
+       "t": " dei neste fire åra. "
+      },
+      {
+       "t": "Kor mange medlemer har laget i 2028?",
+       "rolle": "sporsmal"
+      }
+     ],
+     "grep": {
+      "sporsmal": [
+       {
+        "tekst": "Medlemstalet i 2028",
+        "rett": true
+       },
+       {
+        "tekst": "Kontingenten i 2028",
+        "hint": "Les siste setninga ein gong til."
+       },
+       {
+        "tekst": "Kor mange prosent medlemstalet auka",
+        "hint": "Det er eit steg på vegen, ikkje svaret."
+       }
+      ],
+      "greia": [
+       {
+        "tekst": "Vekstfaktor",
+        "rett": true
+       },
+       {
+        "tekst": "Fast auke per år",
+        "hint": "Teksten seier «like mykje i prosent»."
+       },
+       {
+        "tekst": "Prosentpoeng",
+        "hint": "Her er det ingen prosenttal å samanlikne."
+       }
+      ],
+      "plan": [
+       {
+        "tekst": "$300 : 240$, og så $300$ gonga med svaret",
+        "rett": true
+       },
+       {
+        "tekst": "$300 - 240$, og så $300$ pluss svaret",
+        "hint": "Det gir same auke i tal, ikkje i prosent."
+       },
+       {
+        "tekst": "$650 : 500$, og så $300$ gonga med svaret",
+        "hint": "Kontingenten seier ingenting om medlemstalet."
+       }
+      ]
+     },
+     "svar": {
+      "alternativ": [
+       {
+        "tekst": "$375$",
+        "rett": true
+       },
+       {
+        "tekst": "$360$",
+        "misoppfatning": "At laget får $60$ nye medlemer ein gong til. Same prosent gir fleire nye når laget er større.",
+        "aspekt": "le-differanse-forhold"
+       },
+       {
+        "tekst": "$390$",
+        "misoppfatning": "At vekstfaktoren for kontingenten kan brukast. $1{,}3$ gjeld kontingenten, ikkje medlemstalet."
+       }
+      ],
+      "forklaring": "Vekstfaktoren for fire år er $\\frac{300}{240} = 1{,}25$. $300 \\cdot 1{,}25 = 375$ medlemer."
+     }
+    },
+    {
+     "id": "s-pro-2",
+     "del": 1,
+     "nodar": [
+      "2P/prosentpoeng",
+      "2P/prosentvis-endring"
+     ],
+     "tekst": [
+      {
+       "t": "Ei undersøking ved ein vidaregåande skule viste at "
+      },
+      {
+       "t": "$20\\,\\%$ av elevane brukte skjermen meir enn fire timar kvar kveld i 2023",
+       "rolle": "fakta"
+      },
+      {
+       "t": ". I 2025 var delen "
+      },
+      {
+       "t": "$25\\,\\%$",
+       "rolle": "fakta"
+      },
+      {
+       "t": ". "
+      },
+      {
+       "t": "Det var $400$ elevar med i undersøkinga båe åra. ",
+       "rolle": "stoy"
+      },
+      {
+       "t": "Elevrådet vil ned til $15\\,\\%$ innan 2027. ",
+       "rolle": "stoy"
+      },
+      {
+       "t": "Kor mange prosent har delen auka med frå 2023 til 2025?",
+       "rolle": "sporsmal"
+      }
+     ],
+     "grep": {
+      "sporsmal": [
+       {
+        "tekst": "Prosentvis auke i delen frå 2023 til 2025",
+        "rett": true
+       },
+       {
+        "tekst": "Kor mange elevar som brukar skjermen mykje",
+        "hint": "Spørsmålet gjeld delen, ikkje talet på elevar."
+       },
+       {
+        "tekst": "Kor mykje delen må ned for å nå målet",
+        "hint": "Sjå kva åra i spørsmålet er."
+       }
+      ],
+      "greia": [
+       {
+        "tekst": "Prosentvis endring",
+        "rett": true
+       },
+       {
+        "tekst": "Prosentpoeng",
+        "hint": "Spørsmålet seier «kor mange prosent»."
+       },
+       {
+        "tekst": "Vekstfaktor over fleire år",
+        "hint": "Her er det berre to år å samanlikne."
+       }
+      ],
+      "plan": [
+       {
+        "tekst": "$25 - 20$, og så delt på $20$",
+        "rett": true
+       },
+       {
+        "tekst": "$25 - 20$, og så delt på $25$",
+        "hint": "Delen i 2023 er startverdien."
+       },
+       {
+        "tekst": "Berre $25 - 20$",
+        "hint": "Då får du endringa, ikkje prosenten."
+       }
+      ]
+     },
+     "svar": {
+      "alternativ": [
+       {
+        "tekst": "$25\\,\\%$",
+        "rett": true
+       },
+       {
+        "tekst": "$5\\,\\%$",
+        "misoppfatning": "At differansen mellom prosenttala er auken i prosent. Han er $5$ prosentpoeng.",
+        "aspekt": "pp-differanse"
+       },
+       {
+        "tekst": "$20\\,\\%$",
+        "misoppfatning": "At ein deler endringa på den nye delen. Ein skal dele på startverdien.",
+        "aspekt": "pe-startverdi"
+       },
+       {
+        "tekst": "$125\\,\\%$",
+        "misoppfatning": "At forholdet $\\frac{25}{20}$ er auken. Det er vekstfaktoren, og auken er $1{,}25 - 1 = 0{,}25$.",
+        "aspekt": "vf-ein-pluss-minus"
+       }
+      ],
+      "forklaring": "Delen auka med $25 - 20 = 5$ prosentpoeng. Prosentvis auke: $\\frac{5}{20} = 0{,}25 = 25\\,\\%$."
+     }
+    },
+    {
+     "id": "s-pro-3",
+     "del": 1,
+     "nodar": [
+      "2P/vekstfaktor"
+     ],
+     "tekst": [
+      {
+       "t": "Ein nettbutikk gir "
+      },
+      {
+       "t": "$25\\,\\%$ avslag",
+       "rolle": "fakta"
+      },
+      {
+       "t": " på ei jakke. Etter avslaget kostar ho "
+      },
+      {
+       "t": "$600$ kr",
+       "rolle": "fakta"
+      },
+      {
+       "t": ". "
+      },
+      {
+       "t": "Frakta er $79$ kr. ",
+       "rolle": "stoy"
+      },
+      {
+       "t": "Ei lue i same sal har fått $40\\,\\%$ avslag. ",
+       "rolle": "stoy"
+      },
+      {
+       "t": "Kva kosta jakka før avslaget?",
+       "rolle": "sporsmal"
+      }
+     ],
+     "grep": {
+      "sporsmal": [
+       {
+        "tekst": "Prisen på jakka før avslaget",
+        "rett": true
+       },
+       {
+        "tekst": "Kor mykje avslaget var i kroner",
+        "hint": "Spørsmålet gjeld heile prisen, ikkje berre avslaget."
+       },
+       {
+        "tekst": "Prisen på lua før avslaget",
+        "hint": "Sjekk kva for ei vare spørsmålet gjeld."
+       }
+      ],
+      "greia": [
+       {
+        "tekst": "Vekstfaktor",
+        "rett": true
+       },
+       {
+        "tekst": "Prosentpoeng",
+        "hint": "Her er det ikkje to prosenttal å samanlikne."
+       },
+       {
+        "tekst": "Fast auke per år",
+        "hint": "Teksten nemner ingen år."
+       }
+      ],
+      "plan": [
+       {
+        "tekst": "$600 : 0{,}75$",
+        "rett": true
+       },
+       {
+        "tekst": "$600 \\cdot 1{,}25$",
+        "hint": "Avslaget er rekna av den gamle prisen."
+       },
+       {
+        "tekst": "$600 : 0{,}6$",
+        "hint": "Sjekk kva for ei vare avslaget gjeld."
+       }
+      ]
+     },
+     "svar": {
+      "alternativ": [
+       {
+        "tekst": "$800$ kr",
+        "rett": true
+       },
+       {
+        "tekst": "$750$ kr",
+        "misoppfatning": "At ein legg $25\\,\\%$ til den nye prisen. Avslaget er $25\\,\\%$ av den opphavlege prisen, så ein må dele på $0{,}75$.",
+        "aspekt": "vf-opphavleg"
+       },
+       {
+        "tekst": "$1000$ kr",
+        "misoppfatning": "At avslaget på lua, $40\\,\\%$, gjeld jakka. Vekstfaktoren $0{,}6$ høyrer til lua."
+       },
+       {
+        "tekst": "$625$ kr",
+        "misoppfatning": "At ein legg til $25$ kr fordi avslaget er $25\\,\\%$. Prosent er ikkje kroner.",
+        "aspekt": "vf-ein-pluss-minus"
+       }
+      ],
+      "forklaring": "Vekstfaktoren for $25\\,\\%$ avslag er $1 - 0{,}25 = 0{,}75$. Opphavleg pris: $600 : 0{,}75 = 800$ kr."
+     }
+    },
+    {
+     "id": "s-pro-4",
+     "del": 2,
+     "nodar": [
+      "2P/fleire-endringar",
+      "2P/vekstfaktor"
+     ],
+     "tekst": [
+      {
+       "t": "Ei jente starta ein videokanal og hadde "
+      },
+      {
+       "t": "$8000$ følgjarar ved nyttår 2023",
+       "rolle": "fakta"
+      },
+      {
+       "t": ". Talet auka med "
+      },
+      {
+       "t": "$30\\,\\%$ i 2023",
+       "rolle": "fakta"
+      },
+      {
+       "t": ", gjekk ned med "
+      },
+      {
+       "t": "$10\\,\\%$ i 2024",
+       "rolle": "fakta"
+      },
+      {
+       "t": " og auka med "
+      },
+      {
+       "t": "$20\\,\\%$ i 2025",
+       "rolle": "fakta"
+      },
+      {
+       "t": ". "
+      },
+      {
+       "t": "Ho la ut $120$ videoar i 2024. ",
+       "rolle": "stoy"
+      },
+      {
+       "t": "Målet hennar er $12\\,000$ følgjarar. ",
+       "rolle": "stoy"
+      },
+      {
+       "t": "Kor mange følgjarar hadde ho ved utgangen av 2025?",
+       "rolle": "sporsmal"
+      }
+     ],
+     "grep": {
+      "sporsmal": [
+       {
+        "tekst": "Talet på følgjarar ved utgangen av 2025",
+        "rett": true
+       },
+       {
+        "tekst": "Kor mange følgjarar som manglar til målet",
+        "hint": "Spørsmålet nemner ikkje målet."
+       },
+       {
+        "tekst": "Kor mange prosent talet auka totalt",
+        "hint": "Spørsmålet ber om eit tal på følgjarar."
+       }
+      ],
+      "greia": [
+       {
+        "tekst": "Fleire vekstfaktorar etter kvarandre",
+        "rett": true
+       },
+       {
+        "tekst": "Prosentpoeng",
+        "hint": "Alle endringane er prosent av talet før."
+       },
+       {
+        "tekst": "Fast auke per år",
+        "hint": "Endringane er ulike frå år til år."
+       }
+      ],
+      "plan": [
+       {
+        "tekst": "$8000 \\cdot 1{,}3 \\cdot 0{,}9 \\cdot 1{,}2$",
+        "rett": true
+       },
+       {
+        "tekst": "$8000 \\cdot 1{,}4$, fordi $30 - 10 + 20 = 40$",
+        "hint": "Kvar prosent gjeld talet frå året før."
+       },
+       {
+        "tekst": "$12\\,000 \\cdot 1{,}3 \\cdot 0{,}9 \\cdot 1{,}2$",
+        "hint": "Kva var startverdien?"
+       }
+      ]
+     },
+     "svar": {
+      "alternativ": [
+       {
+        "tekst": "$11\\,232$",
+        "rett": true
+       },
+       {
+        "tekst": "$11\\,200$",
+        "misoppfatning": "At ein legg saman prosentane: $30 - 10 + 20 = 40$. Vekstfaktorane må gongast.",
+        "aspekt": "fe-gonge"
+       },
+       {
+        "tekst": "$13\\,728$",
+        "misoppfatning": "At nedgangen på $10\\,\\%$ gir vekstfaktoren $1{,}1$. Han gir $1 - 0{,}10 = 0{,}9$.",
+        "aspekt": "vf-ein-pluss-minus"
+       },
+       {
+        "tekst": "$16\\,848$",
+        "misoppfatning": "At målet, $12\\,000$, er startverdien. Startverdien er $8000$."
+       }
+      ],
+      "forklaring": "Samla vekstfaktor: $1{,}3 \\cdot 0{,}9 \\cdot 1{,}2 = 1{,}404$. $8000 \\cdot 1{,}404 = 11\\,232$ følgjarar."
+     }
+    },
+    {
+     "id": "s-pro-5",
+     "del": 2,
+     "nodar": [
+      "2P/eksponentiell-modell"
+     ],
+     "tekst": [
+      {
+       "t": "Ein elsparkesykkel kosta "
+      },
+      {
+       "t": "$12\\,000$ kr ny",
+       "rolle": "stoy"
+      },
+      {
+       "t": ". Ei jente kjøpte sparkesykkelen brukt, og verdien er gitt ved "
+      },
+      {
+       "t": "$V(x) = 9000 \\cdot 0{,}85^x$",
+       "rolle": "fakta"
+      },
+      {
+       "t": " kroner, der $x$ er talet på år etter kjøpet. "
+      },
+      {
+       "t": "Ho betaler $600$ kr i året i forsikring.",
+       "rolle": "stoy"
+      },
+      {
+       "t": " Ho vil selje sykkelen "
+      },
+      {
+       "t": "$4$ år etter kjøpet",
+       "rolle": "fakta"
+      },
+      {
+       "t": ". "
+      },
+      {
+       "t": "Kva er verdien av sykkelen då?",
+       "rolle": "sporsmal"
+      }
+     ],
+     "grep": {
+      "sporsmal": [
+       {
+        "tekst": "Verdien av sykkelen etter $4$ år",
+        "rett": true
+       },
+       {
+        "tekst": "Kor mykje verdien fell kvart år",
+        "hint": "Spørsmålet gjeld éin bestemt verdi."
+       },
+       {
+        "tekst": "Kva sykkelen kosta ny",
+        "hint": "Teksten spør om verdien når han skal seljast."
+       }
+      ],
+      "greia": [
+       {
+        "tekst": "Eksponentiell modell",
+        "rett": true
+       },
+       {
+        "tekst": "Lineær modell",
+        "hint": "Funksjonen har $x$ i eksponenten."
+       },
+       {
+        "tekst": "Prosentpoeng",
+        "hint": "Ingen prosenttal blir samanlikna her."
+       }
+      ],
+      "plan": [
+       {
+        "tekst": "Set $x = 4$ i $V(x)$",
+        "rett": true
+       },
+       {
+        "tekst": "Set $x = 4$ i $V(x)$, men bruk $12\\,000$ i staden for $9000$",
+        "hint": "Kva er startverdien i modellen?"
+       },
+       {
+        "tekst": "$9000$ minus $4$ gonger $15\\,\\%$ av $9000$",
+        "hint": "Modellen tek potens, ikkje fast frådrag."
+       }
+      ]
+     },
+     "svar": {
+      "alternativ": [
+       {
+        "tekst": "$4698$ kr",
+        "rett": true
+       },
+       {
+        "tekst": "$3600$ kr",
+        "misoppfatning": "At verdien fell med like mykje kvart år. Han fell med same prosent, så fallet blir mindre.",
+        "aspekt": "le-differanse-forhold"
+       },
+       {
+        "tekst": "$6264$ kr",
+        "misoppfatning": "At nyprisen, $12\\,000$, er startverdien. Startverdien $a$ er $9000$.",
+        "aspekt": "em-a-og-b"
+       },
+       {
+        "tekst": "$30\\,600$ kr",
+        "misoppfatning": "At $0{,}85^4$ er det same som $0{,}85 \\cdot 4$. Fire år gir $0{,}85 \\cdot 0{,}85 \\cdot 0{,}85 \\cdot 0{,}85$.",
+        "aspekt": "fe-potens"
+       }
+      ],
+      "forklaring": "$V(4) = 9000 \\cdot 0{,}85^4 \\approx 9000 \\cdot 0{,}522 \\approx 4698$ kr."
+     }
+    },
+    {
+     "id": "s-pro-6",
+     "del": 2,
+     "nodar": [
+      "2P/finne-tid-eller-prosent"
+     ],
+     "tekst": [
+      {
+       "t": "Ei hybelleige var "
+      },
+      {
+       "t": "$4500$ kr i månaden i 2015",
+       "rolle": "fakta"
+      },
+      {
+       "t": " og "
+      },
+      {
+       "t": "$6300$ kr i 2025",
+       "rolle": "fakta"
+      },
+      {
+       "t": ". Ho har auka med same prosent kvart år. "
+      },
+      {
+       "t": "I same tidsrom auka studiestøtta med $20\\,\\%$. ",
+       "rolle": "stoy"
+      },
+      {
+       "t": "Ein typisk hybel er $18\\,\\mathrm{m}^2$. ",
+       "rolle": "stoy"
+      },
+      {
+       "t": "Kor mange prosent har leiga auka med per år?",
+       "rolle": "sporsmal"
+      }
+     ],
+     "grep": {
+      "sporsmal": [
+       {
+        "tekst": "Den årlege prosentvise auken i leiga",
+        "rett": true
+       },
+       {
+        "tekst": "Kor mange prosent leiga auka totalt",
+        "hint": "Spørsmålet gjeld auken per år."
+       },
+       {
+        "tekst": "Kor mykje studiestøtta auka",
+        "hint": "Sjekk kva spørsmålet gjeld."
+       }
+      ],
+      "greia": [
+       {
+        "tekst": "Vekstfaktor",
+        "rett": true
+       },
+       {
+        "tekst": "Fast auke per år",
+        "hint": "Teksten seier «same prosent kvart år»."
+       },
+       {
+        "tekst": "Prosentpoeng",
+        "hint": "Det er ikkje to prosenttal å samanlikne."
+       }
+      ],
+      "plan": [
+       {
+        "tekst": "$\\sqrt[10]{6300 : 4500}$, og så trekkje frå $1$",
+        "rett": true
+       },
+       {
+        "tekst": "$(6300 - 4500) : 4500$, delt på $10$",
+        "hint": "Prosenten blir lagd på for kvart år."
+       },
+       {
+        "tekst": "$\\sqrt[10]{1{,}2}$, og så trekkje frå $1$",
+        "hint": "Kva for ei opplysning gjeld leiga?"
+       }
+      ]
+     },
+     "svar": {
+      "alternativ": [
+       {
+        "tekst": "$3{,}4\\,\\%$",
+        "rett": true
+       },
+       {
+        "tekst": "$4{,}0\\,\\%$",
+        "misoppfatning": "At ein kan dele den samla auken på $10$ år. Prosenten kjem oppå kvart år, så ein må ta tiande rota.",
+        "aspekt": "ft-rot"
+       },
+       {
+        "tekst": "$40\\,\\%$",
+        "misoppfatning": "At den samla auken er auken per år. Han gjeld alle $10$ åra.",
+        "aspekt": "ft-rot"
+       },
+       {
+        "tekst": "$1{,}8\\,\\%$",
+        "misoppfatning": "At auken i studiestøtta, $20\\,\\%$, kan brukast. Han seier ingenting om leiga."
+       }
+      ],
+      "forklaring": "Samla vekstfaktor: $\\frac{6300}{4500} = 1{,}4$. Årleg vekstfaktor: $\\sqrt[10]{1{,}4} \\approx 1{,}034$. Auken er $3{,}4\\,\\%$ per år."
+     }
+    }
+   ],
+   "namn": "Prosent og vekst"
+  }
+ ],
+ "nodar": {
+  "2P/eksponentiell-modell": {
+   "namn": "Eksponentiell modell",
+   "tekst_elev": "$f(x) = a \\cdot b^x$: $a$ er startverdien, $b$ er vekstfaktoren. Éin periode til gir ein ny multiplikasjon med $b$."
+  },
+  "2P/eksponentiell-regresjon": {
+   "namn": "Eksponentiell regresjon",
+   "tekst_elev": "Legg tala i ein tabell og vel regresjon med modellen «Eksponentiell». Då får du $a$ og $b$. Prosentvis vekst er $(b - 1) \\cdot 100\\,\\%$."
+  },
+  "2P/finne-tid-eller-prosent": {
+   "namn": "Finne tid eller prosent i vekstmodellen",
+   "tekst_elev": "Set modellen lik verdien du vil nå. Løys med skjeringspunkt i GeoGebra eller `Løs(...)` i CAS."
+  },
+  "2P/fleire-endringar": {
+   "namn": "Fleire prosentvise endringar etter kvarandre",
+   "tekst_elev": "Gonger vekstfaktorane. Same endring $n$ gonger gir $b^n$. Ikkje legg saman prosentane."
+  },
+  "2P/lese-program": {
+   "namn": "Lese program for vekst og sparing",
+   "tekst_elev": "Gå gjennom løkka for hand. Skriv ned verdiane etter kvar runde, og sjå kva `print` viser til slutt."
+  },
+  "2P/lineaer-mot-eksponentiell": {
+   "namn": "Lineær mot eksponentiell vekst",
+   "tekst_elev": "Lineær: same tal legg til kvar gong. Eksponentiell: same prosent kvar gong. Sjå på differansen og forholdet i tabellen."
+  },
+  "2P/prosentpoeng": {
+   "namn": "Prosentpoeng",
+   "tekst_elev": "Prosentpoeng er differansen mellom to prosenttal. Prosent endring er ein del av startverdien."
+  },
+  "2P/prosentvis-endring": {
+   "namn": "Prosentvis endring",
+   "tekst_elev": "Prosentvis endring $=$ endring delt på startverdien. Startverdien er alltid den du samanliknar med."
+  },
+  "2P/vekstfaktor": {
+   "namn": "Vekstfaktor",
+   "tekst_elev": "Vekstfaktor er talet du gonger med. Auke på $8\\,\\%$ gir $1{,}08$, nedgang på $8\\,\\%$ gir $0{,}92$. Kjenner du den nye verdien, finn du den opphavlege ved å dele på vekstfaktoren."
+  }
+ }
+}

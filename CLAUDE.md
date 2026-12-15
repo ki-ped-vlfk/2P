@@ -16,8 +16,9 @@ Forenkla fagkart med adaptiv kompetansekartleggar (og seinare eksamenstrening) f
 | Kommando | Kva |
 |---|---|
 | `python3 scripts/bygg.py` | Sjekkar spørsmåla og lagar `site/data/kartleggar.json` (må vere grøn før commit) |
+| `python3 scripts/bygg_trening.py` | Sjekkar treningsbanken (`trening/`) og lagar `site/data/trening.json` (må vere grøn før commit) |
 | `python3 -m unittest discover -s tests` | Testar for byggjesjekken |
-| `node --test` | Testar for den adaptive motoren |
+| `node --test` | Testar for den adaptive motoren og trenaren |
 
 ## Publisering
 GitHub Pages frå greina `gh-pages`. Workflowen `.github/workflows/pages.yml` byggjer og pushar `site/` dit ved kvar push til `main`.

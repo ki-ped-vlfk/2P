@@ -16,6 +16,14 @@ cd site && python3 -m http.server
 
 Opne <http://localhost:8000>. Sida er statisk og kan liggje på kva vevtenar som helst.
 
+## Eksamenstrenaren
+
+`site/tren.html` er ein trenar med to spor: delferdigheiter (kontrast, generalisering og fusjon etter variasjonsteori) og «Bryt ned oppgåva» for store tekstoppgåver. Han les kartleggingsresultatet frå nettlesaren for å velje startsteg, og lagrar berre eiga framgang lokalt.
+
+```sh
+python3 scripts/bygg_trening.py   # sjekkar trening/*.yaml og lagar site/data/trening.json
+```
+
 ## Testar
 
 ```sh
@@ -28,6 +36,7 @@ node --test                       # den adaptive motoren
 | Mappe | Innhald |
 |---|---|
 | `data/` | Kopi av fagkartet `2P.json` |
+| `trening/` | Treningsbanken til eksamenstrenaren (sjå `trening/README.md`), bygd med `scripts/bygg_trening.py` |
 | `sporsmal/` | Spørsmålsbanken, éi fil per tema (sjå `sporsmal/README.md`) |
 | `scripts/bygg.py` | Validerer spørsmåla og byggjer `site/data/kartleggar.json` |
 | `site/` | Nettsida: `engine.js` (adaptiv logikk), `app.js` (visning), `style.css` (tema-variablar øvst) |
