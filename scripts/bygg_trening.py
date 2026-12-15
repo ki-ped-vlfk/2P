@@ -14,7 +14,7 @@ import json
 import sys
 from pathlib import Path
 
-from bygg import FORKUNNSKAP, KART, LOEYPE, ROOT, check_longest, check_text, load_tema_files
+from bygg import FORKUNNSKAP, KART, LOEYPE, ROOT, check_longest, check_shortest_share, check_text, load_tema_files
 
 TRENING = ROOT / "trening"
 UT = ROOT / "site" / "data" / "trening.json"
@@ -29,6 +29,7 @@ class Checker:
         self.errors: list[str] = []
         self.ids: set[str] = set()
         self.aspekt: dict[str, dict] = {}
+        self.kortast: list[bool] = []
 
     def err(self, where: str, msg: str) -> None:
         self.errors.append(f"{where}: {msg}")
@@ -59,7 +60,7 @@ class Checker:
             self.err(where, "treng 2 til 5 alternativ")
         if sum(1 for a in alt if a.get("rett")) != 1:
             self.err(where, "nøyaktig eitt alternativ skal vere rett")
-        check_longest(self.errors, where, alt)
+        check_longest(self.errors, where, alt, self.kortast)
         ut = []
         for j, a in enumerate(alt):
             check_text(self.errors, f"{where} alternativ {j + 1}", a.get("tekst"))
@@ -209,6 +210,7 @@ def build_tema(nodar: dict, loeype: list[str], tema: str, filer: list[dict]) -> 
         if not any(s["aspekt"] == a["id"] for s in sett_ut):
             warnings.append(f"{namn}: aspektet {a['id']} har ikkje variasjonssett")
 
+    check_shortest_share(c.errors, f"tema {tema}", c.kortast)
     ut = {"id": tema, "nodar": tema_nodar, "aspekt": list(c.aspekt.values()),
           "sett": sett_ut, "fusjon": fusjon_ut, "store": store_ut}
     return ut, c.errors, warnings

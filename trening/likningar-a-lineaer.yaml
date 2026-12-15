@@ -8,7 +8,7 @@ sett:
         - id: ll-prove-k1
           stamme: 'Likninga er $3x + 5 = 17$. Er $x = 4$ ei løysing?'
           alternativ:
-            - tekst: 'Ja'
+            - tekst: 'Ja, venstre side blir $17$'
               rett: true
             - tekst: 'Nei, venstre side blir $12$'
               misoppfatning: 'At ein kan gløyme $+5$ når ein set inn. Ein reknar ut heile venstre side: $3 \cdot 4 + 5 = 17$.'
@@ -28,11 +28,11 @@ sett:
       kvifor:
         stamme: 'Same likning, to tal. Kvifor er svaret ulikt?'
         alternativ:
-          - tekst: 'Berre $x = 4$ gjer sidene like.'
+          - tekst: 'Berre $x = 4$ gjer begge sidene like.'
             rett: true
-          - tekst: 'Likninga har fleire løysingar, så ein kan velje fritt.'
+          - tekst: 'Ein kan velje fritt blant fleire løysingar.'
             hint: 'Likninga har berre éi løysing.'
-          - tekst: 'Talet $5$ er for stort til å kunne vere ei løysing.'
+          - tekst: 'Talet $5$ er for stort til å vere ei løysing.'
             hint: 'Det er ikkje storleiken som avgjer, men om sidene blir like.'
     generalisering:
       leietekst: 'Tre situasjonar. Kva viser prøven?'
@@ -55,9 +55,9 @@ sett:
           alternativ:
             - tekst: 'Rett, sidene er $26$ og $26$'
               rett: true
-            - tekst: 'Feil, venstre side blir $34$'
+            - tekst: 'Feil, venstre side er $34$'
               misoppfatning: 'At ein les $-4$ som $+4$ når ein set inn. $5 \cdot 6 - 4 = 26$.'
-            - tekst: 'Feil, venstre side blir $10$'
+            - tekst: 'Feil, venstre side er $10$'
               misoppfatning: 'At ein reknar $5 \cdot (6 - 4)$. Minus $4$ gjeld berre etter at $5 \cdot 6$ er rekna ut.'
           forklaring: '$5 \cdot 6 - 4 = 30 - 4 = 26$. Sidene er like.'
         - id: ll-prove-g3
@@ -99,9 +99,9 @@ sett:
         alternativ:
           - tekst: 'Ein gjer det motsette av det som står.'
             rett: true
-          - tekst: 'Ein trekkjer frå $5$ på begge sider i begge likningane.'
+          - tekst: 'Ein trekkjer frå $5$ i begge likningane.'
             hint: 'I den andre står det minus framfor $5$.'
-          - tekst: 'Ein skal alltid trekkje frå, uansett kva som står.'
+          - tekst: 'Ein skal alltid trekkje frå, uansett.'
             hint: 'Sjå på forteiknet framfor $5$ i kvar likning.'
     generalisering:
       leietekst: 'Tre ulike likningar. Kva er $x$?'
@@ -166,11 +166,11 @@ sett:
       kvifor:
         stamme: 'Same tal, ulike svar. Kva gjer parentesen?'
         alternativ:
-          - tekst: 'Faktoren $2$ gongar både $x$ og $3$.'
+          - tekst: 'Faktoren $2$ gongar både $x$ og talet $3$.'
             rett: true
-          - tekst: 'Parentesen gjer at $x$ må vere eit heilt tal.'
+          - tekst: 'Parentesen gjer at $x$ må vere heiltal.'
             hint: 'Parentesen seier kva som skal gongast, ikkje kva slags tal $x$ er.'
-          - tekst: 'Parentesen betyr at ein kan sløyfe talet $3$ i rekninga.'
+          - tekst: 'Parentesen betyr at ein kan sløyfe $3$.'
             hint: 'Talet $3$ er med, og det blir gonga.'
     generalisering:
       leietekst: 'Parentes og brøk. Alle ledd skal gongast.'
@@ -235,11 +235,11 @@ sett:
       kvifor:
         stamme: 'Dei same tala står i begge tekstane. Kvifor blir likninga ulik?'
         alternativ:
-          - tekst: 'Berre prisen per time blir gonga med $x$.'
+          - tekst: 'Timeprisen er ulik, og berre han blir gonga med $x$.'
             rett: true
-          - tekst: 'Startgebyret skal gongast med $x$, og prisen per time står åleine.'
+          - tekst: 'I den eine blir startgebyret gonga med $x$ i staden for timeprisen.'
             hint: 'Startgebyret blir betalt ein gong, ikkje for kvar time.'
-          - tekst: 'Alle tala i teksten skal gongast med $x$ i likninga.'
+          - tekst: 'Alle tala i teksten blir gonga med $x$.'
             hint: 'Fast beløp blir ikkje gonga med talet på timar.'
     generalisering:
       leietekst: 'Tre prisavtalar. Kva likning passar?'
@@ -306,9 +306,9 @@ sett:
         alternativ:
           - tekst: 'Sjekke at ho passar i samanhengen.'
             rett: true
-          - tekst: 'Alltid runde opp, slik at ho får fleire billettar.'
+          - tekst: 'Alltid runde opp til heile billettar.'
             hint: 'Ho har ikkje pengar til fleire enn ho kan betale.'
-          - tekst: 'Bruke løysinga frå likninga utan å endre henne.'
+          - tekst: 'Bruke løysinga frå likninga som ho er.'
             hint: 'Eit halvt tal passar ikkje til billettar.'
     generalisering:
       leietekst: 'Tre situasjonar. Kva er svaret i teksten?'
@@ -321,7 +321,7 @@ sett:
           alternativ:
             - tekst: '$5$ dagar'
               rett: true
-            - tekst: '$5$ kroner'
+            - tekst: '$5$ kr'
               misoppfatning: 'At svaret får feil eining. $x$ står for dagar, ikkje kroner.'
             - tekst: '$250$ kroner'
               misoppfatning: 'At ein svarer med kostnaden for dagane, $50 \cdot 5$. Spørsmålet gjeld kor lenge.'
@@ -373,11 +373,11 @@ sett:
       kvifor:
         stamme: 'Same formel og same tal. Kvifor blir rekninga ulik?'
         alternativ:
-          - tekst: 'Ulikt ukjend: gonging i det eine, deling i det andre.'
+          - tekst: 'Ulikt ukjend: gonging eller deling i formelen.'
             rett: true
-          - tekst: 'Formelen endrar seg alltid når ein byter kva som er ukjend.'
+          - tekst: 'Formelen endrar seg når ein byter ukjend.'
             hint: 'Formelen er den same. Det er likninga ein får som er ulik.'
-          - tekst: 'Ein skal alltid gonge tala i formelen, uansett kva som er ukjend.'
+          - tekst: 'Ein skal alltid gonge tala i formelen, uansett.'
             hint: 'Når $t$ er ukjend, må ein dele på $60$.'
     generalisering:
       leietekst: 'Tre formlar. Set inn og finn det ukjende.'
@@ -444,9 +444,9 @@ sett:
         alternativ:
           - tekst: 'Operasjonane kjem i ulik rekkjefølgje.'
             rett: true
-          - tekst: 'Ein skal alltid dele først og så trekkje frå, uansett formel.'
+          - tekst: 'Ein skal alltid dele først, uansett formel.'
             hint: 'Sjå på kva som skjer med $x$ først i kvar formel.'
-          - tekst: 'Formlane har ulike variablar, så svara må bli ulike.'
+          - tekst: 'Formlane har ulike variablar.'
             hint: 'Begge formlane har $x$ og $y$.'
     generalisering:
       leietekst: 'Tre formlar. Løys for det oppgitte.'

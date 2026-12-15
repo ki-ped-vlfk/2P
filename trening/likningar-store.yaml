@@ -19,13 +19,13 @@ store:
       sporsmal:
         alternativ:
           - {tekst: 'Talet på månader ho har vore medlem', rett: true}
-          - {tekst: 'Kor mykje ho har betalt i månadsavgift, utan innmeldinga', hint: 'Spørsmålet gjeld talet på månader.'}
-          - {tekst: 'Kor mange månader som trengst før årskortet blir billegare', hint: 'Spørsmålet nemner ikkje årskortet.'}
+          - {tekst: 'Kor mykje ho har betalt i månadsavgift', hint: 'Spørsmålet gjeld talet på månader.'}
+          - {tekst: 'Månader til årskortet er billegare', hint: 'Spørsmålet nemner ikkje årskortet.'}
       greia:
         alternativ:
           - {tekst: 'Likning frå tekst', rett: true}
-          - {tekst: 'Likningssett med to ukjende', hint: 'Her er det berre éi ukjend.'}
-          - {tekst: 'Formelrekning med ein ferdig formel', hint: 'Ingen formel er gitt, du må setje opp likninga sjølv.'}
+          - {tekst: 'Likningssett', hint: 'Her er det berre éi ukjend.'}
+          - {tekst: 'Formelrekning med formel', hint: 'Ingen formel er gitt, du må setje opp likninga sjølv.'}
       plan:
         alternativ:
           - {tekst: '$300 + 200x = 1500$', rett: true}
@@ -62,13 +62,13 @@ store:
       sporsmal:
         alternativ:
           - {tekst: 'Temperaturen i grader celsius', rett: true}
-          - {tekst: 'Temperaturen i fahrenheit når det er $68$ grader celsius', hint: 'Fahrenheit er gitt, og celsius er ukjend.'}
-          - {tekst: 'Kor mange grader fahrenheit som skil kokepunktet frå $68$', hint: 'Spørsmålet gjeld celsius, ikkje ein differanse.'}
+          - {tekst: 'Temperaturen i fahrenheit', hint: 'Fahrenheit er gitt, og celsius er ukjend.'}
+          - {tekst: 'Skilnaden mellom kokepunktet og $68$', hint: 'Spørsmålet gjeld celsius, ikkje ein differanse.'}
       greia:
         alternativ:
           - {tekst: 'Formelrekning', rett: true}
-          - {tekst: 'Likningssett med to ukjende', hint: 'Berre éin bokstav er ukjend.'}
-          - {tekst: 'Likning med fast beløp og pris per eining', hint: 'Her er det ein ferdig formel, ikkje ein pristekst.'}
+          - {tekst: 'Likningssett', hint: 'Berre éin bokstav er ukjend.'}
+          - {tekst: 'Likning med fast beløp', hint: 'Her er det ein ferdig formel, ikkje ein pristekst.'}
       plan:
         alternativ:
           - {tekst: '$\frac{9}{5} \cdot C + 32 = 68$', rett: true}
@@ -104,13 +104,13 @@ store:
     grep:
       sporsmal:
         alternativ:
-          - {tekst: 'Prisen på ein barnebillett', rett: true}
+          - {tekst: 'Prisen på ein enkelt barnebillett', rett: true}
           - {tekst: 'Prisen på ein vaksenbillett', hint: 'Sjekk kva for ein billett spørsmålet gjeld.'}
-          - {tekst: 'Kor mykje ei gruppe med tre vaksne og to barn betalar', hint: 'Den summen er alt gitt i teksten.'}
+          - {tekst: 'Kor mykje tre vaksne og to barn betalar', hint: 'Den summen er alt gitt i teksten.'}
       greia:
         alternativ:
-          - {tekst: 'Likningssett', rett: true}
-          - {tekst: 'Éi lineær likning med éin ukjend', hint: 'Her er det to ukjende prisar.'}
+          - {tekst: 'Likningssett med to ukjende', rett: true}
+          - {tekst: 'Éi likning med éin ukjend', hint: 'Her er det to ukjende prisar.'}
           - {tekst: 'Andregradslikning med to løysingar', hint: 'Ingen opplysning gir $x^2$.'}
       plan:
         alternativ:
@@ -148,13 +148,13 @@ store:
       sporsmal:
         alternativ:
           - {tekst: 'Talet på timar som gir lik pris', rett: true}
-          - {tekst: 'Kva prisen er der grafane skjer kvarandre, i kroner', hint: 'Spørsmålet gjeld timar, ikkje kroner.'}
-          - {tekst: 'Kor mykje det billigaste tilbodet kostar etter $24$ timar', hint: 'Spørsmålet gjeld lik pris, ikkje ein pris etter ei tid.'}
+          - {tekst: 'Prisen der grafane skjer kvarandre', hint: 'Spørsmålet gjeld timar, ikkje kroner.'}
+          - {tekst: 'Billigaste pris etter $24$ timar', hint: 'Spørsmålet gjeld lik pris, ikkje ein pris etter ei tid.'}
       greia:
         alternativ:
           - {tekst: 'Skjeringspunkt mellom grafar', rett: true}
-          - {tekst: 'Likningssett med to ukjende prisar og billettar', hint: 'Her er det éin variabel, og to prisfunksjonar.'}
-          - {tekst: 'Andregradslikning med nullpunkt og toppunkt', hint: 'Begge grafane er rette linjer.'}
+          - {tekst: 'Likningssett med to ukjende', hint: 'Her er det éin variabel, og to prisfunksjonar.'}
+          - {tekst: 'Andregradslikning med toppunkt', hint: 'Begge grafane er rette linjer.'}
       plan:
         alternativ:
           - {tekst: '$120 + 30x = 300 + 15x$', rett: true}
@@ -191,18 +191,18 @@ store:
       sporsmal:
         alternativ:
           - {tekst: 'Antal koppar med positivt overskot', rett: true}
-          - {tekst: 'Kor stort det største overskotet kan bli, og kva antal som gir det', hint: 'Det største overskotet er ikkje spørsmålet.'}
-          - {tekst: 'Kor mange koppar ho kan selje per dag før kafeen er full', hint: 'Spørsmålet gjeld overskotet, ikkje plassen.'}
+          - {tekst: 'Kor stort det største overskotet blir', hint: 'Det største overskotet er ikkje spørsmålet.'}
+          - {tekst: 'Kor mange koppar kafeen rommar', hint: 'Spørsmålet gjeld overskotet, ikkje plassen.'}
       greia:
         alternativ:
-          - {tekst: 'Nullpunkt på parabel', rett: true}
-          - {tekst: 'Skjeringspunkt mellom to rette linjer', hint: 'Her er det berre ein graf, og han er ein parabel.'}
-          - {tekst: 'Likning med fast beløp og pris per eining', hint: 'Modellen er ein parabel, ikkje ei rett linje.'}
+          - {tekst: 'Nullpunkt på ein parabel', rett: true}
+          - {tekst: 'Skjeringspunkt mellom linjer', hint: 'Her er det berre ein graf, og han er ein parabel.'}
+          - {tekst: 'Likning med fast beløp', hint: 'Modellen er ein parabel, ikkje ei rett linje.'}
       plan:
         alternativ:
           - {tekst: 'Sjå kor parabelen ligg over aksen', rett: true}
-          - {tekst: 'Berre nullpunkta, $x = 10$ og $x = 50$', hint: 'Nullpunkta er grensene, ikkje heile svaret.'}
-          - {tekst: 'Berre toppunktet, fordi overskotet er størst der', hint: 'Overskotet er positivt over eit heilt område.'}
+          - {tekst: 'Berre nullpunkta, $x = 10$ og $50$', hint: 'Nullpunkta er grensene, ikkje heile svaret.'}
+          - {tekst: 'Berre toppunktet, der overskotet er størst', hint: 'Overskotet er positivt over eit heilt område.'}
     svar:
       alternativ:
         - tekst: 'Mellom $10$ og $50$ koppar'

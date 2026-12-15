@@ -60,11 +60,11 @@ sporsmal:
     alternativ:
       - tekst: 'Ulikskapen har ingen løysing.'
         rett: true
-      - tekst: 'Berre negative tal er løysingar, fordi tala er mindre enn null.'
+      - tekst: 'Berre negative tal er løysingar.'
         misoppfatning: 'At ein ulikskap med $<$ berre har negative løysingar. For $x = -3$ er $x^2 + 1 = 10$, og $10 < 0$ er usant.'
-      - tekst: 'Alle tal er løysingar, fordi $x^2 + 1$ aldri blir null.'
+      - tekst: 'Alle tal er løysingar.'
         misoppfatning: 'At ein kan slutte frå éin verdi. Ingen av testane gir ein sann ulikskap, for $x^2 + 1 \ge 1$.'
-      - tekst: 'Berre $x = 0$ er løysing, fordi $x^2$ då er lik null.'
+      - tekst: 'Berre $x = 0$ er løysing.'
         misoppfatning: 'At ein ser bort frå $+1$. For $x = 0$ er $x^2 + 1 = 1$, og $1 < 0$ er usant.'
     forklaring: 'Alle tre testane gir ein usann ulikskap: $1$, $5$ og $10$ er ikkje mindre enn $0$. Sidan $x^2 \ge 0$, er $x^2 + 1 \ge 1$, så det finst ingen løysing.'
 
@@ -112,13 +112,13 @@ sporsmal:
     kritisk_aspekt: 'CAS-svaret blir lese nøye: retning, endepunkt og kva det tyder i samanhengen.'
     stamme: 'Ein elev tener $150$ kr per dag og har $200$ kr frå før. Ho vil ha minst $1100$ kr. La $x$ vere talet på dagar. CAS: `Løs(200 + 150x >= 1100)` gir `x >= 6`. Kva tyder svaret?'
     alternativ:
-      - tekst: 'Ho må jobbe minst $6$ dagar.'
+      - tekst: 'Ho må jobbe minst $6$ dagar for å nå målet.'
         rett: true
-      - tekst: 'Ho må jobbe meir enn $6$ dagar, for $6$ dagar er ikkje nok.'
+      - tekst: 'Ho må jobbe meir enn $6$ dagar for å nå målet.'
         misoppfatning: 'At endepunktet ikkje er med. Ved $\ge$ er $6$ med: $200 + 150 \cdot 6 = 1100$.'
-      - tekst: 'Ho kan jobbe høgst $6$ dagar for å nå målet.'
+      - tekst: 'Ho kan jobbe høgst $6$ dagar.'
         misoppfatning: 'At $\ge$ tyder «høgst». Fleire dagar gir meir pengar, så ho må jobbe minst $6$ dagar.'
-      - tekst: 'Ho må jobbe nøyaktig $6$ dagar, ikkje fleire.'
+      - tekst: 'Ho må jobbe nøyaktig $6$ dagar for å nå målet.'
         misoppfatning: 'At CAS-svaret er eitt tal. Ulikskapen har alle tal frå og med $6$ som løysing.'
     forklaring: 'Med $6$ dagar er $200 + 150 \cdot 6 = 1100$, akkurat nok. Med fleire dagar blir det meir. Altså minst $6$ dagar.'
 

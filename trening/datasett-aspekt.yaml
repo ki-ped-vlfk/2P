@@ -1,0 +1,28 @@
+# Kritiske aspekt for Datasett og presentasjon. Dei same aspekta står som `kritisk_aspekt` i
+# sporsmal/datasett.yaml.
+tema: datasett
+aspekt:
+  - id: ss-kven-kva
+    node: 2P/statistisk-sporsmaal
+    tekst: 'Spørsmålet seier kven og kva som blir målt, og svaret varierer.'
+  - id: su-utval
+    node: 2P/statistisk-undersoking
+    tekst: 'Utvalet må likne på dei ein vil seie noko om.'
+  - id: su-rekkjefolgje
+    node: 2P/statistisk-undersoking
+    tekst: 'Rekkjefølgja er planleggje, samle inn, ordne og presentere.'
+  - id: fd-kjelde
+    node: 2P/finne-data
+    tekst: 'Ei kjelde er påliteleg når ho seier kven som samla inn tala, når og korleis.'
+  - id: fd-samanlikne
+    node: 2P/finne-data
+    tekst: 'Tal kan berre samanliknast når dei måler det same på same måte.'
+  - id: vd-type
+    node: 2P/velje-diagram
+    tekst: 'Søyle samanliknar, sektor viser delar av ein heilskap, linje viser utvikling over tid.'
+  - id: vd-akse
+    node: 2P/velje-diagram
+    tekst: 'Ein avkorta akse gjer små skilnader store.'
+  - id: pf-konklusjon
+    node: 2P/presentere-funn
+    tekst: 'Konklusjonen seier berre det tala viser, ikkje kvifor.'

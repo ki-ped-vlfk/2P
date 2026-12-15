@@ -1,0 +1,512 @@
+# Trening: statistisk spørsmål, statistisk undersøking og finne data. Sjå trening/README.md for formatet.
+tema: datasett
+sett:
+  - aspekt: ss-kven-kva
+    kontrast:
+      leietekst: 'Same tema, to spørsmål. Kva er ulikt?'
+      par:
+        - id: ss-kven-kva-k1
+          stamme: 'Ein elev vil undersøke skjermtid og skriv spørsmålet «Brukar ungdom for mykje tid på skjermen?» Er det eit godt statistisk spørsmål?'
+          alternativ:
+            - tekst: 'Nei, «ungdom» og «for mykje» er uklare.'
+              rett: true
+            - tekst: 'Ja, alle veit kva «for mykje» tyder, så ein kan telje svara.'
+              misoppfatning: 'At eit vagt uttrykk som «for mykje» kan målast utan ei grense.'
+            - tekst: 'Ja, for svaret kan bli eit tal.'
+              misoppfatning: 'At alt som kan bli eit tal er eit statistisk spørsmål. Spørsmålet må òg seie kven og kva som blir målt.'
+            - tekst: 'Nei, skjermtid kan ikkje undersøkast med data.'
+              misoppfatning: 'At skjermtid ikkje kan målast. Ho kan målast i timar.'
+          forklaring: 'Spørsmålet seier ikkje kven «ungdom» er, og kva som er «for mykje». Då kan ikkje svara tolkast.'
+        - id: ss-kven-kva-k2
+          stamme: 'Ein elev vil undersøke skjermtid og skriv spørsmålet «Kor mange timar brukar elevane på VG2 ved ein skule på skjermen kvar skuledag?» Er det eit godt statistisk spørsmål?'
+          alternativ:
+            - tekst: 'Ja, det seier kven, kva og kor ofte det gjeld.'
+              rett: true
+            - tekst: 'Nei, eit godt spørsmål kan ikkje nemne ein bestemt skule.'
+              misoppfatning: 'At ei avgrensing gjer spørsmålet dårleg. Avgrensinga seier kven som er med.'
+            - tekst: 'Nei, svaret blir det same for alle elevane.'
+              misoppfatning: 'At svaret ikkje varierer. Elevane brukar ulikt mange timar.'
+          forklaring: 'Spørsmålet seier kven (elevane på VG2 ved ein skule), kva (timar på skjermen) og når (kvar skuledag). Svaret varierer.'
+      kvifor:
+        stamme: 'Kvifor er berre det andre spørsmålet statistisk?'
+        alternativ:
+          - tekst: 'Det seier tydeleg kven og kva som blir målt.'
+            rett: true
+          - tekst: 'Det er kortare og lettare å svare på.'
+            hint: 'Lengda avgjer ikkje om ein kan måle svaret.'
+          - tekst: 'Det spør om fleire elevar enn det første spørsmålet gjer.'
+            hint: 'Sjå på kva ord som seier kven og kva som blir målt.'
+    generalisering:
+      leietekst: 'Tre ulike situasjonar. Kva er eit statistisk spørsmål?'
+      oppgaver:
+        - id: ss-kven-kva-g1
+          stamme: 'Ein klasse vil undersøke søvn. Kva for eit spørsmål er statistisk?'
+          alternativ:
+            - tekst: 'Kor mange timar søv elevane i 2A kvar natt?'
+              rett: true
+            - tekst: 'Kva er den beste måten å sove på?'
+              misoppfatning: 'At «best» kan avgjerast med statistikk. Utan ei presis avgrensing kan ikkje ei måling avgjere noko.'
+            - tekst: 'Er det sunt for folk å sove lite i vekedagane?'
+              misoppfatning: 'At «sunt» og «folk» er presise nok. Det er uklart kven og kva som blir målt.'
+          forklaring: 'Berre det første spørsmålet seier kven (elevane i 2A) og kva (timar søvn), og svaret varierer.'
+        - id: ss-kven-kva-g2
+          stamme: 'Tabellen viser tre spørsmål frå ei undersøking om trening. Kva for eit er statistisk?'
+          tabell:
+            hovud: ['Nr.', 'Spørsmål']
+            rader:
+              - ['$1$', 'Kor mange gonger trenar elevane på VG1 i veka?']
+              - ['$2$', 'Er trening kjekt?']
+              - ['$3$', 'Kva er den beste treningsforma?']
+          alternativ:
+            - tekst: 'Nr. $1$'
+              rett: true
+            - tekst: 'Nr. $2$'
+              misoppfatning: 'At «kjekt» kan målast. Spørsmålet seier verken kven eller kva som skal målast.'
+            - tekst: 'Nr. $3$'
+              misoppfatning: 'At «best» kan avgjerast med statistikk. Utan ei presis avgrensing kan ikkje ei måling avgjere noko.'
+          forklaring: 'Nr. $1$ seier kven (elevane på VG1) og kva (talet på treningar i veka), og svaret varierer.'
+        - id: ss-kven-kva-g3
+          stamme: 'Spørsmålet «Er folk nøgde med bussen?» er for vagt. Kva for ei omskriving gjer det statistisk?'
+          alternativ:
+            - tekst: 'Kor nøgde er elevane ved skulen med bussen, frå $1$ til $5$?'
+              rett: true
+            - tekst: 'Er bussen bra nok for alle som bur langt unna skulen?'
+              misoppfatning: 'At «bra nok» er presist. Det er uklart kva som blir målt.'
+            - tekst: 'Kva er den beste bussruta for dei som bur i kommunen vår?'
+              misoppfatning: 'At «best» kan avgjerast med statistikk. Det er uklart kva «best» måler.'
+          forklaring: 'Det første spørsmålet seier kven (elevane ved skulen) og kva (nøgdheit på ein skala), og svaret varierer.'
+  - aspekt: su-utval
+    kontrast:
+      leietekst: 'Same skule, same spørsmål. Kva er ulikt?'
+      par:
+        - id: su-utval-k1
+          stamme: 'Ein skule med $600$ elevar vil vite kor lang skulevegen er. Dei spør $50$ elevar som blir trekte tilfeldig frå elevlista. Er utvalet godt?'
+          alternativ:
+            - tekst: 'Ja, det kan likne på alle elevane.'
+              rett: true
+            - tekst: 'Nei, ein må spørje alle elevane.'
+              misoppfatning: 'At berre ei full telling duger. Eit utval som liknar på alle kan seie noko om alle.'
+            - tekst: 'Nei, tilfeldige utval blir alltid skeive.'
+              misoppfatning: 'At tilfeldig trekking gir skeivt utval. Tilfeldig trekking er ein måte å få eit utval som liknar.'
+          forklaring: 'Alle elevane har lik sjanse til å bli trekte. Utvalet kan difor likne på alle elevane.'
+        - id: su-utval-k2
+          stamme: 'Ein skule med $600$ elevar vil vite kor lang skulevegen er. Dei spør $50$ elevar som tek bussen. Er utvalet godt?'
+          alternativ:
+            - tekst: 'Nei, bussreisande er ikkje som alle elevane.'
+              rett: true
+            - tekst: 'Ja, $50$ elevar er nok for alle elevane.'
+              misoppfatning: 'At storleiken åleine gjer eit utval godt. Utvalet må likne på alle elevane.'
+            - tekst: 'Ja, alle som blir spurde er elevar ved skulen.'
+              misoppfatning: 'At det held at dei er elevar ved skulen. Dei som tek bussen har ofte lengre skuleveg enn dei andre.'
+          forklaring: 'Elevar som går eller syklar er ikkje med. Utvalet likner ikkje på alle elevane og gir skeive svar.'
+      kvifor:
+        stamme: 'Begge utvala har $50$ elevar. Kvifor er berre det første godt?'
+        alternativ:
+          - tekst: 'Det likner på alle elevane ved skulen.'
+            rett: true
+          - tekst: 'Det er større, så svara er sikrare.'
+            hint: 'Begge utvala har $50$ elevar.'
+          - tekst: 'Elevar som tek bussen svarer sjeldnare ærleg.'
+            hint: 'Det handlar om kven som er med, ikkje om ærlegdom.'
+    generalisering:
+      leietekst: 'Tre ulike undersøkingar. Kva for eit utval er best?'
+      oppgaver:
+        - id: su-utval-g1
+          stamme: 'Ein kommune vil vite kor mange timar innbyggjarane trenar i veka. Kva for eit utval er best?'
+          alternativ:
+            - tekst: 'Innbyggjarar trekte tilfeldig frå folkeregisteret'
+              rett: true
+            - tekst: 'Medlemer på eit treningssenter ein måndag kveld'
+              misoppfatning: 'At dei som er på treningssenteret er som alle innbyggjarane. Dei trenar meir enn dei fleste.'
+            - tekst: 'Dei som svarer på ei nettundersøking på kommunen si side'
+              misoppfatning: 'At frivillige svar gir eit godt utval. Dei som svarer, er ofte dei som er mest opptekne av temaet.'
+            - tekst: 'Besøkande på ei turløype ein laurdag føremiddag'
+              misoppfatning: 'At dei på tur representerer alle. Dei som er ute på tur, trenar meir enn dei fleste.'
+          forklaring: 'Tilfeldig trekking frå alle innbyggjarane gir eit utval som kan likne på alle.'
+        - id: su-utval-g2
+          stamme: 'Ein skule vil vite kor ofte elevane kjøper mat i kantina. Tabellen viser tre utval. Kva for eit er best?'
+          tabell:
+            hovud: ['Utval', 'Kven', 'Storleik']
+            rader:
+              - ['A', 'Dei første i kantinekøen', '$30$']
+              - ['B', 'Elevar trekte tilfeldig frå elevlista', '$30$']
+              - ['C', 'Frivillige som svarer på ein lapp på døra', '$120$']
+          alternativ:
+            - tekst: 'Utval B'
+              rett: true
+            - tekst: 'Utval A'
+              misoppfatning: 'At dei som står i kantinekøen er som alle elevane. Dei kjøper oftare mat enn andre.'
+            - tekst: 'Utval C'
+              misoppfatning: 'At det største utvalet er best. Frivillige svarer ofte ulikt frå dei andre.'
+          forklaring: 'Utval B er trekt tilfeldig frå alle elevane. A og C er skeive sjølv om C er størst.'
+        - id: su-utval-g3
+          stamme: 'Eit lag vil vite kor ofte folk i bygda reiser kollektivt. Dei deler ut spørjeskjema på busshaldeplassen. Kva er problemet?'
+          alternativ:
+            - tekst: 'Utvalet likner ikkje på alle i bygda.'
+              rett: true
+            - tekst: 'Utvalet er for lite til å seie noko.'
+              misoppfatning: 'At problemet er storleiken. Alle på haldeplassen reiser kollektivt, uansett kor mange som svarer.'
+            - tekst: 'Spørjeskjema gir alltid skeive svar i ei undersøking.'
+              misoppfatning: 'At spørjeskjema er skeive som metode. Det er utvalet som er skeivt her.'
+          forklaring: 'Dei på haldeplassen reiser kollektivt. Utvalet gir eit skeivt bilete av alle i bygda.'
+  - aspekt: su-rekkjefolgje
+    kontrast:
+      leietekst: 'Same undersøking. Kor langt er dei komne?'
+      par:
+        - id: su-rekkjefolgje-k1
+          stamme: 'Ein klasse undersøker kor lenge elevane søv. Dei har valt spørsmål og utval. Kva er neste steg?'
+          alternativ:
+            - tekst: 'Samle inn svara frå utvalet'
+              rett: true
+            - tekst: 'Lage eit diagram av svara'
+              misoppfatning: 'At ein kan presentere før ein har data. Diagram kjem etter innsamling og ordning.'
+            - tekst: 'Rekne ut gjennomsnittet av svara'
+              misoppfatning: 'At ein kan rekne før data er samla inn. Det er ingen svar å rekne på enno.'
+          forklaring: 'Rekkjefølgja er planleggje, samle inn, ordne og presentere. Planlegginga er ferdig, så neste steg er å samle inn.'
+        - id: su-rekkjefolgje-k2
+          stamme: 'Ein klasse undersøker kor lenge elevane søv. Dei har samla inn svara. Kva er neste steg?'
+          alternativ:
+            - tekst: 'Ordne svara frå innsamlinga i ein tabell'
+              rett: true
+            - tekst: 'Velje spørsmål og utval'
+              misoppfatning: 'At planlegging kjem etter innsamling. Spørsmål og utval blir valde før ein samlar inn.'
+            - tekst: 'Lage eit diagram direkte frå lista med svar'
+              misoppfatning: 'At ein kan hoppe over å ordne data. Svara må ordnast i ein tabell før ein presenterer dei.'
+          forklaring: 'Innsamlinga er ferdig. Neste steg er å ordne data, før ein presenterer dei.'
+      kvifor:
+        stamme: 'Kvifor er neste steg ulikt i dei to oppgåvene?'
+        alternativ:
+          - tekst: 'Dei er komne ulikt langt i undersøkinga.'
+            rett: true
+          - tekst: 'Klassane undersøker ulike ting.'
+            hint: 'Begge undersøker det same, søvn.'
+          - tekst: 'Rekkjefølgja kan veljast fritt etter kva ein har lyst til.'
+            hint: 'Stega må komme i ei bestemt rekkjefølgje.'
+    generalisering:
+      leietekst: 'Tre ulike situasjonar. Kva er riktig rekkjefølgje?'
+      oppgaver:
+        - id: su-rekkjefolgje-g1
+          stamme: 'Ein elev undersøker kor mange mål eit lag scorar per kamp. Kva for ei rekkjefølgje er riktig?'
+          alternativ:
+            - tekst: 'Planleggje, samle inn, ordne og så presentere'
+              rett: true
+            - tekst: 'Samle inn, så planleggje, ordne og presentere'
+              misoppfatning: 'At ein kan samle inn før ein har planlagt. Ein må vite kva ein spør om og kven som skal svare.'
+            - tekst: 'Planleggje, ordne, så samle inn og presentere'
+              misoppfatning: 'At ein kan ordne data før dei er samla inn. Det er ingenting å ordne.'
+            - tekst: 'Planleggje, presentere, så samle inn og ordne'
+              misoppfatning: 'At ein kan presentere før data er samla inn og ordna.'
+          forklaring: 'Rekkjefølgja er planleggje, samle inn, ordne og presentere.'
+        - id: su-rekkjefolgje-g2
+          stamme: 'Tabellen viser fire handlingar i ei undersøking om skjermtid. Kva for ei handling kjem som nummer tre?'
+          tabell:
+            hovud: ['Handling', 'Kva']
+            rader:
+              - ['A', 'Lage eit søylediagram']
+              - ['B', 'Spørje $40$ elevar']
+              - ['C', 'Skrive spørsmålet og velje utval']
+              - ['D', 'Telle svara i ein frekvenstabell']
+          alternativ:
+            - tekst: 'Handling D'
+              rett: true
+            - tekst: 'Handling B'
+              misoppfatning: 'At innsamlinga kjem som nummer tre. Ho kjem som nummer to, etter planlegginga.'
+            - tekst: 'Handling A'
+              misoppfatning: 'At diagrammet kjem før ordninga. Diagrammet er siste steg.'
+          forklaring: 'Rekkjefølgja er C (planleggje), B (samle inn), D (ordne) og A (presentere).'
+        - id: su-rekkjefolgje-g3
+          stamme: 'Ei gruppe lagar eit sektordiagram før dei har spurt nokon. Kva er feil?'
+          alternativ:
+            - tekst: 'Dei presenterer før dei har samla inn data.'
+              rett: true
+            - tekst: 'Sektordiagram kan ikkje brukast her.'
+              misoppfatning: 'At sektordiagram er forbode. Feilen er når dei lagar diagrammet, ikkje diagramtypen.'
+            - tekst: 'Dei må ordne data før dei planlegg undersøkinga.'
+              misoppfatning: 'At ein kan ordne før ein planlegg. Planlegginga kjem først.'
+          forklaring: 'Presentering er siste steg. Ein kan ikkje lage diagram før data er samla inn og ordna.'
+  - aspekt: fd-kjelde
+    kontrast:
+      leietekst: 'Same tal. Kva er ulikt ved kjelda?'
+      par:
+        - id: fd-kjelde-k1
+          stamme: 'Ein elev finn at $40\,\%$ av elevane brukar mobilen over fire timar dagleg. Tala står i ein tekst utan oppgitt avsendar, årstal eller metode. Kan eleven stole på tala?'
+          alternativ:
+            - tekst: 'Nei, ein veit ikkje kven, når eller korleis.'
+              rett: true
+            - tekst: 'Ja, tal på nettet er stort sett riktige, så ein kan bruke dei.'
+              misoppfatning: 'At alle tal på nettet er pålitelege. Ei kjelde utan opplysningar om kven, når og korleis kan ein ikkje stole på.'
+            - tekst: 'Ja, $40\,\%$ er eit tal som høyrest truleg ut.'
+              misoppfatning: 'At eit truverdig tal gjer kjelda påliteleg. Ein må vite kven som samla tala, når og korleis.'
+          forklaring: 'Utan avsendar, årstal og metode kan ein ikkje vurdere tala. Kjelda er ikkje påliteleg.'
+        - id: fd-kjelde-k2
+          stamme: 'Ein elev finn at $40\,\%$ av elevane brukar mobilen over fire timar dagleg. Tala står i ein tekst frå ei offentleg statistikkteneste, med årstal og metode oppgitt. Kan eleven stole på tala?'
+          alternativ:
+            - tekst: 'Ja, avsendar, år og metode er oppgitt.'
+              rett: true
+            - tekst: 'Nei, tal frå nettet er aldri sikre.'
+              misoppfatning: 'At ingen tal på nettet kan brukast. Tal frå ei kjelde som opplyser kven, når og korleis kan brukast.'
+            - tekst: 'Nei, ein må sjølv samle inn alle tal ein brukar.'
+              misoppfatning: 'At ein berre kan bruke eigne data. Ein kan bruke andre sine tal når kjelda er påliteleg.'
+          forklaring: 'Kjelda seier kven som samla tala, når og korleis. Då kan ein vurdere dei og stole på dei.'
+      kvifor:
+        stamme: 'Same tal i begge kjeldene. Kvifor er berre den eine påliteleg?'
+        alternativ:
+          - tekst: 'Ho seier kven som samla tala, når og korleis.'
+            rett: true
+          - tekst: 'Ho har eit høgare tal enn den andre.'
+            hint: 'Talet er det same i begge kjeldene.'
+          - tekst: 'Ho står på ei side som mange har vore inne på.'
+            hint: 'Mange besøk seier ikkje kven som samla tala.'
+    generalisering:
+      leietekst: 'Tre ulike situasjonar. Kva er mest påliteleg?'
+      oppgaver:
+        - id: fd-kjelde-g1
+          stamme: 'Kva for ei kjelde er mest påliteleg for folketalet i ein kommune?'
+          alternativ:
+            - tekst: 'Offentleg statistikk med år og metode'
+              rett: true
+            - tekst: 'Eit innlegg i eit kommentarfelt'
+              misoppfatning: 'At alle som skriv om eit tal er pålitelege. Innlegget seier ikkje kven, når eller korleis.'
+            - tekst: 'Eit delt bilete på sosiale medium utan avsendar'
+              misoppfatning: 'At mange delingar gjer eit tal påliteleg. Ein veit ikkje kven som har samla tala.'
+          forklaring: 'Offentleg statistikk med år og metode seier kven som samla tala, når og korleis.'
+        - id: fd-kjelde-g2
+          stamme: 'Tabellen viser tre kjelder for kor mange elevar som legg seg seint. Kva for ei er mest påliteleg?'
+          tabell:
+            hovud: ['Kjelde', 'Kven', 'År', 'Metode']
+            rader:
+              - ['A', 'Eit innlegg på sosiale medium', 'Ikkje oppgitt', 'Ikkje oppgitt']
+              - ['B', 'Ein organisasjon', 'Ikkje oppgitt', 'Spørjeundersøking']
+              - ['C', 'Ei offentleg statistikkteneste', '$2024$', 'Spørjeundersøking, tilfeldig utval']
+          alternativ:
+            - tekst: 'Kjelde C'
+              rett: true
+            - tekst: 'Kjelde B'
+              misoppfatning: 'At det held at kven og metode er oppgitt. Utan årstal veit ein ikkje når tala vart samla.'
+            - tekst: 'Kjelde A'
+              misoppfatning: 'At eit innlegg er påliteleg utan opplysningar om år og metode.'
+          forklaring: 'Berre kjelde C seier kven som samla tala, når og korleis.'
+        - id: fd-kjelde-g3
+          stamme: 'Ein nettstad viser eit søylediagram om straumforbruk, utan å seie kven som har laga det. Kva bør ein gjere?'
+          alternativ:
+            - tekst: 'Finne ut kven som har samla inn tala.'
+              rett: true
+            - tekst: 'Bruke tala, diagrammet ser pent ut.'
+              misoppfatning: 'At eit pent diagram gjer tala pålitelege. Utsjånaden seier ikkje kven som har samla tala.'
+            - tekst: 'Bruke tala, for mange andre har delt diagrammet.'
+              misoppfatning: 'At mange delingar gjer tala pålitelege. Ein veit framleis ikkje kven, når eller korleis.'
+          forklaring: 'Før ein bruker tala, må ein vite kven som har samla dei, når og korleis.'
+  - aspekt: fd-samanlikne
+    kontrast:
+      leietekst: 'Same kommune, same type tal. Kva er ulikt?'
+      par:
+        - id: fd-samanlikne-k1
+          stamme: 'Folketalet i ein kommune var $8000$ i 2015 og $8800$ i 2025. Begge tala er målte per 1. januar. Kan tala samanliknast direkte?'
+          alternativ:
+            - tekst: 'Ja, dei måler det same på same måte.'
+              rett: true
+            - tekst: 'Nei, to år kan ikkje samanliknast.'
+              misoppfatning: 'At tal frå ulike år ikkje kan samanliknast. Det er nettopp slik ein ser utvikling.'
+            - tekst: 'Nei, $8800$ ligg for nær $8000$ til å samanlikne.'
+              misoppfatning: 'At tal må skilje seg mykje for å kunne samanliknast. Det som tel, er at dei måler det same.'
+          forklaring: 'Begge tala er folketal per 1. januar. Då måler dei det same, og ein kan samanlikne dei.'
+        - id: fd-samanlikne-k2
+          stamme: 'Folketalet i ein kommune var $8000$ i 2015 og $8800$ i 2025. Det første er målt per 1. januar og det andre per 1. oktober. Kan tala samanliknast direkte?'
+          alternativ:
+            - tekst: 'Nei, tala er målte til ulik tid.'
+              rett: true
+            - tekst: 'Ja, begge gjeld same kommune.'
+              misoppfatning: 'At det held at kommunen er den same. Tidspunktet for målinga må òg vere det same.'
+            - tekst: 'Ja, begge er kalla folketal, så dei er like.'
+              misoppfatning: 'At det held at begge tala har same namn. Dei må vere målte på same måte.'
+          forklaring: 'Tala er målte på ulike tidspunkt. Dei måler ikkje det same på same måte, så ein kan ikkje samanlikne dei direkte.'
+      kvifor:
+        stamme: 'Same kommune og same type tal. Kvifor er berre det første paret samanliknbart?'
+        alternativ:
+          - tekst: 'Tala måler det same på same måte.'
+            rett: true
+          - tekst: 'Det første paret har lågare tal.'
+            hint: 'Storleiken på tala avgjer ikkje.'
+          - tekst: 'Berre tal frå januar kan brukast i ei samanlikning.'
+            hint: 'Det avgjerande er at begge tala er målte likt.'
+    generalisering:
+      leietekst: 'Tre ulike situasjonar. Kan tala samanliknast?'
+      oppgaver:
+        - id: fd-samanlikne-g1
+          stamme: 'Eit hus brukte $4800$ kWh straum i løpet av eit år. Ei leilegheit brukte $600$ kWh i januar. Kva må ein gjere før ein samanliknar?'
+          alternativ:
+            - tekst: 'Rekne om til same tidsrom først'
+              rett: true
+            - tekst: 'Rekne ut differansen $4800 - 600$'
+              misoppfatning: 'At ein kan trekkje tala frå kvarandre direkte. Tala gjeld ulike tidsrom.'
+            - tekst: 'Dele $4800$ på $600$ og tolke svaret'
+              misoppfatning: 'At forholdet mellom tala seier noko om bruken. Tala gjeld eit år og ein månad.'
+          forklaring: 'Huset: $4800 : 12 = 400$ kWh i månaden. Då kan ein samanlikne med $600$ kWh i januar.'
+        - id: fd-samanlikne-g2
+          stamme: 'Tabellen viser delen som tek buss til skulen i to byar. Kva er problemet med samanlikninga?'
+          tabell:
+            hovud: ['By', 'Del som tek buss', 'Gruppe']
+            rader:
+              - ['A', '$30\,\%$', 'Alle elevar']
+              - ['B', '$45\,\%$', 'Berre elevar på VG1']
+          alternativ:
+            - tekst: 'Gruppene som er målte i byane er ulike.'
+              rett: true
+            - tekst: 'Prosenttal kan aldri samanliknast.'
+              misoppfatning: 'At prosenttal ikkje kan samanliknast. Dei kan det når gruppene er like.'
+            - tekst: 'Prosenttala må skrivast om til desimaltal først.'
+              misoppfatning: 'At ein må skrive om til desimaltal. Det endrar ikkje at gruppene er ulike.'
+          forklaring: 'By A gjeld alle elevar og by B berre VG1. Tala måler ikkje det same.'
+        - id: fd-samanlikne-g3
+          stamme: 'Eitt diagram viser timelønn i kroner for ei yrkesgruppe. Eit anna viser månadslønn i kroner for ei anna. Kan ein samanlikne søylehøgdene direkte?'
+          alternativ:
+            - tekst: 'Nei, ein time og ein månad er ulike einingar.'
+              rett: true
+            - tekst: 'Ja, begge viser lønn i kroner.'
+              misoppfatning: 'At det held at begge er lønn i kroner. Tala gjeld ulike tidsrom: ein time og ein månad.'
+            - tekst: 'Ja, ei søyle kan alltid samanliknast med ei anna.'
+              misoppfatning: 'At alle søyler kan samanliknast. Dei må måle det same på same måte.'
+          forklaring: 'Ein time og ein månad er ulike eining. Ein må rekne om før ein samanliknar.'
+fusjon:
+  - id: f-ss-1
+    node: 2P/statistisk-sporsmaal
+    del: 1
+    aspekt: [ss-kven-kva, su-utval]
+    stamme: 'Ein klasse på $20$ elevar svarte på «Kor lang er skulevegen din, i minutt?» Kor stor del har over $30$ minutt, og kven gjeld svaret for?'
+    tabell:
+      hovud: ['Skuleveg', 'Tal elevar']
+      rader:
+        - ['Under $15$ min', '$8$']
+        - ['$15$ til $30$ min', '$7$']
+        - ['Over $30$ min', '$5$']
+    alternativ:
+      - tekst: '$25\,\%$ av elevane i klassen'
+        rett: true
+      - tekst: '$25\,\%$ av alle elevar i Noreg, fordi klassen er eit utval'
+        misoppfatning: 'At svar frå ein klasse gjeld alle elevar. Spørsmålet gjeld berre klassen.'
+        aspekt: su-utval
+      - tekst: '$33\,\%$ av elevane i klassen'
+        misoppfatning: 'At ein deler på dei $15$ andre i staden for alle $20$.'
+      - tekst: '$75\,\%$ av elevane i klassen'
+        misoppfatning: 'At ein tek dei som ikkje har over $30$ minutt.'
+    forklaring: '$\frac{5}{20} = 0{,}25 = 25\,\%$. Spørsmålet gjeld elevane i klassen.'
+  - id: f-ss-2
+    node: 2P/statistisk-sporsmaal
+    del: 2
+    aspekt: [ss-kven-kva, su-utval]
+    stamme: 'Alle $12$ elevane i ein klasse svarte på «Kor mange timar brukar du på skjermen på ein skuledag?» Kva er gjennomsnittet, og kven gjeld det for?'
+    tabell:
+      hovud: ['Timar', 'Tal elevar']
+      rader:
+        - ['$2$', '$3$']
+        - ['$3$', '$3$']
+        - ['$4$', '$2$']
+        - ['$5$', '$2$']
+        - ['$6$', '$2$']
+    alternativ:
+      - tekst: '$3{,}75$ timar for klassen'
+        rett: true
+      - tekst: '$3{,}75$ timar for alle elevar i landet, fordi alle i klassen svarte'
+        misoppfatning: 'At svar frå ein klasse gjeld alle elevar. Spørsmålet gjeld berre klassen.'
+        aspekt: su-utval
+      - tekst: '$4$ timar for klassen'
+        misoppfatning: 'At ein tek snittet av dei fem timeverdiane og ikkje tel kor mange elevar som valde kvar.'
+      - tekst: '$3{,}5$ timar for klassen'
+        misoppfatning: 'At midtverdien er gjennomsnittet. Medianen er $3{,}5$, men gjennomsnittet er summen delt på talet på elevar.'
+    forklaring: 'Summen er $2 \cdot 3 + 3 \cdot 3 + 4 \cdot 2 + 5 \cdot 2 + 6 \cdot 2 = 45$. $45 : 12 = 3{,}75$ timar. Svaret gjeld klassen.'
+    sjekkliste:
+      - 'Summen av alle timane står på papiret'
+      - 'Du har delt på $12$ elevar'
+      - 'Svaret seier kven det gjeld for'
+  - id: f-su-1
+    node: 2P/statistisk-undersoking
+    del: 1
+    aspekt: [su-utval, su-rekkjefolgje]
+    stamme: 'Ein skule har $500$ elevar. Elevrådet har planlagt undersøkinga, samla inn svar frå $50$ tilfeldig trekte elevar og ordna dei: $12$ tek buss. Kva er neste steg, og omtrent kor mange av $500$ tek buss?'
+    alternativ:
+      - tekst: '$120$, og presentere funna'
+        rett: true
+      - tekst: '$12$, og presentere funna'
+        misoppfatning: 'At talet i utvalet er talet for heile skulen. Utvalet må skalerast opp.'
+        aspekt: su-utval
+      - tekst: '$120$, og samle inn fleire svar til'
+        misoppfatning: 'At innsamlinga ikkje er ferdig. Dei har samla inn og ordna, så neste steg er å presentere.'
+        aspekt: su-rekkjefolgje
+      - tekst: '$380$, og presentere funna'
+        misoppfatning: 'At ein tek dei som ikkje tek buss: $500 - 120$.'
+    forklaring: '$\frac{12}{50} = 0{,}24$, og $0{,}24 \cdot 500 = 120$. Planlegging, innsamling og ordning er gjort, så neste steg er å presentere.'
+  - id: f-su-2
+    node: 2P/statistisk-undersoking
+    del: 2
+    aspekt: [su-utval, su-rekkjefolgje]
+    stamme: 'Ein skule har $1\,240$ elevar. Elevrådet spurde $62$ tilfeldig trekte elevar om dei trenar minst tre gonger i veka, og ordna svara i tabellen. Omtrent kor mange av alle elevane trenar så ofte?'
+    tabell:
+      hovud: ['Svar', 'Tal elevar']
+      rader:
+        - ['Minst tre gonger i veka', '$18$']
+        - ['Sjeldnare', '$44$']
+    alternativ:
+      - tekst: '$360$'
+        rett: true
+      - tekst: '$18$'
+        misoppfatning: 'At talet i utvalet er talet for heile skulen. Utvalet må skalerast opp.'
+        aspekt: su-utval
+      - tekst: '$29$'
+        misoppfatning: 'At prosenttalet er talet på elevar. $29\,\%$ må gongast med $1\,240$.'
+      - tekst: '$880$'
+        misoppfatning: 'At ein skalerer dei som trenar sjeldnare: $44 \cdot 20$.'
+    forklaring: '$\frac{18}{62} \approx 0{,}29$. Utvalet er $20$ gonger mindre enn skulen: $18 \cdot 20 = 360$ elevar.'
+    sjekkliste:
+      - 'Delen i utvalet står på papiret'
+      - 'Du har skalert opp til alle $1\,240$ elevane'
+      - 'Svaret er skrive som eit overslag'
+  - id: f-fd-1
+    node: 2P/finne-data
+    del: 1
+    aspekt: [fd-samanlikne, fd-kjelde]
+    stamme: 'Ein elev vil finne den prosentvise auken i folketalet. Kva for to tal bør han bruke, og kor mange prosent er auken?'
+    tabell:
+      hovud: ['År', 'Folketal', 'Kjelde']
+      rader:
+        - ['$2015$', '$8000$', 'Offentleg statistikk, 1. januar']
+        - ['$2018$', '$8400$', 'Ein blogg utan kjelde']
+        - ['$2020$', '$8500$', 'Offentleg statistikk, 1. oktober']
+        - ['$2025$', '$10\,000$', 'Offentleg statistikk, 1. januar']
+    alternativ:
+      - tekst: '$8000$ og $10\,000$: $25\,\%$'
+        rett: true
+      - tekst: '$8000$ og $8400$: $5\,\%$, fordi tala ligg nærast'
+        misoppfatning: 'At ein kan bruke tal frå ei kjelde utan opplysning om kven som har samla dei.'
+        aspekt: fd-kjelde
+      - tekst: '$8000$ og $8500$: $6{,}25\,\%$, fordi tala ligg nærast'
+        misoppfatning: 'At tal frå ulike tidspunkt kan samanliknast. Det eine er per 1. januar og det andre per 1. oktober.'
+        aspekt: fd-samanlikne
+      - tekst: '$8000$ og $10\,000$: $20\,\%$'
+        misoppfatning: 'At ein kan dele auken på sluttverdien. Ein deler på startverdien $8000$.'
+    forklaring: 'Berre tala frå 2015 og 2025 er frå ei påliteleg kjelde og målte på same tidspunkt. $\frac{2000}{8000} = 0{,}25 = 25\,\%$.'
+  - id: f-fd-2
+    node: 2P/finne-data
+    del: 2
+    aspekt: [fd-samanlikne]
+    stamme: 'Tabellen viser straumbruk for to hushald. Rekn med jamn bruk kvar månad. Kva hushald brukar mest per månad, og kor mykje meir?'
+    tabell:
+      hovud: ['Hushald', 'Straumbruk', 'Tidsrom']
+      rader:
+        - ['A', '$5400$ kWh', 'Eitt år']
+        - ['B', '$1800$ kWh', 'Tre månader']
+    alternativ:
+      - tekst: 'B, $150$ kWh meir i månaden'
+        rett: true
+      - tekst: 'A, $3600$ kWh meir i året'
+        misoppfatning: 'At ein kan trekkje totalane frå kvarandre. Tala gjeld ulike tidsrom.'
+        aspekt: fd-samanlikne
+      - tekst: 'B, $1350$ kWh meir i månaden'
+        misoppfatning: 'At ein samanliknar dei tre månadene til B med éin månad hos A: $1800 - 450$.'
+        aspekt: fd-samanlikne
+      - tekst: 'B, $600$ kWh meir i månaden'
+        misoppfatning: 'At månadsbruken til B er forskjellen. Ein må trekkje frå månadsbruken til A.'
+    forklaring: 'A: $5400 : 12 = 450$ kWh i månaden. B: $1800 : 3 = 600$ kWh i månaden. $600 - 450 = 150$ kWh meir for B.'
+    sjekkliste:
+      - 'Du har rekna om til kWh per månad for begge'
+      - 'Forskjellen står på papiret'
+      - 'Svaret seier kva hushald som brukar mest'

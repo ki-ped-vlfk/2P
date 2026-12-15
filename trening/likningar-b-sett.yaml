@@ -8,11 +8,11 @@ sett:
         - id: lsett-begge-k1
           stamme: 'Likningane er $x + y = 8$ og $x - y = 2$. Paret er $x = 5$ og $y = 3$. Kva stemmer?'
           alternativ:
-            - tekst: 'Paret er ei løysing'
+            - tekst: 'Paret passar i begge likningane'
               rett: true
-            - tekst: 'Paret passar berre i den første likninga'
+            - tekst: 'Paret passar berre i den første.'
               misoppfatning: 'At ein stoppar etter den første likninga. Den andre stemmer òg: $5 - 3 = 2$.'
-            - tekst: 'Paret passar berre i den andre likninga'
+            - tekst: 'Paret passar berre i den andre.'
               misoppfatning: 'At ein stoppar etter den andre likninga. Den første stemmer òg: $5 + 3 = 8$.'
           forklaring: '$5 + 3 = 8$ og $5 - 3 = 2$. Paret passar i begge likningane.'
         - id: lsett-begge-k2
@@ -29,11 +29,11 @@ sett:
       kvifor:
         stamme: 'Eitt par passar i begge likningane, det andre berre i éi. Kvifor er berre det første ei løysing?'
         alternativ:
-          - tekst: 'Ei løysing må passe i begge.'
+          - tekst: 'Løysinga må passe i begge likningane.'
             rett: true
-          - tekst: 'Ei løysing må passe i den første likninga, og den andre kan ein sjå bort frå.'
+          - tekst: 'Berre den første likninga må passe.'
             hint: 'Begge likningane gjeld på same tid.'
-          - tekst: 'Paret må ha ein sum som er like stor som differansen.'
+          - tekst: 'Summen av paret må vere lik differansen.'
             hint: 'Sjå på kva likningane krev av paret.'
     generalisering:
       leietekst: 'Tre ulike situasjonar. Kva par passar i begge likningane?'
@@ -99,11 +99,11 @@ sett:
       kvifor:
         stamme: 'Første opplysning er lik begge gonger. Kvifor blir likningssetta ulike?'
         alternativ:
-          - tekst: 'Den andre opplysninga er ulik.'
+          - tekst: 'Berre den andre opplysninga er ulik.'
             rett: true
-          - tekst: 'Den første opplysninga er ulik, så begge likningane blir nye.'
+          - tekst: 'Berre den første opplysninga er ulik.'
             hint: 'Første opplysning er lik i begge oppgåvene.'
-          - tekst: 'Berre ei opplysning gir likning, og den andre er berre støy.'
+          - tekst: 'Berre ei opplysning gir likning.'
             hint: 'Kvar opplysning gir si eiga likning.'
     generalisering:
       leietekst: 'Tre ulike situasjonar. Kva likningssett passar?'
@@ -171,9 +171,9 @@ sett:
         alternativ:
           - tekst: 'Minus snur begge ledda i parentesen.'
             rett: true
-          - tekst: 'Pluss og minus gir same svar når uttrykket blir sett inn i parentes.'
+          - tekst: 'Pluss og minus gir same svar i parentes.'
             hint: 'Sjå på teiknet framfor $y$ i likning (2).'
-          - tekst: 'Uttrykket blir sett inn i den første likninga i den eine oppgåva.'
+          - tekst: 'Uttrykket går inn i den første likninga.'
             hint: 'Begge gonger blir uttrykket sett inn i likning (2).'
     generalisering:
       leietekst: 'Tre ulike situasjonar. Kva likning får du etter innsetjinga?'
@@ -241,9 +241,9 @@ sett:
         alternativ:
           - tekst: 'Løysinga er $x$, verdien er $y$.'
             rett: true
-          - tekst: 'Løysinga er alltid det største av dei to tala i punktet.'
+          - tekst: 'Løysinga er det største.'
             hint: 'Sjå på kva for ei koordinat som svarar på kva spørsmål.'
-          - tekst: 'Skjeringspunktet er løysinga, og begge koordinatane må alltid vere med.'
+          - tekst: 'Begge koordinatane er løysinga.'
             hint: 'Likninga $f(x) = g(x)$ spør berre etter ein $x$-verdi.'
     generalisering:
       leietekst: 'Tre ulike situasjonar. Kva er løysinga?'
@@ -316,9 +316,9 @@ sett:
         alternativ:
           - tekst: 'Tolke svaret: berre heile dagar kan leigast.'
             rett: true
-          - tekst: 'Bruke svaret som det står, for CAS reknar alltid rett i samanhengen.'
+          - tekst: 'Bruke svaret som det står, for CAS har alltid rett.'
             hint: 'CAS løyser likninga, men veit ikkje at berre heile dagar kan leigast.'
-          - tekst: 'Runde opp, så du får nok dagar til å bruke heile budsjettet.'
+          - tekst: 'Runde opp, så du får nok dagar.'
             hint: 'Å runde opp gir ein pris over budsjettet.'
     generalisering:
       leietekst: 'Tre ferdige CAS-linjer. Kva tyder svaret?'
@@ -328,19 +328,19 @@ sett:
           alternativ:
             - tekst: 'Forbruket var $120$ kWh'
               rett: true
-            - tekst: 'Prisen per kWh var $120$ kr'
+            - tekst: 'Prisen per kWh er $120$ kr'
               misoppfatning: 'At $x$ er ein pris. $x$ står for talet på kWh.'
-            - tekst: 'Den faste prisen var $120$ kr'
+            - tekst: 'Fast pris var $120$ kr'
               misoppfatning: 'At $x$ er den faste prisen. Den faste prisen er $60$ kr.'
           forklaring: '$x$ er talet på kWh. Prøve: $60 + 2 \cdot 120 = 300$. Forbruket var $120$ kWh.'
         - id: cas-tolk-g2
           stamme: 'Ein sparekonto har $600$ kr og aukar med $150$ kr per veke. Her er $x$ veker frå i dag. CAS-linja `Løs(600 + 150x = 300)` gir `x = -2`. Når var saldoen $300$ kr?'
           alternativ:
-            - tekst: 'For $2$ veker sidan'
+            - tekst: 'Det var for $2$ veker sidan'
               rett: true
-            - tekst: 'Om $2$ veker, når saldoen har minka'
+            - tekst: 'Det blir om $2$ veker'
               misoppfatning: 'At ein droppar minusteiknet. Saldoen aukar, så $300$ kr er alt passert.'
-            - tekst: 'Aldri, for CAS fann inga løysing'
+            - tekst: 'Aldri, CAS fann inga løysing'
               misoppfatning: 'At eit negativt svar tyder at likninga ikkje har løysing. $x = -2$ er ei løysing og peiker tilbake i tid.'
           forklaring: '$x = -2$ tyder $2$ veker før i dag. Prøve: $600 + 150 \cdot (-2) = 300$.'
         - id: cas-tolk-g3
@@ -349,11 +349,11 @@ sett:
             hovud: ['Abonnement', 'Fast pris', 'Pris per GB']
             rader: [['A', '$100$ kr', '$20$ kr'], ['B', '$40$ kr', '$30$ kr']]
           alternativ:
-            - tekst: 'Lik pris ved $6$ GB'
+            - tekst: 'Prisen er lik ved $6$ GB'
               rett: true
-            - tekst: 'Abonnement A er $6$ kr dyrare enn B'
+            - tekst: 'A er $6$ kr dyrare enn B'
               misoppfatning: 'At $x$ er skilnaden i pris. $x$ er talet på GB.'
-            - tekst: 'Begge abonnementa kostar $6$ kr'
+            - tekst: 'Begge kostar $6$ kr kvar'
               misoppfatning: 'At $x$ er prisen. Prisen er $100 + 20 \cdot 6 = 220$ kr.'
           forklaring: '$x$ er talet på GB. Ved $6$ GB kostar begge $220$ kr.'
 

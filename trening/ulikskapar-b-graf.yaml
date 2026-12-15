@@ -40,9 +40,9 @@ sett:
         alternativ:
           - tekst: 'Ulik graf skal ligge øvst, så sida av $x = 3$ byter.'
             rett: true
-          - tekst: 'Skjeringspunktet er løysinga i den eine oppgåva, men ikkje i den andre.'
+          - tekst: 'Skjeringspunktet er løysinga berre i den eine oppgåva.'
             hint: 'Skjeringspunktet er berre grensa i begge.'
-          - tekst: 'Tabellen endrar seg når ein byter teikn, så grafane flyttar seg òg.'
+          - tekst: 'Tabellen endrar seg når ein byter teikn.'
             hint: 'Tabellen er den same i begge oppgåvene.'
     generalisering:
       leietekst: 'Tre ulike situasjonar. Kva $x$ passar?'
@@ -91,7 +91,7 @@ sett:
           alternativ:
             - tekst: 'Høgst $9$ økter'
               rett: true
-            - tekst: 'Høgst $10$ økter'
+            - tekst: 'Maks $10$ økter'
               misoppfatning: 'At endepunktet er med. Ved $x = 10$ blir prisen akkurat $300$ kr, ikkje mindre.'
               aspekt: ul-endepunkt
             - tekst: 'Minst $10$ økter'
@@ -100,7 +100,7 @@ sett:
         - id: uc-tolk-k2
           stamme: 'Eit medlemskap kostar $100$ kr fast og $20$ kr per økt. CAS: `Løs(100 + 20x <= 300)` gir `x <= 10`. Kor mange økter kan ein ta og betale høgst $300$ kr?'
           alternativ:
-            - tekst: 'Høgst $10$ økter'
+            - tekst: 'Maks $10$ økter'
               rett: true
             - tekst: 'Høgst $9$ økter'
               misoppfatning: 'At endepunktet ikkje er med. Ved $\le$ er $x = 10$ med, og prisen er akkurat $300$ kr.'
@@ -111,11 +111,11 @@ sett:
       kvifor:
         stamme: 'Same medlemskap, same grense. Kvifor er svaret ulikt?'
         alternativ:
-          - tekst: 'Berre ved $\le$ er $x = 10$ med.'
+          - tekst: 'Berre ved $\le$ er grensa $x = 10$ med.'
             rett: true
-          - tekst: 'CAS rundar av svaret ulikt etter kva teikn ein skriv inn.'
+          - tekst: 'CAS rundar av svaret ulikt.'
             hint: 'CAS rundar ikkje av her. Sjå på teiknet.'
-          - tekst: 'Prisen per økt er ulik i dei to oppgåvene, så grensa flyttar seg.'
+          - tekst: 'Prisen per økt er ulik i dei to oppgåvene.'
             hint: 'Prisane og grensa er like i begge.'
     generalisering:
       leietekst: 'Tre CAS-svar. Kva tyder dei i samanhengen?'
@@ -140,7 +140,7 @@ sett:
             hovud: ['Inntasting', 'CAS-svar']
             rader: [['`Løs(1000 + 400x > 9000)`', '`x > 20`']]
           alternativ:
-            - tekst: 'Over $20$ dagar'
+            - tekst: 'Meir enn $20$ dagar'
               rett: true
             - tekst: 'Minst $20$ dagar'
               misoppfatning: 'At endepunktet er med. Etter $20$ dagar har ho akkurat $9000$ kr, ikkje meir.'
@@ -151,11 +151,11 @@ sett:
         - id: uc-tolk-g3
           stamme: 'Ein konto har $500$ kr og får $20$ kr per dag, der $x \ge 0$. Ho vil ha meir enn $440$ kr. CAS: `Løs(500 + 20x > 440)` gir `x > -3`. Kva tyder det?'
           alternativ:
-            - tekst: 'Det stemmer for alle dagar'
+            - tekst: 'Ulikskapen stemmer for alle dagar'
               rett: true
             - tekst: 'Ho må vente i meir enn $3$ dagar først'
               misoppfatning: 'At ein les $-3$ som $3$. Negative dagar finst ikkje, så alle $x \ge 0$ passar.'
-            - tekst: 'Ulikskapen har inga løysing, for tid kan ikkje vere negativ'
+            - tekst: 'Ulikskapen har inga løysing'
               misoppfatning: 'At eit negativt tal i svaret gir inga løysing. Alle $x \ge 0$ er større enn $-3$.'
           forklaring: 'Alle $x \ge 0$ er større enn $-3$. Test: $x = 0$ gir $500 > 440$, sant frå første dag.'
   - aspekt: au-mellom-utanfor
@@ -189,9 +189,9 @@ sett:
         alternativ:
           - tekst: 'Under aksen er mellom nullpunkta, over er utanfor.'
             rett: true
-          - tekst: 'Nullpunkta flyttar seg når ein byter teikn, så svaret flyttar seg òg.'
+          - tekst: 'Nullpunkta flyttar seg når ein byter teikn.'
             hint: 'Nullpunkta er dei same i begge oppgåvene.'
-          - tekst: 'Parabelen opnar oppover i den eine oppgåva og nedover i den andre.'
+          - tekst: 'Parabelen opnar oppover i den eine og nedover i den andre.'
             hint: 'Parabelen er den same i begge oppgåvene.'
     generalisering:
       leietekst: 'Tre situasjonar. Kva $x$ passar?'

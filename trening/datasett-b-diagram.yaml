@@ -1,0 +1,297 @@
+# Trening: diagramval og presentasjon av funn. Sjå trening/README.md for formatet.
+tema: datasett
+sett:
+  - aspekt: vd-type
+    kontrast:
+      leietekst: 'Same skule, to ulike føremål. Kva er ulikt?'
+      par:
+        - id: vd-type-k1
+          stamme: 'Ein skule vil samanlikne kor mange elevar det er i kvar av fem klassar. Kva diagram passar best?'
+          alternativ:
+            - tekst: 'Søylediagram'
+              rett: true
+            - tekst: 'Linjediagram'
+              misoppfatning: 'At linjediagram passar til alle tal. Linje viser utvikling over tid, og klassane følgjer ikkje etter kvarandre i tid.'
+            - tekst: 'Sektordiagram'
+              misoppfatning: 'At sektordiagram samanliknar storleikar. Sektor viser delar av ein heilskap.'
+          forklaring: 'Ein vil samanlikne kategoriar. Då passar ei søyle for kvar klasse.'
+        - id: vd-type-k2
+          stamme: 'Ein skule vil vise korleis elevtalet har endra seg kvart år dei siste ti åra. Kva diagram passar best?'
+          alternativ:
+            - tekst: 'Linjediagram'
+              rett: true
+            - tekst: 'Sektordiagram'
+              misoppfatning: 'At sektordiagram viser utvikling. Sektor viser delar av ein heilskap på eitt tidspunkt.'
+            - tekst: 'Histogram'
+              misoppfatning: 'At histogram er eit anna ord for diagram over tid. Histogram viser fordelinga av gruppert materiale.'
+          forklaring: 'Ein vil vise utvikling over tid. Då passar ei linje med år langs aksen.'
+      kvifor:
+        stamme: 'Begge gonger gjeld det elevtal. Kvifor blir diagramtypen ulik?'
+        alternativ:
+          - tekst: 'Føremålet er ulikt: samanlikne eller vise utvikling.'
+            rett: true
+          - tekst: 'Elevtalet er ulikt frå gong til gong.'
+            hint: 'Begge gonger gjeld det elevtal. Sjå kva skulen vil vise.'
+          - tekst: 'Eit linjediagram er alltid betre enn eit søylediagram.'
+            hint: 'Ingen type er best alltid. Det kjem an på kva ein vil vise.'
+    generalisering:
+      leietekst: 'Tre ulike situasjonar. Kva diagram passar best?'
+      oppgaver:
+        - id: vd-type-g1
+          stamme: 'Ein elev vil vise kor stor del av døgnet på $24$ timar som går til søvn, skule og fritid. Kva diagram passar best?'
+          alternativ:
+            - tekst: 'Sektordiagram med tre delar'
+              rett: true
+            - tekst: 'Linjediagram over døgnet'
+              misoppfatning: 'At linjediagram viser delar av ein heilskap. Linje viser utvikling over tid.'
+            - tekst: 'Histogram med timar i grupper'
+              misoppfatning: 'At histogram viser delar av ein heilskap. Histogram viser fordelinga av gruppert materiale.'
+          forklaring: 'Aktivitetane er delar av éin heilskap, døgnet på $24$ timar. Då passar sektordiagram.'
+        - id: vd-type-g2
+          stamme: 'Tabellen viser snittemperaturen kvar tredje månad. Ein elev vil vise korleis temperaturen endrar seg gjennom året. Kva diagram passar best?'
+          tabell:
+            hovud: ['Månad', 'Temperatur']
+            rader: [['Januar', '$-4\,^\circ\text{C}$'], ['April', '$4\,^\circ\text{C}$'], ['Juli', '$15\,^\circ\text{C}$'], ['Oktober', '$5\,^\circ\text{C}$']]
+          alternativ:
+            - tekst: 'Linjediagram med månadar på aksen'
+              rett: true
+            - tekst: 'Sektordiagram med ein del per månad'
+              misoppfatning: 'At sektordiagram viser utvikling. Sektor viser delar av ein heilskap, og temperaturane er ikkje delar av ei sum.'
+            - tekst: 'Histogram med månadsgrupper'
+              misoppfatning: 'At histogram viser utvikling over tid. Histogram viser fordelinga av gruppert materiale.'
+          forklaring: 'Temperaturen endrar seg over tid. Då passar linjediagram med månadane langs aksen.'
+        - id: vd-type-g3
+          stamme: 'Ein elev vil samanlikne kor lang reisetid fire transportmiddel har til skulen. Kva diagram passar best?'
+          alternativ:
+            - tekst: 'Søylediagram med ei søyle per type'
+              rett: true
+            - tekst: 'Linjediagram med transportmiddel'
+              misoppfatning: 'At linjediagram samanliknar kategoriar. Linje viser utvikling over tid, og transportmidla følgjer ikkje etter kvarandre i tid.'
+            - tekst: 'Sektordiagram med ein del per transportmiddel'
+              misoppfatning: 'At sektordiagram samanliknar storleikar. Reisetidene er ikkje delar av éin heilskap.'
+          forklaring: 'Ein vil samanlikne kategoriar. Då passar ei søyle for kvart transportmiddel.'
+  - aspekt: vd-akse
+    kontrast:
+      leietekst: 'Same tal, ulik akse. Kva er ulikt?'
+      par:
+        - id: vd-akse-k1
+          stamme: 'Eit søylediagram viser skjermtid i timar per veke. Søyle A er $20$ og søyle B er $22$. Aksen startar på $0$. Kor mange gonger så høg ser søyle B ut som søyle A?'
+          alternativ:
+            - tekst: '$1{,}1$'
+              rett: true
+            - tekst: '$2$'
+              misoppfatning: 'At skilnaden $22 - 20 = 2$ er forholdet. Forholdet er $\frac{22}{20}$.'
+            - tekst: '$0{,}91$'
+              misoppfatning: 'At ein deler den lågaste verdien på den høgaste. Då får ein forholdet motsett veg.'
+          forklaring: 'Aksen startar på $0$, så høgdene er $20$ og $22$. $\frac{22}{20} = 1{,}1$.'
+        - id: vd-akse-k2
+          stamme: 'Eit søylediagram viser skjermtid i timar per veke. Søyle A er $20$ og søyle B er $22$. Aksen startar på $18$. Kor mange gonger så høg ser søyle B ut som søyle A?'
+          alternativ:
+            - tekst: '$2$'
+              rett: true
+            - tekst: '$1{,}1$'
+              misoppfatning: 'At søylene er målte frå $0$. Aksen startar på $18$, så høgdene er $2$ og $4$.'
+              aspekt: vd-akse
+            - tekst: '$4$'
+              misoppfatning: 'At høgda til søyle B over aksestarten er forholdet. Forholdet er $\frac{4}{2}$.'
+            - tekst: '$0{,}5$'
+              misoppfatning: 'At ein deler den lågaste høgda på den høgaste. Då får ein forholdet motsett veg.'
+          forklaring: 'Høgdene over aksestarten er $20 - 18 = 2$ og $22 - 18 = 4$. $\frac{4}{2} = 2$.'
+      kvifor:
+        stamme: 'Verdiane er like begge gonger. Kvifor ser søylene ulike ut?'
+        alternativ:
+          - tekst: 'Aksen startar ulikt, så skilnaden ser stor ut.'
+            rett: true
+          - tekst: 'Verdiane er ulike, så ei søyle er dobbelt så høg.'
+            hint: 'Verdiane $20$ og $22$ er like begge gonger.'
+          - tekst: 'Det er ein målefeil i det eine diagrammet.'
+            hint: 'Begge svara er rette ut frå kvar aksen startar.'
+    generalisering:
+      leietekst: 'Tre diagram med avkorta akse. Kva ser ein?'
+      oppgaver:
+        - id: vd-akse-g1
+          stamme: 'Eit søylediagram viser månadslønna i to yrke: $30\,000$ kr og $32\,000$ kr. Aksen startar på $28\,000$ kr. Kor mange gonger så høg ser den høgaste søyla ut?'
+          alternativ:
+            - tekst: '$2$'
+              rett: true
+            - tekst: '$1{,}07$'
+              misoppfatning: 'At søylene er målte frå $0$. Aksen startar på $28\,000$, så høgdene er $2000$ og $4000$.'
+              aspekt: vd-akse
+            - tekst: '$2000$'
+              misoppfatning: 'At skilnaden i kroner er forholdet. Forholdet er $\frac{4000}{2000}$.'
+          forklaring: 'Høgdene over aksestarten er $30\,000 - 28\,000 = 2000$ og $32\,000 - 28\,000 = 4000$. $\frac{4000}{2000} = 2$.'
+        - id: vd-akse-g2
+          stamme: 'Tabellen viser folketalet i tre kommunar. Eit søylediagram har aksen frå $7900$. Kor mange gonger så høg ser søyla for C ut som søyla for A?'
+          tabell:
+            hovud: ['Kommune', 'Folketal']
+            rader: [['A', '$8000$'], ['B', '$8400$'], ['C', '$8800$']]
+          alternativ:
+            - tekst: '$9$'
+              rett: true
+            - tekst: '$1{,}1$'
+              misoppfatning: 'At søylene er målte frå $0$. Aksen startar på $7900$, så høgdene er $100$ og $900$.'
+              aspekt: vd-akse
+            - tekst: '$800$'
+              misoppfatning: 'At skilnaden i folketal er forholdet. Forholdet er $\frac{900}{100}$.'
+          forklaring: 'Høgdene over aksestarten er $8000 - 7900 = 100$ og $8800 - 7900 = 900$. $\frac{900}{100} = 9$.'
+        - id: vd-akse-g3
+          stamme: 'Ei avis viser to søyler for straumforbruket i januar og februar. Februar-søyla ser tre gonger så høg ut. Kva bør ein sjekke først?'
+          alternativ:
+            - tekst: 'Kva aksen startar på i diagrammet'
+              rett: true
+            - tekst: 'Breidda og fargen på søylene'
+              misoppfatning: 'At breidd og farge avgjer inntrykket. Dei seier ingenting om verdiane, og aksen er det som kan lure.'
+            - tekst: 'Om avisa har valt feil diagramtype'
+              misoppfatning: 'At diagramtypen er feil. Søyler passar til å samanlikne to månader, og aksen er det som kan lure.'
+          forklaring: 'Er aksen avkorta, kan ein liten skilnad sjå stor ut. Sjekk kva aksen startar på.'
+  - aspekt: pf-konklusjon
+    kontrast:
+      leietekst: 'Same undersøking, to spørsmål. Kva er ulikt?'
+      par:
+        - id: pf-konklusjon-k1
+          stamme: 'I ei undersøking blant $200$ elevar hadde dei som trena mykje, i snitt høgare karakter. Kva viser tala?'
+          alternativ:
+            - tekst: 'At dei som trenar mykje, har høgare snitt'
+              rett: true
+            - tekst: 'At trening gjer karakterane betre'
+              misoppfatning: 'At ein samanheng viser årsak. Tala viser kva som heng saman, ikkje kva som gir kva.'
+            - tekst: 'At elevar med gode karakterar alltid trenar mykje'
+              misoppfatning: 'At det gjeld alle med gode karakterar. Tala gjeld snittet i gruppa.'
+          forklaring: 'Tala viser at dei som trena mykje, i snitt hadde høgare karakter. Meir viser dei ikkje.'
+        - id: pf-konklusjon-k2
+          stamme: 'I ei undersøking blant $200$ elevar hadde dei som trena mykje, i snitt høgare karakter. Kva viser tala om årsaka?'
+          alternativ:
+            - tekst: 'Ingenting, tala viser berre ein samanheng'
+              rett: true
+            - tekst: 'At trening gjer karakterane betre'
+              misoppfatning: 'At ein samanheng viser årsak. Tala viser kva som heng saman, ikkje kva som gir kva.'
+              aspekt: pf-konklusjon
+            - tekst: 'At gode karakterar gjer at elevar trenar meir'
+              misoppfatning: 'At ein kan snu årsaka. Tala seier heller ikkje at karakterane er årsaka til treninga.'
+          forklaring: 'Tala viser kva som heng saman. Dei seier ikkje kva som er årsak og kva som er verknad.'
+      kvifor:
+        stamme: 'Same tal, men ulike svar. Kvifor?'
+        alternativ:
+          - tekst: 'Tala viser kva som heng saman, ikkje kva som gir kva.'
+            rett: true
+          - tekst: 'Dei to spørsmåla har ulikt utval.'
+            hint: 'Det er same undersøking og same utval begge gonger.'
+          - tekst: 'Ein samanheng i tala viser alltid kva som er årsaka til kva.'
+            hint: 'Då ville alle samanhengar vore årsaker, og det stemmer ikkje.'
+    generalisering:
+      leietekst: 'Tre tal frå kvardagen. Kva kan ein konkludere?'
+      oppgaver:
+        - id: pf-konklusjon-g1
+          stamme: 'Tabellen viser tre månader i ein kiosk. Kva kan ein konkludere ut frå tabellen?'
+          tabell:
+            hovud: ['Månad', 'Temperatur', 'Is selt']
+            rader: [['Mai', '$10\,^\circ\text{C}$', '$300$'], ['Juli', '$18\,^\circ\text{C}$', '$600$'], ['August', '$16\,^\circ\text{C}$', '$520$']]
+          alternativ:
+            - tekst: 'Meir is blei selt i dei varmaste månadene'
+              rett: true
+            - tekst: 'Folk kjøper berre is når det er varmt'
+              misoppfatning: 'At tabellen viser at varme er den einaste grunnen. Han viser kva som heng saman, ikkje alle grunnar.'
+            - tekst: 'Alle kioskar vil selje meir is når det er varmt vêr'
+              misoppfatning: 'At tala gjeld alle kioskar. Tabellen gjeld éin kiosk i tre månader.'
+          forklaring: 'Tabellen viser at salet var størst i dei varmaste månadene. Han seier ikkje kvifor, og gjeld berre éin kiosk.'
+        - id: pf-konklusjon-g2
+          stamme: 'Ein kommune opna ein ny sykkelveg i 2023. Talet på syklistar per dag var $400$ i 2022 og $520$ i 2024. Kva kan ein konkludere?'
+          alternativ:
+            - tekst: 'Det var fleire syklistar i 2024 enn i 2022'
+              rett: true
+            - tekst: 'Den nye sykkelvegen fekk fleire til å sykle'
+              misoppfatning: 'At rekkjefølgja viser årsak. Tala viser ikkje kvifor talet auka, og det kan ha andre årsaker.'
+            - tekst: 'Folk har blitt meir opptekne av helse'
+              misoppfatning: 'At tala forklarar kvifor folk sykla meir. Dei viser berre at talet auka.'
+          forklaring: 'Tala viser at talet auka frå $400$ til $520$. Dei viser ikkje kva som førte til auken.'
+        - id: pf-konklusjon-g3
+          stamme: 'I mange kommunar er det slik at jo fleire brannbilar som rykkjer ut, jo større er skaden etter brannen. Kva kan ein konkludere?'
+          alternativ:
+            - tekst: 'At stor skade og mange brannbilar høyrer saman'
+              rett: true
+            - tekst: 'At brannbilar gjer at skaden blir større'
+              misoppfatning: 'At ein samanheng viser årsak. Store brannar krev fleire brannbilar, så samanhengen kan gå motsett veg.'
+            - tekst: 'At kommunar bør bruke færre brannbilar for å få mindre skade'
+              misoppfatning: 'At færre brannbilar gir mindre skade. Tala viser ikkje at brannbilane gir skaden.'
+          forklaring: 'Tala viser at stor skade og mange brannbilar høyrer saman. Store brannar krev fleire brannbilar, så årsaka kan gå motsett veg.'
+fusjon:
+  - id: f-vd-1
+    node: 2P/velje-diagram
+    del: 1
+    aspekt: [vd-akse, vd-type]
+    stamme: 'Elevtalet ved ein skule var $500$ i 2020 og $600$ i 2025. Ei avis vil vise utviklinga i eit søylediagram der aksen startar på $400$. Kva stemmer?'
+    alternativ:
+      - tekst: 'Søyla ser $100\,\%$ høgare ut, men auken er $20\,\%$.'
+        rett: true
+      - tekst: 'Søyla ser $20\,\%$ høgare ut, og det stemmer.'
+        misoppfatning: 'At søylene er målte frå $0$. Aksen startar på $400$, så høgdene er $100$ og $200$.'
+        aspekt: vd-akse
+      - tekst: 'Søyla ser $100\,\%$ høgare ut; sektordiagram er betre.'
+        misoppfatning: 'At sektordiagram viser utvikling. Sektor viser delar av ein heilskap, og utvikling over tid passar i eit linjediagram.'
+        aspekt: vd-type
+    forklaring: 'Høgdene over aksestarten er $500 - 400 = 100$ og $600 - 400 = 200$, så søyla ser $100\,\%$ høgare ut. Den verkelege auken er $\frac{100}{500} = 20\,\%$.'
+  - id: f-vd-2
+    node: 2P/velje-diagram
+    del: 2
+    aspekt: [vd-akse, pf-konklusjon]
+    stamme: 'Straumforbruket i ein bustad var $4850$ kWh i 2023 og $5075$ kWh i 2024. Eit søylediagram har aksen frå $4800$ kWh. Kor høg ser 2024-søyla ut i forhold til 2023-søyla, og kor stor er den verkelege auken?'
+    alternativ:
+      - tekst: 'Ser $5{,}5$ gonger så høg ut; auken er $4{,}6\,\%$'
+        rett: true
+      - tekst: 'Ser $5{,}5$ gonger så høg ut; auken er $450\,\%$ i forbruk'
+        misoppfatning: 'At forbruket har auka like mykje som søyla ser ut til. Høgdene er $50$ og $275$, men aksen er avkorta.'
+        aspekt: vd-akse
+      - tekst: 'Ser $1{,}05$ gonger så høg ut; auken er $4{,}6\,\%$'
+        misoppfatning: 'At søylene er målte frå $0$. Aksen startar på $4800$, så høgdene er $50$ og $275$.'
+        aspekt: vd-akse
+      - tekst: 'Ser $5{,}5$ gonger så høg ut; auken er $4{,}4\,\%$'
+        misoppfatning: 'At ein kan dele endringa på det nye forbruket. Ein deler på forbruket i 2023.'
+    forklaring: 'Høgdene er $4850 - 4800 = 50$ og $5075 - 4800 = 275$, og $\frac{275}{50} = 5{,}5$. Verkeleg auke: $\frac{5075 - 4850}{4850} = \frac{225}{4850} \approx 0{,}046 = 4{,}6\,\%$.'
+    sjekkliste:
+      - 'Høgdene over aksestarten er rekna ut'
+      - 'Auken er delt på forbruket i 2023'
+      - 'Svaret seier at diagrammet gir eit overdrive inntrykk'
+  - id: f-pf-1
+    node: 2P/presentere-funn
+    del: 1
+    aspekt: [pf-konklusjon, su-utval]
+    stamme: 'Ein klasse på $50$ elevar svarte på kva dei gjer etter skuletid. Tabellen viser svara. Kor stor del trena, og kva kan ein konkludere?'
+    tabell:
+      hovud: ['Aktivitet', 'Elevar']
+      rader: [['Trening', '$30$'], ['Jobb', '$10$'], ['Ingenting', '$10$']]
+    alternativ:
+      - tekst: '$60\,\%$ av klassen trena.'
+        rett: true
+      - tekst: '$60\,\%$ av alle elevar på skulen trenar.'
+        misoppfatning: 'At ein klasse viser alle elevane. Utvalet er éin klasse, og andre klassar kan svare annleis.'
+        aspekt: su-utval
+      - tekst: '$30\,\%$ av klassen trena.'
+        misoppfatning: 'At talet på elevar er prosenten. Delen er $\frac{30}{50}$.'
+      - tekst: '$60\,\%$ av klassen trena fordi dei likar å trene.'
+        misoppfatning: 'At tala fortel kvifor elevane trena. Tabellen viser berre kor mange.'
+        aspekt: pf-konklusjon
+    forklaring: 'Delen som trena er $\frac{30}{50} = 0{,}6 = 60\,\%$. Tabellen gjeld berre denne klassen og seier ikkje kvifor.'
+  - id: f-pf-2
+    node: 2P/presentere-funn
+    del: 2
+    aspekt: [pf-konklusjon, su-utval]
+    stamme: 'Tabellen viser snitt skjermtid per dag i ei undersøking ved ein skule. Kva er snittet for alle elevane, og kva kan ein konkludere?'
+    tabell:
+      hovud: ['Trinn', 'Elevar', 'Snitt (timar)']
+      rader: [['Vg1', '$80$', '$4{,}5$'], ['Vg2', '$60$', '$3{,}5$'], ['Vg3', '$60$', '$3{,}0$']]
+    alternativ:
+      - tekst: 'Snittet er $3{,}75$ timar, utan forklaring på skilnadene'
+        rett: true
+      - tekst: 'Snittet er $3{,}67$ timar, utan forklaring på skilnadene'
+        misoppfatning: 'At snittet er snittet av dei tre snitta. Trinna er ulikt store, så ein må vege med talet på elevar.'
+      - tekst: 'Snittet er $3{,}75$ timar, og høgare trinn gir mindre skjermtid fordi dei har meir lekser'
+        misoppfatning: 'At tala fortel kvifor skjermtida er ulik. Dei viser berre kva skjermtida er.'
+        aspekt: pf-konklusjon
+      - tekst: 'Snittet er $3{,}75$ timar for alle elevar i landet'
+        misoppfatning: 'At ein skule viser alle elevar. Tala gjeld berre elevane i undersøkinga.'
+        aspekt: su-utval
+    forklaring: 'Samla skjermtid: $80 \cdot 4{,}5 + 60 \cdot 3{,}5 + 60 \cdot 3{,}0 = 360 + 210 + 180 = 750$. Snittet er $\frac{750}{200} = 3{,}75$ timar. Tala seier ikkje kvifor trinna er ulike.'
+    sjekkliste:
+      - 'Samla skjermtid og samla tal på elevar står på papiret'
+      - 'Snittet er vege med talet på elevar'
+      - 'Svaret seier kva tala ikkje viser'

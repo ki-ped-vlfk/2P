@@ -46,11 +46,14 @@ def visible_length(text: str) -> int:
     return len(re.sub(r"\s+", " ", t).strip())
 
 
-def check_longest(errors: list[str], where: str, alt) -> None:
-    """The alternative with the most text must be a distractor, never the correct one.
+def check_longest(errors: list[str], where: str, alt, kortast: list[bool] | None = None) -> None:
+    """The correct alternative must not stand out by its length.
 
-    Pupils tend to pick the longest alternative. Alternatives that differ only
-    in their numbers (same words and unit) are exempt.
+    Pupils tend to pick the longest alternative, so the one with the most text
+    must be a distractor. The correct one may not be clearly shorter than every
+    distractor either (more than 8 characters and 50 % shorter than the shortest
+    distractor). Alternatives that differ only in their numbers (same words and
+    unit) are exempt.
     """
     tekstar = [a.get("tekst") for a in alt or []]
     if len(tekstar) < 2 or not all(isinstance(t, str) for t in tekstar):
@@ -59,8 +62,25 @@ def check_longest(errors: list[str], where: str, alt) -> None:
         return
     rette = [visible_length(a["tekst"]) for a in alt if a.get("rett")]
     feil = [visible_length(a["tekst"]) for a in alt if not a.get("rett")]
+    if kortast is not None and len(rette) == 1 and feil:
+        kortast.append(rette[0] < min(feil))
     if len(rette) == 1 and feil and rette[0] > max(feil):
         errors.append(f"{where}: det rette alternativet har mest tekst. Det lengste alternativet skal vere ein distraktor")
+    # Nor may the correct one stand out as clearly shorter than every distractor.
+    elif len(rette) == 1 and feil and min(feil) - rette[0] > 8 and min(feil) > 1.5 * rette[0]:
+        errors.append(f"{where}: det rette alternativet er tydeleg kortast. Jamn ut lengdene på alternativa")
+
+
+MAKS_KORTAST = 0.4
+
+
+def check_shortest_share(errors: list[str], where: str, kortast: list[bool]) -> None:
+    """Across a topic the correct alternative must not be the shortest one too often."""
+    if len(kortast) >= 10 and sum(kortast) > MAKS_KORTAST * len(kortast):
+        errors.append(
+            f"{where}: det rette alternativet er kortast i {sum(kortast)} av {len(kortast)} alternativlister. "
+            f"Høgst {MAKS_KORTAST:.0%} er lov, så jamn ut lengdene"
+        )
 
 
 def load_tema_files(folder: Path) -> list[dict]:
@@ -96,6 +116,7 @@ def build(kart: dict, tema_filer: list[dict]) -> tuple[dict, list[str], list[str
         tema_nodar = [n for n in loeype if nodar[n].get("klynge") == tema]
         tema_ut.append({"id": tema, "namn": fil.get("namn") or klyngjer[tema]["namn"], "nodar": tema_nodar})
 
+        kortast: list[bool] = []
         for i, q in enumerate(fil.get("sporsmal") or []):
             qid = q.get("id") or f"#{i + 1}"
             where = f"{namn} {qid}"
@@ -123,7 +144,7 @@ def build(kart: dict, tema_filer: list[dict]) -> tuple[dict, list[str], list[str
                 errors.append(f"{where}: treng 2 til 5 alternativ")
             if sum(1 for a in alt if a.get("rett")) != 1:
                 errors.append(f"{where}: nøyaktig eitt alternativ skal vere rett")
-            check_longest(errors, where, alt)
+            check_longest(errors, where, alt, kortast)
             for j, a in enumerate(alt):
                 check_text(errors, f"{where} alternativ {j + 1}", a.get("tekst"))
                 if not a.get("rett"):
@@ -151,6 +172,7 @@ def build(kart: dict, tema_filer: list[dict]) -> tuple[dict, list[str], list[str
                 **({"utlei": False} if q.get("utlei") is False else {}),
             })
 
+        check_shortest_share(errors, namn, kortast)
         utan = [n for n in tema_nodar if not any(s["node"] == n for s in sporsmal)]
         if utan:
             warnings.append(f"{namn}: nodar i kjerneløypa utan spørsmål: {', '.join(utan)}")

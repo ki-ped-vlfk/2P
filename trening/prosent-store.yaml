@@ -158,8 +158,8 @@ store:
           - {tekst: 'Prosentpoeng', hint: 'Ingen prosenttal blir samanlikna her.'}
       plan:
         alternativ:
-          - {tekst: 'Set $x = 4$ i $V(x)$', rett: true}
-          - {tekst: 'Set $x = 4$ i $V(x)$, men bruk $12\,000$ i staden for $9000$', hint: 'Kva er startverdien i modellen?'}
+          - {tekst: 'Set $x = 4$ inn i modellen $V(x)$', rett: true}
+          - {tekst: 'Set $x = 4$, med $12\,000$ for $9000$', hint: 'Kva er startverdien i modellen?'}
           - {tekst: '$9000$ minus $4$ gonger $15\,\%$ av $9000$', hint: 'Modellen tek potens, ikkje fast frådrag.'}
     svar:
       alternativ:

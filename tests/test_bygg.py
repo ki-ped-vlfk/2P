@@ -60,6 +60,23 @@ class TestBygg(unittest.TestCase):
         ])
         self.assertTrue(any("mest tekst" in e for e in errors))
 
+    def test_correct_alternative_must_not_be_clearly_shortest(self):
+        errors = []
+        bygg.check_longest(errors, "x", [
+            {"tekst": "Søylediagram", "rett": True},
+            {"tekst": "Linjediagram med transportmiddel langs aksen", "misoppfatning": "m"},
+            {"tekst": "Sektordiagram med ein del per transportmiddel", "misoppfatning": "m"},
+        ])
+        self.assertTrue(any("tydeleg kortast" in e for e in errors))
+
+    def test_correct_alternative_must_not_be_shortest_too_often(self):
+        errors = []
+        bygg.check_shortest_share(errors, "tema x", [True] * 5 + [False] * 5)
+        self.assertTrue(any("kortast i 5 av 10" in e for e in errors))
+        errors = []
+        bygg.check_shortest_share(errors, "tema x", [True] * 4 + [False] * 6)
+        self.assertEqual(errors, [])
+
     def test_longest_rule_ignores_latex_markup_and_pure_numbers(self):
         errors = []
         bygg.check_longest(errors, "x", [
