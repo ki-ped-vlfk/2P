@@ -1,0 +1,139 @@
+# Spørsmål til kartleggaren: Ulikskapar (klynge `ulikskapar`)
+# Sjå sporsmal/README.md for formatet. Eigne spørsmål i stilen til eksamen.
+tema: ulikskapar
+namn: Ulikskapar
+sporsmal:
+
+  - id: u01
+    node: 2P/ulikskap
+    del: 1
+    kritisk_aspekt: 'Løysinga er alle tala i eit område, ikkje eitt tal.'
+    stamme: 'Kva beskriv alle løysingane til $x + 4 > 9$?'
+    alternativ:
+      - tekst: '$x > 5$'
+        rett: true
+      - tekst: '$x = 5$'
+        misoppfatning: 'At ein ulikskap har éi løysing. Alle tal større enn $5$ er løysingar.'
+      - tekst: '$x < 5$'
+        misoppfatning: 'At teiknet peikar mot området med løysingar. Tal som $6$ gir $10 > 9$, så løysinga er $x > 5$.'
+      - tekst: '$x > 13$'
+        misoppfatning: 'At ein legg til $4$ på høgre side. Ein trekkjer frå $4$ på begge sider.'
+    forklaring: 'Trekk frå $4$ på begge sider: $x > 9 - 4 = 5$. Alle tal større enn $5$ er løysingar.'
+
+  - id: u02
+    node: 2P/ulikskap
+    del: 1
+    kritisk_aspekt: 'Endepunktet er berre med ved $\ge$ og $\le$.'
+    stamme: 'Kva er løysinga av $x - 3 \le 2$?'
+    alternativ:
+      - tekst: '$x \le 5$'
+        rett: true
+      - tekst: '$x < 5$'
+        misoppfatning: 'At endepunktet ikkje er med. Ved $\le$ er $5$ med, for $5 - 3 = 2$ er lik $2$.'
+      - tekst: '$x \ge 5$'
+        misoppfatning: 'At teiknet bytter retning når ein flyttar $3$ over. Teiknet står i ro ved pluss og minus.'
+      - tekst: '$x \le -1$'
+        misoppfatning: 'At ein trekkjer $3$ frå på høgre side. Ein skal leggje til $3$ på begge sider.'
+    forklaring: 'Legg til $3$ på begge sider: $x \le 2 + 3 = 5$. Talet $5$ er med.'
+
+  - id: u03
+    node: 2P/snu-teiknet
+    del: 1
+    kritisk_aspekt: 'Teiknet snur berre når ein gongar eller deler med eit negativt tal.'
+    stamme: 'Kva er løysinga av $-3x < 12$?'
+    alternativ:
+      - tekst: '$x > -4$'
+        rett: true
+      - tekst: '$x < -4$'
+        misoppfatning: 'At teiknet ikkje snur når ein deler med eit negativt tal. Test $x = -5$: $15 < 12$ er usant.'
+      - tekst: '$x > 4$'
+        misoppfatning: 'At ein snur teiknet og òg byter forteikn på svaret. $-3 \cdot 4 = -12$, ikkje $12$ eller mindre.'
+      - tekst: '$x < 4$'
+        misoppfatning: 'At ein deler $12$ på $3$ og ser bort frå minusteiknet. Ein må dele på $-3$ og snu teiknet.'
+    forklaring: 'Del på $-3$ og snu teiknet: $x > \frac{12}{-3} = -4$. Test $x = 0$: $0 < 12$ er sant.'
+
+  - id: u04
+    node: 2P/snu-teiknet
+    del: 1
+    kritisk_aspekt: 'Ein test med eitt tal viser om svaret kan stemme, og om ulikskapen har løysing.'
+    stamme: 'Du set $x = 0$, $x = 2$ og $x = -3$ inn i $x^2 + 1 < 0$. Kva kan du konkludere?'
+    alternativ:
+      - tekst: 'Ulikskapen har ingen løysing.'
+        rett: true
+      - tekst: 'Berre negative tal er løysingar, fordi tala er mindre enn null.'
+        misoppfatning: 'At ein ulikskap med $<$ berre har negative løysingar. For $x = -3$ er $x^2 + 1 = 10$, og $10 < 0$ er usant.'
+      - tekst: 'Alle tal er løysingar, fordi $x^2 + 1$ aldri blir null.'
+        misoppfatning: 'At ein kan slutte frå éin verdi. Ingen av testane gir ein sann ulikskap, for $x^2 + 1 \ge 1$.'
+      - tekst: 'Berre $x = 0$ er løysing, fordi $x^2$ då er lik null.'
+        misoppfatning: 'At ein ser bort frå $+1$. For $x = 0$ er $x^2 + 1 = 1$, og $1 < 0$ er usant.'
+    forklaring: 'Alle tre testane gir ein usann ulikskap: $1$, $5$ og $10$ er ikkje mindre enn $0$. Sidan $x^2 \ge 0$, er $x^2 + 1 \ge 1$, så det finst ingen løysing.'
+
+  - id: u05
+    node: 2P/losing-ulikskap
+    del: 1
+    kritisk_aspekt: 'Ulikskapen blir løyst som ei likning, og teiknet står i ro ved pluss, minus og positive tal.'
+    stamme: 'Kva er løysinga av $3x + 2 < 14$?'
+    alternativ:
+      - tekst: '$x < 4$'
+        rett: true
+      - tekst: '$x > 4$'
+        misoppfatning: 'At teiknet snur når ein flyttar $2$ over og deler. Teiknet snur berre ved negative tal.'
+      - tekst: '$x < 12$'
+        misoppfatning: 'At ein ikkje treng å dele på $3$. Ein må dele begge sider på $3$.'
+      - tekst: '$x < \frac{16}{3}$'
+        misoppfatning: 'At ein legg til $2$ på høgre side. Ein trekkjer frå $2$ på begge sider.'
+    forklaring: 'Trekk frå $2$: $3x < 12$. Del på $3$: $x < 4$. Teiknet står i ro. Test $x = 0$: $2 < 14$ er sant.'
+
+  - id: u06
+    node: 2P/grafisk-ulikskap
+    del: 1
+    kritisk_aspekt: 'Løysinga er området der den eine grafen ligg under den andre. Skjeringspunktet er berre grensa.'
+    stamme: 'Grafane til $f(x) = x + 1$ og $g(x) = 2x - 1$ skjer kvarandre i $x = 2$. Kva er løysinga av $f(x) < g(x)$?'
+    tabell:
+      hovud: ['$x$', '$f(x)$', '$g(x)$']
+      rader:
+        - ['$0$', '$1$', '$-1$']
+        - ['$2$', '$3$', '$3$']
+        - ['$4$', '$5$', '$7$']
+    alternativ:
+      - tekst: '$x > 2$'
+        rett: true
+      - tekst: '$x < 2$'
+        misoppfatning: 'At området der $f$ ligg over $g$ er løysinga. For $x = 0$ er $f(x) = 1$ over $g(x) = -1$, så det er $f > g$.'
+      - tekst: '$x = 2$'
+        misoppfatning: 'At løysinga er skjeringspunktet. Skjeringspunktet er berre grensa, og løysinga er eit heilt område.'
+      - tekst: '$x \ge 2$'
+        misoppfatning: 'At skjeringspunktet er med. I $x = 2$ er grafane like høge, så $f < g$ er ikkje sant.'
+    forklaring: 'For $x = 4$ er $f(4) = 5$ under $g(4) = 7$. Då ligg $f$ under $g$ til høgre for skjeringspunktet: $x > 2$. Punktet $x = 2$ er ikkje med.'
+
+  - id: u07
+    node: 2P/ulikskap-cas
+    del: 2
+    kritisk_aspekt: 'CAS-svaret blir lese nøye: retning, endepunkt og kva det tyder i samanhengen.'
+    stamme: 'Ein elev tener $150$ kr per dag og har $200$ kr frå før. Ho vil ha minst $1100$ kr. La $x$ vere talet på dagar. CAS: `Løs(200 + 150x >= 1100)` gir `x >= 6`. Kva tyder svaret?'
+    alternativ:
+      - tekst: 'Ho må jobbe minst $6$ dagar.'
+        rett: true
+      - tekst: 'Ho må jobbe meir enn $6$ dagar, for $6$ dagar er ikkje nok.'
+        misoppfatning: 'At endepunktet ikkje er med. Ved $\ge$ er $6$ med: $200 + 150 \cdot 6 = 1100$.'
+      - tekst: 'Ho kan jobbe høgst $6$ dagar for å nå målet.'
+        misoppfatning: 'At $\ge$ tyder «høgst». Fleire dagar gir meir pengar, så ho må jobbe minst $6$ dagar.'
+      - tekst: 'Ho må jobbe nøyaktig $6$ dagar, ikkje fleire.'
+        misoppfatning: 'At CAS-svaret er eitt tal. Ulikskapen har alle tal frå og med $6$ som løysing.'
+    forklaring: 'Med $6$ dagar er $200 + 150 \cdot 6 = 1100$, akkurat nok. Med fleire dagar blir det meir. Altså minst $6$ dagar.'
+
+  - id: u08
+    node: 2P/andregradsulikskap
+    del: 2
+    kritisk_aspekt: 'Løysinga ligg mellom nullpunkta eller utanfor dei, alt etter teiknet.'
+    stamme: 'Parabelen $y = x^2 - 6x + 5$ opnar oppover og har nullpunkt i $x = 1$ og $x = 5$. Kva er løysinga av $x^2 - 6x + 5 < 0$?'
+    alternativ:
+      - tekst: '$1 < x < 5$'
+        rett: true
+      - tekst: '$x < 1$ eller $x > 5$'
+        misoppfatning: 'At løysinga er utanfor nullpunkta. Det er løysinga til $> 0$. Der parabelen ligg under aksen, er det mellom nullpunkta.'
+      - tekst: '$1 \le x \le 5$'
+        misoppfatning: 'At nullpunkta er med. Ved $<$ er $y = 0$ ikkje under aksen, så endepunkta er ikkje med.'
+      - tekst: '$-5 < x < -1$'
+        misoppfatning: 'At nullpunkta har motsett forteikn av faktorane. Nullpunkta er $x = 1$ og $x = 5$.'
+    forklaring: 'Parabelen opnar oppover, så han ligg under aksen mellom nullpunkta. Test $x = 3$: $9 - 18 + 5 = -4 < 0$. Løysinga er $1 < x < 5$.'

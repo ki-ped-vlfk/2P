@@ -1,0 +1,178 @@
+tema: ulikskapar
+store:
+  - id: s-uli-1
+    del: 1
+    nodar: [2P/losing-ulikskap]
+    tekst:
+      - {t: 'Ei klasse bestiller kinobilettar. Kvar billett kostar '}
+      - {t: '$60$ kr', rolle: fakta}
+      - {t: ', og bestillinga har eit gebyr på '}
+      - {t: '$120$ kr', rolle: fakta}
+      - {t: '. Dei vil ikkje bruke meir enn '}
+      - {t: '$480$ kr', rolle: fakta}
+      - {t: ' på billettane. '}
+      - {t: 'Ei popcornpakke kostar $45$ kr. ', rolle: stoy}
+      - {t: 'Filmen varer i $2$ timar. ', rolle: stoy}
+      - {t: 'Kor mange billettar kan dei høgst kjøpe?', rolle: sporsmal}
+    grep:
+      sporsmal:
+        alternativ:
+          - {tekst: 'Største talet på billettar innanfor grensa', rett: true}
+          - {tekst: 'Kor mykje ein enkelt billett kostar med gebyret', hint: 'Spørsmålet gjeld kor mange billettar, ikkje prisen på ein.'}
+          - {tekst: 'Kor mange kroner som er att etter bestillinga', hint: 'Spørsmålet gjeld talet på billettar.'}
+      greia:
+        alternativ:
+          - {tekst: 'Ulikskap', rett: true}
+          - {tekst: 'Likningssett med to ukjende', hint: 'Her er det éin ukjend og ei grense.'}
+          - {tekst: 'Prosentvis endring av prisen', hint: 'Teksten nemner ingen prosent.'}
+      plan:
+        alternativ:
+          - {tekst: '$120 + 60x \le 480$', rett: true}
+          - {tekst: '$120 + 60x \ge 480$', hint: 'Dei vil ikkje bruke meir enn grensa.'}
+          - {tekst: '$60 + 120x \le 480$', hint: 'Gebyret er fast, og $60$ kr er prisen per billett.'}
+          - {tekst: '$120 + 60x + 45 \le 480$', hint: 'Popcorn er ikkje ein del av bestillinga.'}
+    svar:
+      alternativ:
+        - tekst: '$6$ billettar'
+          rett: true
+        - tekst: '$8$ billettar'
+          misoppfatning: 'At gebyret ikkje blir rekna med. $\frac{480}{60} = 8$, men gebyret på $120$ kr er med i summen.'
+          aspekt: lu-som-likning
+        - tekst: '$10$ billettar'
+          misoppfatning: 'At ein legg gebyret til grensa i staden for å trekkje det frå. $\frac{480 + 120}{60} = 10$.'
+          aspekt: lu-som-likning
+        - tekst: '$5$ billettar'
+          misoppfatning: 'At «ikkje meir enn $480$ kr» betyr mindre enn $480$ kr. Ved $x = 6$ er prisen akkurat $480$ kr, og det er lov.'
+          aspekt: ul-endepunkt
+      forklaring: '$120 + 60x \le 480$ gir $60x \le 360$, så $x \le 6$. Test: $120 + 60 \cdot 6 = 480$ kr er akkurat lov. Dei kan kjøpe høgst $6$ billettar.'
+
+  - id: s-uli-2
+    del: 2
+    nodar: [2P/grafisk-ulikskap]
+    tekst:
+      - {t: 'To utleigefirma tilbyr same varebil. Tilbod A er '}
+      - {t: '$485$ kr fast og $12$ kr per km', rolle: fakta}
+      - {t: '. Tilbod B er '}
+      - {t: '$205$ kr fast og $17$ kr per km', rolle: fakta}
+      - {t: '. '}
+      - {t: 'Bilen har plass til $9$ personar. ', rolle: stoy}
+      - {t: 'Forsikringa er $90$ kr per dag hos begge. ', rolle: stoy}
+      - {t: 'For kva køyrelengder $x$ km er tilbod A billegare enn tilbod B?', rolle: sporsmal}
+    grep:
+      sporsmal:
+        alternativ:
+          - {tekst: 'Kva $x$ som gir lågare pris hos A', rett: true}
+          - {tekst: 'Kva $x$ som gir lik pris hos A og hos B', hint: 'Spørsmålet gjeld kor A er billegare, ikkje der prisane er like.'}
+          - {tekst: 'Prisen for ein bestemt køyretur hos tilbod A', hint: 'Spørsmålet gjeld alle $x$, ikkje ein enkelt tur.'}
+      greia:
+        alternativ:
+          - {tekst: 'Grafisk ulikskap', rett: true}
+          - {tekst: 'Prosentvis endring av prisen', hint: 'Teksten nemner ingen prosent.'}
+          - {tekst: 'Andregradsulikskap med to nullpunkt', hint: 'Begge prisane veks jamt, så det er to rette linjer.'}
+      plan:
+        alternativ:
+          - {tekst: 'Finn skjeringspunktet, og sjå kvar A ligg under B', rett: true}
+          - {tekst: 'Finn skjeringspunktet, og svar med $x$-verdien der prisane er like', hint: 'Skjeringspunktet er berre grensa.'}
+          - {tekst: 'Rekn prisen for $80$ km hos kvart tilbod og samanlikn', hint: 'Då får du ein enkelt tur, ikkje alle $x$.'}
+    svar:
+      alternativ:
+        - tekst: '$x > 56$'
+          rett: true
+        - tekst: '$x < 56$'
+          misoppfatning: 'At ein les av feil graf. A har høgast fastpris, men veks saktast, så A er billegast etter $56$ km.'
+          aspekt: gu-omrade
+        - tekst: '$x = 56$'
+          misoppfatning: 'At skjeringspunktet er løysinga. Då er prisane like, og det er berre grensa.'
+          aspekt: gu-omrade
+        - tekst: '$x > 9{,}7$'
+          misoppfatning: 'At ein legg saman stigningstala i staden for å trekkje dei frå kvarandre: $\frac{280}{12 + 17} \approx 9{,}7$.'
+          aspekt: lu-som-likning
+      forklaring: 'Prisane er like når $485 + 12x = 205 + 17x$, altså $280 = 5x$ og $x = 56$. B veks raskast, så A ligg under B for $x > 56$. Test: $x = 100$ gir $1685$ kr mot $1905$ kr.'
+
+  - id: s-uli-3
+    del: 1
+    nodar: [2P/snu-teiknet]
+    tekst:
+      - {t: 'Ei jente har '}
+      - {t: '$50$ GB', rolle: fakta}
+      - {t: ' mobildata og brukar '}
+      - {t: '$5$ GB kvar veke', rolle: fakta}
+      - {t: '. Etter $x$ veker er det att $50 - 5x$ GB. Ho vil ha '}
+      - {t: 'minst $10$ GB', rolle: fakta}
+      - {t: ' att. '}
+      - {t: 'Abonnementet kostar $249$ kr i månaden. ', rolle: stoy}
+      - {t: 'Førre månad brukte ho $12$ GB. ', rolle: stoy}
+      - {t: 'For kva $x$ har ho minst $10$ GB att?', rolle: sporsmal}
+    grep:
+      sporsmal:
+        alternativ:
+          - {tekst: 'Kva $x$ som gir minst $10$ GB att', rett: true}
+          - {tekst: 'Kor mange GB ho har att etter $4$ veker', hint: 'Spørsmålet gjeld kva $x$, ikkje kor mykje som er att.'}
+          - {tekst: 'Kva $x$ som gir akkurat $10$ GB att, ikkje fleire', hint: 'Spørsmålet seier minst, ikkje akkurat.'}
+      greia:
+        alternativ:
+          - {tekst: 'Ulikskap med deling på eit negativt tal', rett: true}
+          - {tekst: 'Ulikskap der ein berre flyttar ledd og ikkje deler', hint: 'Ho må dele på $-5$ for å finne $x$.'}
+          - {tekst: 'Prosentvis nedgang med vekstfaktor', hint: 'Dataen minkar med ei fast mengd, ikkje ein prosent.'}
+      plan:
+        alternativ:
+          - {tekst: '$50 - 5x \ge 10$, og så dele på $-5$ og snu teiknet', rett: true}
+          - {tekst: '$50 - 5x \le 10$, og så dele på $5$', hint: 'Minst $10$ GB att betyr $\ge$, ikkje $\le$.'}
+          - {tekst: '$50 - 5x \ge 10$, og så dele på $-5$ utan å snu teiknet', hint: 'Deling på eit negativt tal snur teiknet.'}
+    svar:
+      alternativ:
+        - tekst: '$x \le 8$'
+          rett: true
+        - tekst: '$x \ge 8$'
+          misoppfatning: 'At teiknet ikkje snur ved deling på $-5$. Då får ein $x \ge 8$, men $x = 10$ gir $0 \ge 10$, usant.'
+          aspekt: st-negativ
+        - tekst: '$x < 8$'
+          misoppfatning: 'At endepunktet ikkje er med. Ved $x = 8$ er det akkurat $10$ GB att, og det er minst $10$.'
+          aspekt: ul-endepunkt
+        - tekst: '$x \ge -8$'
+          misoppfatning: 'At ein deler $-40$ på $5$ i staden for på $-5$, og ikkje snur teiknet. Då blir løysinga negativ.'
+          aspekt: st-negativ
+      forklaring: '$50 - 5x \ge 10$ gir $-5x \ge -40$. Ved deling på $-5$ snur teiknet: $x \le 8$. Test: $x = 0$ gir $50 \ge 10$, sant. $x = 10$ gir $0 \ge 10$, usant.'
+
+  - id: s-uli-4
+    del: 2
+    nodar: [2P/andregradsulikskap]
+    tekst:
+      - {t: 'Ei bedrift sel kopparar. Overskotet i kroner er gitt ved '}
+      - {t: '$O(x) = -2x^2 + 120x - 1600$', rolle: fakta}
+      - {t: ' der $x$ er talet på selde kopparar. Grafen er ein parabel som opnar nedover, og han har '}
+      - {t: 'nullpunkt i $x = 20$ og $x = 40$', rolle: fakta}
+      - {t: '. '}
+      - {t: 'Dei har som mål å selje $35$ kopparar. ', rolle: stoy}
+      - {t: 'Kopparane blir lagra i kassar med $12$ stykke. ', rolle: stoy}
+      - {t: 'For kva $x$ er overskotet positivt?', rolle: sporsmal}
+    grep:
+      sporsmal:
+        alternativ:
+          - {tekst: 'Kva $x$ som gir overskot over null', rett: true}
+          - {tekst: 'Kor stort det største overskotet kan bli', hint: 'Spørsmålet gjeld kva $x$ som gir overskot, ikkje toppen.'}
+          - {tekst: 'Kor mange kopparar dei må selje for å nå målet', hint: 'Spørsmålet nemner ikkje målet.'}
+      greia:
+        alternativ:
+          - {tekst: 'Andregradsulikskap', rett: true}
+          - {tekst: 'Ulikskap med deling på eit negativt tal', hint: 'Her er det nullpunkt og ein parabel, ikkje ein lineær ulikskap.'}
+          - {tekst: 'Prosentvis endring i overskotet', hint: 'Teksten nemner ingen prosent.'}
+      plan:
+        alternativ:
+          - {tekst: 'Parabelen opnar nedover, så han er over aksen mellom nullpunkta', rett: true}
+          - {tekst: 'Parabelen er over aksen utanfor nullpunkta, som for alle parablar', hint: 'Sjå på om parabelen opnar oppover eller nedover.'}
+          - {tekst: 'Set inn $x = 20$ og $x = 40$ og bruk berre dei to verdiane', hint: 'Nullpunkta er berre grensene.'}
+    svar:
+      alternativ:
+        - tekst: '$20 < x < 40$'
+          rett: true
+        - tekst: '$x < 20$ eller $x > 40$'
+          misoppfatning: 'At ein vel utanfor nullpunkta fordi teiknet er $>$. Parabelen opnar nedover, så han er over aksen mellom nullpunkta.'
+          aspekt: au-mellom-utanfor
+        - tekst: '$20 \le x \le 40$'
+          misoppfatning: 'At nullpunkta er med. Der er overskotet $0$, ikkje positivt.'
+          aspekt: ul-endepunkt
+        - tekst: '$x > 20$'
+          misoppfatning: 'At berre det første nullpunktet er grensa. Overskotet blir negativt igjen etter $x = 40$.'
+          aspekt: au-mellom-utanfor
+      forklaring: 'Parabelen opnar nedover, så han er over aksen mellom nullpunkta. Test: $O(30) = -1800 + 3600 - 1600 = 200 > 0$. Løysinga er $20 < x < 40$.'
