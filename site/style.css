@@ -1,65 +1,22 @@
-/* ===== Theme =====
-   Neutral placeholder until the project's official colours, fonts and logo are added.
-   Change values here only: the rest of the file uses role names. light-dark() gives
-   light and dark values in one place; data-theme on <html> can force either. */
-:root {
-  color-scheme: light dark;
-  --t-bg: light-dark(#FFFFFF, #0E1F22);
-  --t-flate: light-dark(#FFFFFF, #15292C);
-  --t-roleg: light-dark(#EFF3F5, #1C3337);
-  --t-kant: light-dark(#E2E6E9, #2A4144);
-  --t-kant-sterk: light-dark(#C9CFD3, #3A5559);
-  --t-tekst: light-dark(#1E2A2E, #E9F0EF);
-  --t-tekst-sterk: light-dark(#0E1B1F, #FFFFFF);
-  --t-dempa: light-dark(#5A6870, #A9B1B6);
-  --t-aksent: light-dark(#0F5E63, #89AEB0);
-  --t-aksent-hover: light-dark(#004448, #B3CED0);
-  --t-aksent-mjuk: light-dark(#E6F4F5, #173A3D);
-  --t-paa-aksent: light-dark(#FFFFFF, #0E1F22);
-  --t-lenkje: light-dark(#055156, #B3CED0);
-  --t-fokus: light-dark(#0F5E63, #B3CED0);
-  --t-val: light-dark(#FFDBBD, #FAC69B);
-  --t-paa-val: #0E1B1F;
-  /* status */
-  --t-kan: light-dark(#2F7434, #9CC69C);
-  --t-kan-mjuk: light-dark(#E8F9E8, #003809);
-  --t-delvis: light-dark(#C2741F, #F2AD70);
-  --t-delvis-mjuk: light-dark(#FFF4EA, #522B00);
-  --t-ov: light-dark(#B8304A, #EA989F);
-  --t-ov-mjuk: light-dark(#FFEEEE, #560018);
-  --t-ukjend: light-dark(#C9CFD3, #3A5559);
-  /* the four topic groups */
-  --t-gruppe-1: light-dark(#1F6FB2, #8EB8E1);
-  --t-gruppe-2: light-dark(#9C5800, #FAC69B);
-  --t-gruppe-3: light-dark(#8E4C8C, #CBA2C8);
-  --t-gruppe-4: light-dark(#2F7434, #9CC69C);
-  /* type: system fonts until the project has its own */
-  --t-font-tittel: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --t-font: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --t-font-mono: ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace;
-  --t-r-sm: 4px; --t-r: 8px; --t-r-lg: 12px; --t-r-pill: 999px;
-  --t-skugge: 0 1px 2px rgba(14, 27, 31, .08);
-  --t-skugge-dialog: 0 12px 32px rgba(14, 27, 31, .25);
-}
-:root[data-theme="light"] { color-scheme: light; }
-:root[data-theme="dark"] { color-scheme: dark; }
+/* Page styles. Colours, fonts and shape come from profil/profil.css (role tokens --t-*). */
 
 /* ===== Base ===== */
 * { box-sizing: border-box; min-width: 0; }
 html { font-size: 100%; }
 body { margin: 0; background: var(--t-bg); color: var(--t-tekst); font: 1rem/1.6 var(--t-font); overflow-x: clip; }
 ::selection { background: var(--t-val); color: var(--t-paa-val); }
-h1, h2, h3 { font-family: var(--t-font-tittel); font-weight: 700; color: var(--t-tekst-sterk); line-height: 1.15; text-wrap: balance; letter-spacing: -.01em; }
+h1, h2, h3 { font-family: var(--t-font-tittel); font-weight: var(--t-tittel-vekt); color: var(--t-tekst-sterk); line-height: 1.15; text-wrap: balance; letter-spacing: -.01em; }
 h1 { font-size: 1.9rem; margin: 0; }
 h2 { font-size: 1.3rem; margin: 0 0 .75rem; }
 h1:focus { outline: none; }
-a { color: var(--t-lenkje); }
+a { color: var(--t-lenkje); text-decoration-color: var(--t-lenkje-strek); text-decoration-thickness: 2px; text-underline-offset: 3px; }
 code { font-family: var(--t-font-mono); font-size: .9em; background: var(--t-roleg); border-radius: var(--t-r-sm); padding: .05em .3em; }
 .meta { font-family: var(--t-font-mono); color: var(--t-dempa); font-size: .8125rem; font-variant-numeric: tabular-nums; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-.topp { border-bottom: 1px solid var(--t-kant); padding: .75rem 1.25rem; display: flex; align-items: baseline; gap: .75rem; }
-.merke { font-family: var(--t-font-tittel); font-weight: 700; color: var(--t-tekst-sterk); font-size: 1.1rem; }
+.topp { border-bottom: 1px solid var(--t-kant); padding: .6rem 1.25rem; display: flex; align-items: center; flex-wrap: wrap; gap: .4rem 1rem; }
+.topp .v-logo-plate { margin-left: auto; }
+.merke { font-family: var(--t-font-tittel); font-weight: var(--t-tittel-vekt); color: var(--t-tekst-sterk); font-size: 1.1rem; }
 .appnamn { color: var(--t-dempa); font-size: .95rem; }
 main { max-width: 58rem; margin: 0 auto; padding: 1.5rem 1.25rem 3rem; }
 
@@ -73,7 +30,7 @@ button:focus-visible, a:focus-visible, summary:focus-visible { outline: 2px soli
 .sekundar:hover { background: var(--t-roleg); }
 .fare { background: var(--t-ov); color: var(--t-paa-aksent); }
 .liten { font-size: .875rem; padding: .4rem .85rem; }
-.lenkje { background: none; border: 0; color: var(--t-lenkje); text-decoration: underline; font-weight: 600; }
+.lenkje { background: none; border: 0; color: var(--t-lenkje); text-decoration: underline; text-decoration-color: var(--t-lenkje-strek); text-decoration-thickness: 2px; text-underline-offset: 3px; font-weight: 600; }
 .knapperad { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.25rem; }
 .knapperad.midt { justify-content: center; }
 
@@ -81,7 +38,7 @@ button:focus-visible, a:focus-visible, summary:focus-visible { outline: 2px soli
 .prikk { display: inline-grid; place-items: center; flex: 0 0 auto; width: 1.15rem; height: 1.15rem; border-radius: 50%;
   font-size: .72rem; font-weight: 700; line-height: 1; color: var(--t-paa-aksent); background: var(--t-ukjend); }
 .p-heilt { background: var(--t-kan); }
-.p-truleg { background: transparent; color: var(--t-kan); box-shadow: inset 0 0 0 2px var(--t-kan); }
+.p-truleg { background: transparent; color: var(--t-tekst); box-shadow: inset 0 0 0 2px var(--t-kan); }
 .p-delvis { background: var(--t-delvis); }
 .p-ikkje { background: var(--t-ov); }
 .p-ukjend { background: transparent; box-shadow: inset 0 0 0 2px var(--t-ukjend); }
@@ -96,7 +53,7 @@ button:focus-visible, a:focus-visible, summary:focus-visible { outline: 2px soli
 /* ===== Mind map ===== */
 .tankekart, .lagkart { position: relative; }
 svg.liner { position: absolute; inset: 0; pointer-events: none; overflow: visible; }
-svg .line { stroke-width: 2; opacity: .5; }
+svg .line { stroke-width: 3; }
 svg .line.g-1 { stroke: var(--t-gruppe-1); } svg .line.g-2 { stroke: var(--t-gruppe-2); }
 svg .line.g-3 { stroke: var(--t-gruppe-3); } svg .line.g-4 { stroke: var(--t-gruppe-4); }
 svg .kant { stroke: var(--t-kant-sterk); stroke-width: 1.5; fill: none; }
@@ -105,15 +62,16 @@ svg .pilhovud { fill: var(--t-kant-sterk); }
 
 .tankekart { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3.25rem 2rem; align-items: center; justify-items: center; padding: 1rem 0; }
 .hub { grid-area: 2/2; position: relative; display: grid; place-items: center; width: 8rem; height: 8rem; border-radius: 50%;
-  background: var(--t-aksent); color: var(--t-paa-aksent); font: 700 2.6rem/1 var(--t-font-tittel); }
+  background: var(--t-aksent); color: var(--t-paa-aksent); font: var(--t-tittel-vekt) 2.6rem/1 var(--t-font-tittel); }
 .boble { position: relative; display: flex; flex-direction: column; align-items: center; gap: .35rem; text-align: center;
   width: 100%; max-width: 12rem; padding: 1rem .75rem .9rem; background: var(--t-flate); color: var(--t-tekst);
   border: 1px solid var(--t-kant); border-top: 4px solid var(--g); border-radius: var(--t-r-lg); text-decoration: none;
   box-shadow: var(--t-skugge); transition: transform .15s; }
 .boble:hover { transform: translateY(-2px); border-color: var(--g); }
-.boble .ikon { color: var(--g); }
-.boble-namn { font-family: var(--t-font-tittel); font-weight: 700; color: var(--t-tekst-sterk); line-height: 1.2; }
-.minibar { display: flex; gap: 2px; width: 80%; height: 8px; border-radius: var(--t-r-pill); overflow: hidden; margin-top: .2rem; }
+.boble .ikon svg, .klynge-topp .ikon svg { width: 36px; height: 36px; }
+.boble .ikon { display: grid; place-items: center; width: 3.5rem; height: 3.5rem; border-radius: 50%; background: var(--g); color: var(--t-paa-aksent); }
+.boble-namn { font-family: var(--t-font-tittel); font-weight: var(--t-tittel-vekt); color: var(--t-tekst-sterk); line-height: 1.2; }
+.minibar { display: flex; gap: 2px; width: 80%; height: 10px; border-radius: var(--t-r-pill); overflow: hidden; margin-top: .2rem; box-shadow: 0 0 0 1px var(--t-kant-sterk); }
 .minibar span { display: block; }
 .fot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1rem; margin-top: 1.75rem;
   padding-top: 1rem; border-top: 1px solid var(--t-kant); }
@@ -137,7 +95,7 @@ svg .pilhovud { fill: var(--t-kant-sterk); }
 .tilbake { display: inline-flex; align-items: center; min-height: 44px; color: var(--t-lenkje); text-decoration: none; font-weight: 600; }
 .tilbake:hover { text-decoration: underline; }
 .klynge-topp { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin: .25rem 0 1.75rem; }
-.klynge-topp .ikon { color: var(--g); }
+.klynge-topp .ikon { display: grid; place-items: center; flex: 0 0 auto; width: 3.5rem; height: 3.5rem; border-radius: 50%; background: var(--g); color: var(--t-paa-aksent); }
 .klynge-tittel { margin-right: auto; }
 .lagkart { display: flex; flex-direction: column; gap: 2.4rem; padding: .5rem 0; }
 .lagrad { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem 1rem; }
@@ -173,7 +131,7 @@ tbody tr { border-top: 1px solid var(--t-kant); }
 /* ===== Dialog ===== */
 dialog { border: 1px solid var(--t-kant); border-radius: var(--t-r-lg); padding: 1.5rem; width: min(36rem, calc(100vw - 1.5rem));
   max-height: calc(100vh - 2rem); background: var(--t-flate); color: var(--t-tekst); box-shadow: var(--t-skugge-dialog); }
-dialog::backdrop { background: rgba(14, 27, 31, .4); }
+dialog::backdrop { background: rgba(30, 30, 28, .45); }
 .dialog-topp { display: flex; align-items: flex-start; gap: 1rem; }
 .dialog-topp h2 { margin: 0 auto .5rem 0; }
 .lukk { background: none; border: 0; min-width: 44px; padding: 0; font-size: 1.6rem; line-height: 1; color: var(--t-dempa); }
@@ -193,7 +151,8 @@ dialog details p { margin: .4rem 0; }
   .tankekart { gap: 1.75rem .5rem; }
   .hub { width: 5.5rem; height: 5.5rem; font-size: 1.9rem; }
   .boble { padding: .65rem .4rem .6rem; gap: .25rem; }
-  .boble .ikon svg { width: 36px; height: 36px; }
+  .boble .ikon { width: 2.75rem; height: 2.75rem; }
+  .boble .ikon svg { width: 30px; height: 30px; }
   .boble-namn { font-size: .875rem; }
   .boble .meta { font-size: .75rem; }
   /* The topic map becomes a numbered list without arrows; prerequisites are in the node card. */

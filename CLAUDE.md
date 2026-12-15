@@ -9,7 +9,7 @@ Forenkla fagkart med adaptiv kompetansekartleggar (og seinare eksamenstrening) f
 - **All matematikk i LaTeX** (`$…$`).
 - **Eigne spørsmål** i stilen til eksamen. Udir-oppgåver ordrett berre etter rettssjekk.
 - `data/2P.json` blir ikkje redigert her, berre kopiert inn frå fagkart-dev.
-- **Fellesprosjekt, ikkje Lektorodd.** Ingen Lektorodd-merke. Stilen er nøytral (Fjord-liknande) til prosjektet får offisielle fargar, fontar og logo; då blir berre tema-blokkene øvst i `site/style.css` (`--t-*`) bytte. Ikkje finn opp nye fargar.
+- **Profil: Vestland fylkeskommune / Nettskulen.** Fargar, fontar og logo ligg i `site/profil/` (`profil.css` med dei tolv profilfargane `--v-*` og rollevariablar `--t-*`). Alle sider lenkjer inn `profil/profil.css`. Ikkje finn opp nye fargar. Blåfargen i fylkesvåpenet (`#0070A1`) blir berre brukt i logoen. Profilfargane er lyse: på kvit botn er dei flater med mørk tekst, aldri tekst. Ingen Lektorodd-merke.
 - Lite tekst i UI: kort tekst på skjermen, detaljar berre når eleven trykkjer.
 
 ## Kommandoar
