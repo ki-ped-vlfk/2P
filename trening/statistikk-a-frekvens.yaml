@@ -1,0 +1,628 @@
+# Trening: frekvens, frekvenstabell, kumulativ frekvens og sentralmål. Sjå trening/README.md for formatet.
+tema: statistikk
+sett:
+  - aspekt: fr-relativ
+    kontrast:
+      leietekst: 'Same tal, ulik gruppe. Kva er ulikt?'
+      par:
+        - id: fr-relativ-k1
+          stamme: 'I ei gruppe på $20$ elevar har $6$ meir enn fire timar skjermtid i døgnet. Kor mange prosent er det?'
+          alternativ:
+            - tekst: '$30\,\%$'
+              rett: true
+            - tekst: '$6\,\%$'
+              misoppfatning: 'At frekvensen er prosenten. Frekvensen $6$ må delast på talet på elevar, $20$.'
+            - tekst: '$70\,\%$'
+              misoppfatning: 'At ein reknar delen som ikkje har så mykje skjermtid. $14$ av $20$ er $70\,\%$.'
+          forklaring: '$\frac{6}{20} = 0{,}30 = 30\,\%$.'
+        - id: fr-relativ-k2
+          stamme: 'I ei gruppe på $30$ elevar har $6$ meir enn fire timar skjermtid i døgnet. Kor mange prosent er det?'
+          alternativ:
+            - tekst: '$20\,\%$'
+              rett: true
+            - tekst: '$6\,\%$'
+              misoppfatning: 'At frekvensen er prosenten. Frekvensen $6$ må delast på talet på elevar, $30$.'
+            - tekst: '$80\,\%$'
+              misoppfatning: 'At ein reknar delen som ikkje har så mykje skjermtid. $24$ av $30$ er $80\,\%$.'
+          forklaring: '$\frac{6}{30} = 0{,}20 = 20\,\%$.'
+      kvifor:
+        stamme: 'Frekvensen er $6$ begge gonger. Kvifor er prosenten ulik?'
+        alternativ:
+          - tekst: 'Gruppestorleiken er ulik: $6$ av $20$ og $6$ av $30$.'
+            rett: true
+          - tekst: 'Ei større gruppe gir alltid større prosent.'
+            hint: 'Sjå på kva tal du delte på i kvar oppgåve.'
+          - tekst: 'Det eine svaret må vere feil.'
+            hint: 'Begge er rette. Kva delte du på?'
+    generalisering:
+      leietekst: 'Tre ulike situasjonar. Kva er delen?'
+      oppgaver:
+        - id: fr-relativ-g1
+          stamme: 'I ein klasse på $40$ elevar tek $10$ buss til skulen. Kor mange prosent er det?'
+          alternativ:
+            - tekst: '$25\,\%$'
+              rett: true
+            - tekst: '$10\,\%$'
+              misoppfatning: 'At frekvensen er prosenten. Frekvensen $10$ må delast på $40$.'
+            - tekst: '$75\,\%$'
+              misoppfatning: 'At ein reknar delen som ikkje tek buss. $30$ av $40$ er $75\,\%$.'
+          forklaring: '$\frac{10}{40} = 0{,}25 = 25\,\%$.'
+        - id: fr-relativ-g2
+          stamme: 'Tabellen viser kor mange i to grupper som har deltidsjobb. Kva gruppe har størst del med deltidsjobb?'
+          tabell:
+            hovud: ['Gruppe', 'Talet på elevar', 'Med deltidsjobb']
+            rader: [['Jenter', '$50$', '$20$'], ['Gutar', '$80$', '$24$']]
+          alternativ:
+            - tekst: 'Jenter'
+              rett: true
+            - tekst: 'Gutar'
+              misoppfatning: 'At flest i tal betyr størst del. Gutane er fleire, men gruppa er òg større.'
+            - tekst: 'Ein kan ikkje avgjere det'
+              misoppfatning: 'At grupper av ulik storleik ikkje kan samanliknast. Relativ frekvens gjer det mogleg.'
+          forklaring: 'Jenter: $\frac{20}{50} = 40\,\%$. Gutar: $\frac{24}{80} = 30\,\%$.'
+        - id: fr-relativ-g3
+          stamme: 'I ein kommune er det $800$ bilar, og $200$ av dei er elbilar. Kva er den relative frekvensen til elbilar?'
+          alternativ:
+            - tekst: '$0{,}25$'
+              rett: true
+            - tekst: '$200$'
+              misoppfatning: 'At relativ frekvens er det same som frekvensen. Ein må dele på $800$.'
+            - tekst: '$4$'
+              misoppfatning: 'At ein deler heile gruppa på frekvensen. Ein deler frekvensen på heile gruppa.'
+          forklaring: '$\frac{200}{800} = 0{,}25$.'
+  - aspekt: tab-summer
+    kontrast:
+      leietekst: 'Same tabell. Kva er ulikt?'
+      par:
+        - id: tab-summer-k1
+          stamme: 'Tabellen viser karakterane til $20$ elevar. Kor mange fekk karakteren $4$?'
+          tabell:
+            hovud: ['Karakter', '$1$', '$2$', '$3$', '$4$', '$5$', '$6$']
+            rader: [['Frekvens', '$1$', '$3$', '$5$', '$6$', '$3$', '$2$']]
+          alternativ:
+            - tekst: '$6$'
+              rett: true
+            - tekst: '$15$'
+              misoppfatning: 'At ein summerer til og med $4$. Spørsmålet gjeld berre dei som fekk $4$.'
+            - tekst: '$4$'
+              misoppfatning: 'At verdien er svaret. Svaret er frekvensen til verdien.'
+          forklaring: 'Frekvensen til karakteren $4$ er $6$.'
+        - id: tab-summer-k2
+          stamme: 'Tabellen viser karakterane til $20$ elevar. Kor mange fekk karakteren $4$ eller betre?'
+          tabell:
+            hovud: ['Karakter', '$1$', '$2$', '$3$', '$4$', '$5$', '$6$']
+            rader: [['Frekvens', '$1$', '$3$', '$5$', '$6$', '$3$', '$2$']]
+          alternativ:
+            - tekst: '$11$'
+              rett: true
+            - tekst: '$6$'
+              misoppfatning: 'At ein berre tek med frekvensen til $4$. «$4$ eller betre» tek med $4$, $5$ og $6$.'
+            - tekst: '$15$'
+              misoppfatning: 'At ein summerer nedover. $15$ fekk $4$ eller dårlegare.'
+            - tekst: '$5$'
+              misoppfatning: 'At ein berre tek med dei som fekk betre enn $4$. Dei som fekk $4$ høyrer òg med.'
+          forklaring: '$6 + 3 + 2 = 11$.'
+      kvifor:
+        stamme: 'Tabellen er den same. Kvifor er svara ulike?'
+        alternativ:
+          - tekst: 'Spørsmåla gjeld ulike delar av tabellen: berre $4$, eller $4$, $5$ og $6$ saman.'
+            rett: true
+          - tekst: 'Tabellen blir endra når ein les han to gonger.'
+            hint: 'Tabellen er lik. Sjå på kva rader du las av.'
+          - tekst: 'Det eine svaret må vere feil.'
+            hint: 'Begge er rette. Sjå på kva rader du summerte.'
+    generalisering:
+      leietekst: 'Tre tabellar. Kor mange er det?'
+      oppgaver:
+        - id: tab-summer-g1
+          stamme: 'Tabellen viser kor mange mål laget scora i $15$ kampar. I kor mange kampar vart det minst $2$ mål?'
+          tabell:
+            hovud: ['Mål', '$0$', '$1$', '$2$', '$3$', '$4$']
+            rader: [['Frekvens', '$2$', '$5$', '$3$', '$4$', '$1$']]
+          alternativ:
+            - tekst: '$8$'
+              rett: true
+            - tekst: '$3$'
+              misoppfatning: 'At ein berre tek med frekvensen til $2$ mål. «Minst $2$» tek med alle frå $2$ og oppover.'
+            - tekst: '$5$'
+              misoppfatning: 'At «minst $2$» betyr fleire enn $2$. Kampane med $2$ mål høyrer òg med.'
+            - tekst: '$10$'
+              misoppfatning: 'At ein summerer nedover. $10$ kampar hadde høgst $2$ mål.'
+          forklaring: '$3 + 4 + 1 = 8$.'
+        - id: tab-summer-g2
+          stamme: 'Ein frekvenstabell viser at $5$ elevar har skostorleik $39$, $7$ har $40$, $4$ har $41$ og $2$ har $42$. Kor mange har skostorleik $40$ eller større?'
+          alternativ:
+            - tekst: '$13$'
+              rett: true
+            - tekst: '$7$'
+              misoppfatning: 'At ein berre tek med frekvensen til $40$. «Eller større» tek med $41$ og $42$.'
+            - tekst: '$6$'
+              misoppfatning: 'At ein tek med berre dei som er større enn $40$. Dei med $40$ høyrer òg med.'
+            - tekst: '$12$'
+              misoppfatning: 'At ein summerer nedover. $12$ har skostorleik $40$ eller mindre.'
+          forklaring: '$7 + 4 + 2 = 13$.'
+        - id: tab-summer-g3
+          stamme: 'Tabellen viser høgste temperatur kvar dag i ein månad med $30$ dagar. Kor mange dagar var det høgst $14$ grader?'
+          tabell:
+            hovud: ['Temperatur', '$12$', '$13$', '$14$', '$15$', '$16$', '$17$']
+            rader: [['Dagar', '$3$', '$5$', '$7$', '$6$', '$6$', '$3$']]
+          alternativ:
+            - tekst: '$15$'
+              rett: true
+            - tekst: '$7$'
+              misoppfatning: 'At ein berre tek med frekvensen til $14$. «Høgst $14$» tek med alle frå $12$ til $14$.'
+            - tekst: '$8$'
+              misoppfatning: 'At ein tek med berre dei under $14$. Dagane med $14$ grader høyrer òg med.'
+            - tekst: '$22$'
+              misoppfatning: 'At ein summerer oppover. $22$ dagar hadde minst $14$ grader.'
+          forklaring: '$3 + 5 + 7 = 15$.'
+  - aspekt: kf-til-og-med
+    kontrast:
+      leietekst: 'Same tabell, same karakter. Kva er ulikt?'
+      par:
+        - id: kf-til-og-med-k1
+          stamme: 'Tabellen viser karakterane til $20$ elevar. Kva er frekvensen til karakteren $4$?'
+          tabell:
+            hovud: ['Karakter', '$1$', '$2$', '$3$', '$4$', '$5$', '$6$']
+            rader: [['Frekvens', '$2$', '$3$', '$5$', '$6$', '$3$', '$1$']]
+          alternativ:
+            - tekst: '$6$'
+              rett: true
+            - tekst: '$16$'
+              misoppfatning: 'At frekvensen er summen til og med $4$. Det er den kumulative frekvensen.'
+            - tekst: '$4$'
+              misoppfatning: 'At verdien er svaret. Frekvensen er kor mange som fekk $4$.'
+          forklaring: 'Frekvensen til karakteren $4$ står rett i tabellen: $6$.'
+        - id: kf-til-og-med-k2
+          stamme: 'Tabellen viser karakterane til $20$ elevar. Kva er den kumulative frekvensen til karakteren $4$?'
+          tabell:
+            hovud: ['Karakter', '$1$', '$2$', '$3$', '$4$', '$5$', '$6$']
+            rader: [['Frekvens', '$2$', '$3$', '$5$', '$6$', '$3$', '$1$']]
+          alternativ:
+            - tekst: '$16$'
+              rett: true
+            - tekst: '$6$'
+              misoppfatning: 'At kumulativ frekvens er det same som frekvensen. Han er summen til og med $4$.'
+            - tekst: '$10$'
+              misoppfatning: 'At ein stoppar før verdien. Elevane med $4$ høyrer òg med.'
+            - tekst: '$20$'
+              misoppfatning: 'At kumulativ frekvens alltid er talet på alle. Det gjeld berre for den største verdien.'
+          forklaring: '$2 + 3 + 5 + 6 = 16$.'
+      kvifor:
+        stamme: 'Tabellen og karakteren er like. Kvifor er svara ulike?'
+        alternativ:
+          - tekst: 'Frekvensen er dei som fekk $4$. Kumulativ frekvens er alle som fekk $4$ eller lågare.'
+            rett: true
+          - tekst: 'Kumulativ frekvens er alltid den største frekvensen.'
+            hint: 'Sjå på kva du summerte.'
+          - tekst: 'Det eine svaret må vere feil.'
+            hint: 'Begge er rette. Dei måler ulike ting.'
+    generalisering:
+      leietekst: 'Tre situasjonar. Finn den kumulative frekvensen.'
+      oppgaver:
+        - id: kf-til-og-med-g1
+          stamme: 'Tabellen viser skjermtid per dag for $20$ elevar. Kva er den kumulative frekvensen til $3$ timar?'
+          tabell:
+            hovud: ['Timar', '$1$', '$2$', '$3$', '$4$', '$5$']
+            rader: [['Frekvens', '$3$', '$6$', '$6$', '$3$', '$2$']]
+          alternativ:
+            - tekst: '$15$'
+              rett: true
+            - tekst: '$6$'
+              misoppfatning: 'At kumulativ frekvens er det same som frekvensen. Han er summen til og med $3$ timar.'
+            - tekst: '$9$'
+              misoppfatning: 'At ein stoppar før verdien. Dei med $3$ timar høyrer òg med.'
+            - tekst: '$11$'
+              misoppfatning: 'At ein summerer frå og med verdien og oppover. Kumulativ frekvens startar ved den minste verdien.'
+          forklaring: '$3 + 6 + 6 = 15$.'
+        - id: kf-til-og-med-g2
+          stamme: 'Ein frekvenstabell viser at $4$ elevar har lese $0$ bøker, $7$ har lese $1$, $5$ har lese $2$, $3$ har lese $3$ og $1$ har lese $4$. Kva er den kumulative frekvensen til $2$ bøker?'
+          alternativ:
+            - tekst: '$16$'
+              rett: true
+            - tekst: '$5$'
+              misoppfatning: 'At kumulativ frekvens er det same som frekvensen. Han er summen til og med $2$ bøker.'
+            - tekst: '$11$'
+              misoppfatning: 'At ein stoppar før verdien. Dei som har lese $2$ bøker høyrer òg med.'
+            - tekst: '$9$'
+              misoppfatning: 'At ein summerer frå og med verdien og oppover. Kumulativ frekvens startar ved den minste verdien.'
+          forklaring: '$4 + 7 + 5 = 16$.'
+        - id: kf-til-og-med-g3
+          stamme: 'Tabellen viser kumulativ frekvens for karakterane til $20$ elevar. Kor mange fekk akkurat karakteren $3$?'
+          tabell:
+            hovud: ['Karakter', '$1$', '$2$', '$3$', '$4$', '$5$', '$6$']
+            rader: [['Kumulativ frekvens', '$2$', '$5$', '$11$', '$17$', '$19$', '$20$']]
+          alternativ:
+            - tekst: '$6$'
+              rett: true
+            - tekst: '$11$'
+              misoppfatning: 'At tabelltalet er frekvensen. Det er summen til og med $3$, så ein må trekkje frå $5$.'
+            - tekst: '$16$'
+              misoppfatning: 'At ein legg saman tala for $2$ og $3$. Tala er alt summerte.'
+          forklaring: 'Til og med $3$ er det $11$, til og med $2$ er det $5$. $11 - 5 = 6$.'
+  - aspekt: sm-sorter
+    kontrast:
+      leietekst: 'Same tal. Kva er ulikt?'
+      par:
+        - id: sm-sorter-k1
+          stamme: 'Fem elevar har desse reisetidene i minutt, sorterte frå minst til størst: $3,\ 4,\ 5,\ 9,\ 14$. Kva er medianen?'
+          alternativ:
+            - tekst: '$5$'
+              rett: true
+            - tekst: '$7$'
+              misoppfatning: 'At medianen er gjennomsnittet. Gjennomsnittet er $\frac{35}{5} = 7$.'
+            - tekst: '$8{,}5$'
+              misoppfatning: 'At medianen ligg midt mellom minste og største verdi. Han er midtverdien i lista.'
+          forklaring: 'Lista er sortert og har fem tal. Den midtarste verdien er $5$.'
+        - id: sm-sorter-k2
+          stamme: 'Fem elevar har desse reisetidene i minutt: $9,\ 4,\ 14,\ 3,\ 5$. Kva er medianen?'
+          alternativ:
+            - tekst: '$5$'
+              rett: true
+            - tekst: '$14$'
+              misoppfatning: 'At medianen er verdien midt i lista slik ho står. Tala må sorterast først.'
+            - tekst: '$7$'
+              misoppfatning: 'At medianen er gjennomsnittet. Gjennomsnittet er $\frac{35}{5} = 7$.'
+          forklaring: 'Sortert: $3,\ 4,\ 5,\ 9,\ 14$. Den midtarste verdien er $5$.'
+      kvifor:
+        stamme: 'Svaret er likt, men lista ser ulik ut. Kva måtte du gjere først i den andre oppgåva?'
+        alternativ:
+          - tekst: 'Sortere tala frå minst til størst.'
+            rett: true
+          - tekst: 'Rekne ut gjennomsnittet.'
+            hint: 'Gjennomsnittet er $7$, ikkje medianen.'
+          - tekst: 'Ta talet midt i lista slik ho står.'
+            hint: 'Då får du $14$ i staden for $5$.'
+    generalisering:
+      leietekst: 'Tre lister som ikkje er sorterte. Finn medianen.'
+      oppgaver:
+        - id: sm-sorter-g1
+          stamme: 'Temperaturen kl. $12$ fem dagar på rad var $9,\ 2,\ 12,\ 4,\ 8$ grader. Kva er medianen?'
+          alternativ:
+            - tekst: '$8$'
+              rett: true
+            - tekst: '$12$'
+              misoppfatning: 'At medianen er verdien midt i lista slik ho står. Tala må sorterast først.'
+            - tekst: '$7$'
+              misoppfatning: 'At medianen er gjennomsnittet. Gjennomsnittet er $\frac{35}{5} = 7$.'
+          forklaring: 'Sortert: $2,\ 4,\ 8,\ 9,\ 12$. Medianen er $8$.'
+        - id: sm-sorter-g2
+          stamme: 'Tabellen viser skjermtida til ein elev. Kva er medianen i timar?'
+          tabell:
+            hovud: ['Dag', 'Timar']
+            rader: [['Måndag', '$7$'], ['Tysdag', '$2$'], ['Onsdag', '$9$'], ['Torsdag', '$4$'], ['Fredag', '$3$']]
+          alternativ:
+            - tekst: '$4$'
+              rett: true
+            - tekst: '$9$'
+              misoppfatning: 'At medianen er verdien midt i lista slik ho står. Tala må sorterast først.'
+            - tekst: '$5$'
+              misoppfatning: 'At medianen er gjennomsnittet. Gjennomsnittet er $\frac{25}{5} = 5$.'
+          forklaring: 'Sortert: $2,\ 3,\ 4,\ 7,\ 9$. Medianen er $4$.'
+        - id: sm-sorter-g3
+          stamme: 'Nedbøren ($\text{mm}$) sju dagar på rad var $12,\ 5,\ 20,\ 8,\ 15,\ 3,\ 10$. Kva er medianen?'
+          alternativ:
+            - tekst: '$10$'
+              rett: true
+            - tekst: '$8$'
+              misoppfatning: 'At medianen er verdien midt i lista slik ho står. Tala må sorterast først.'
+            - tekst: '$11{,}5$'
+              misoppfatning: 'At medianen ligg midt mellom minste og største verdi. Han er midtverdien i den sorterte lista.'
+          forklaring: 'Sortert: $3,\ 5,\ 8,\ 10,\ 12,\ 15,\ 20$. Midtverdien er $10$.'
+  - aspekt: sm-partal
+    kontrast:
+      leietekst: 'Same liste, eitt tal meir. Kva er ulikt?'
+      par:
+        - id: sm-partal-k1
+          stamme: 'Ein elev noterer kor mange minutt bussen var forseinka sju dagar, sorterte frå minst til størst: $2,\ 3,\ 5,\ 6,\ 8,\ 9,\ 16$. Kva er medianen?'
+          alternativ:
+            - tekst: '$6$'
+              rett: true
+            - tekst: '$7$'
+              misoppfatning: 'At medianen er gjennomsnittet. Gjennomsnittet er $\frac{49}{7} = 7$.'
+            - tekst: '$9$'
+              misoppfatning: 'At medianen ligg midt mellom minste og største verdi. Han er midtverdien i lista.'
+          forklaring: 'Sju tal: midtverdien er nummer $4$, altså $6$.'
+        - id: sm-partal-k2
+          stamme: 'Ein elev noterer kor mange minutt bussen var forseinka åtte dagar, sorterte frå minst til størst: $2,\ 3,\ 5,\ 6,\ 8,\ 9,\ 10,\ 16$. Kva er medianen?'
+          alternativ:
+            - tekst: '$7$'
+              rett: true
+            - tekst: '$6$'
+              misoppfatning: 'At medianen er den nedre av dei to midtarste. Medianen er gjennomsnittet av dei to.'
+            - tekst: '$8$'
+              misoppfatning: 'At medianen er den øvre av dei to midtarste. Medianen er gjennomsnittet av dei to.'
+          forklaring: 'Åtte tal: dei to midtarste er $6$ og $8$. $\frac{6 + 8}{2} = 7$.'
+      kvifor:
+        stamme: 'Lista har eitt tal meir i den andre oppgåva. Kvifor gir det ein ny måte å finne medianen på?'
+        alternativ:
+          - tekst: 'Med åtte tal finst det ingen midtverdi. Medianen er gjennomsnittet av dei to midtarste.'
+            rett: true
+          - tekst: 'Medianen er alltid den nedste av dei to midtarste.'
+            hint: 'Då blir medianen ulik frå kvar side. Prøv gjennomsnittet.'
+          - tekst: 'Medianen er gjennomsnittet av alle tala.'
+            hint: 'Det er gjennomsnittet, ikkje medianen.'
+    generalisering:
+      leietekst: 'Tre lister med partal tal. Finn medianen.'
+      oppgaver:
+        - id: sm-partal-g1
+          stamme: 'Skjermtida i timar for seks dagar, sorterte, er $2,\ 3,\ 4,\ 6,\ 7,\ 9$. Kva er medianen?'
+          alternativ:
+            - tekst: '$5$'
+              rett: true
+            - tekst: '$4$'
+              misoppfatning: 'At medianen er den nedre av dei to midtarste. Medianen er gjennomsnittet av dei to.'
+            - tekst: '$6$'
+              misoppfatning: 'At medianen er den øvre av dei to midtarste. Medianen er gjennomsnittet av dei to.'
+          forklaring: 'Dei to midtarste er $4$ og $6$. $\frac{4 + 6}{2} = 5$.'
+        - id: sm-partal-g2
+          stamme: 'Tabellen viser nedbøren ($\text{mm}$) i fire veker. Kva er medianen?'
+          tabell:
+            hovud: ['Veke', 'Nedbør']
+            rader: [['$1$', '$10$'], ['$2$', '$14$'], ['$3$', '$20$'], ['$4$', '$32$']]
+          alternativ:
+            - tekst: '$17$'
+              rett: true
+            - tekst: '$14$'
+              misoppfatning: 'At medianen er den nedre av dei to midtarste. Medianen er gjennomsnittet av dei to.'
+            - tekst: '$20$'
+              misoppfatning: 'At medianen er den øvre av dei to midtarste. Medianen er gjennomsnittet av dei to.'
+            - tekst: '$19$'
+              misoppfatning: 'At medianen er gjennomsnittet. Gjennomsnittet er $\frac{76}{4} = 19$.'
+          forklaring: 'Dei to midtarste er $14$ og $20$. $\frac{14 + 20}{2} = 17$.'
+        - id: sm-partal-g3
+          stamme: 'Alderen til åtte som tek førarkort, sortert, er $16,\ 16,\ 17,\ 17,\ 18,\ 19,\ 20,\ 20$. Kva er medianen?'
+          alternativ:
+            - tekst: '$17{,}5$'
+              rett: true
+            - tekst: '$17$'
+              misoppfatning: 'At medianen er den nedre av dei to midtarste. Medianen er gjennomsnittet av dei to.'
+            - tekst: '$18$'
+              misoppfatning: 'At medianen er den øvre av dei to midtarste. Medianen er gjennomsnittet av dei to.'
+          forklaring: 'Dei to midtarste er $17$ og $18$. $\frac{17 + 18}{2} = 17{,}5$.'
+  - aspekt: sm-typetal
+    kontrast:
+      leietekst: 'Same tal. Kva blir spurt om?'
+      par:
+        - id: sm-typetal-k1
+          stamme: 'Ei gruppe elevar sende desse tala tekstmeldingar éin dag: $1,\ 4,\ 4,\ 4,\ 6,\ 8,\ 9,\ 12$. Kva er typetalet?'
+          alternativ:
+            - tekst: '$4$'
+              rett: true
+            - tekst: '$3$'
+              misoppfatning: 'At typetalet er kor mange gonger verdien er med. Typetalet er sjølve verdien.'
+            - tekst: '$5$'
+              misoppfatning: 'At typetalet er medianen. $5$ er medianen.'
+            - tekst: '$6$'
+              misoppfatning: 'At typetalet er gjennomsnittet. $6$ er gjennomsnittet.'
+          forklaring: 'Verdien $4$ er med flest gonger, så typetalet er $4$.'
+        - id: sm-typetal-k2
+          stamme: 'Ei gruppe elevar sende desse tala tekstmeldingar éin dag: $1,\ 4,\ 4,\ 4,\ 6,\ 8,\ 9,\ 12$. Kor mange gonger er typetalet med?'
+          alternativ:
+            - tekst: '$3$'
+              rett: true
+            - tekst: '$4$'
+              misoppfatning: 'At svaret er sjølve typetalet. Spørsmålet gjeld kor mange gonger han er med.'
+            - tekst: '$8$'
+              misoppfatning: 'At ein tel alle observasjonane. Berre dei som er lik typetalet tel.'
+          forklaring: 'Typetalet er $4$, og det er med $3$ gonger.'
+      kvifor:
+        stamme: 'Tala er like. Kvifor er svara ulike?'
+        alternativ:
+          - tekst: 'Det eine er sjølve verdien som er med flest gonger, det andre er kor mange gonger han er med.'
+            rett: true
+          - tekst: 'Tala blir endra når ein tel dei to gonger.'
+            hint: 'Tala er like. Sjå på kva spørsmålet spør om.'
+          - tekst: 'Det eine svaret må vere feil.'
+            hint: 'Begge er rette, men spørsmåla er ulike.'
+    generalisering:
+      leietekst: 'Tre datasett. Kva er typetalet?'
+      oppgaver:
+        - id: sm-typetal-g1
+          stamme: 'Tabellen viser karakterane til $20$ elevar. Kva er typetalet?'
+          tabell:
+            hovud: ['Karakter', '$1$', '$2$', '$3$', '$4$', '$5$', '$6$']
+            rader: [['Frekvens', '$1$', '$2$', '$5$', '$8$', '$3$', '$1$']]
+          alternativ:
+            - tekst: '$4$'
+              rett: true
+            - tekst: '$8$'
+              misoppfatning: 'At typetalet er den største frekvensen. Typetalet er verdien med den frekvensen.'
+            - tekst: '$3{,}5$'
+              misoppfatning: 'At typetalet ligg midt mellom minste og største verdi. Han er verdien som er med flest gonger.'
+          forklaring: 'Karakteren $4$ har størst frekvens, $8$. Typetalet er $4$.'
+        - id: sm-typetal-g2
+          stamme: 'Skostorleikane i ei gruppe er $39,\ 40,\ 40,\ 41,\ 41,\ 42,\ 42,\ 42,\ 45$. Kva er typetalet?'
+          alternativ:
+            - tekst: '$42$'
+              rett: true
+            - tekst: '$3$'
+              misoppfatning: 'At typetalet er kor mange gonger verdien er med. Typetalet er sjølve verdien.'
+            - tekst: '$41$'
+              misoppfatning: 'At typetalet er medianen. $41$ er medianen.'
+          forklaring: 'Skostorleik $42$ er med $3$ gonger, flest av alle. Typetalet er $42$.'
+        - id: sm-typetal-g3
+          stamme: 'Reisetida i minutt til sju elevar er $10,\ 10,\ 10,\ 15,\ 20,\ 25,\ 30$. Kva er typetalet?'
+          alternativ:
+            - tekst: '$10$'
+              rett: true
+            - tekst: '$3$'
+              misoppfatning: 'At typetalet er kor mange gonger verdien er med. Typetalet er sjølve verdien.'
+            - tekst: '$15$'
+              misoppfatning: 'At typetalet er medianen. $15$ er medianen.'
+          forklaring: 'Verdien $10$ er med $3$ gonger, flest av alle. Typetalet er $10$.'
+fusjon:
+  - id: f-fr-1
+    node: 2P/frekvens
+    del: 1
+    aspekt: [fr-relativ, tab-summer]
+    stamme: 'Tabellen viser karakterane til $25$ elevar. Kor mange prosent fekk $5$ eller betre?'
+    tabell:
+      hovud: ['Karakter', '$2$', '$3$', '$4$', '$5$', '$6$']
+      rader: [['Frekvens', '$2$', '$5$', '$8$', '$7$', '$3$']]
+    alternativ:
+      - tekst: '$40\,\%$'
+        rett: true
+      - tekst: '$28\,\%$'
+        misoppfatning: 'At ein berre tek med karakteren $5$. «$5$ eller betre» tek med $5$ og $6$.'
+        aspekt: tab-summer
+      - tekst: '$10\,\%$'
+        misoppfatning: 'At frekvensen er prosenten. Frekvensen $10$ må delast på $25$.'
+        aspekt: fr-relativ
+      - tekst: '$60\,\%$'
+        misoppfatning: 'At ein reknar delen som fekk lågare enn $5$. $15$ av $25$ er $60\,\%$.'
+    forklaring: '$7 + 3 = 10$ elevar fekk $5$ eller betre. $\frac{10}{25} = 0{,}40 = 40\,\%$.'
+  - id: f-fr-2
+    node: 2P/frekvens
+    del: 2
+    aspekt: [fr-relativ, tab-summer]
+    stamme: 'Tabellen viser alderen til innbyggjarane i to kommunar. Kva kommune har størst del på $60$ år eller meir, og kor stor er delen?'
+    tabell:
+      hovud: ['Alder', 'Kommune A', 'Kommune B']
+      rader: [['$0$–$19$', '$1120$', '$1530$'], ['$20$–$59$', '$2440$', '$3210$'], ['$60$–$79$', '$1010$', '$1280$'], ['$80$ og eldre', '$280$', '$300$']]
+    alternativ:
+      - tekst: 'Kommune A, $26{,}6\,\%$'
+        rett: true
+      - tekst: 'Kommune B, $25\,\%$'
+        misoppfatning: 'At flest i tal betyr størst del. Kommune B har fleire eldre, men òg fleire innbyggjarar.'
+        aspekt: fr-relativ
+      - tekst: 'Kommune A, $20{,}8\,\%$'
+        misoppfatning: 'At ein berre tek med gruppa $60$–$79$. «$60$ år eller meir» tek med $80$ og eldre.'
+        aspekt: tab-summer
+      - tekst: 'Kommune A, $5{,}8\,\%$'
+        misoppfatning: 'At ein berre tek med den eldste gruppa. Gruppa $60$–$79$ høyrer òg med.'
+        aspekt: tab-summer
+    forklaring: 'A: $1010 + 280 = 1290$ av $4850$, altså $26{,}6\,\%$. B: $1280 + 300 = 1580$ av $6320$, altså $25\,\%$.'
+    sjekkliste:
+      - 'Talet på innbyggjarar i kvar kommune'
+      - 'Frekvensen for $60$ år eller meir i kvar kommune'
+      - 'Relativ frekvens for begge, og svarsetning'
+  - id: f-tab-1
+    node: 2P/frekvenstabell
+    del: 1
+    aspekt: [tab-summer, kf-til-og-med]
+    stamme: 'Tabellen viser skostorleiken til $20$ elevar. Kor mange har skostorleik $40$ eller mindre?'
+    tabell:
+      hovud: ['Skostorleik', '$38$', '$39$', '$40$', '$41$', '$42$']
+      rader: [['Frekvens', '$3$', '$5$', '$6$', '$4$', '$2$']]
+    alternativ:
+      - tekst: '$14$'
+        rett: true
+      - tekst: '$6$'
+        misoppfatning: 'At ein berre tek med frekvensen til $40$. Kumulativ frekvens er summen til og med $40$.'
+        aspekt: kf-til-og-med
+      - tekst: '$8$'
+        misoppfatning: 'At ein tek med berre dei under $40$. Dei med $40$ høyrer òg med.'
+        aspekt: kf-til-og-med
+      - tekst: '$12$'
+        misoppfatning: 'At ein summerer oppover. $12$ har skostorleik $40$ eller større.'
+        aspekt: tab-summer
+    forklaring: '$3 + 5 + 6 = 14$.'
+  - id: f-tab-2
+    node: 2P/frekvenstabell
+    del: 2
+    aspekt: [tab-summer, fr-relativ]
+    stamme: 'Tabellen viser kor mange timar $49$ elevar trena førre veke. Kor mange prosent trena minst $3$ timar?'
+    tabell:
+      hovud: ['Timar', '$0$', '$1$', '$2$', '$3$', '$4$', '$5$']
+      rader: [['Frekvens', '$7$', '$12$', '$14$', '$9$', '$5$', '$2$']]
+    alternativ:
+      - tekst: '$32{,}7\,\%$'
+        rett: true
+      - tekst: '$18{,}4\,\%$'
+        misoppfatning: 'At ein berre tek med dei som trena $3$ timar. «Minst $3$» tek med $4$ og $5$.'
+        aspekt: tab-summer
+      - tekst: '$67{,}3\,\%$'
+        misoppfatning: 'At ein reknar delen som trena færre enn $3$ timar. $33$ av $49$ er $67{,}3\,\%$.'
+        aspekt: tab-summer
+      - tekst: '$16\,\%$'
+        misoppfatning: 'At frekvensen er prosenten. Frekvensen $16$ må delast på $49$.'
+        aspekt: fr-relativ
+    forklaring: '$9 + 5 + 2 = 16$. $\frac{16}{49} \approx 0{,}327 = 32{,}7\,\%$.'
+    sjekkliste:
+      - 'Summen av frekvensane for $3$, $4$ og $5$ timar'
+      - 'Delt på $49$'
+      - 'Svaret i prosent, med svarsetning'
+  - id: f-kf-1
+    node: 2P/kumulativ-frekvens
+    del: 1
+    aspekt: [kf-til-og-med, fr-relativ]
+    stamme: 'Tabellen viser karakterane til $20$ elevar. Kor mange prosent fekk $3$ eller lågare?'
+    tabell:
+      hovud: ['Karakter', '$1$', '$2$', '$3$', '$4$', '$5$', '$6$']
+      rader: [['Frekvens', '$1$', '$3$', '$4$', '$6$', '$4$', '$2$']]
+    alternativ:
+      - tekst: '$40\,\%$'
+        rett: true
+      - tekst: '$20\,\%$'
+        misoppfatning: 'At ein berre tek med karakteren $3$. Kumulativ frekvens er summen til og med $3$.'
+        aspekt: kf-til-og-med
+      - tekst: '$8\,\%$'
+        misoppfatning: 'At kumulativ frekvens er prosenten. Frekvensen $8$ må delast på $20$.'
+        aspekt: fr-relativ
+      - tekst: '$60\,\%$'
+        misoppfatning: 'At ein reknar delen som fekk betre enn $3$. $12$ av $20$ er $60\,\%$.'
+    forklaring: '$1 + 3 + 4 = 8$. $\frac{8}{20} = 0{,}40 = 40\,\%$.'
+  - id: f-kf-2
+    node: 2P/kumulativ-frekvens
+    del: 2
+    aspekt: [kf-til-og-med, fr-relativ]
+    stamme: 'Tabellen viser reisetida til $241$ elevar. Kor mange prosent har reisetid på $20$ minutt eller mindre?'
+    tabell:
+      hovud: ['Minutt', '$5$', '$10$', '$15$', '$20$', '$25$', '$30$']
+      rader: [['Frekvens', '$19$', '$43$', '$58$', '$62$', '$38$', '$21$']]
+    alternativ:
+      - tekst: '$75{,}5\,\%$'
+        rett: true
+      - tekst: '$25{,}7\,\%$'
+        misoppfatning: 'At ein berre tek med frekvensen til $20$ minutt. Kumulativ frekvens er summen til og med $20$.'
+        aspekt: kf-til-og-med
+      - tekst: '$49{,}8\,\%$'
+        misoppfatning: 'At ein stoppar før verdien. Dei med $20$ minutt høyrer òg med.'
+        aspekt: kf-til-og-med
+      - tekst: '$182\,\%$'
+        misoppfatning: 'At kumulativ frekvens er prosenten. Talet $182$ må delast på $241$.'
+        aspekt: fr-relativ
+    forklaring: '$19 + 43 + 58 + 62 = 182$. $\frac{182}{241} \approx 0{,}755 = 75{,}5\,\%$.'
+    sjekkliste:
+      - 'Kumulativ frekvens til og med $20$ minutt'
+      - 'Delt på $241$'
+      - 'Svaret i prosent, med svarsetning'
+  - id: f-sm-1
+    node: 2P/sentralmaal
+    del: 1
+    aspekt: [sm-sorter, sm-partal]
+    stamme: 'Seks elevar har desse reisetidene i minutt: $8,\ 2,\ 11,\ 4,\ 3,\ 6$. Kva er medianen?'
+    alternativ:
+      - tekst: '$5$'
+        rett: true
+      - tekst: '$7{,}5$'
+        misoppfatning: 'At medianen er midten av lista slik ho står. Tala må sorterast først.'
+        aspekt: sm-sorter
+      - tekst: '$4$'
+        misoppfatning: 'At medianen er den nedre av dei to midtarste. Medianen er gjennomsnittet av dei to.'
+        aspekt: sm-partal
+      - tekst: '$6{,}5$'
+        misoppfatning: 'At medianen ligg midt mellom minste og største verdi. Han er midten av den sorterte lista.'
+    forklaring: 'Sortert: $2,\ 3,\ 4,\ 6,\ 8,\ 11$. Dei to midtarste er $4$ og $6$. $\frac{4 + 6}{2} = 5$.'
+  - id: f-sm-2
+    node: 2P/sentralmaal
+    del: 2
+    aspekt: [sm-sorter, sm-typetal]
+    stamme: 'Reisetida i minutt for tolv turar var $25,\ 18,\ 32,\ 18,\ 40,\ 22,\ 18,\ 35,\ 28,\ 30,\ 22,\ 26$. Kva er medianen?'
+    alternativ:
+      - tekst: '$25{,}5$'
+        rett: true
+      - tekst: '$20$'
+        misoppfatning: 'At medianen er midten av lista slik ho står. Tala må sorterast først.'
+        aspekt: sm-sorter
+      - tekst: '$18$'
+        misoppfatning: 'At medianen er typetalet. $18$ er verdien som er med flest gonger.'
+        aspekt: sm-typetal
+      - tekst: '$26{,}2$'
+        misoppfatning: 'At medianen er gjennomsnittet. Gjennomsnittet er $\frac{314}{12} \approx 26{,}2$.'
+    forklaring: 'Sortert: $18,\ 18,\ 18,\ 22,\ 22,\ 25,\ 26,\ 28,\ 30,\ 32,\ 35,\ 40$. Dei to midtarste er $25$ og $26$. $\frac{25 + 26}{2} = 25{,}5$.'
+    sjekkliste:
+      - 'Tala sorterte frå minst til størst'
+      - 'Dei to midtarste tala markerte'
+      - 'Svaret med eining og svarsetning'
