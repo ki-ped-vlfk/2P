@@ -19,7 +19,7 @@ store:
       sporsmal:
         alternativ:
           - {tekst: 'Kva utvalet viser om elevane', rett: true}
-          - {tekst: 'Kor lang tid undersøkinga tok', hint: 'Spørsmålet gjeld kva ein kan konkludere, ikkje tida.'}
+          - {tekst: 'Kor lang tid dei brukte', hint: 'Spørsmålet gjeld kva ein kan konkludere, ikkje tida.'}
           - {tekst: 'Kor mange bussruter skulen har', hint: 'Spørsmålet gjeld bussbruken til elevane.'}
       greia:
         alternativ:
@@ -62,7 +62,7 @@ store:
       sporsmal:
         alternativ:
           - {tekst: 'Den verkelege prosentvise auken i leiga', rett: true}
-          - {tekst: 'Kor mange gonger høgare 2025-søyla ser ut', hint: 'Spørsmålet gjeld den verkelege auken, ikkje korleis søylene ser ut.'}
+          - {tekst: 'Kor høg 2025-søyla ser ut', hint: 'Spørsmålet gjeld den verkelege auken, ikkje korleis søylene ser ut.'}
           - {tekst: 'Kor mykje dyrare leiga er enn i nabokommunen', hint: 'Spørsmålet gjeld utviklinga i same kommune.'}
       greia:
         alternativ:
@@ -105,17 +105,17 @@ store:
       sporsmal:
         alternativ:
           - {tekst: 'Prosentauken og kva tala viser', rett: true}
-          - {tekst: 'Kor mange som reiser gratis i 2024', hint: 'Spørsmålet gjeld heile talet på reiser.'}
+          - {tekst: 'Kor mange som reiser gratis', hint: 'Spørsmålet gjeld heile talet på reiser.'}
           - {tekst: 'Kor mykje billettane kostar i 2024', hint: 'Spørsmålet gjeld talet på reiser, ikkje prisen.'}
       greia:
         alternativ:
           - {tekst: 'Presentere funn frå to år', rett: true}
           - {tekst: 'Skeivt utval i ei spørjeundersøking', hint: 'Kommunen har talt alle reiser, ikkje spurt eit utval.'}
-          - {tekst: 'Val mellom søyle og sektor', hint: 'Oppgåva spør ikkje etter noko diagram.'}
+          - {tekst: 'Val av diagramtype', hint: 'Oppgåva spør ikkje etter noko diagram.'}
       plan:
         alternativ:
           - {tekst: 'Auken delt på talet for 2022', rett: true}
-          - {tekst: 'Auken delt på talet for 2024, som er det nyaste', hint: 'Startverdien er talet for 2022.'}
+          - {tekst: 'Auken delt på talet for 2024', hint: 'Startverdien er talet for 2022.'}
           - {tekst: 'Dele $201\,000$ på $184\,000$ og svare med det', hint: 'Då får du forholdet, ikkje auken i prosent.'}
     svar:
       alternativ:

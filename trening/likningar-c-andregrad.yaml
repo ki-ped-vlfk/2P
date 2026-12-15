@@ -30,9 +30,9 @@ sett:
         alternativ:
           - tekst: 'Eit tal i andre blir aldri negativt.'
             rett: true
-          - tekst: 'Begge har to løysingar, men dei to løysingane til $x^2 = -9$ er negative tal.'
+          - tekst: 'Begge har to løysingar, berre med minus.'
             hint: 'Prøv å setje inn $x = -3$ i $x^2 = -9$.'
-          - tekst: 'Ei likning med $x^2$ har alltid to løysingar, og forteiknet bestemmer berre kva dei er.'
+          - tekst: 'Forteiknet endrar berre løysingane.'
             hint: 'Sjekk om noko tal i andre kan bli $-9$.'
     generalisering:
       leietekst: 'Tre likningar. Kor mange løysingar har dei?'
@@ -40,11 +40,11 @@ sett:
         - id: ag-tal-loysingar-g1
           stamme: 'Kor mange løysingar har likninga $x^2 - 4 = 0$?'
           alternativ:
-            - tekst: 'To løysingar'
+            - tekst: 'To løysingar, $x = \pm 2$'
               rett: true
             - tekst: 'Éi løysing, $x = 2$'
               misoppfatning: 'At ein berre finn den positive løysinga. Òg $x = -2$ gir $(-2)^2 - 4 = 0$.'
-            - tekst: 'Ingen løysingar, fordi det står minus'
+            - tekst: 'Ingen løysingar, det står minus'
               misoppfatning: 'At minusteiknet gjer likninga umogleg. Likninga er $x^2 = 4$, som har løysingar.'
           forklaring: '$x^2 - 4 = 0$ gir $x^2 = 4$, så $x = 2$ eller $x = -2$.'
         - id: ag-tal-loysingar-g2
@@ -53,17 +53,17 @@ sett:
             hovud: ['$x$', '$0$', '$1$', '$2$', '$3$', '$4$']
             rader: [['$f(x)$', '$4$', '$1$', '$0$', '$1$', '$4$']]
           alternativ:
-            - tekst: 'Éi løysing'
+            - tekst: 'Éi løysing, $x = 2$'
               rett: true
             - tekst: 'To løysingar, $x = 0$ og $x = 4$'
               misoppfatning: 'At ein les av verdiane $4$ i tabellen. Løysingane er $x$-verdiane der $f(x) = 0$.'
-            - tekst: 'Ingen løysingar, fordi alle verdiane er positive'
+            - tekst: 'Ingen løysingar'
               misoppfatning: 'At ingen løysing følgjer av at verdiane ikkje er negative. Verdien $0$ finst, ved $x = 2$.'
           forklaring: '$f(x) = 0$ berre når $x = 2$. Parabelen rører $x$-aksen i eitt punkt.'
         - id: ag-tal-loysingar-g3
           stamme: 'Ein parabel opnar oppover og har botnpunkt $(3, 2)$. Kor mange løysingar har $f(x) = 0$?'
           alternativ:
-            - tekst: 'Ingen løysingar'
+            - tekst: 'Ingen, grafen ligg over aksen'
               rett: true
             - tekst: 'To løysingar, ei på kvar side av $x = 3$'
               misoppfatning: 'At ein parabel alltid skjer $x$-aksen to gonger. Botnpunktet ligg over aksen.'
@@ -103,11 +103,11 @@ sett:
       kvifor:
         stamme: 'Same tabell, ulik høgre side. Kvifor er løysingane ulike?'
         alternativ:
-          - tekst: 'Løysingane er $x$-verdiane der $f(x)$ er lik høgre side.'
+          - tekst: 'Løysingane er $x$ der $f(x)$ er lik høgre side.'
             rett: true
-          - tekst: 'Løysingane er alltid nullpunkta til grafen, uansett kva som står på høgre side av likninga.'
+          - tekst: 'Løysingane er alltid nullpunkta, same kva høgre side er.'
             hint: 'Nullpunkt passar berre når høgre side er $0$.'
-          - tekst: 'Tabellen er ulik i dei to oppgåvene, så svara blir ulike.'
+          - tekst: 'Tabellen er ulik, så svara blir ulike.'
             hint: 'Tabellen er den same begge gonger.'
     generalisering:
       leietekst: 'Tre situasjonar. Finn løysingane og sjekk dei.'
@@ -145,9 +145,9 @@ sett:
           alternativ:
             - tekst: 'Etter $0$ s og $4$ s'
               rett: true
-            - tekst: 'Etter $2$ s, når ballen er høgast'
+            - tekst: 'Etter $2$ s'
               misoppfatning: 'At ein les av toppunktet. Då er $h = 4$ m, ikkje $0$.'
-            - tekst: 'Etter $4$ s, når han er $4$ m over bakken'
+            - tekst: 'Etter $4$ s, i $4$ m høgd'
               misoppfatning: 'At ein blandar høgda $4$ m med tida $4$ s. Løysingane er tidspunkt der $h(t) = 0$.'
           forklaring: 'Ballen er på bakken når $h(t) = 0$, altså ved $t = 0$ og $t = 4$.'
   - aspekt: l2-to-par
@@ -177,21 +177,21 @@ sett:
               - ['$f(x)$', '$4$', '$1$', '$0$', '$1$', '$4$', '$9$']
               - ['$g(x)$', '$-5$', '$-3$', '$-1$', '$1$', '$3$', '$5$']
           alternativ:
-            - tekst: '$(1, 1)$'
+            - tekst: '$(1, 1)$, eitt par'
               rett: true
-            - tekst: '$(1, 1)$ og $(-1, 1)$, fordi parabelen er symmetrisk'
+            - tekst: '$(1, 1)$ og $(-1, 1)$'
               misoppfatning: 'At symmetrien til parabelen gir eit nytt par. Linja er ikkje symmetrisk, og $g(-1) = -3$, ikkje $1$.'
-            - tekst: '$x = 1$, utan $y$-verdi'
+            - tekst: '$x = 1$, utan $y$'
               misoppfatning: 'At ein gir berre $x$-verdien. Løysinga er eit par med både $x$ og $y$.'
           forklaring: 'Berre ved $x = 1$ er $f$ og $g$ like. Linja rører parabelen, og det er eitt løysingspar.'
       kvifor:
         stamme: 'Same parabel, ulik linje. Kvifor er talet på løysingspar ulikt?'
         alternativ:
-          - tekst: 'Linja kan skjere parabelen to gonger eller berre røre han.'
+          - tekst: 'Linja kan skjere parabelen to gonger eller røre han.'
             rett: true
-          - tekst: 'Eit likningssett har alltid like mange løysingspar som talet på ukjende, altså to.'
+          - tekst: 'Eit sett har alltid like mange løysingspar som ukjende.'
             hint: 'Sjå på tabellane: i den eine møtest grafane berre ein gong.'
-          - tekst: 'Ei linje og ein parabel kan aldri ha meir enn eitt felles punkt.'
+          - tekst: 'Ei linje og ein parabel har aldri meir enn eitt punkt.'
             hint: 'Sjå på den første tabellen: der møtest grafane to stader.'
     generalisering:
       leietekst: 'Tre sett med linje og parabel. Finn alle løysingspara.'
@@ -262,15 +262,15 @@ fusjon:
       hovud: ['$t$ (s)', '$0$', '$1$', '$2$', '$3$', '$4$']
       rader: [['$h(t)$ (m)', '$0$', '$14{,}7$', '$19{,}6$', '$14{,}7$', '$0$']]
     alternativ:
-      - tekst: 'Etter $1$ s og $3$ s'
+      - tekst: 'Etter $1$ s og etter $3$ s'
         rett: true
-      - tekst: 'Etter $2$ s, når han er høgast'
+      - tekst: 'Etter $2$ s, ved toppen'
         misoppfatning: 'At ein les av toppunktet. Der er høgda $19{,}6$ m, ikkje $14{,}7$ m.'
         aspekt: ag-nullpunkt
-      - tekst: 'Etter $1$ s, for likninga har berre éi løysing'
+      - tekst: 'Etter $1$ s, berre éi løysing'
         misoppfatning: 'At ein stoppar ved første treff. Steinen er òg $14{,}7$ m over bakken på veg ned, ved $t = 3$.'
         aspekt: ag-tal-loysingar
-      - tekst: 'Etter $14{,}7$ s, for då er $t = 14{,}7$'
+      - tekst: 'Etter $14{,}7$ s, fordi $t = 14{,}7$'
         misoppfatning: 'At høgda er tida. $14{,}7$ er ein verdi for $h(t)$, ikkje for $t$.'
         aspekt: ag-nullpunkt
     forklaring: 'Les av $t$ der $h(t) = 14{,}7$: $t = 1$ og $t = 3$. Prøve: $-4{,}9 \cdot 9 + 19{,}6 \cdot 3 = -44{,}1 + 58{,}8 = 14{,}7$.'

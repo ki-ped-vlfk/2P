@@ -76,9 +76,9 @@ sporsmal:
     alternativ:
       - tekst: 'Du leigde sykkelen i $10$ timar.'
         rett: true
-      - tekst: 'Prisen per time var $10$ kr i tillegg til den faste prisen.'
+      - tekst: 'Prisen for kvar time var $10$ kr.'
         misoppfatning: 'At løysinga er prisen. $x$ står for talet på timar, så svaret er $10$ timar.'
-      - tekst: 'Du betalte $10$ kr til saman, med den faste prisen på $150$ kr.'
+      - tekst: 'Du betalte $10$ kr til saman for leiga.'
         misoppfatning: 'At løysinga er det totale beløpet. Totalen er gitt, $650$ kr, og $x$ er talet på timar.'
     forklaring: '$50x = 650 - 150 = 500$, så $x = 10$. Sidan $x$ er talet på timar, leigde du sykkelen i $10$ timar.'
 
@@ -175,13 +175,13 @@ sporsmal:
     kritisk_aspekt: 'CAS-svaret må tolkast i samanhengen, med eining og rimelegheit.'
     stamme: 'Køyretimar kostar $350$ kr i gebyr og $90$ kr per time. Du har $1000$ kr. $x$ er talet på timar. CAS: `Løs(350 + 90x = 1000)` gir `x = 7,22`. Kor mange heile timar kan du ta?'
     alternativ:
-      - tekst: '$7$ timar, og $20$ kr er att'
+      - tekst: '$7$ heile timar, og $20$ kr er att'
         rett: true
-      - tekst: '$8$ timar, fordi $7{,}22$ rundar ein opp til $8$'
+      - tekst: '$8$ timar, fordi ein rundar opp'
         misoppfatning: 'At ein alltid rundar opp. $8$ timar kostar $350 + 720 = 1070$ kr, og det er meir enn $1000$ kr.'
-      - tekst: '$7{,}22$ timar, fordi CAS-svaret er det som gjeld'
+      - tekst: '$7{,}22$ timar, rett frå CAS-svaret'
         misoppfatning: 'At CAS-svaret kan brukast utan å tolkast. Ein kan berre kjøpe heile timar.'
-      - tekst: 'Inga løysing, fordi $x$ ikkje er eit heilt tal'
+      - tekst: 'Inga løysing, for $x$ er ikkje eit heilt tal'
         misoppfatning: 'At likninga manglar løysing når svaret ikkje er eit heilt tal. Likninga har løysing, men ho må tolkast.'
     forklaring: '$7$ timar kostar $350 + 90 \cdot 7 = 980$ kr, og $8$ timar kostar $1070$ kr. Du kan ta $7$ heile timar, og $20$ kr er att.'
 

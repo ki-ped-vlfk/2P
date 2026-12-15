@@ -18,13 +18,13 @@ store:
       sporsmal:
         alternativ:
           - {tekst: 'Største talet på billettar innanfor grensa', rett: true}
-          - {tekst: 'Kor mykje ein enkelt billett kostar med gebyret', hint: 'Spørsmålet gjeld kor mange billettar, ikkje prisen på ein.'}
+          - {tekst: 'Kva ein billett kostar med gebyret', hint: 'Spørsmålet gjeld kor mange billettar, ikkje prisen på ein.'}
           - {tekst: 'Kor mange kroner som er att etter bestillinga', hint: 'Spørsmålet gjeld talet på billettar.'}
       greia:
         alternativ:
-          - {tekst: 'Ulikskap', rett: true}
+          - {tekst: 'Ulikskap med éin ukjend', rett: true}
           - {tekst: 'Likningssett med to ukjende', hint: 'Her er det éin ukjend og ei grense.'}
-          - {tekst: 'Prosentvis endring av prisen', hint: 'Teksten nemner ingen prosent.'}
+          - {tekst: 'Prosentvis endring', hint: 'Teksten nemner ingen prosent.'}
       plan:
         alternativ:
           - {tekst: '$120 + 60x \le 480$', rett: true}
@@ -63,16 +63,16 @@ store:
         alternativ:
           - {tekst: 'Kva $x$ som gir lågare pris hos A', rett: true}
           - {tekst: 'Kva $x$ som gir lik pris hos A og hos B', hint: 'Spørsmålet gjeld kor A er billegare, ikkje der prisane er like.'}
-          - {tekst: 'Prisen for ein bestemt køyretur hos tilbod A', hint: 'Spørsmålet gjeld alle $x$, ikkje ein enkelt tur.'}
+          - {tekst: 'Prisen for éin køyretur hos A', hint: 'Spørsmålet gjeld alle $x$, ikkje ein enkelt tur.'}
       greia:
         alternativ:
-          - {tekst: 'Grafisk ulikskap', rett: true}
-          - {tekst: 'Prosentvis endring av prisen', hint: 'Teksten nemner ingen prosent.'}
+          - {tekst: 'Grafisk ulikskap med to grafar', rett: true}
+          - {tekst: 'Prosentvis endring', hint: 'Teksten nemner ingen prosent.'}
           - {tekst: 'Andregradsulikskap med to nullpunkt', hint: 'Begge prisane veks jamt, så det er to rette linjer.'}
       plan:
         alternativ:
           - {tekst: 'Finn skjeringspunktet, og sjå kvar A ligg under B', rett: true}
-          - {tekst: 'Finn skjeringspunktet, og svar med $x$-verdien der prisane er like', hint: 'Skjeringspunktet er berre grensa.'}
+          - {tekst: 'Finn skjeringspunktet og les av $x$-verdien', hint: 'Skjeringspunktet er berre grensa.'}
           - {tekst: 'Rekn prisen for $80$ km hos kvart tilbod og samanlikn', hint: 'Då får du ein enkelt tur, ikkje alle $x$.'}
     svar:
       alternativ:
@@ -106,7 +106,7 @@ store:
     grep:
       sporsmal:
         alternativ:
-          - {tekst: 'Kva $x$ som gir minst $10$ GB att', rett: true}
+          - {tekst: 'Kva $x$ som gir minst $10$ GB att etter $x$ veker', rett: true}
           - {tekst: 'Kor mange GB ho har att etter $4$ veker', hint: 'Spørsmålet gjeld kva $x$, ikkje kor mykje som er att.'}
           - {tekst: 'Kva $x$ som gir akkurat $10$ GB att, ikkje fleire', hint: 'Spørsmålet seier minst, ikkje akkurat.'}
       greia:
@@ -149,14 +149,14 @@ store:
     grep:
       sporsmal:
         alternativ:
-          - {tekst: 'Kva $x$ som gir overskot over null', rett: true}
-          - {tekst: 'Kor stort det største overskotet kan bli', hint: 'Spørsmålet gjeld kva $x$ som gir overskot, ikkje toppen.'}
+          - {tekst: 'Kva $x$ som gir overskot over null kroner', rett: true}
+          - {tekst: 'Det største overskotet dei kan få', hint: 'Spørsmålet gjeld kva $x$ som gir overskot, ikkje toppen.'}
           - {tekst: 'Kor mange kopparar dei må selje for å nå målet', hint: 'Spørsmålet nemner ikkje målet.'}
       greia:
         alternativ:
           - {tekst: 'Andregradsulikskap', rett: true}
           - {tekst: 'Ulikskap med deling på eit negativt tal', hint: 'Her er det nullpunkt og ein parabel, ikkje ein lineær ulikskap.'}
-          - {tekst: 'Prosentvis endring i overskotet', hint: 'Teksten nemner ingen prosent.'}
+          - {tekst: 'Prosentvis endring', hint: 'Teksten nemner ingen prosent.'}
       plan:
         alternativ:
           - {tekst: 'Parabelen opnar nedover, så han er over aksen mellom nullpunkta', rett: true}

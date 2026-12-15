@@ -30,9 +30,9 @@ sett:
         alternativ:
           - tekst: 'Ulikskapen gir eit område, likninga eitt tal.'
             rett: true
-          - tekst: 'Ulikskapen må ha eit tal over $9$ for at svaret skal passe.'
+          - tekst: 'Ulikskapen må ha eit tal over $9$ som svar.'
             hint: 'Prøv $x = 6$ i ulikskapen.'
-          - tekst: 'Likninga har fleire løysingar fordi ho har eit likskapsteikn.'
+          - tekst: 'Likninga har fleire løysingar, ulikskapen berre éi.'
             hint: 'Prøv $x = 6$ i likninga.'
     generalisering:
       leietekst: 'Tre ulike situasjonar. Kva er løysinga?'
@@ -97,11 +97,11 @@ sett:
       kvifor:
         stamme: 'Kvifor er $x = 5$ med i den eine løysinga, men ikkje i den andre?'
         alternativ:
-          - tekst: 'Ved $\ge$ er grensa med, ved $>$ er ho ikkje med.'
+          - tekst: 'Ved $\ge$ er grensa med, ved $>$ er ho ikkje.'
             rett: true
-          - tekst: 'Ved $>$ må ein trekke frå $3$ ein gong til, så grensa flyttar seg.'
+          - tekst: 'Ved $>$ må ein trekke frå $3$ ein gong til.'
             hint: 'Same utrekning i begge. Sjå på teiknet.'
-          - tekst: 'Tala $8$ og $5$ er ulike i dei to oppgåvene, så grensa er ulik.'
+          - tekst: 'Tala $8$ og $5$ er ulike i dei to oppgåvene.'
             hint: 'Tala er like. Sjå på teiknet.'
     generalisering:
       leietekst: 'Tre ulike situasjonar. Kva gjer grensa?'
@@ -166,11 +166,11 @@ sett:
       kvifor:
         stamme: 'Kvifor snur teiknet berre i den eine oppgåva?'
         alternativ:
-          - tekst: 'Ein deler med eit negativt tal, $-2$.'
+          - tekst: 'Ein deler med eit negativt tal, nemleg $-2$.'
             rett: true
-          - tekst: 'Teiknet snur når talet på høgre side er positivt.'
+          - tekst: 'Teiknet snur når høgre side er positivt.'
             hint: 'Høgre side er $6$ i begge. Kva deler du med?'
-          - tekst: 'Teiknet snur alltid når det står eit tal framfor $x$.'
+          - tekst: 'Teiknet snur alltid når det står eit tal føre $x$.'
             hint: 'Begge har eit tal framfor $x$. Kva er ulikt?'
     generalisering:
       leietekst: 'Tre ulike situasjonar. Kva er løysinga?'
@@ -237,9 +237,9 @@ sett:
         alternativ:
           - tekst: '$0$ er med i $x > -3$, men ikkje i $x < -3$.'
             rett: true
-          - tekst: 'Testen gjeld berre svaret, og ulikskapen kan vere kva som helst.'
+          - tekst: 'Testen gjeld berre svaret.'
             hint: 'Testen set $0$ inn i ulikskapen og i svaret.'
-          - tekst: 'Eit anna testtal ville gitt same resultat i begge oppgåvene.'
+          - tekst: 'Eit anna testtal gir same resultat i begge.'
             hint: 'Prøv $x = -5$. Kva gjeld då?'
     generalisering:
       leietekst: 'Tre ulike situasjonar. Bruk ein test med eitt tal.'
@@ -262,9 +262,9 @@ sett:
           alternativ:
             - tekst: 'Nei, ingen verdi gir eit tal under $0$.'
               rett: true
-            - tekst: 'Ja, $x = 0$ er løysinga, for han gir det minste talet.'
+            - tekst: 'Ja, $x = 0$ er løysinga, for han er minst.'
               misoppfatning: 'At det minste talet i tabellen er løysinga. $4$ er ikkje under $0$.'
-            - tekst: 'Ja, negative verdiar av $x$ gjer at ulikskapen stemmer.'
+            - tekst: 'Ja, negative verdiar av $x$ stemmer.'
               misoppfatning: 'At negative $x$ gir negative svar. $x^2$ er alltid $0$ eller meir.'
           forklaring: '$x^2 \ge 0$, så $x^2 + 4 \ge 4$. Ingen $x$ gir eit tal under $0$.'
         - id: st-test-g3
@@ -272,9 +272,9 @@ sett:
           alternativ:
             - tekst: 'Svaret er feil.'
               rett: true
-            - tekst: 'Svaret er rett, for $0 \le 2$ er sant, og $2$ er grensa.'
+            - tekst: 'Svaret er rett.'
               misoppfatning: 'At ein berre testar svaret. Ein må setje $0$ inn i ulikskapen: $5 \le 1$ er usant.'
-            - tekst: 'Testen seier ingenting, for $x = 0$ er ikkje lik grensa $2$.'
+            - tekst: 'Testen seier ingenting.'
               misoppfatning: 'At testtalet må vere grensa. $0$ passar i svaret, men ikkje i ulikskapen.'
           forklaring: '$x = 0$ gir $5 - 0 \le 1$, som er usant. Men $0 \le 2$ er sant. Svaret er feil. Rett svar er $x \ge 2$.'
   - aspekt: lu-som-likning
@@ -308,11 +308,11 @@ sett:
       kvifor:
         stamme: 'Kvifor snur teiknet berre i den eine oppgåva?'
         alternativ:
-          - tekst: 'Berre ved $-3x$ deler ein med eit negativt tal.'
+          - tekst: 'Ein deler med eit negativt tal, $-3$.'
             rett: true
-          - tekst: 'Teiknet snur når ein flyttar $6$ over til høgre side.'
+          - tekst: 'Teiknet snur når $6$ flyttar over.'
             hint: 'Same $6$ i begge. Kva deler du med til slutt?'
-          - tekst: 'Teiknet snur når svaret på $x$ blir eit negativt tal.'
+          - tekst: 'Teiknet snur når svaret blir negativt.'
             hint: 'Det er ikkje svaret som avgjer. Kva deler du med?'
     generalisering:
       leietekst: 'Tre ulike situasjonar. Løys som ei likning.'

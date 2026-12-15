@@ -215,9 +215,9 @@ sett:
           alternativ:
             - tekst: 'Gjennomsnittet søkk mykje, medianen litt.'
               rett: true
-            - tekst: 'Begge søkk like mykje, fordi ein tek vekk ein verdi frå begge.'
+            - tekst: 'Begge søkk like mykje.'
               misoppfatning: 'At gjennomsnitt og median reagerer likt på ein uteliggjar. Gjennomsnittet går frå $36$ til $23$, medianen frå $24$ til $23$.'
-            - tekst: 'Medianen søkk mest, fordi han blir dratt mot den høge verdien.'
+            - tekst: 'Medianen søkk mykje, gjennomsnittet litt.'
               misoppfatning: 'At medianen blir dratt mot uteliggjaren. Det er gjennomsnittet som blir dratt.'
           forklaring: 'Gjennomsnittet går frå $\frac{180}{5} = 36$ til $\frac{92}{4} = 23$. Medianen går frå $24$ til $23$.'
         - id: vs-uteliggjar-g3

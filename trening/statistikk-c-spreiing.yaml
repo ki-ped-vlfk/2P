@@ -367,9 +367,9 @@ sett:
         - id: sam-begge-k1
           stamme: 'Klasse A og B tok same prøve. A: gjennomsnitt $4{,}0$ og standardavvik $0{,}6$. B: gjennomsnitt $4{,}0$ og standardavvik $1{,}5$. Kva klasse gjorde det best i snitt?'
           alternativ:
-            - tekst: 'Ingen, snittet er likt.'
+            - tekst: 'Ingen, gjennomsnittet er likt i begge.'
               rett: true
-            - tekst: 'Klasse B, fordi standardavviket er størst.'
+            - tekst: 'Klasse B, fordi standardavviket der er størst.'
               misoppfatning: 'At stort standardavvik betyr betre resultat. Det seier berre noko om spreiinga.'
             - tekst: 'Klasse A, fordi standardavviket er minst.'
               misoppfatning: 'At lite standardavvik betyr betre resultat. Det seier berre noko om spreiinga.'

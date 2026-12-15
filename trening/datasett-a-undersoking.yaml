@@ -20,7 +20,7 @@ sett:
         - id: ss-kven-kva-k2
           stamme: 'Ein elev vil undersøke skjermtid og skriv spørsmålet «Kor mange timar brukar elevane på VG2 ved ein skule på skjermen kvar skuledag?» Er det eit godt statistisk spørsmål?'
           alternativ:
-            - tekst: 'Ja, det seier kven, kva og kor ofte.'
+            - tekst: 'Ja, det seier kven, kva og kor ofte det gjeld.'
               rett: true
             - tekst: 'Nei, eit godt spørsmål kan ikkje nemne ein bestemt skule.'
               misoppfatning: 'At ei avgrensing gjer spørsmålet dårleg. Avgrensinga seier kven som er med.'
@@ -30,9 +30,9 @@ sett:
       kvifor:
         stamme: 'Kvifor er berre det andre spørsmålet statistisk?'
         alternativ:
-          - tekst: 'Det seier kven og kva som blir målt.'
+          - tekst: 'Det seier tydeleg kven og kva som blir målt.'
             rett: true
-          - tekst: 'Det er kortare og lettare å svare på for alle som er med.'
+          - tekst: 'Det er kortare og lettare å svare på.'
             hint: 'Lengda avgjer ikkje om ein kan måle svaret.'
           - tekst: 'Det spør om fleire elevar enn det første spørsmålet gjer.'
             hint: 'Sjå på kva ord som seier kven og kva som blir målt.'
@@ -44,7 +44,7 @@ sett:
           alternativ:
             - tekst: 'Kor mange timar søv elevane i 2A kvar natt?'
               rett: true
-            - tekst: 'Kva er den beste måten for elevar å sove på?'
+            - tekst: 'Kva er den beste måten å sove på?'
               misoppfatning: 'At «best» kan avgjerast med statistikk. Utan ei presis avgrensing kan ikkje ei måling avgjere noko.'
             - tekst: 'Er det sunt for folk å sove lite i vekedagane?'
               misoppfatning: 'At «sunt» og «folk» er presise nok. Det er uklart kven og kva som blir målt.'
@@ -70,7 +70,7 @@ sett:
           alternativ:
             - tekst: 'Kor nøgde er elevane ved skulen med bussen, frå $1$ til $5$?'
               rett: true
-            - tekst: 'Er bussen bra nok for alle som bur langt unna skulen i kommunen?'
+            - tekst: 'Er bussen bra nok for alle som bur langt unna skulen?'
               misoppfatning: 'At «bra nok» er presist. Det er uklart kva som blir målt.'
             - tekst: 'Kva er den beste bussruta for dei som bur i kommunen vår?'
               misoppfatning: 'At «best» kan avgjerast med statistikk. Det er uklart kva «best» måler.'
@@ -84,7 +84,7 @@ sett:
           alternativ:
             - tekst: 'Ja, det kan likne på alle elevane.'
               rett: true
-            - tekst: 'Nei, ein må spørje alle $600$ elevane.'
+            - tekst: 'Nei, ein må spørje alle elevane.'
               misoppfatning: 'At berre ei full telling duger. Eit utval som liknar på alle kan seie noko om alle.'
             - tekst: 'Nei, tilfeldige utval blir alltid skeive.'
               misoppfatning: 'At tilfeldig trekking gir skeivt utval. Tilfeldig trekking er ein måte å få eit utval som liknar.'
@@ -94,7 +94,7 @@ sett:
           alternativ:
             - tekst: 'Nei, bussreisande er ikkje som alle elevane.'
               rett: true
-            - tekst: 'Ja, $50$ elevar er nok til å seie noko om alle.'
+            - tekst: 'Ja, $50$ elevar er nok for alle elevane.'
               misoppfatning: 'At storleiken åleine gjer eit utval godt. Utvalet må likne på alle elevane.'
             - tekst: 'Ja, alle som blir spurde er elevar ved skulen.'
               misoppfatning: 'At det held at dei er elevar ved skulen. Dei som tek bussen har ofte lengre skuleveg enn dei andre.'
@@ -102,11 +102,11 @@ sett:
       kvifor:
         stamme: 'Begge utvala har $50$ elevar. Kvifor er berre det første godt?'
         alternativ:
-          - tekst: 'Det likner på alle elevane.'
+          - tekst: 'Det likner på alle elevane ved skulen.'
             rett: true
-          - tekst: 'Det er større enn det andre utvalet, så svara er sikrare.'
+          - tekst: 'Det er større, så svara er sikrare.'
             hint: 'Begge utvala har $50$ elevar.'
-          - tekst: 'Elevar som tek bussen svarer sjeldnare ærleg enn andre elevar.'
+          - tekst: 'Elevar som tek bussen svarer sjeldnare ærleg.'
             hint: 'Det handlar om kven som er med, ikkje om ærlegdom.'
     generalisering:
       leietekst: 'Tre ulike undersøkingar. Kva for eit utval er best?'
@@ -144,7 +144,7 @@ sett:
           alternativ:
             - tekst: 'Utvalet likner ikkje på alle i bygda.'
               rett: true
-            - tekst: 'Utvalet er for lite til å seie noko om bygda.'
+            - tekst: 'Utvalet er for lite til å seie noko.'
               misoppfatning: 'At problemet er storleiken. Alle på haldeplassen reiser kollektivt, uansett kor mange som svarer.'
             - tekst: 'Spørjeskjema gir alltid skeive svar i ei undersøking.'
               misoppfatning: 'At spørjeskjema er skeive som metode. Det er utvalet som er skeivt her.'
@@ -156,7 +156,7 @@ sett:
         - id: su-rekkjefolgje-k1
           stamme: 'Ein klasse undersøker kor lenge elevane søv. Dei har valt spørsmål og utval. Kva er neste steg?'
           alternativ:
-            - tekst: 'Samle inn svara'
+            - tekst: 'Samle inn svara frå utvalet'
               rett: true
             - tekst: 'Lage eit diagram av svara'
               misoppfatning: 'At ein kan presentere før ein har data. Diagram kjem etter innsamling og ordning.'
@@ -166,9 +166,9 @@ sett:
         - id: su-rekkjefolgje-k2
           stamme: 'Ein klasse undersøker kor lenge elevane søv. Dei har samla inn svara. Kva er neste steg?'
           alternativ:
-            - tekst: 'Ordne svara i ein tabell'
+            - tekst: 'Ordne svara frå innsamlinga i ein tabell'
               rett: true
-            - tekst: 'Velje spørsmål og utval til undersøkinga'
+            - tekst: 'Velje spørsmål og utval'
               misoppfatning: 'At planlegging kjem etter innsamling. Spørsmål og utval blir valde før ein samlar inn.'
             - tekst: 'Lage eit diagram direkte frå lista med svar'
               misoppfatning: 'At ein kan hoppe over å ordne data. Svara må ordnast i ein tabell før ein presenterer dei.'
@@ -178,7 +178,7 @@ sett:
         alternativ:
           - tekst: 'Dei er komne ulikt langt i undersøkinga.'
             rett: true
-          - tekst: 'Dei to klassane undersøker ulike ting og treng ulike steg.'
+          - tekst: 'Klassane undersøker ulike ting.'
             hint: 'Begge undersøker det same, søvn.'
           - tekst: 'Rekkjefølgja kan veljast fritt etter kva ein har lyst til.'
             hint: 'Stega må komme i ei bestemt rekkjefølgje.'
@@ -188,7 +188,7 @@ sett:
         - id: su-rekkjefolgje-g1
           stamme: 'Ein elev undersøker kor mange mål eit lag scorar per kamp. Kva for ei rekkjefølgje er riktig?'
           alternativ:
-            - tekst: 'Planleggje, samle inn, ordne, presentere'
+            - tekst: 'Planleggje, samle inn, ordne og så presentere'
               rett: true
             - tekst: 'Samle inn, så planleggje, ordne og presentere'
               misoppfatning: 'At ein kan samle inn før ein har planlagt. Ein må vite kva ein spør om og kven som skal svare.'
@@ -217,9 +217,9 @@ sett:
         - id: su-rekkjefolgje-g3
           stamme: 'Ei gruppe lagar eit sektordiagram før dei har spurt nokon. Kva er feil?'
           alternativ:
-            - tekst: 'Dei presenterer før dei har data.'
+            - tekst: 'Dei presenterer før dei har samla inn data.'
               rett: true
-            - tekst: 'Sektordiagram kan ikkje brukast i undersøkingar.'
+            - tekst: 'Sektordiagram kan ikkje brukast her.'
               misoppfatning: 'At sektordiagram er forbode. Feilen er når dei lagar diagrammet, ikkje diagramtypen.'
             - tekst: 'Dei må ordne data før dei planlegg undersøkinga.'
               misoppfatning: 'At ein kan ordne før ein planlegg. Planlegginga kjem først.'
@@ -243,7 +243,7 @@ sett:
           alternativ:
             - tekst: 'Ja, avsendar, år og metode er oppgitt.'
               rett: true
-            - tekst: 'Nei, tal frå nettet er aldri pålitelege.'
+            - tekst: 'Nei, tal frå nettet er aldri sikre.'
               misoppfatning: 'At ingen tal på nettet kan brukast. Tal frå ei kjelde som opplyser kven, når og korleis kan brukast.'
             - tekst: 'Nei, ein må sjølv samle inn alle tal ein brukar.'
               misoppfatning: 'At ein berre kan bruke eigne data. Ein kan bruke andre sine tal når kjelda er påliteleg.'
@@ -251,9 +251,9 @@ sett:
       kvifor:
         stamme: 'Same tal i begge kjeldene. Kvifor er berre den eine påliteleg?'
         alternativ:
-          - tekst: 'Ho seier kven, når og korleis.'
+          - tekst: 'Ho seier kven som samla tala, når og korleis.'
             rett: true
-          - tekst: 'Ho har eit høgare tal enn den andre kjelda har.'
+          - tekst: 'Ho har eit høgare tal enn den andre.'
             hint: 'Talet er det same i begge kjeldene.'
           - tekst: 'Ho står på ei side som mange har vore inne på.'
             hint: 'Mange besøk seier ikkje kven som samla tala.'
@@ -265,7 +265,7 @@ sett:
           alternativ:
             - tekst: 'Offentleg statistikk med år og metode'
               rett: true
-            - tekst: 'Eit innlegg i eit kommentarfelt som nemner eit tal'
+            - tekst: 'Eit innlegg i eit kommentarfelt'
               misoppfatning: 'At alle som skriv om eit tal er pålitelege. Innlegget seier ikkje kven, når eller korleis.'
             - tekst: 'Eit delt bilete på sosiale medium utan avsendar'
               misoppfatning: 'At mange delingar gjer eit tal påliteleg. Ein veit ikkje kven som har samla tala.'
@@ -289,9 +289,9 @@ sett:
         - id: fd-kjelde-g3
           stamme: 'Ein nettstad viser eit søylediagram om straumforbruk, utan å seie kven som har laga det. Kva bør ein gjere?'
           alternativ:
-            - tekst: 'Finne ut kven som har samla tala.'
+            - tekst: 'Finne ut kven som har samla inn tala.'
               rett: true
-            - tekst: 'Bruke tala, for diagrammet ser profesjonelt ut.'
+            - tekst: 'Bruke tala, diagrammet ser pent ut.'
               misoppfatning: 'At eit pent diagram gjer tala pålitelege. Utsjånaden seier ikkje kven som har samla tala.'
             - tekst: 'Bruke tala, for mange andre har delt diagrammet.'
               misoppfatning: 'At mange delingar gjer tala pålitelege. Ein veit framleis ikkje kven, når eller korleis.'
@@ -305,7 +305,7 @@ sett:
           alternativ:
             - tekst: 'Ja, dei måler det same på same måte.'
               rett: true
-            - tekst: 'Nei, tal frå to ulike år kan aldri samanliknast.'
+            - tekst: 'Nei, to år kan ikkje samanliknast.'
               misoppfatning: 'At tal frå ulike år ikkje kan samanliknast. Det er nettopp slik ein ser utvikling.'
             - tekst: 'Nei, $8800$ ligg for nær $8000$ til å samanlikne.'
               misoppfatning: 'At tal må skilje seg mykje for å kunne samanliknast. Det som tel, er at dei måler det same.'
@@ -313,11 +313,11 @@ sett:
         - id: fd-samanlikne-k2
           stamme: 'Folketalet i ein kommune var $8000$ i 2015 og $8800$ i 2025. Det første er målt per 1. januar og det andre per 1. oktober. Kan tala samanliknast direkte?'
           alternativ:
-            - tekst: 'Nei, tidspunkta er ulike.'
+            - tekst: 'Nei, tala er målte til ulik tid.'
               rett: true
-            - tekst: 'Ja, begge tala gjeld same kommunen.'
+            - tekst: 'Ja, begge gjeld same kommune.'
               misoppfatning: 'At det held at kommunen er den same. Tidspunktet for målinga må òg vere det same.'
-            - tekst: 'Ja, begge tala er kalla folketal, så dei er like.'
+            - tekst: 'Ja, begge er kalla folketal, så dei er like.'
               misoppfatning: 'At det held at begge tala har same namn. Dei må vere målte på same måte.'
           forklaring: 'Tala er målte på ulike tidspunkt. Dei måler ikkje det same på same måte, så ein kan ikkje samanlikne dei direkte.'
       kvifor:
@@ -325,7 +325,7 @@ sett:
         alternativ:
           - tekst: 'Tala måler det same på same måte.'
             rett: true
-          - tekst: 'Det første paret har lågare tal enn det andre paret.'
+          - tekst: 'Det første paret har lågare tal.'
             hint: 'Storleiken på tala avgjer ikkje.'
           - tekst: 'Berre tal frå januar kan brukast i ei samanlikning.'
             hint: 'Det avgjerande er at begge tala er målte likt.'
@@ -335,7 +335,7 @@ sett:
         - id: fd-samanlikne-g1
           stamme: 'Eit hus brukte $4800$ kWh straum i løpet av eit år. Ei leilegheit brukte $600$ kWh i januar. Kva må ein gjere før ein samanliknar?'
           alternativ:
-            - tekst: 'Rekne om til same tidsrom'
+            - tekst: 'Rekne om til same tidsrom først'
               rett: true
             - tekst: 'Rekne ut differansen $4800 - 600$'
               misoppfatning: 'At ein kan trekkje tala frå kvarandre direkte. Tala gjeld ulike tidsrom.'
@@ -350,9 +350,9 @@ sett:
               - ['A', '$30\,\%$', 'Alle elevar']
               - ['B', '$45\,\%$', 'Berre elevar på VG1']
           alternativ:
-            - tekst: 'Gruppene som er målte er ulike.'
+            - tekst: 'Gruppene som er målte i byane er ulike.'
               rett: true
-            - tekst: 'Prosenttal kan aldri samanliknast mellom byar.'
+            - tekst: 'Prosenttal kan aldri samanliknast.'
               misoppfatning: 'At prosenttal ikkje kan samanliknast. Dei kan det når gruppene er like.'
             - tekst: 'Prosenttala må skrivast om til desimaltal først.'
               misoppfatning: 'At ein må skrive om til desimaltal. Det endrar ikkje at gruppene er ulike.'
@@ -360,11 +360,11 @@ sett:
         - id: fd-samanlikne-g3
           stamme: 'Eitt diagram viser timelønn i kroner for ei yrkesgruppe. Eit anna viser månadslønn i kroner for ei anna. Kan ein samanlikne søylehøgdene direkte?'
           alternativ:
-            - tekst: 'Nei, einingane er ulike.'
+            - tekst: 'Nei, ein time og ein månad er ulike einingar.'
               rett: true
-            - tekst: 'Ja, begge diagramma viser lønn i kroner.'
+            - tekst: 'Ja, begge viser lønn i kroner.'
               misoppfatning: 'At det held at begge er lønn i kroner. Tala gjeld ulike tidsrom: ein time og ein månad.'
-            - tekst: 'Ja, ei søyle kan alltid samanliknast med ei anna søyle.'
+            - tekst: 'Ja, ei søyle kan alltid samanliknast med ei anna.'
               misoppfatning: 'At alle søyler kan samanliknast. Dei må måle det same på same måte.'
           forklaring: 'Ein time og ein månad er ulike eining. Ein må rekne om før ein samanliknar.'
 fusjon:

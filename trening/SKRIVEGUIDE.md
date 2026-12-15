@@ -29,10 +29,11 @@ sett i same rekkjefølgje som føresetnadene i kartet: det som må kunnast førs
 
 - **Rett svar.** Rekn oppgåva på nytt utan å sjå på fasiten. Nøyaktig eitt alternativ er rett, og
   ingen andre alternativ kan forsvarast.
-- **Det lengste alternativet er ein distraktor.** Elevar vel ofte alternativet med mest tekst. Det
-  rette svaret skal difor aldri vere det lengste. Skriv det rette kort, og la minst éin distraktor
-  vere like lang eller lengre. Alternativ som berre skil seg i tal, er unnatekne. Byggjeskripta
-  stoppar på brot.
+- **Lengda røper ikkje svaret.** Elevar vel ofte alternativet med mest tekst, så det rette svaret skal
+  aldri vere det lengste. Det skal heller ikkje vere tydeleg kortast, og i eit tema kan det vere det
+  kortaste i høgst 40 % av oppgåvene. Skriv alternativa om lag like lange, helst med det rette i
+  midten. Ikkje heng grunngjevingar på distraktorane berre for å gjere dei lengre. Alternativ som
+  berre skil seg i tal, er unnatekne. Byggjeskripta stoppar på brot.
 - **Feilsvara kjem frå ein tanke.** Kvart feilsvar er det talet eleven får med éi bestemt
   misoppfatning. Ingen tilfeldige tal. Misoppfatninga er skriven som «At …», gjerne med ei kort retting.
 - **Kontrastpar.** Dei to stammene er ordrett like bortsett frå det kritiske aspektet. Tala er valde

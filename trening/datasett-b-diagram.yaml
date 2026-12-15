@@ -30,9 +30,9 @@ sett:
         alternativ:
           - tekst: 'Føremålet er ulikt: samanlikne eller vise utvikling.'
             rett: true
-          - tekst: 'Elevtalet er ulikt frå gong til gong, så diagramtypen må skiftast òg.'
+          - tekst: 'Elevtalet er ulikt frå gong til gong.'
             hint: 'Begge gonger gjeld det elevtal. Sjå kva skulen vil vise.'
-          - tekst: 'Eit linjediagram er alltid betre enn eit søylediagram, så ein vel det når det går an.'
+          - tekst: 'Eit linjediagram er alltid betre enn eit søylediagram.'
             hint: 'Ingen type er best alltid. Det kjem an på kva ein vil vise.'
     generalisering:
       leietekst: 'Tre ulike situasjonar. Kva diagram passar best?'
@@ -40,9 +40,9 @@ sett:
         - id: vd-type-g1
           stamme: 'Ein elev vil vise kor stor del av døgnet på $24$ timar som går til søvn, skule og fritid. Kva diagram passar best?'
           alternativ:
-            - tekst: 'Sektordiagram'
+            - tekst: 'Sektordiagram med tre delar'
               rett: true
-            - tekst: 'Linjediagram med klokka langs aksen'
+            - tekst: 'Linjediagram over døgnet'
               misoppfatning: 'At linjediagram viser delar av ein heilskap. Linje viser utvikling over tid.'
             - tekst: 'Histogram med timar i grupper'
               misoppfatning: 'At histogram viser delar av ein heilskap. Histogram viser fordelinga av gruppert materiale.'
@@ -53,19 +53,19 @@ sett:
             hovud: ['Månad', 'Temperatur']
             rader: [['Januar', '$-4\,^\circ\text{C}$'], ['April', '$4\,^\circ\text{C}$'], ['Juli', '$15\,^\circ\text{C}$'], ['Oktober', '$5\,^\circ\text{C}$']]
           alternativ:
-            - tekst: 'Linjediagram'
+            - tekst: 'Linjediagram med månadar på aksen'
               rett: true
             - tekst: 'Sektordiagram med ein del per månad'
               misoppfatning: 'At sektordiagram viser utvikling. Sektor viser delar av ein heilskap, og temperaturane er ikkje delar av ei sum.'
-            - tekst: 'Histogram med månadane som grupper'
+            - tekst: 'Histogram med månadsgrupper'
               misoppfatning: 'At histogram viser utvikling over tid. Histogram viser fordelinga av gruppert materiale.'
           forklaring: 'Temperaturen endrar seg over tid. Då passar linjediagram med månadane langs aksen.'
         - id: vd-type-g3
           stamme: 'Ein elev vil samanlikne kor lang reisetid fire transportmiddel har til skulen. Kva diagram passar best?'
           alternativ:
-            - tekst: 'Søylediagram'
+            - tekst: 'Søylediagram med ei søyle per type'
               rett: true
-            - tekst: 'Linjediagram med transportmiddel langs aksen'
+            - tekst: 'Linjediagram med transportmiddel'
               misoppfatning: 'At linjediagram samanliknar kategoriar. Linje viser utvikling over tid, og transportmidla følgjer ikkje etter kvarandre i tid.'
             - tekst: 'Sektordiagram med ein del per transportmiddel'
               misoppfatning: 'At sektordiagram samanliknar storleikar. Reisetidene er ikkje delar av éin heilskap.'
@@ -100,11 +100,11 @@ sett:
       kvifor:
         stamme: 'Verdiane er like begge gonger. Kvifor ser søylene ulike ut?'
         alternativ:
-          - tekst: 'Aksen startar ulikt, og ein avkorta akse gjer skilnaden stor.'
+          - tekst: 'Aksen startar ulikt, så skilnaden ser stor ut.'
             rett: true
-          - tekst: 'Verdiane i diagrammet er ulike, så den eine søyla er blitt dobbelt så høg i røynda.'
+          - tekst: 'Verdiane er ulike, så ei søyle er dobbelt så høg.'
             hint: 'Verdiane $20$ og $22$ er like begge gonger.'
-          - tekst: 'Det er ein målefeil i det eine diagrammet, så ingen av svara er til å stole på.'
+          - tekst: 'Det er ein målefeil i det eine diagrammet.'
             hint: 'Begge svara er rette ut frå kvar aksen startar.'
     generalisering:
       leietekst: 'Tre diagram med avkorta akse. Kva ser ein?'
@@ -137,11 +137,11 @@ sett:
         - id: vd-akse-g3
           stamme: 'Ei avis viser to søyler for straumforbruket i januar og februar. Februar-søyla ser tre gonger så høg ut. Kva bør ein sjekke først?'
           alternativ:
-            - tekst: 'Kor aksen startar'
+            - tekst: 'Kva aksen startar på i diagrammet'
               rett: true
-            - tekst: 'Kor brei kvar søyle er, og om fargane er like'
+            - tekst: 'Breidda og fargen på søylene'
               misoppfatning: 'At breidd og farge avgjer inntrykket. Dei seier ingenting om verdiane, og aksen er det som kan lure.'
-            - tekst: 'Om avisa har brukt søylediagram og ikkje linjediagram'
+            - tekst: 'Om avisa har valt feil diagramtype'
               misoppfatning: 'At diagramtypen er feil. Søyler passar til å samanlikne to månader, og aksen er det som kan lure.'
           forklaring: 'Er aksen avkorta, kan ein liten skilnad sjå stor ut. Sjekk kva aksen startar på.'
   - aspekt: pf-konklusjon
@@ -174,9 +174,9 @@ sett:
         alternativ:
           - tekst: 'Tala viser kva som heng saman, ikkje kva som gir kva.'
             rett: true
-          - tekst: 'Dei to spørsmåla har ulikt utval, så svara kan ikkje samanliknast med kvarandre.'
+          - tekst: 'Dei to spørsmåla har ulikt utval.'
             hint: 'Det er same undersøking og same utval begge gonger.'
-          - tekst: 'Ein samanheng i tala fortel alltid at den eine tingen er årsaka til den andre.'
+          - tekst: 'Ein samanheng i tala viser alltid kva som er årsaka til kva.'
             hint: 'Då ville alle samanhengar vore årsaker, og det stemmer ikkje.'
     generalisering:
       leietekst: 'Tre tal frå kvardagen. Kva kan ein konkludere?'
@@ -189,7 +189,7 @@ sett:
           alternativ:
             - tekst: 'Meir is blei selt i dei varmaste månadene'
               rett: true
-            - tekst: 'Folk kjøper berre is fordi det er varmt ute'
+            - tekst: 'Folk kjøper berre is når det er varmt'
               misoppfatning: 'At tabellen viser at varme er den einaste grunnen. Han viser kva som heng saman, ikkje alle grunnar.'
             - tekst: 'Alle kioskar vil selje meir is når det er varmt vêr'
               misoppfatning: 'At tala gjeld alle kioskar. Tabellen gjeld éin kiosk i tre månader.'
@@ -201,7 +201,7 @@ sett:
               rett: true
             - tekst: 'Den nye sykkelvegen fekk fleire til å sykle'
               misoppfatning: 'At rekkjefølgja viser årsak. Tala viser ikkje kvifor talet auka, og det kan ha andre årsaker.'
-            - tekst: 'Folk har blitt meir opptekne av helse enn før'
+            - tekst: 'Folk har blitt meir opptekne av helse'
               misoppfatning: 'At tala forklarar kvifor folk sykla meir. Dei viser berre at talet auka.'
           forklaring: 'Tala viser at talet auka frå $400$ til $520$. Dei viser ikkje kva som førte til auken.'
         - id: pf-konklusjon-g3
@@ -223,10 +223,10 @@ fusjon:
     alternativ:
       - tekst: 'Søyla ser $100\,\%$ høgare ut, men auken er $20\,\%$.'
         rett: true
-      - tekst: 'Søyla ser $20\,\%$ høgare ut, for diagrammet viser tala ærleg.'
+      - tekst: 'Søyla ser $20\,\%$ høgare ut, og det stemmer.'
         misoppfatning: 'At søylene er målte frå $0$. Aksen startar på $400$, så høgdene er $100$ og $200$.'
         aspekt: vd-akse
-      - tekst: 'Søyla ser $100\,\%$ høgare ut, og eit sektordiagram ville vore betre.'
+      - tekst: 'Søyla ser $100\,\%$ høgare ut; sektordiagram er betre.'
         misoppfatning: 'At sektordiagram viser utvikling. Sektor viser delar av ein heilskap, og utvikling over tid passar i eit linjediagram.'
         aspekt: vd-type
     forklaring: 'Høgdene over aksestarten er $500 - 400 = 100$ og $600 - 400 = 200$, så søyla ser $100\,\%$ høgare ut. Den verkelege auken er $\frac{100}{500} = 20\,\%$.'
