@@ -1,0 +1,269 @@
+# Spørsmål til kartleggaren: Geometri (klynge `geometri`)
+# Sjå sporsmal/README.md for formatet. Eigne spørsmål i stilen til Del 1, ingen eksamensoppgåver ordrett.
+tema: geometri
+namn: Geometri
+sporsmal:
+
+  - id: g01
+    node: 2P/omkrets-og-areal
+    del: 1
+    kritisk_aspekt: 'Høgda står normalt på grunnlinja. Ho er ikkje den skrå sida.'
+    stamme: 'Ein trekant har grunnlinje $10$ cm. Høgda er $12$ cm, og den skrå sida er $13$ cm. Kva er arealet?'
+    figur:
+      type: trekant
+      alt: Trekant med grunnlinje 10 cm, høgd 12 cm og ei skrå side på 13 cm.
+      maal: {grunnlinje: '10 cm', hogd: '12 cm', venstre: '13 cm'}
+    alternativ:
+      - tekst: '$60\ \text{cm}^2$'
+        rett: true
+      - tekst: '$65\ \text{cm}^2$'
+        misoppfatning: 'At den skrå sida er høgda. Då reknar ein $\frac{10 \cdot 13}{2} = 65$, men høgda står normalt på grunnlinja og er $12$ cm.'
+      - tekst: '$120\ \text{cm}^2$'
+        misoppfatning: 'At arealet av ein trekant er grunnlinje gonga med høgd. Ein gløymer å dele på $2$: $10 \cdot 12 = 120$.'
+      - tekst: '$130\ \text{cm}^2$'
+        misoppfatning: 'At ein kan gonge grunnlinja med den skrå sida og ikkje dele på $2$. Høgda er $12$ cm, ikkje $13$ cm.'
+    forklaring: 'Høgda står normalt på grunnlinja og er $12$ cm. $A = \frac{10 \cdot 12}{2} = 60\ \text{cm}^2$.'
+
+  - id: g02
+    node: 2P/omkrets-og-areal
+    del: 1
+    kritisk_aspekt: 'Omkrets er lengda rundt. Areal er flata inni.'
+    stamme: 'Ei tomt er eit rektangel på $12$ m $\cdot$ $7$ m. Du skal setje opp gjerde heilt rundt. Kor mange meter gjerde trengst?'
+    figur:
+      type: rektangel
+      alt: Rektangel med breidd 12 m og høgd 7 m.
+      maal: {breidd: '12 m', hogd: '7 m'}
+    alternativ:
+      - tekst: '$38$ m'
+        rett: true
+      - tekst: '$84$ m'
+        misoppfatning: 'At ein skal rekne arealet. Gjerde går rundt kanten, så ein treng omkrets: $2 \cdot 12 + 2 \cdot 7$.'
+      - tekst: '$19$ m'
+        misoppfatning: 'At det held å leggje saman breidd og høgd. Då har ein berre halve omkretsen, for rektangelet har fire sider.'
+      - tekst: '$31$ m'
+        misoppfatning: 'At ein kan hoppe over ei side. Alle fire sidene må med: $12 + 7 + 12 + 7$.'
+    forklaring: 'Gjerdet går rundt heile kanten: $O = 2 \cdot 12 + 2 \cdot 7 = 24 + 14 = 38$ m.'
+
+  - id: g03
+    node: 2P/samansette-figurar
+    del: 1
+    kritisk_aspekt: 'Omkrets er berre kanten utanpå. Delelinjer tel ikkje.'
+    stamme: 'Ei L-forma tomt har sidene $8$ m, $6$ m, $4$ m og $3$ m, som vist. Kva er omkretsen?'
+    figur:
+      type: lform
+      alt: L-form med botn 8 m, venstre side 6 m, topp 4 m og høgre side 3 m.
+      maal: {botn: '8 m', venstre: '6 m', topp: '4 m', hogre: '3 m'}
+    alternativ:
+      - tekst: '$28$ m'
+        rett: true
+      - tekst: '$32$ m'
+        misoppfatning: 'At ein tek med ei delelinje når ein deler figuren i to rektangel. Delelinja ligg inni figuren og er ikkje kant.'
+      - tekst: '$21$ m'
+        misoppfatning: 'At ein berre legg saman dei fire målte sidene. Dei to sidene som ikkje er målte, $4$ m og $3$ m, må òg med.'
+      - tekst: '$36$ m'
+        misoppfatning: 'At ein reknar arealet i staden for omkretsen. $8 \cdot 6 - 4 \cdot 3 = 36$ er arealet i kvadratmeter.'
+    forklaring: 'Kanten er $8 + 6 + 4 + 3 + 4 + 3 = 28$ m. Same svar får ein frå eit rektangel på $8 \cdot 6$: $2 \cdot 8 + 2 \cdot 6 = 28$ m.'
+
+  - id: g04
+    node: 2P/sirkel
+    del: 1
+    kritisk_aspekt: 'Radius er halve diameteren. Arealformelen brukar radius.'
+    stamme: 'Ein sirkel har diameter $10$ cm. Kva er arealet?'
+    figur:
+      type: sirkel
+      alt: Sirkel med diameter 10 cm.
+      maal: {diameter: '10 cm'}
+    alternativ:
+      - tekst: '$25\pi\ \text{cm}^2$'
+        rett: true
+      - tekst: '$100\pi\ \text{cm}^2$'
+        misoppfatning: 'At ein kan setje diameteren inn i $\pi r^2$. Då får ein $\pi \cdot 10^2$, men radius er $5$ cm.'
+      - tekst: '$10\pi\ \text{cm}^2$'
+        misoppfatning: 'At ein bruker omkretsformelen $2\pi r$ når ein skal finne areal. Areal er $\pi r^2$.'
+      - tekst: '$5\pi\ \text{cm}^2$'
+        misoppfatning: 'At ein gongar $\pi$ med radius utan å kvadrere. Radius skal gongast med seg sjølv: $5 \cdot 5 = 25$.'
+    forklaring: 'Radius er $5$ cm. $A = \pi r^2 = \pi \cdot 5^2 = 25\pi\ \text{cm}^2$.'
+
+  - id: g05
+    node: 2P/sirkel
+    del: 1
+    kritisk_aspekt: 'Dobbel radius gir dobbel omkrets, men fire gonger så stort areal.'
+    stamme: 'Ein sirkel har radius $3$ cm. Ein ny sirkel har dobbel så stor radius. Kva er arealet av den nye sirkelen?'
+    alternativ:
+      - tekst: '$36\pi\ \text{cm}^2$'
+        rett: true
+      - tekst: '$18\pi\ \text{cm}^2$'
+        misoppfatning: 'At dobbel radius gir dobbelt areal. Radius står i andre potens, så arealet blir fire gonger så stort.'
+      - tekst: '$12\pi\ \text{cm}^2$'
+        misoppfatning: 'At ein finn omkretsen $2\pi \cdot 6$ i staden for arealet. Omkretsen vaks dobbelt, men arealet vaks fire gonger.'
+      - tekst: '$144\pi\ \text{cm}^2$'
+        misoppfatning: 'At den nye diameteren på $12$ cm kan setjast inn i $\pi r^2$. Den nye radien er $6$ cm.'
+    forklaring: 'Ny radius er $6$ cm. $A = \pi \cdot 6^2 = 36\pi\ \text{cm}^2$, fire gonger så mykje som $9\pi$.'
+
+  - id: g06
+    node: 2P/pytagoras
+    del: 1
+    kritisk_aspekt: 'Ukjend hypotenus: legg saman kvadrata. Ukjend katet: trekk frå.'
+    stamme: 'Ein stige er $13$ m lang og står $5$ m frå ein vegg. Kor høgt oppe på veggen når stigen?'
+    figur:
+      type: rettvinkla
+      alt: Rettvinkla trekant med vassrett katet 5 m, hypotenus 13 m og ukjend loddrett katet x.
+      maal: {vassrett: '5 m', hypotenus: '13 m', loddrett: 'x'}
+    alternativ:
+      - tekst: '$12$ m'
+        rett: true
+      - tekst: '$\sqrt{194}$ m'
+        misoppfatning: 'At ein alltid legg saman kvadrata. Her er hypotenusen kjend, så ein må trekkje $5^2$ frå $13^2$.'
+      - tekst: '$8$ m'
+        misoppfatning: 'At ein kan trekkje lengdene frå kvarandre utan å kvadrere. Det er kvadrata som skal trekkjast frå: $169 - 25$.'
+      - tekst: '$144$ m'
+        misoppfatning: 'At ein gløymer å ta kvadratrota til slutt. $x^2 = 144$, så $x = 12$.'
+    forklaring: 'Stigen er hypotenusen. $x^2 = 13^2 - 5^2 = 169 - 25 = 144$, så $x = 12$ m.'
+
+  - id: g07
+    node: 2P/pytagoras
+    del: 1
+    kritisk_aspekt: 'Hypotenusen er den lengste sida og ligg mot den rette vinkelen.'
+    stamme: 'Ein trekant er rettvinkla og har sidene $8$ cm, $15$ cm og $17$ cm. Kva for ei likning stemmer?'
+    alternativ:
+      - tekst: '$8^2 + 15^2 = 17^2$'
+        rett: true
+      - tekst: '$8^2 + 17^2 = 15^2$'
+        misoppfatning: 'At ein kan velje kva side som er hypotenus. Hypotenusen er den lengste sida, $17$ cm, og står åleine.'
+      - tekst: '$15^2 + 17^2 = 8^2$'
+        misoppfatning: 'At den korte sida kan vere hypotenus. Den ligg mot den minste vinkelen, ikkje mot den rette.'
+      - tekst: '$8 + 15 = 17$'
+        misoppfatning: 'At ein legg saman sidene utan å kvadrere. Då får ein $23$, ikkje $17$. Det er kvadrata som skal leggjast saman.'
+    forklaring: 'Hypotenusen er den lengste sida, $17$ cm. $8^2 + 15^2 = 64 + 225 = 289 = 17^2$.'
+
+  - id: g08
+    node: 2P/volum
+    del: 1
+    kritisk_aspekt: 'Volum er arealet av grunnflata gonga med høgda.'
+    stamme: 'Ei sylinderforma boks har radius $3$ cm og høgd $10$ cm. Kva er volumet?'
+    figur:
+      type: sylinder
+      alt: Sylinder med radius 3 cm og høgd 10 cm.
+      maal: {radius: 'r = 3 cm', hogd: '10 cm'}
+    alternativ:
+      - tekst: '$90\pi\ \text{cm}^3$'
+        rett: true
+      - tekst: '$30\pi\ \text{cm}^3$'
+        misoppfatning: 'At ein kan gonge $\pi$, radius og høgd. Grunnflata er $\pi r^2$, og radius skal gongast med seg sjølv.'
+      - tekst: '$360\pi\ \text{cm}^3$'
+        misoppfatning: 'At ein bruker diameteren $6$ cm i staden for radius i grunnflata. Då blir grunnflata $\pi \cdot 6^2$.'
+      - tekst: '$9\pi\ \text{cm}^3$'
+        misoppfatning: 'At volumet er det same som grunnflata. Ein gløymer å gonge arealet av grunnflata med høgda.'
+    forklaring: 'Grunnflata er $G = \pi \cdot 3^2 = 9\pi\ \text{cm}^2$. $V = G \cdot h = 9\pi \cdot 10 = 90\pi\ \text{cm}^3$.'
+
+  - id: g09
+    node: 2P/volum
+    del: 2
+    kritisk_aspekt: 'Ein kubikkdesimeter er ein liter, og ein kubikkmeter er $1000$ liter.'
+    stamme: 'Eit basseng er $5$ m langt, $3$ m breitt og $1{,}2$ m djupt. Kor mange liter vatn går det i bassenget når det er fullt?'
+    figur:
+      type: prisme
+      alt: Basseng som eit prisme med lengd 5 m, breidd 3 m og høgd 1,2 m.
+      maal: {lengd: '5 m', breidd: '3 m', hogd: '1,2 m'}
+    alternativ:
+      - tekst: '$18\,000$ liter'
+        rett: true
+      - tekst: '$1\,800$ liter'
+        misoppfatning: 'At $1\ \text{m}^3$ er $100$ liter fordi $1\ \text{m} = 100\ \text{cm}$. Ein kubikkmeter er $1000$ liter.'
+      - tekst: '$18$ liter'
+        misoppfatning: 'At volumet i kubikkmeter er det same som talet på liter. Ein må gonge med $1000$.'
+      - tekst: '$180\,000$ liter'
+        misoppfatning: 'At $1\ \text{m}^3$ er $10\,000$ liter. Ein kubikkmeter er $1000$ liter.'
+    forklaring: '$V = 5 \cdot 3 \cdot 1{,}2 = 18\ \text{m}^3$. Sidan $1\ \text{m}^3 = 1000$ liter, er det $18 \cdot 1000 = 18\,000$ liter.'
+
+  - id: g10
+    node: 2P/kjegle-pyramide-kule
+    del: 1
+    kritisk_aspekt: 'Bruk høgda rett opp, ikkje den skrå sidekanten.'
+    stamme: 'Ei kjegle har radius $3$ cm, høgd $4$ cm og sidekant $5$ cm. Volumet er $V = \frac{\pi r^2 h}{3}$. Kva er volumet?'
+    figur:
+      type: kjegle
+      alt: Kjegle med radius 3 cm, høgd 4 cm og sidekant 5 cm.
+      maal: {radius: 'r = 3 cm', hogd: '4 cm', sidekant: '5 cm'}
+    alternativ:
+      - tekst: '$12\pi\ \text{cm}^3$'
+        rett: true
+      - tekst: '$15\pi\ \text{cm}^3$'
+        misoppfatning: 'At sidekanten kan brukast som høgd. Høgda går rett opp frå midten av grunnflata og er $4$ cm.'
+      - tekst: '$36\pi\ \text{cm}^3$'
+        misoppfatning: 'At ein gløymer å dele på $3$. Då får ein volumet av ein sylinder med same grunnflate og høgd.'
+      - tekst: '$4\pi\ \text{cm}^3$'
+        misoppfatning: 'At ein ikkje kvadrerer radien. Grunnflata er $\pi r^2 = 9\pi$, ikkje $3\pi$.'
+    forklaring: 'Bruk høgda $4$ cm. $V = \frac{\pi \cdot 3^2 \cdot 4}{3} = \frac{36\pi}{3} = 12\pi\ \text{cm}^3$.'
+
+  - id: g11
+    node: 2P/formlikskap
+    del: 1
+    kritisk_aspekt: 'Når lengdene blir gonga med $k$, blir arealet gonga med $k^2$.'
+    stamme: 'Eit rektangel er $4$ cm $\cdot$ $5$ cm. Det blir forstørra til eit formlikt rektangel der alle lengder er gonga med $3$. Kva er arealet av det nye rektangelet?'
+    figur:
+      type: rektangel
+      alt: Rektangel med breidd 4 cm og høgd 5 cm.
+      maal: {breidd: '4 cm', hogd: '5 cm'}
+    alternativ:
+      - tekst: '$180\ \text{cm}^2$'
+        rett: true
+      - tekst: '$60\ \text{cm}^2$'
+        misoppfatning: 'At arealet berre blir gonga med $3$. Begge sidene veks, så arealet blir gonga med $3^2 = 9$.'
+      - tekst: '$540\ \text{cm}^2$'
+        misoppfatning: 'At arealet blir gonga med $3^3 = 27$. Det gjeld volum. Areal er todimensjonalt, så ein gongar med $3^2$.'
+      - tekst: '$56\ \text{cm}^2$'
+        misoppfatning: 'At ein legg $3$ cm til kvar side i staden for å gonge. Då blir det $7 \cdot 8 = 56$, men sidene skal gongast med $3$.'
+    forklaring: 'Ny breidd er $12$ cm og ny høgd er $15$ cm. $A = 12 \cdot 15 = 180\ \text{cm}^2$, eller $20 \cdot 3^2 = 180\ \text{cm}^2$.'
+
+  - id: g12
+    node: 2P/formlike-trekantar
+    del: 1
+    kritisk_aspekt: 'Set opp forholdet mellom sider som svarar til kvarandre.'
+    stamme: 'Trekantane er formlike. Sidene på $4$ cm og $10$ cm svarar til kvarandre. Kor lang er sida $x$?'
+    figur:
+      type: formlike
+      alt: To formlike trekantar. Den vesle har grunnlinje 4 cm og venstre side 6 cm. Den store har grunnlinje 10 cm og venstre side x.
+      maal: {liten_grunnlinje: '4 cm', liten_venstre: '6 cm', stor_grunnlinje: '10 cm', stor_venstre: 'x'}
+    alternativ:
+      - tekst: '$15$ cm'
+        rett: true
+      - tekst: '$12$ cm'
+        misoppfatning: 'At ein legg til same tal i staden for å gonge med same tal. Grunnlinja er gonga med $2{,}5$, så $6$ skal òg gongast med $2{,}5$.'
+      - tekst: '$\frac{20}{3}$ cm'
+        misoppfatning: 'At ein set opp forholdet med sider som ikkje svarar til kvarandre: $\frac{x}{10} = \frac{4}{6}$. Grunnlinje skal mot grunnlinje.'
+      - tekst: '$2{,}4$ cm'
+        misoppfatning: 'At ein snur brøken og deler i staden for å gonge. Den store trekanten er større, så $x$ må vere større enn $6$ cm.'
+    forklaring: 'Forholdet er $\frac{10}{4} = 2{,}5$. $x = 6 \cdot 2{,}5 = 15$ cm.'
+
+  - id: g13
+    node: 2P/maalestokk
+    del: 1
+    kritisk_aspekt: 'Målestokk $1 : n$ tyder at $1$ cm på kartet er $n$ cm i røynda.'
+    stamme: 'På eit kart i målestokk $1 : 50\,000$ er det $6$ cm mellom to stader. Kor langt er det i røynda?'
+    alternativ:
+      - tekst: '$3$ km'
+        rett: true
+      - tekst: '$300$ m'
+        misoppfatning: 'At $1$ m er $1000$ cm. $6 \cdot 50\,000 = 300\,000$ cm er $3000$ m, fordi $1$ m er $100$ cm.'
+      - tekst: '$30$ km'
+        misoppfatning: 'At $1$ km er $10\,000$ cm. $300\,000$ cm er $3$ km, for $1$ km er $100\,000$ cm.'
+      - tekst: '$83$ m'
+        misoppfatning: 'At ein deler $50\,000$ på $6$ i staden for å gonge. Kartlengda skal gongast med $50\,000$.'
+    forklaring: '$6 \cdot 50\,000 = 300\,000$ cm. Delt på $100\,000$ gir det $3$ km.'
+
+  - id: g14
+    node: 2P/rekne-med-maalestokk
+    del: 2
+    kritisk_aspekt: 'Frå kart til røynd gongar du med $n$. Frå røynd til kart deler du på $n$.'
+    stamme: 'Ei tomt er $30$ m lang. Ho skal teiknast på ei plantekning i målestokk $1 : 200$. Kor lang blir ho på teikninga?'
+    alternativ:
+      - tekst: '$15$ cm'
+        rett: true
+      - tekst: '$6\,000$ cm'
+        misoppfatning: 'At ein gongar med $200$ når ein skal frå røynd til teikning. Då skal ein dele, for teikninga er mindre.'
+      - tekst: '$0{,}15$ cm'
+        misoppfatning: 'At ein kan dele $30$ på $200$ utan å gjere om meter til centimeter. $30$ m er $3000$ cm.'
+      - tekst: '$1{,}5$ cm'
+        misoppfatning: 'At $1$ m er $10$ cm. $30$ m er $3000$ cm, og $3000 : 200 = 15$.'
+    forklaring: '$30$ m $= 3000$ cm. Frå røynd til teikning deler ein: $3000 : 200 = 15$ cm.'

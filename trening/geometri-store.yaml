@@ -1,0 +1,235 @@
+# Store oppgåver for Geometri: bryt ned oppgåva (spørsmål, støy, node, plan).
+tema: geometri
+store:
+  - id: s-geo-1
+    del: 1
+    nodar: [2P/samansette-figurar, 2P/omkrets-og-areal]
+    tekst:
+      - {t: 'Eit rom har form som ein L. Heile rommet er '}
+      - {t: '$10$ m langt og $6$ m breitt', rolle: fakta}
+      - {t: ', men eit hjørne på '}
+      - {t: '$4$ m gonger $3$ m', rolle: fakta}
+      - {t: ' manglar. '}
+      - {t: 'Takhøgda er $2{,}4$ m. ', rolle: stoy}
+      - {t: 'Parkett kostar $350$ kr per kvadratmeter. ', rolle: stoy}
+      - {t: 'Kor stort er golvarealet?', rolle: sporsmal}
+    figur:
+      type: lform
+      alt: 'Eit L-forma rom. Heile botnen er 10 m og venstre side er 6 m. Eit hjørne øvst til høgre på 4 m gonger 3 m manglar.'
+      maal: {botn: '10 m', venstre: '6 m', innhakk_breidd: '4 m', innhakk_hogd: '3 m'}
+    grep:
+      sporsmal:
+        alternativ:
+          - {tekst: 'Kor mange kvadratmeter golvet er', rett: true}
+          - {tekst: 'Kor mykje parkett til golvet kostar', hint: 'Prisen er støy, spørsmålet gjeld arealet.'}
+          - {tekst: 'Kor lang kanten rundt rommet er', hint: 'Spørsmålet gjeld flata, ikkje kanten.'}
+      greia:
+        alternativ:
+          - {tekst: 'Areal av ein samansett figur', rett: true}
+          - {tekst: 'Volum av eit prisme', hint: 'Takhøgda er støy, her er ingen romfigur.'}
+          - {tekst: 'Pytagoras med rettvinkla trekant', hint: 'Ingen skrå sider er gitt.'}
+      plan:
+        alternativ:
+          - {tekst: '$10 \cdot 6 - 4 \cdot 3$', rett: true}
+          - {tekst: '$10 \cdot 6 + 4 \cdot 3$', hint: 'Hjørnet manglar, så det skal ikkje leggjast til.'}
+          - {tekst: '$2 \cdot (10 + 6)$', hint: 'Det er omkretsen, ikkje arealet.'}
+    svar:
+      alternativ:
+        - tekst: '$48\ \text{m}^2$'
+          rett: true
+        - tekst: '$60\ \text{m}^2$'
+          misoppfatning: 'At ein reknar rommet som eit heilt rektangel og gløymer hjørnet som manglar: $10 \cdot 6 = 60$.'
+          aspekt: sf-del-opp
+        - tekst: '$72\ \text{m}^2$'
+          misoppfatning: 'At ein legg til hjørnet i staden for å trekkje det frå: $60 + 12 = 72$.'
+          aspekt: sf-del-opp
+        - tekst: '$32$ m'
+          misoppfatning: 'At ein reknar omkretsen $2 \cdot (10 + 6) = 32$ i staden for arealet. Svaret er òg ei lengd, ikkje eit areal.'
+          aspekt: oa-lengd-flate
+      forklaring: 'Rektangelet er $10 \cdot 6 = 60\ \text{m}^2$. Hjørnet som manglar er $4 \cdot 3 = 12\ \text{m}^2$. Golvet er $60 - 12 = 48\ \text{m}^2$.'
+
+  - id: s-geo-2
+    del: 2
+    nodar: [2P/pytagoras]
+    tekst:
+      - {t: 'Ei stige er '}
+      - {t: '$4{,}5$ m lang', rolle: fakta}
+      - {t: ' og står mot ein loddrett vegg. Foten står '}
+      - {t: '$1{,}5$ m frå veggen', rolle: fakta}
+      - {t: '. '}
+      - {t: 'Stigen kostar $890$ kr. ', rolle: stoy}
+      - {t: 'Han toler $150$ kg. ', rolle: stoy}
+      - {t: 'Kor høgt opp på veggen når stigen? Rund av til éin desimal.', rolle: sporsmal}
+    figur:
+      type: rettvinkla
+      alt: 'Ein rettvinkla trekant. Stigen er skrå side på 4,5 m, bakken er vassrett side på 1,5 m, og veggen er loddrett side med lengd x.'
+      maal: {vassrett: '1,5 m', loddrett: 'x', hypotenus: '4,5 m'}
+    grep:
+      sporsmal:
+        alternativ:
+          - {tekst: 'Høgda stigen når på veggen', rett: true}
+          - {tekst: 'Kor lang stigen er til saman', hint: 'Lengda på stigen er gitt i teksten.'}
+          - {tekst: 'Kor mykje stigen kostar', hint: 'Prisen er støy og blir ikkje spurt om.'}
+      greia:
+        alternativ:
+          - {tekst: 'Pytagoras, ukjend katet', rett: true}
+          - {tekst: 'Målestokk på eit turkart', hint: 'Her er ingen kart eller målestokk.'}
+          - {tekst: 'Areal av ein stor sirkel', hint: 'Ingen sirkel eller radius er gitt.'}
+      plan:
+        alternativ:
+          - {tekst: '$x = \sqrt{4{,}5^2 - 1{,}5^2}$', rett: true}
+          - {tekst: '$x = \sqrt{4{,}5^2 + 1{,}5^2}$', hint: 'Stigen er hypotenus, så kvadrata skal trekkjast frå.'}
+          - {tekst: '$x = 4{,}5 - 1{,}5$', hint: 'Sidene i ein rettvinkla trekant må kvadrerast.'}
+    svar:
+      alternativ:
+        - tekst: '$4{,}2$ m'
+          rett: true
+        - tekst: '$4{,}7$ m'
+          misoppfatning: 'At ein legg saman kvadrata når ein skal finne ei katet: $\sqrt{4{,}5^2 + 1{,}5^2} \approx 4{,}7$.'
+          aspekt: py-retning
+        - tekst: '$3{,}0$ m'
+          misoppfatning: 'At ein trekkjer sidene rett frå kvarandre utan å kvadrere: $4{,}5 - 1{,}5 = 3{,}0$.'
+          aspekt: py-retning
+        - tekst: '$18$ m'
+          misoppfatning: 'At ein stoppar etter $4{,}5^2 - 1{,}5^2 = 18$ og gløymer å ta kvadratrota.'
+          aspekt: py-retning
+      forklaring: 'Stigen er hypotenusen. $x^2 + 1{,}5^2 = 4{,}5^2$, så $x^2 = 20{,}25 - 2{,}25 = 18$. Då er $x = \sqrt{18} \approx 4{,}2$ m.'
+
+  - id: s-geo-3
+    del: 2
+    nodar: [2P/volum]
+    tekst:
+      - {t: 'Ein sylinderforma vasstank har '}
+      - {t: 'diameter $1{,}2$ m', rolle: fakta}
+      - {t: ' og '}
+      - {t: 'høgd $1{,}5$ m', rolle: fakta}
+      - {t: '. '}
+      - {t: 'Tanken står på ein sokkel som er $0{,}3$ m høg. ', rolle: stoy}
+      - {t: 'Han kostar $4\,900$ kr. ', rolle: stoy}
+      - {t: 'Kor mange liter rommar tanken? Rund av til næraste heile liter.', rolle: sporsmal}
+    figur:
+      type: sylinder
+      alt: 'Ein sylinder med diameter 1,2 m og høgd 1,5 m.'
+      maal: {diameter: '1,2 m', hogd: '1,5 m'}
+    grep:
+      sporsmal:
+        alternativ:
+          - {tekst: 'Kor mange liter tanken rommar', rett: true}
+          - {tekst: 'Kor stor overflata av tanken er', hint: 'Spørsmålet gjeld kor mykje tanken rommar.'}
+          - {tekst: 'Kor høgt tanken står', hint: 'Høgda over bakken er støy.'}
+      greia:
+        alternativ:
+          - {tekst: 'Volum av ein sylinder', rett: true}
+          - {tekst: 'Volum av ei kjegle', hint: 'Tanken har like stor sirkel i botn og topp.'}
+          - {tekst: 'Areal av ein samansett figur', hint: 'Spørsmålet gjeld rommet inni, ikkje ei flate.'}
+      plan:
+        alternativ:
+          - {tekst: '$V = \pi \cdot 0{,}6^2 \cdot 1{,}5$, så gonge med $1000$', rett: true}
+          - {tekst: '$V = \pi \cdot 1{,}2^2 \cdot 1{,}5$, og så gonge med $1000$', hint: 'Diameteren er $1{,}2$ m, radius er halvparten.'}
+          - {tekst: '$V = \pi \cdot 0{,}6^2 \cdot 1{,}5$, så gonge med $100$', hint: 'Ein kubikkmeter er $1000$ liter.'}
+    svar:
+      alternativ:
+        - tekst: '$1696$ liter'
+          rett: true
+        - tekst: '$6786$ liter'
+          misoppfatning: 'At ein brukar diameteren $1{,}2$ som radius: $\pi \cdot 1{,}2^2 \cdot 1{,}5 \approx 6{,}786\ \text{m}^3 = 6786$ liter.'
+          aspekt: sir-radius
+        - tekst: '$170$ liter'
+          misoppfatning: 'At ein reknar $100$ liter per kubikkmeter: $1{,}696 \cdot 100 \approx 170$.'
+          aspekt: vo-liter
+        - tekst: '$1{,}7$ liter'
+          misoppfatning: 'At ein les $1{,}696$ som liter og gløymer å gjere om frå kubikkmeter. Volumet er $1{,}7\ \text{m}^3$.'
+          aspekt: vo-liter
+      forklaring: 'Radius er $1{,}2 : 2 = 0{,}6$ m. $V = \pi r^2 h = \pi \cdot 0{,}6^2 \cdot 1{,}5 \approx 1{,}696\ \text{m}^3$. Ein kubikkmeter er $1000$ liter, så tanken rommar om lag $1696$ liter.'
+
+  - id: s-geo-4
+    del: 2
+    nodar: [2P/kjegle-pyramide-kule, 2P/volum]
+    tekst:
+      - {t: 'Eit isbeger har form som ei kjegle. Volumet av ei kjegle er '}
+      - {t: '$V = \frac{G \cdot h}{3}$', rolle: fakta}
+      - {t: ', der $G$ er grunnflata. Radien er '}
+      - {t: '$3{,}0$ cm', rolle: fakta}
+      - {t: ' og høgda er '}
+      - {t: '$10$ cm', rolle: fakta}
+      - {t: '. '}
+      - {t: 'Den skrå sidekanten er $10{,}4$ cm. ', rolle: stoy}
+      - {t: 'Begeret kostar $12$ kr. ', rolle: stoy}
+      - {t: 'Kor mange kubikkcentimeter rommar begeret? Rund av til heile tal.', rolle: sporsmal}
+    figur:
+      type: kjegle
+      alt: 'Ei kjegle med radius 3,0 cm, høgd 10 cm og skrå sidekant 10,4 cm.'
+      maal: {radius: 'r = 3,0 cm', hogd: '10 cm', sidekant: '10,4 cm'}
+    grep:
+      sporsmal:
+        alternativ:
+          - {tekst: 'Volumet av begeret i cm$^3$', rett: true}
+          - {tekst: 'Kor stor overflate vaffelen har', hint: 'Spørsmålet gjeld kor mykje begeret rommar.'}
+          - {tekst: 'Kor mykje begeret kostar', hint: 'Prisen er støy og blir ikkje spurt om.'}
+      greia:
+        alternativ:
+          - {tekst: 'Volum av ei kjegle', rett: true}
+          - {tekst: 'Volum av ein sylinder', hint: 'Begeret smalnar av mot ein spiss.'}
+          - {tekst: 'Likning frå tekst', hint: 'Formelen er gitt, og ingen ukjend skal setjast opp.'}
+      plan:
+        alternativ:
+          - {tekst: '$G = \pi \cdot 3^2$, så $V = \frac{G \cdot 10}{3}$', rett: true}
+          - {tekst: '$G = \pi \cdot 3^2$, så $V = \frac{G \cdot 10{,}4}{3}$', hint: 'Bruk høgda rett opp, ikkje sidekanten.'}
+          - {tekst: '$G = \pi \cdot 3^2$, så $V = G \cdot 10$', hint: 'Formelen har $3$ i nemnaren.'}
+    svar:
+      alternativ:
+        - tekst: '$94\ \text{cm}^3$'
+          rett: true
+        - tekst: '$283\ \text{cm}^3$'
+          misoppfatning: 'At ein gløymer å dele på $3$: $\pi \cdot 3^2 \cdot 10 \approx 283$.'
+          aspekt: kpk-tredel
+        - tekst: '$98\ \text{cm}^3$'
+          misoppfatning: 'At ein brukar den skrå sidekanten $10{,}4$ som høgd: $\frac{\pi \cdot 3^2 \cdot 10{,}4}{3} \approx 98$.'
+          aspekt: kpk-hogd
+        - tekst: '$377\ \text{cm}^3$'
+          misoppfatning: 'At ein brukar $6$ cm, altså diameteren, som radius: $\frac{\pi \cdot 6^2 \cdot 10}{3} \approx 377$.'
+          aspekt: sir-radius
+      forklaring: 'Grunnflata er $G = \pi \cdot 3{,}0^2 \approx 28{,}27\ \text{cm}^2$. Så $V = \frac{28{,}27 \cdot 10}{3} \approx 94\ \text{cm}^3$.'
+
+  - id: s-geo-5
+    del: 1
+    nodar: [2P/rekne-med-maalestokk, 2P/maalestokk]
+    tekst:
+      - {t: 'På eit turkart er målestokken '}
+      - {t: '$1 : 50\,000$', rolle: fakta}
+      - {t: '. Ruta frå hytta til toppen er '}
+      - {t: '$4$ cm lang på kartet', rolle: fakta}
+      - {t: '. '}
+      - {t: 'Kartet er $30$ cm breitt. ', rolle: stoy}
+      - {t: 'Turen tek $40$ minutt. ', rolle: stoy}
+      - {t: 'Kor lang er ruta i verkelegheita?', rolle: sporsmal}
+    grep:
+      sporsmal:
+        alternativ:
+          - {tekst: 'Lengda av ruta ute i terrenget', rett: true}
+          - {tekst: 'Kor lang tid turen tek', hint: 'Tida er støy, spørsmålet gjeld lengda.'}
+          - {tekst: 'Kor stort kartet er på papiret i alt', hint: 'Kartet er gitt, spørsmålet gjeld terrenget.'}
+      greia:
+        alternativ:
+          - {tekst: 'Rekne med målestokk', rett: true}
+          - {tekst: 'Formlike trekantar og skugge', hint: 'Her er ingen trekantar eller skuggar.'}
+          - {tekst: 'Omkrets av ei rute', hint: 'Her er berre ei rett rute, ikkje ein figur.'}
+      plan:
+        alternativ:
+          - {tekst: '$4 \cdot 50\,000$ cm, så til km', rett: true}
+          - {tekst: '$4 : 50\,000$ cm, og så til meter', hint: 'Frå kart til røynd skal ein gonge.'}
+          - {tekst: '$4 \cdot 50\,000$ m, så til km', hint: 'Lengda på kartet er i cm, så svaret kjem i cm.'}
+    svar:
+      alternativ:
+        - tekst: '$2$ km'
+          rett: true
+        - tekst: '$125$ m'
+          misoppfatning: 'At ein deler med målestokken i staden for å gonge: $50\,000 : 4 = 12\,500$ cm $= 125$ m.'
+          aspekt: rm-veg
+        - tekst: '$200\,000$ m'
+          misoppfatning: 'At ein gonger rett, men les $200\,000$ cm som meter. Svaret er i centimeter.'
+          aspekt: ma-lengder
+        - tekst: '$20$ km'
+          misoppfatning: 'At ein gjer feil omrekning frå centimeter: $200\,000$ cm er $2$ km, ikkje $20$ km.'
+          aspekt: ma-lengder
+      forklaring: 'Kvar centimeter på kartet er $50\,000$ cm i røynda. $4 \cdot 50\,000 = 200\,000$ cm. Det er $2000$ m, altså $2$ km.'

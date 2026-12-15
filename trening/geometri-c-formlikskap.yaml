@@ -1,0 +1,541 @@
+# Trening: formlikskap, formlike trekantar, målestokk. Sjå trening/README.md for formatet.
+tema: geometri
+sett:
+  - aspekt: fo-forhold
+    kontrast:
+      leietekst: 'Same lengder, ulik rekning. Er trekantane formlike?'
+      par:
+        - id: fo-forhold-k1
+          stamme: 'Ein liten trekant har sidene $3$, $4$ og $5$ cm. Ein stor har sidene $9$, $12$ og $15$ cm. Er dei formlike?'
+          figur:
+            type: formlike
+            alt: 'To trekantar. Den vesle har sidene 3 cm, 4 cm og 5 cm. Den store har sidene 9 cm, 12 cm og 15 cm.'
+            maal: {liten_grunnlinje: '3 cm', liten_venstre: '4 cm', liten_hogre: '5 cm', stor_grunnlinje: '9 cm', stor_venstre: '12 cm', stor_hogre: '15 cm'}
+          alternativ:
+            - tekst: 'Ja, alle sidene er gonga med $3$'
+              rett: true
+            - tekst: 'Nei, sidene aukar med ulike tal'
+              misoppfatning: 'At ein samanliknar kor mykje sidene aukar ($6$, $8$ og $10$) i staden for kor mange gonger. Alle sidene er gonga med $3$.'
+            - tekst: 'Nei, trekantane er ikkje like store'
+              misoppfatning: 'At formlike figurar må vere like store. Formlike figurar har same form, men kan ha ulik storleik.'
+          forklaring: '$9 : 3 = 3$, $12 : 4 = 3$ og $15 : 5 = 3$. Alle sidene er gonga med same tal, så trekantane er formlike.'
+        - id: fo-forhold-k2
+          stamme: 'Ein liten trekant har sidene $3$, $4$ og $5$ cm. Ein stor har sidene $7$, $8$ og $9$ cm. Er dei formlike?'
+          figur:
+            type: formlike
+            alt: 'To trekantar. Den vesle har sidene 3 cm, 4 cm og 5 cm. Den store har sidene 7 cm, 8 cm og 9 cm.'
+            maal: {liten_grunnlinje: '3 cm', liten_venstre: '4 cm', liten_hogre: '5 cm', stor_grunnlinje: '7 cm', stor_venstre: '8 cm', stor_hogre: '9 cm'}
+          alternativ:
+            - tekst: 'Nei, sidene er ikkje gonga likt'
+              rett: true
+            - tekst: 'Ja, alle sidene er auka med $4$ cm'
+              misoppfatning: 'At ein kan leggje til same tal på alle sidene. Formlike sider blir gonga med same tal, men $\frac{7}{3} \ne \frac{8}{4}$.'
+            - tekst: 'Ja, alle trekantar har same form'
+              misoppfatning: 'At alle trekantar er formlike. Sidene må stå i same forhold.'
+          forklaring: '$7 : 3 \ne 8 : 4$. Sidene er ikkje gonga med same tal, så trekantane er ikkje formlike.'
+      kvifor:
+        stamme: 'Same vesle trekant begge gonger. Kvifor er svaret ulikt?'
+        alternativ:
+          - tekst: 'Berre i den første er sidene gonga likt.'
+            rett: true
+          - tekst: 'Den første trekanten er større enn den andre.'
+            hint: 'Storleiken avgjer ikkje om figurane er formlike.'
+          - tekst: 'Ein skal sjå på kor mykje sidene har auka.'
+            hint: 'Formlike sider er gonga med same tal, ikkje auka med same tal.'
+    generalisering:
+      leietekst: 'Tre situasjonar. Kva blir den ukjende lengda?'
+      oppgaver:
+        - id: fo-forhold-g1
+          stamme: 'Eit foto er $10$ cm bredt og $15$ cm høgt. Det blir forstørra slik at breidda blir $30$ cm. Kor høgt blir fotoet?'
+          figur:
+            type: rektangel
+            alt: 'Rektangel med breidd 10 cm og høgd 15 cm.'
+            maal: {breidd: '10 cm', hogd: '15 cm'}
+            forhold: [2, 3]
+          alternativ:
+            - tekst: '$45$ cm'
+              rett: true
+            - tekst: '$35$ cm'
+              misoppfatning: 'At ein legg til same tal på begge sider. Breidda aukar med $20$ cm, men høgda skal gongast med $3$.'
+            - tekst: '$5$ cm'
+              misoppfatning: 'At ein deler på forholdstalet i staden for å gonge. Forholdstalet er $30 : 10 = 3$.'
+          forklaring: 'Forholdstalet er $30 : 10 = 3$. Høgda blir $15 \cdot 3 = 45$ cm.'
+        - id: fo-forhold-g2
+          stamme: 'Ein modell av ei tomt er formlik med ei skisse. Kor lang er tomta på modellen?'
+          tabell:
+            hovud: ['Mål', 'Skisse', 'Modell']
+            rader: [['Breidd', '$2$ m', '$6$ m'], ['Lengd', '$5$ m', '?']]
+          alternativ:
+            - tekst: '$15$ m'
+              rett: true
+            - tekst: '$9$ m'
+              misoppfatning: 'At ein legg til same tal som breidda auka med. Lengda skal gongast med $3$.'
+            - tekst: '$30$ m'
+              misoppfatning: 'At ein gongar med heile breidda på modellen, $6$. Forholdstalet er $6 : 2 = 3$.'
+          forklaring: 'Forholdstalet er $6 : 2 = 3$. Lengda blir $5 \cdot 3 = 15$ m.'
+        - id: fo-forhold-g3
+          stamme: 'Trekantane er formlike. Den vesle har sidene $4$, $6$ og $8$ m. Den store har den kortaste sida lik $10$ m. Kor lang er den lengste sida?'
+          figur:
+            type: formlike
+            alt: 'To formlike trekantar. Den vesle har sidene 4 m, 6 m og 8 m. Den store har sida 10 m svarande til 4 m, og ei ukjend side x svarande til 8 m.'
+            maal: {liten_grunnlinje: '4 m', liten_venstre: '6 m', liten_hogre: '8 m', stor_grunnlinje: '10 m', stor_hogre: 'x'}
+          alternativ:
+            - tekst: '$20$ m'
+              rett: true
+            - tekst: '$14$ m'
+              misoppfatning: 'At ein legg til same tal på alle sider. Den kortaste sida aukar med $6$, men sidene skal gongast med $2{,}5$.'
+            - tekst: '$80$ m'
+              misoppfatning: 'At ein gongar $8$ med $10$. Ein skal gonge $8$ med forholdstalet $10 : 4 = 2{,}5$.'
+          forklaring: 'Forholdstalet er $10 : 4 = 2{,}5$. Den lengste sida blir $8 \cdot 2{,}5 = 20$ m.'
+  - aspekt: fo-areal
+    kontrast:
+      leietekst: 'Same forstørring. Kva blir gonga med $k$, og kva med $k^2$?'
+      par:
+        - id: fo-areal-k1
+          stamme: 'Eit kvadrat med side $4$ cm blir forstørra med forholdstalet $k = 3$. Kva blir omkretsen til det nye kvadratet?'
+          figur:
+            type: rektangel
+            alt: 'Kvadrat med sider på 4 cm.'
+            maal: {breidd: '4 cm', hogd: '4 cm'}
+            forhold: [1, 1]
+          alternativ:
+            - tekst: '$48$ cm'
+              rett: true
+            - tekst: '$144$ cm'
+              misoppfatning: 'At omkretsen blir gonga med $k^2 = 9$. Omkrets er ei lengd og blir gonga med $k = 3$.'
+            - tekst: '$12$ cm'
+              misoppfatning: 'At ein gir lengda av éi ny side i staden for omkretsen. Omkretsen er $4 \cdot 12$.'
+          forklaring: 'Omkrets er ei lengd. Ho blir gonga med $k = 3$: $16 \cdot 3 = 48$ cm.'
+        - id: fo-areal-k2
+          stamme: 'Eit kvadrat med side $4$ cm blir forstørra med forholdstalet $k = 3$. Kva blir arealet til det nye kvadratet?'
+          figur:
+            type: rektangel
+            alt: 'Kvadrat med sider på 4 cm.'
+            maal: {breidd: '4 cm', hogd: '4 cm'}
+            forhold: [1, 1]
+          alternativ:
+            - tekst: '$144\ \text{cm}^2$'
+              rett: true
+            - tekst: '$48\ \text{cm}^2$'
+              misoppfatning: 'At arealet blir gonga med $k = 3$. Arealet blir gonga med $k^2 = 9$.'
+            - tekst: '$9\ \text{cm}^2$'
+              misoppfatning: 'At ein berre reknar $k^2 = 9$ og gløymer det gamle arealet på $16\ \text{cm}^2$.'
+          forklaring: 'Arealet blir gonga med $k^2 = 9$: $16 \cdot 9 = 144\ \text{cm}^2$. Sida er $12$ cm, og $12 \cdot 12 = 144$.'
+      kvifor:
+        stamme: 'Same forstørring begge gonger. Kvifor blir svaret ikkje gonga med det same talet?'
+        alternativ:
+          - tekst: 'Lengder blir gonga med $k$, og areal med $k^2$.'
+            rett: true
+          - tekst: 'Omkrets og areal blir begge gonga med $k$.'
+            hint: 'Arealet er ei flate med to retningar, så det veks raskare.'
+          - tekst: 'Areal blir berre gonga med $k$ ved forstørring.'
+            hint: 'Sjekk: sida $12$ cm gir $12 \cdot 12 = 144$.'
+    generalisering:
+      leietekst: 'Tre situasjonar. Kva blir arealet?'
+      oppgaver:
+        - id: fo-areal-g1
+          stamme: 'Ei plantekning viser eit bed på $4\ \text{cm}^2$. Teikninga blir forstørra slik at alle lengder blir $5$ gonger så store. Kva er arealet av bedet på den nye teikninga?'
+          alternativ:
+            - tekst: '$100\ \text{cm}^2$'
+              rett: true
+            - tekst: '$20\ \text{cm}^2$'
+              misoppfatning: 'At arealet blir gonga med $k = 5$. Arealet blir gonga med $k^2 = 25$.'
+            - tekst: '$25\ \text{cm}^2$'
+              misoppfatning: 'At ein berre reknar $k^2 = 25$ og gløymer det gamle arealet på $4\ \text{cm}^2$.'
+          forklaring: 'Arealet blir gonga med $5^2 = 25$: $4 \cdot 25 = 100\ \text{cm}^2$.'
+        - id: fo-areal-g2
+          stamme: 'To plakatar er formlike. Kva er arealet av den store plakaten?'
+          tabell:
+            hovud: ['Plakat', 'Breidd', 'Areal']
+            rader: [['Liten', '$20$ cm', '$300\ \text{cm}^2$'], ['Stor', '$60$ cm', '?']]
+          alternativ:
+            - tekst: '$2\,700\ \text{cm}^2$'
+              rett: true
+            - tekst: '$900\ \text{cm}^2$'
+              misoppfatning: 'At arealet blir gonga med $k = 3$. Arealet blir gonga med $k^2 = 9$.'
+            - tekst: '$340\ \text{cm}^2$'
+              misoppfatning: 'At ein legg til auken i breidda, $40$, til arealet. Arealet skal gongast med $k^2$.'
+          forklaring: 'Forholdstalet er $60 : 20 = 3$. Arealet blir $300 \cdot 3^2 = 2\,700\ \text{cm}^2$.'
+        - id: fo-areal-g3
+          stamme: 'Ei stor kvadratisk plate har sida $4$ gonger så lang som ei lita plate. Kor mange små plater trengst for å dekkje den store?'
+          alternativ:
+            - tekst: '$16$ plater'
+              rett: true
+            - tekst: '$4$ plater'
+              misoppfatning: 'At arealet blir gonga med $k = 4$. Arealet blir gonga med $k^2 = 16$.'
+            - tekst: '$8$ plater'
+              misoppfatning: 'At ein gongar $k$ med $2$ fordi flata har to retningar. Ein gongar $k$ med seg sjølv.'
+          forklaring: 'Arealet blir gonga med $4^2 = 16$, så det trengst $16$ små plater.'
+  - aspekt: ftr-samsvar
+    kontrast:
+      leietekst: 'Same trekantar. $x$ står på ulike sider.'
+      par:
+        - id: ftr-samsvar-k1
+          stamme: 'Trekantane er formlike. Sjå figuren. Kor lang er $x$?'
+          figur:
+            type: formlike
+            alt: 'To formlike trekantar. Den vesle har sidene 3 cm, 4 cm og 5 cm. Den store har grunnlinje 9 cm, ei ukjend side x svarande til 4 cm, og ei side på 15 cm.'
+            maal: {liten_grunnlinje: '3 cm', liten_venstre: '4 cm', liten_hogre: '5 cm', stor_grunnlinje: '9 cm', stor_venstre: 'x', stor_hogre: '15 cm'}
+          alternativ:
+            - tekst: '$12$ cm'
+              rett: true
+            - tekst: '$15$ cm'
+              misoppfatning: 'At ein set $x$ mot sida på $5$ cm i staden for $4$ cm. Sida som svarar til $x$, er $4$ cm.'
+            - tekst: '$10$ cm'
+              misoppfatning: 'At ein legg til same tal i staden for å gonge. Grunnlinja aukar med $6$, men sidene skal gongast med $3$.'
+          forklaring: 'Forholdstalet er $9 : 3 = 3$. Sida som svarar til $x$, er $4$ cm, så $x = 4 \cdot 3 = 12$ cm.'
+        - id: ftr-samsvar-k2
+          stamme: 'Trekantane er formlike. Sjå figuren. Kor lang er $x$?'
+          figur:
+            type: formlike
+            alt: 'To formlike trekantar. Den vesle har sidene 3 cm, 4 cm og 5 cm. Den store har grunnlinje 9 cm, ei side på 12 cm, og ei ukjend side x svarande til 5 cm.'
+            maal: {liten_grunnlinje: '3 cm', liten_venstre: '4 cm', liten_hogre: '5 cm', stor_grunnlinje: '9 cm', stor_venstre: '12 cm', stor_hogre: 'x'}
+          alternativ:
+            - tekst: '$15$ cm'
+              rett: true
+            - tekst: '$12$ cm'
+              misoppfatning: 'At ein set $x$ mot sida på $4$ cm i staden for $5$ cm. Sida som svarar til $x$, er $5$ cm.'
+            - tekst: '$11$ cm'
+              misoppfatning: 'At ein legg til same tal i staden for å gonge. Grunnlinja aukar med $6$, men sidene skal gongast med $3$.'
+          forklaring: 'Forholdstalet er $9 : 3 = 3$. Sida som svarar til $x$, er $5$ cm, så $x = 5 \cdot 3 = 15$ cm.'
+      kvifor:
+        stamme: 'Same trekantar, men $x$ står på ulike sider. Kvifor er svaret ulikt?'
+        alternativ:
+          - tekst: 'Ein brukar sida som svarar til $x$ i den vesle.'
+            rett: true
+          - tekst: 'Ein brukar alltid den lengste sida i den vesle trekanten.'
+            hint: 'Sida må ligge på same plass i begge trekantane.'
+          - tekst: 'Forholdstalet er ulikt for dei to trekantane.'
+            hint: 'Forholdstalet er $3$ i begge, for grunnlinja er den same.'
+    generalisering:
+      leietekst: 'Tre situasjonar. Kva er den ukjende sida?'
+      oppgaver:
+        - id: ftr-samsvar-g1
+          stamme: 'Ein stolpe på $3$ m kastar ein skugge på $2$ m. Samtidig kastar ei flaggstong ein skugge på $12$ m. Kor høg er flaggstonga?'
+          figur:
+            type: formlike
+            alt: 'To formlike trekantar. Stolpen har skugge 2 m og høgd 3 m. Flaggstonga har skugge 12 m og ukjend høgd x.'
+            maal: {liten_grunnlinje: '2 m', liten_venstre: '3 m', stor_grunnlinje: '12 m', stor_venstre: 'x'}
+          alternativ:
+            - tekst: '$18$ m'
+              rett: true
+            - tekst: '$8$ m'
+              misoppfatning: 'At ein snur forholdet og set skugge mot høgd i den eine brøken og høgd mot skugge i den andre.'
+            - tekst: '$13$ m'
+              misoppfatning: 'At ein legg til same tal i staden for å gonge. Skuggen aukar med $10$ m, men høgda skal gongast med $6$.'
+          forklaring: '$\frac{x}{12} = \frac{3}{2}$, så $x = \frac{3 \cdot 12}{2} = 18$ m.'
+        - id: ftr-samsvar-g2
+          stamme: 'Trekantane er formlike. Tabellen viser sider som svarar til kvarandre. Kor lang er sida B i den store trekanten?'
+          tabell:
+            hovud: ['Side', 'Liten', 'Stor']
+            rader: [['A', '$3$ cm', '$12$ cm'], ['B', '$6$ cm', '?']]
+          alternativ:
+            - tekst: '$24$ cm'
+              rett: true
+            - tekst: '$15$ cm'
+              misoppfatning: 'At ein legg til same tal i staden for å gonge. Sida A aukar med $9$ cm, men sidene skal gongast med $4$.'
+            - tekst: '$1{,}5$ cm'
+              misoppfatning: 'At ein deler på forholdstalet i staden for å gonge. Forholdstalet er $12 : 3 = 4$.'
+          forklaring: 'Forholdstalet er $12 : 3 = 4$. Sida B blir $6 \cdot 4 = 24$ cm.'
+        - id: ftr-samsvar-g3
+          stamme: 'Trekantane er formlike. Kor lang er sida $x$?'
+          figur:
+            type: formlike
+            alt: 'To formlike trekantar. Den vesle har sidene 5 cm, 12 cm og 13 cm. Den store har ei side på 15 cm svarande til 5 cm, og ei ukjend side x svarande til 13 cm.'
+            maal: {liten_grunnlinje: '5 cm', liten_venstre: '12 cm', liten_hogre: '13 cm', stor_grunnlinje: '15 cm', stor_hogre: 'x'}
+          alternativ:
+            - tekst: '$39$ cm'
+              rett: true
+            - tekst: '$36$ cm'
+              misoppfatning: 'At ein set $x$ mot sida på $12$ cm i staden for $13$ cm. Sida som svarar til $x$, er $13$ cm.'
+            - tekst: '$23$ cm'
+              misoppfatning: 'At ein legg til same tal i staden for å gonge. Grunnlinja aukar med $10$, men sidene skal gongast med $3$.'
+          forklaring: 'Forholdstalet er $15 : 5 = 3$. Sida som svarar til $x$, er $13$ cm, så $x = 13 \cdot 3 = 39$ cm.'
+  - aspekt: ma-lengder
+    kontrast:
+      leietekst: 'Same avstand på kartet. Kva gjer målestokken?'
+      par:
+        - id: ma-lengder-k1
+          stamme: 'Eit kart har målestokk $1 : 500$. Ein avstand er $4$ cm på kartet. Kor lang er han i røynda?'
+          alternativ:
+            - tekst: '$20$ m'
+              rett: true
+            - tekst: '$2\,000$ m'
+              misoppfatning: 'At ein gløymer å gjere om frå cm til m. $4 \cdot 500 = 2\,000$ cm, og $100$ cm er $1$ m.'
+            - tekst: '$200$ m'
+              misoppfatning: 'At ein deler på $10$ i staden for $100$ når ein gjer om frå cm til m.'
+          forklaring: '$4 \cdot 500 = 2\,000$ cm. Då er $2\,000 : 100 = 20$ m.'
+        - id: ma-lengder-k2
+          stamme: 'Eit kart har målestokk $1 : 5\,000$. Ein avstand er $4$ cm på kartet. Kor lang er han i røynda?'
+          alternativ:
+            - tekst: '$200$ m'
+              rett: true
+            - tekst: '$20\,000$ m'
+              misoppfatning: 'At ein gløymer å gjere om frå cm til m. $4 \cdot 5\,000 = 20\,000$ cm, og $100$ cm er $1$ m.'
+            - tekst: '$2\,000$ m'
+              misoppfatning: 'At ein deler på $10$ i staden for $100$ når ein gjer om frå cm til m.'
+          forklaring: '$4 \cdot 5\,000 = 20\,000$ cm. Då er $20\,000 : 100 = 200$ m.'
+      kvifor:
+        stamme: 'Same avstand på kartet, men ulik målestokk. Kvifor er svaret ulikt?'
+        alternativ:
+          - tekst: 'Med $1 : 5\,000$ svarar $1$ cm til ti gonger meir.'
+            rett: true
+          - tekst: 'Ein måler kartet på ulik måte i dei to tilfella.'
+            hint: 'Avstanden på kartet er $4$ cm begge gonger.'
+          - tekst: 'Målestokken gir berre arealet, ikkje lengda.'
+            hint: 'Målestokken gjeld lengder.'
+    generalisering:
+      leietekst: 'Tre situasjonar. Kva fortel målestokken?'
+      oppgaver:
+        - id: ma-lengder-g1
+          stamme: 'Eit kart har målestokk $1 : 25\,000$. Kva tyder det?'
+          alternativ:
+            - tekst: '$1$ cm på kartet er $25\,000$ cm i røynda'
+              rett: true
+            - tekst: '$25\,000$ cm på kartet er $1$ cm i røynda'
+              misoppfatning: 'At ein snur forholdet. Det første talet gjeld kartet, og det andre røynda.'
+            - tekst: '$1$ cm på kartet er $25\,000$ m i røynda'
+              misoppfatning: 'At ein byter eining. $1$ cm på kartet er $25\,000$ cm, ikkje meter, i røynda.'
+          forklaring: 'Målestokk $1 : n$ tyder at $1$ cm på kartet er $n$ cm i røynda. Her er $n = 25\,000$.'
+        - id: ma-lengder-g2
+          stamme: 'Kartet har ukjend målestokk. Tabellen viser to strekningar. Kor lang er strekning B i røynda?'
+          tabell:
+            hovud: ['Strekning', 'På kartet', 'I røynda']
+            rader: [['A', '$2$ cm', '$1\,000$ m'], ['B', '$5$ cm', '?']]
+          alternativ:
+            - tekst: '$2\,500$ m'
+              rett: true
+            - tekst: '$500$ m'
+              misoppfatning: 'At ein finn $1$ cm, som er $500$ m, men gløymer å gonge med $5$.'
+            - tekst: '$5\,000$ m'
+              misoppfatning: 'At ein brukar $1\,000$ m for $1$ cm. Talet $1\,000$ m gjeld for $2$ cm.'
+          forklaring: '$2$ cm er $1\,000$ m, så $1$ cm er $500$ m. Då er $5$ cm lik $5 \cdot 500 = 2\,500$ m.'
+        - id: ma-lengder-g3
+          stamme: 'Ei teikning av eit rom har målestokk $1 : 100$. Ein vegg er $8$ cm på teikninga. Kor lang er veggen i røynda?'
+          alternativ:
+            - tekst: '$8$ m'
+              rett: true
+            - tekst: '$800$ m'
+              misoppfatning: 'At ein gløymer å gjere om frå cm til m. $8 \cdot 100 = 800$ cm, og $100$ cm er $1$ m.'
+            - tekst: '$80$ m'
+              misoppfatning: 'At ein deler på $10$ i staden for $100$ når ein gjer om frå cm til m.'
+          forklaring: '$8 \cdot 100 = 800$ cm $= 8$ m.'
+  - aspekt: rm-veg
+    kontrast:
+      leietekst: 'Same målestokk. Frå kart til røynd, eller tilbake?'
+      par:
+        - id: rm-veg-k1
+          stamme: 'Eit kart har målestokk $1 : 1\,000$. Ei strekning er $6$ cm på kartet. Kor lang er ho i røynda?'
+          alternativ:
+            - tekst: '$60$ m'
+              rett: true
+            - tekst: '$6\,000$ m'
+              misoppfatning: 'At ein gløymer å gjere om frå cm til m. $6 \cdot 1\,000 = 6\,000$ cm, og $100$ cm er $1$ m.'
+            - tekst: '$0{,}006$ cm'
+              misoppfatning: 'At ein deler på $1\,000$ i staden for å gonge. Frå kart til røynd gongar ein.'
+          forklaring: 'Frå kart til røynd gongar ein: $6 \cdot 1\,000 = 6\,000$ cm $= 60$ m.'
+        - id: rm-veg-k2
+          stamme: 'Eit kart har målestokk $1 : 1\,000$. Ei strekning er $60$ m i røynda. Kor lang er ho på kartet?'
+          alternativ:
+            - tekst: '$6$ cm'
+              rett: true
+            - tekst: '$6\,000$ cm'
+              misoppfatning: 'At ein gjer om til cm, men gløymer å dele på $1\,000$. $60$ m er $6\,000$ cm.'
+            - tekst: '$0{,}6$ cm'
+              misoppfatning: 'At ein reknar $60$ m som $600$ cm. $1$ m er $100$ cm.'
+          forklaring: 'Frå røynd til kart deler ein: $60$ m $= 6\,000$ cm, og $6\,000 : 1\,000 = 6$ cm.'
+      kvifor:
+        stamme: 'Same målestokk. Kvifor er ikkje rekninga den same?'
+        alternativ:
+          - tekst: 'Til røynda gongar ein, og til kartet deler ein.'
+            rett: true
+          - tekst: 'Ein skal alltid gonge med målestokken, uansett kva ein skal finne.'
+            hint: 'Kartet er mindre enn røynda, så svaret må bli mindre når ein går mot kartet.'
+          - tekst: 'Ein skal alltid dele på målestokken, uansett kva ein skal finne.'
+            hint: 'Røynda er større enn kartet, så svaret må bli større når ein går mot røynda.'
+    generalisering:
+      leietekst: 'Tre situasjonar. Gjer om til ei fornuftig eining.'
+      oppgaver:
+        - id: rm-veg-g1
+          stamme: 'Eit kart har målestokk $1 : 50\,000$. Ein sti er $6$ cm på kartet. Kor lang er stien i røynda?'
+          alternativ:
+            - tekst: '$3$ km'
+              rett: true
+            - tekst: '$30$ km'
+              misoppfatning: 'At ein reknar $1$ km som $10\,000$ cm. Det er $100\,000$ cm.'
+            - tekst: '$300$ m'
+              misoppfatning: 'At ein deler på $1\,000$ for å gjere om frå cm til m. Ein deler på $100$.'
+          forklaring: '$6 \cdot 50\,000 = 300\,000$ cm $= 3\,000$ m $= 3$ km.'
+        - id: rm-veg-g2
+          stamme: 'Eit kart har målestokk $1 : 100\,000$. Tabellen viser strekningar i røynda. Kor lang er vegen på kartet?'
+          tabell:
+            hovud: ['Strekning', 'I røynda']
+            rader: [['Stien', '$2$ km'], ['Vegen', '$3$ km']]
+          alternativ:
+            - tekst: '$3$ cm'
+              rett: true
+            - tekst: '$0{,}3$ cm'
+              misoppfatning: 'At ein reknar $1$ km som $10\,000$ cm. Det er $100\,000$ cm.'
+            - tekst: '$300\,000$ cm'
+              misoppfatning: 'At ein gjer om til cm, men gløymer å dele på $100\,000$.'
+          forklaring: '$3$ km $= 300\,000$ cm. Då er $300\,000 : 100\,000 = 3$ cm.'
+        - id: rm-veg-g3
+          stamme: 'Ei teikning har målestokk $1 : 50$. Eit rom er $4$ m langt. Kor langt er rommet på teikninga?'
+          alternativ:
+            - tekst: '$8$ cm'
+              rett: true
+            - tekst: '$200$ m'
+              misoppfatning: 'At ein gongar med målestokken i staden for å dele. Frå røynd til teikning deler ein.'
+            - tekst: '$0{,}8$ cm'
+              misoppfatning: 'At ein reknar $4$ m som $40$ cm. $1$ m er $100$ cm.'
+          forklaring: '$4$ m $= 400$ cm. Då er $400 : 50 = 8$ cm.'
+fusjon:
+  - id: f-fo-1
+    node: 2P/formlikskap
+    del: 1
+    aspekt: [fo-forhold, fo-areal]
+    stamme: 'Eit rektangel er $3$ cm og $5$ cm. Det blir forstørra slik at den lengste sida blir $15$ cm. Kva blir arealet av det nye rektanglet?'
+    figur:
+      type: rektangel
+      alt: 'Rektangel med breidd 5 cm og høgd 3 cm.'
+      maal: {breidd: '5 cm', hogd: '3 cm'}
+      forhold: [5, 3]
+    alternativ:
+      - tekst: '$135\ \text{cm}^2$'
+        rett: true
+      - tekst: '$45\ \text{cm}^2$'
+        misoppfatning: 'At arealet blir gonga med $k = 3$. Arealet blir gonga med $k^2 = 9$.'
+        aspekt: fo-areal
+      - tekst: '$195\ \text{cm}^2$'
+        misoppfatning: 'At ein legg til $10$ cm på begge sider i staden for å gonge med $3$. Då blir sidene $13$ og $15$.'
+        aspekt: fo-forhold
+    forklaring: 'Forholdstalet er $15 : 5 = 3$. Sidene blir $9$ cm og $15$ cm, og arealet er $9 \cdot 15 = 135\ \text{cm}^2$. Kontroll: $15 \cdot 3^2 = 135$.'
+  - id: f-fo-2
+    node: 2P/formlikskap
+    del: 2
+    aspekt: [fo-forhold, fo-areal]
+    stamme: 'Eit foto er $12{,}0$ cm bredt og $8{,}0$ cm høgt. Det blir forstørra slik at breidda blir $40{,}0$ cm. Kva er arealet av det forstørra fotoet? Rund av til heile $\text{cm}^2$.'
+    alternativ:
+      - tekst: '$1\,067\ \text{cm}^2$'
+        rett: true
+      - tekst: '$320\ \text{cm}^2$'
+        misoppfatning: 'At arealet blir gonga med $k \approx 3{,}33$ i staden for $k^2 \approx 11{,}1$.'
+        aspekt: fo-areal
+      - tekst: '$1\,440\ \text{cm}^2$'
+        misoppfatning: 'At ein legg til $28$ cm på begge sider. Då blir høgda $36$ cm, men høgda skal gongast med $k$.'
+        aspekt: fo-forhold
+    forklaring: 'Forholdstalet er $k = \frac{40}{12} \approx 3{,}33$. Høgda blir $8 \cdot k \approx 26{,}7$ cm, og arealet er $40 \cdot 26{,}7 \approx 1\,067\ \text{cm}^2$. Kontroll: $96 \cdot k^2 \approx 1\,067$.'
+    sjekkliste:
+      - 'Forholdstalet $k$ er rekna ut'
+      - 'Ny høgd og arealet er vist'
+      - 'Svaret har eining og er avrunda'
+  - id: f-ftr-1
+    node: 2P/formlike-trekantar
+    del: 1
+    aspekt: [ftr-samsvar, fo-forhold]
+    stamme: 'Trekantane er formlike. Sjå figuren. Kor lang er $x$?'
+    figur:
+      type: formlike
+      alt: 'To formlike trekantar. Den store har sidene 12 cm, 15 cm og 9 cm. Den vesle har ei side på 4 cm svarande til 12 cm, og ei ukjend side x svarande til 15 cm.'
+      maal: {liten_grunnlinje: '4 cm', liten_venstre: 'x', stor_grunnlinje: '12 cm', stor_venstre: '15 cm', stor_hogre: '9 cm'}
+    alternativ:
+      - tekst: '$5$ cm'
+        rett: true
+      - tekst: '$3$ cm'
+        misoppfatning: 'At ein set $x$ mot sida på $9$ cm i staden for $15$ cm. Sida som svarar til $x$, er $15$ cm.'
+        aspekt: ftr-samsvar
+      - tekst: '$7$ cm'
+        misoppfatning: 'At ein trekkjer frå same tal i staden for å dele. Grunnlinja minkar med $8$, men sidene skal delast på $3$.'
+        aspekt: fo-forhold
+    forklaring: 'Forholdstalet frå stor til liten er $12 : 4 = 3$. Sida som svarar til $x$, er $15$ cm, så $x = 15 : 3 = 5$ cm.'
+  - id: f-ftr-2
+    node: 2P/formlike-trekantar
+    del: 2
+    aspekt: [ftr-samsvar, fo-forhold]
+    stamme: 'Ein person er $1{,}78$ m høg og kastar ein skugge på $2{,}40$ m. Samtidig kastar eit tre ein skugge på $11{,}6$ m. Kor høgt er treet? Rund av til ein desimal.'
+    figur:
+      type: formlike
+      alt: 'To formlike trekantar. Personen har skugge 2,40 m og høgd 1,78 m. Treet har skugge 11,6 m og ukjend høgd x.'
+      maal: {liten_grunnlinje: '2,40 m', liten_venstre: '1,78 m', stor_grunnlinje: '11,6 m', stor_venstre: 'x'}
+    alternativ:
+      - tekst: '$8{,}6$ m'
+        rett: true
+      - tekst: '$15{,}6$ m'
+        misoppfatning: 'At ein snur forholdet og set skugge mot høgd i den eine brøken og høgd mot skugge i den andre.'
+        aspekt: ftr-samsvar
+      - tekst: '$11{,}0$ m'
+        misoppfatning: 'At ein legg til same tal i staden for å gonge. Skuggen aukar med $9{,}2$ m, men høgda skal gongast med $\frac{11{,}6}{2{,}40}$.'
+        aspekt: fo-forhold
+    forklaring: '$\frac{x}{11{,}6} = \frac{1{,}78}{2{,}40}$, så $x = \frac{1{,}78 \cdot 11{,}6}{2{,}40} \approx 8{,}6$ m.'
+    sjekkliste:
+      - 'Likninga med sider som svarar til kvarandre'
+      - 'Utrekning av $x$ med avrunding'
+      - 'Svaret har eining'
+  - id: f-ma-1
+    node: 2P/maalestokk
+    del: 1
+    aspekt: [ma-lengder, rm-veg]
+    stamme: 'Eit kart har målestokk $1 : 20\,000$. Ei turløype er $15$ cm på kartet. Kor lang er løypa i røynda?'
+    alternativ:
+      - tekst: '$3$ km'
+        rett: true
+      - tekst: '$300$ m'
+        misoppfatning: 'At ein deler på $1\,000$ for å gjere om frå cm til m. Ein deler på $100$.'
+        aspekt: ma-lengder
+      - tekst: '$0{,}00075$ cm'
+        misoppfatning: 'At ein deler på $20\,000$ i staden for å gonge. Frå kart til røynd gongar ein.'
+        aspekt: rm-veg
+    forklaring: '$15 \cdot 20\,000 = 300\,000$ cm $= 3\,000$ m $= 3$ km.'
+  - id: f-ma-2
+    node: 2P/maalestokk
+    del: 2
+    aspekt: [ma-lengder, rm-veg]
+    stamme: 'Eit kart har målestokk $1 : 30\,000$. Ein sykkelsti er $17{,}3$ cm på kartet. Kor lang er stien i røynda? Rund av til ein desimal i kilometer.'
+    alternativ:
+      - tekst: '$5{,}2$ km'
+        rett: true
+      - tekst: '$51{,}9$ km'
+        misoppfatning: 'At ein reknar $1$ km som $10\,000$ cm. Det er $100\,000$ cm.'
+        aspekt: ma-lengder
+      - tekst: '$519$ m'
+        misoppfatning: 'At ein deler på $1\,000$ for å gjere om frå cm til m. Ein deler på $100$.'
+        aspekt: ma-lengder
+    forklaring: '$17{,}3 \cdot 30\,000 = 519\,000$ cm $= 5\,190$ m $\approx 5{,}2$ km.'
+    sjekkliste:
+      - 'Utrekning i cm før omgjering'
+      - 'Omgjering frå cm til km'
+      - 'Svaret er avrunda og har eining'
+  - id: f-rm-1
+    node: 2P/rekne-med-maalestokk
+    del: 1
+    aspekt: [rm-veg, ma-lengder]
+    stamme: 'Eit kart har målestokk $1 : 250\,000$. To byar ligg $5$ km frå kvarandre i røynda. Kor langt er det mellom dei på kartet?'
+    alternativ:
+      - tekst: '$2$ cm'
+        rett: true
+      - tekst: '$0{,}2$ cm'
+        misoppfatning: 'At ein reknar $1$ km som $10\,000$ cm. Det er $100\,000$ cm.'
+        aspekt: ma-lengder
+      - tekst: '$1\,250\,000$ km'
+        misoppfatning: 'At ein gongar med $250\,000$ i staden for å dele. Frå røynd til kart deler ein.'
+        aspekt: rm-veg
+    forklaring: '$5$ km $= 500\,000$ cm. Då er $500\,000 : 250\,000 = 2$ cm.'
+  - id: f-rm-2
+    node: 2P/rekne-med-maalestokk
+    del: 2
+    aspekt: [rm-veg, ma-lengder]
+    stamme: 'Ei tomt er $43{,}5$ m lang. Ho skal teiknast i målestokk $1 : 400$. Kor lang blir tomta på teikninga? Rund av til ein desimal i centimeter.'
+    alternativ:
+      - tekst: '$10{,}9$ cm'
+        rett: true
+      - tekst: '$108{,}8$ cm'
+        misoppfatning: 'At ein reknar $1$ m som $1\,000$ cm. Det er $100$ cm.'
+        aspekt: ma-lengder
+      - tekst: '$17\,400$ m'
+        misoppfatning: 'At ein gongar med $400$ i staden for å dele. Frå røynd til teikning deler ein.'
+        aspekt: rm-veg
+    forklaring: '$43{,}5$ m $= 4\,350$ cm. Då er $4\,350 : 400 = 10{,}875 \approx 10{,}9$ cm.'
+    sjekkliste:
+      - 'Omgjering frå m til cm'
+      - 'Deling på målestokken'
+      - 'Svaret er avrunda og har eining'

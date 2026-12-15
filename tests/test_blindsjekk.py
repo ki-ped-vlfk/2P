@@ -17,7 +17,7 @@ class TestBlindsjekk(unittest.TestCase):
 
     def test_export_has_no_answer_key(self):
         for t in TASKS:
-            self.assertEqual(set(t["oppgave"]) - {"key", "stamme", "tekst", "leietekst", "tabell", "kode", "alternativ"}, set())
+            self.assertEqual(set(t["oppgave"]) - {"key", "stamme", "tekst", "leietekst", "tabell", "figur", "kode", "alternativ"}, set())
             for tekst in t["oppgave"]["alternativ"].values():
                 self.assertIsInstance(tekst, str)
 

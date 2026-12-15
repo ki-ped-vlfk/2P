@@ -1,0 +1,656 @@
+# Trening: Pytagoras, volum og romfigurar. Sjå trening/README.md for formatet.
+tema: geometri
+sett:
+  - aspekt: py-retning
+    kontrast:
+      leietekst: 'Same tal, ulik ukjend side. Kva gjer ein med kvadrata?'
+      par:
+        - id: py-retning-k1
+          stamme: 'I ein rettvinkla trekant er to av sidene $6$ cm og $8$ cm. Begge er katetar. Kor lang er hypotenusen $x$?'
+          figur:
+            type: rettvinkla
+            alt: 'Rettvinkla trekant med vassrett katet på 6 cm, loddrett katet på 8 cm og hypotenusen x.'
+            maal: {vassrett: '6 cm', loddrett: '8 cm', hypotenus: 'x'}
+          alternativ:
+            - tekst: '$10$ cm'
+              rett: true
+            - tekst: '$14$ cm'
+              misoppfatning: 'At ein legg saman sidene i staden for kvadrata. Ein reknar $x^2 = 6^2 + 8^2 = 100$.'
+            - tekst: '$100$ cm'
+              misoppfatning: 'At ein gløymer kvadratrota. Då har ein berre $x^2 = 100$, og $x = \sqrt{100} = 10$.'
+            - tekst: '$\sqrt{28}$ cm'
+              misoppfatning: 'At ein trekkjer frå kvadrata når hypotenusen er ukjend. Då skal ein leggje saman.'
+          forklaring: 'Hypotenusen er ukjend, så ein legg saman: $x^2 = 6^2 + 8^2 = 36 + 64 = 100$. Då er $x = 10$.'
+        - id: py-retning-k2
+          stamme: 'I ein rettvinkla trekant er to av sidene $6$ cm og $10$ cm. Den lengste, $10$ cm, er hypotenusen. Kor lang er den siste sida $x$?'
+          figur:
+            type: rettvinkla
+            alt: 'Rettvinkla trekant med vassrett katet på 6 cm, loddrett katet x og hypotenus på 10 cm.'
+            maal: {vassrett: '6 cm', loddrett: 'x', hypotenus: '10 cm'}
+          alternativ:
+            - tekst: '$8$ cm'
+              rett: true
+            - tekst: '$\sqrt{136}$ cm'
+              misoppfatning: 'At ein legg saman kvadrata òg når ein katet er ukjend. Då skal ein trekkje frå: $x^2 = 10^2 - 6^2$.'
+            - tekst: '$64$ cm'
+              misoppfatning: 'At ein gløymer kvadratrota. Då har ein berre $x^2 = 64$, og $x = \sqrt{64} = 8$.'
+            - tekst: '$4$ cm'
+              misoppfatning: 'At ein trekkjer frå sidene i staden for kvadrata. Ein reknar $10 - 6$, men skal rekne $\sqrt{10^2 - 6^2}$.'
+          forklaring: 'Ein katet er ukjend, så ein trekkjer frå: $x^2 = 10^2 - 6^2 = 100 - 36 = 64$. Då er $x = 8$.'
+      kvifor:
+        stamme: 'Same tal i begge trekantane. Kvifor legg ein saman i den første og trekkjer frå i den andre?'
+        alternativ:
+          - tekst: 'Den ukjende sida er hypotenus først og katet sist.'
+            rett: true
+          - tekst: 'Talet $10$ er større enn $8$, så ein må alltid trekkje frå.'
+            hint: 'Det er rolla til den ukjende sida som avgjer, ikkje kor store tala er.'
+          - tekst: 'Den rette vinkelen ligg på ei anna side i den andre trekanten.'
+            hint: 'Vinkelen er rett i begge trekantane.'
+    generalisering:
+      leietekst: 'Tre situasjonar. Kva er den ukjende sida?'
+      oppgaver:
+        - id: py-retning-g1
+          stamme: 'Ein stige på $13$ m står mot ein vegg. Foten står $5$ m frå veggen. Kor høgt oppe på veggen når stigen?'
+          figur:
+            type: rettvinkla
+            alt: 'Rettvinkla trekant med vassrett katet på 5 m, loddrett katet x og hypotenus på 13 m.'
+            maal: {vassrett: '5 m', loddrett: 'x', hypotenus: '13 m'}
+          alternativ:
+            - tekst: '$12$ m'
+              rett: true
+            - tekst: '$\sqrt{194}$ m'
+              misoppfatning: 'At ein legg saman kvadrata, trass i at ein katet er ukjend. Stigen er hypotenusen, så ein trekkjer frå.'
+            - tekst: '$8$ m'
+              misoppfatning: 'At ein trekkjer frå sidene i staden for kvadrata. Ein reknar $13 - 5$.'
+            - tekst: '$144$ m'
+              misoppfatning: 'At ein gløymer kvadratrota. Då har ein berre $x^2 = 144$, og $x = 12$.'
+          forklaring: 'Stigen er hypotenusen: $x^2 = 13^2 - 5^2 = 169 - 25 = 144$. Då er $x = 12$.'
+        - id: py-retning-g2
+          stamme: 'Eit golv er rektangulært, $8$ m langt og $15$ m breitt. Kor lang er diagonalen?'
+          figur:
+            type: rektangel
+            alt: 'Rektangel med breidd 15 m og høgd 8 m. Diagonalen er ukjend.'
+            maal: {breidd: '15 m', hogd: '8 m'}
+          alternativ:
+            - tekst: '$17$ m'
+              rett: true
+            - tekst: '$\sqrt{161}$ m'
+              misoppfatning: 'At ein trekkjer frå kvadrata. Diagonalen er hypotenus, så ein legg saman: $8^2 + 15^2 = 289$.'
+            - tekst: '$23$ m'
+              misoppfatning: 'At ein legg saman sidene i staden for kvadrata. Ein reknar $8 + 15$.'
+            - tekst: '$289$ m'
+              misoppfatning: 'At ein gløymer kvadratrota. Då har ein berre $x^2 = 289$, og $x = 17$.'
+          forklaring: 'Diagonalen er hypotenus: $x^2 = 8^2 + 15^2 = 64 + 225 = 289$. Då er $x = 17$.'
+        - id: py-retning-g3
+          stamme: 'Tabellen viser sidene i to rettvinkla trekantar. Kor lang er den ukjende kateten i trekant B?'
+          tabell:
+            hovud: ['Trekant', 'Katet 1', 'Katet 2', 'Hypotenus']
+            rader: [['A', '$3$ cm', '$4$ cm', '$5$ cm'], ['B', '$8$ cm', '?', '$17$ cm']]
+          alternativ:
+            - tekst: '$15$ cm'
+              rett: true
+            - tekst: '$\sqrt{353}$ cm'
+              misoppfatning: 'At ein legg saman kvadrata når ein katet er ukjend. Då skal ein trekkje frå.'
+            - tekst: '$9$ cm'
+              misoppfatning: 'At ein trekkjer frå sidene i staden for kvadrata. Ein reknar $17 - 8$.'
+            - tekst: '$225$ cm'
+              misoppfatning: 'At ein gløymer kvadratrota. Då har ein berre $x^2 = 225$, og $x = 15$.'
+          forklaring: 'Ein katet er ukjend: $x^2 = 17^2 - 8^2 = 289 - 64 = 225$. Då er $x = 15$.'
+  - aspekt: py-hypotenus
+    kontrast:
+      leietekst: 'Same trekant, ulik plass for $x$. Kva står åleine?'
+      par:
+        - id: py-hypotenus-k1
+          stamme: 'I ein rettvinkla trekant er katetane $3$ cm og $4$ cm. Hypotenusen er $x$. Kva likning passar?'
+          figur:
+            type: rettvinkla
+            alt: 'Rettvinkla trekant med vassrett katet på 3 cm, loddrett katet på 4 cm og hypotenusen x.'
+            maal: {vassrett: '3 cm', loddrett: '4 cm', hypotenus: 'x'}
+          alternativ:
+            - tekst: '$x^2 = 3^2 + 4^2$'
+              rett: true
+            - tekst: '$3^2 = x^2 + 4^2$'
+              misoppfatning: 'At ein set den første sida i teksten åleine, som om ho var hypotenusen. Hypotenusen er $x$.'
+            - tekst: '$4^2 = 3^2 + x^2$'
+              misoppfatning: 'At ein set den lengste oppgitte sida åleine. Hypotenusen er den ukjende sida $x$, og ho står åleine.'
+          forklaring: 'Hypotenusen $x$ står åleine: $x^2 = 3^2 + 4^2$.'
+        - id: py-hypotenus-k2
+          stamme: 'I ein rettvinkla trekant er katetane $3$ cm og $x$. Hypotenusen er $5$ cm. Kva likning passar?'
+          figur:
+            type: rettvinkla
+            alt: 'Rettvinkla trekant med vassrett katet på 3 cm, loddrett katet x og hypotenus på 5 cm.'
+            maal: {vassrett: '3 cm', loddrett: 'x', hypotenus: '5 cm'}
+          alternativ:
+            - tekst: '$5^2 = 3^2 + x^2$'
+              rett: true
+            - tekst: '$x^2 = 3^2 + 5^2$'
+              misoppfatning: 'At den ukjende sida alltid står åleine. Det er hypotenusen som står åleine, og han er $5$ cm.'
+            - tekst: '$3^2 = 5^2 + x^2$'
+              misoppfatning: 'At ein set den første sida i teksten åleine. Det er hypotenusen, $5$ cm, som står åleine.'
+          forklaring: 'Hypotenusen $5$ står åleine: $5^2 = 3^2 + x^2$. Då er $x^2 = 16$ og $x = 4$.'
+      kvifor:
+        stamme: 'Kva avgjer kva side som står åleine i likninga?'
+        alternativ:
+          - tekst: 'Hypotenusen, anten han er kjend eller ukjend.'
+            rett: true
+          - tekst: 'Den sida som er ukjend, uansett kva ho heiter.'
+            hint: 'I den andre trekanten er $x$ ein katet, og då står hypotenusen åleine.'
+          - tekst: 'Den sida som blir nemnd først i teksten.'
+            hint: 'Rekkjefølgja i teksten har ingen verknad på likninga.'
+    generalisering:
+      leietekst: 'Tre situasjonar. Kva er hypotenusen?'
+      oppgaver:
+        - id: py-hypotenus-g1
+          stamme: 'Ein stige på $10$ m står mot ein vegg. Foten står $6$ m frå veggen. Kva for ei side i trekanten er hypotenusen?'
+          figur:
+            type: rettvinkla
+            alt: 'Rettvinkla trekant med vassrett katet på 6 m, loddrett katet h og hypotenus på 10 m.'
+            maal: {vassrett: '6 m', loddrett: 'h', hypotenus: '10 m'}
+          alternativ:
+            - tekst: 'Stigen på $10$ m'
+              rett: true
+            - tekst: 'Avstanden på $6$ m frå veggen'
+              misoppfatning: 'At hypotenusen er den sida som er nærast bakken. Hypotenusen er den lengste sida, over for den rette vinkelen.'
+            - tekst: 'Høgda opp på veggen'
+              misoppfatning: 'At hypotenusen er den ukjende sida. Hypotenusen er den lengste sida, og stigen er lengst.'
+          forklaring: 'Hypotenusen ligg over for den rette vinkelen og er lengst. Det er stigen på $10$ m.'
+        - id: py-hypotenus-g2
+          stamme: 'Tabellen viser sidene i ein rettvinkla trekant. Kva for ei side er hypotenusen?'
+          tabell:
+            hovud: ['Side', 'Lengd']
+            rader: [['A', '$15$ cm'], ['B', '$8$ cm'], ['C', '$17$ cm']]
+          alternativ:
+            - tekst: 'Side C, fordi ho er lengst'
+              rett: true
+            - tekst: 'Side A, fordi ho står først'
+              misoppfatning: 'At hypotenusen er den første sida i lista. Hypotenusen er den lengste sida.'
+            - tekst: 'Side B, fordi ho er kortast'
+              misoppfatning: 'At hypotenusen er den korte sida. Hypotenusen er den lengste sida.'
+          forklaring: 'Hypotenusen er alltid den lengste sida. Det er side C på $17$ cm, for $8^2 + 15^2 = 17^2$.'
+        - id: py-hypotenus-g3
+          stamme: 'Ei snor går på skrå frå hjørne til hjørne på ei rektangulær tomt på $9$ m og $12$ m. Kor lang er snora?'
+          figur:
+            type: rektangel
+            alt: 'Rektangel med breidd 12 m og høgd 9 m. Snora går på skrå mellom to hjørne.'
+            maal: {breidd: '12 m', hogd: '9 m'}
+          alternativ:
+            - tekst: '$15$ m'
+              rett: true
+            - tekst: '$12$ m'
+              misoppfatning: 'At den lengste oppgitte sida er hypotenusen. Hypotenusen er den skrå snora, og ho er lengre enn begge sidene.'
+            - tekst: '$21$ m'
+              misoppfatning: 'At ein legg saman sidene i staden for kvadrata. Ein reknar $9 + 12$.'
+            - tekst: '$3$ m'
+              misoppfatning: 'At ein trekkjer frå sidene. Snora er hypotenus, så ein legg saman kvadrata.'
+          forklaring: 'Snora er hypotenus: $x^2 = 9^2 + 12^2 = 81 + 144 = 225$. Då er $x = 15$.'
+  - aspekt: vo-grunnflate
+    kontrast:
+      leietekst: 'Same mål, ulik grunnflate. Kva blir arealet av grunnflata?'
+      par:
+        - id: vo-grunnflate-k1
+          stamme: 'Eit prisme er $10$ cm høgt. Grunnflata er ein trekant med grunnlinje $6$ cm og høgd $4$ cm. Kva er volumet?'
+          alternativ:
+            - tekst: '$120\ \text{cm}^3$'
+              rett: true
+            - tekst: '$240\ \text{cm}^3$'
+              misoppfatning: 'At grunnflata er eit rektangel. Trekanten har areal $\frac{6 \cdot 4}{2} = 12$, ikkje $24$.'
+            - tekst: '$12\ \text{cm}^3$'
+              misoppfatning: 'At ein gløymer å gonge med høgda. Volumet er grunnflata gonga med høgda, $12 \cdot 10$.'
+            - tekst: '$20\ \text{cm}^3$'
+              misoppfatning: 'At ein legg saman måla. Volum er areal av grunnflata gonga med høgda.'
+          forklaring: 'Grunnflata er $G = \frac{6 \cdot 4}{2} = 12\ \text{cm}^2$. Volumet er $V = G \cdot h = 12 \cdot 10 = 120\ \text{cm}^3$.'
+        - id: vo-grunnflate-k2
+          stamme: 'Eit prisme er $10$ cm høgt. Grunnflata er eit rektangel med sider $6$ cm og $4$ cm. Kva er volumet?'
+          alternativ:
+            - tekst: '$240\ \text{cm}^3$'
+              rett: true
+            - tekst: '$120\ \text{cm}^3$'
+              misoppfatning: 'At ein deler grunnflata på $2$ som for ein trekant. Eit rektangel har areal $6 \cdot 4 = 24$.'
+            - tekst: '$24\ \text{cm}^3$'
+              misoppfatning: 'At ein gløymer å gonge med høgda. Volumet er grunnflata gonga med høgda, $24 \cdot 10$.'
+            - tekst: '$20\ \text{cm}^3$'
+              misoppfatning: 'At ein legg saman måla. Volum er areal av grunnflata gonga med høgda.'
+          forklaring: 'Grunnflata er $G = 6 \cdot 4 = 24\ \text{cm}^2$. Volumet er $V = G \cdot h = 24 \cdot 10 = 240\ \text{cm}^3$.'
+      kvifor:
+        stamme: 'Same mål, to grunnflater. Kvifor er volumet ulikt?'
+        alternativ:
+          - tekst: 'Trekanten har halve arealet av rektangelet.'
+            rett: true
+          - tekst: 'Høgda er ulik i dei to prismene, så volumet blir ulikt.'
+            hint: 'Høgda er $10$ cm i begge prismene.'
+          - tekst: 'Trekanten har færre sider enn rektangelet, så volumet blir mindre.'
+            hint: 'Talet på sider avgjer ikkje arealet av grunnflata.'
+    generalisering:
+      leietekst: 'Tre romfigurar. Kva er volumet?'
+      oppgaver:
+        - id: vo-grunnflate-g1
+          stamme: 'Ein boks er $8$ cm lang, $5$ cm brei og $3$ cm høg. Kva er volumet?'
+          figur:
+            type: prisme
+            alt: 'Boks med lengd 8 cm, breidd 5 cm og høgd 3 cm.'
+            maal: {lengd: '8 cm', breidd: '5 cm', hogd: '3 cm'}
+          alternativ:
+            - tekst: '$120\ \text{cm}^3$'
+              rett: true
+            - tekst: '$16\ \text{cm}^3$'
+              misoppfatning: 'At ein legg saman måla. Volum er areal av grunnflata gonga med høgda.'
+            - tekst: '$40\ \text{cm}^3$'
+              misoppfatning: 'At ein gløymer å gonge med høgda. Grunnflata er $8 \cdot 5 = 40$, og volumet er $40 \cdot 3$.'
+            - tekst: '$24\ \text{cm}^3$'
+              misoppfatning: 'At ein berre gongar to av måla, lengda og høgda. Grunnflata er lengd gonga med breidd.'
+          forklaring: 'Grunnflata er $G = 8 \cdot 5 = 40\ \text{cm}^2$. Volumet er $V = G \cdot h = 40 \cdot 3 = 120\ \text{cm}^3$.'
+        - id: vo-grunnflate-g2
+          stamme: 'Ein sylinder har radius $3$ cm og høgd $4$ cm. Kva er volumet? Svar med $\pi$.'
+          figur:
+            type: sylinder
+            alt: 'Sylinder med radius 3 cm og høgd 4 cm.'
+            maal: {radius: 'r = 3 cm', hogd: '4 cm'}
+          alternativ:
+            - tekst: '$36\pi\ \text{cm}^3$'
+              rett: true
+            - tekst: '$12\pi\ \text{cm}^3$'
+              misoppfatning: 'At ein gongar radius med $\pi$ i staden for å kvadrere han. Grunnflata er $\pi r^2 = 9\pi$.'
+            - tekst: '$24\pi\ \text{cm}^3$'
+              misoppfatning: 'At ein brukar omkrets i staden for areal av grunnflata. Ein reknar $2\pi r \cdot h$.'
+            - tekst: '$9\pi\ \text{cm}^3$'
+              misoppfatning: 'At ein stoppar ved grunnflata og gløymer høgda. Volumet er $9\pi \cdot 4$.'
+          forklaring: 'Grunnflata er $G = \pi r^2 = 9\pi\ \text{cm}^2$. Volumet er $V = G \cdot h = 9\pi \cdot 4 = 36\pi\ \text{cm}^3$.'
+        - id: vo-grunnflate-g3
+          stamme: 'Tabellen viser tre prismer. Kva er volumet av prisme B?'
+          tabell:
+            hovud: ['Prisme', 'Grunnflate', 'Høgd']
+            rader: [['A', '$10\ \text{cm}^2$', '$4$ cm'], ['B', '$15\ \text{cm}^2$', '$6$ cm'], ['C', '$12\ \text{cm}^2$', '$5$ cm']]
+          alternativ:
+            - tekst: '$90\ \text{cm}^3$'
+              rett: true
+            - tekst: '$21\ \text{cm}^3$'
+              misoppfatning: 'At ein legg saman grunnflata og høgda. Volumet er grunnflata gonga med høgda.'
+            - tekst: '$2{,}5\ \text{cm}^3$'
+              misoppfatning: 'At ein deler grunnflata på høgda. Volumet er $15 \cdot 6$.'
+            - tekst: '$15\ \text{cm}^3$'
+              misoppfatning: 'At ein gløymer høgda og berre les av grunnflata. Volumet er $15 \cdot 6$.'
+          forklaring: 'Volumet er $V = G \cdot h = 15 \cdot 6 = 90\ \text{cm}^3$.'
+  - aspekt: vo-liter
+    kontrast:
+      leietekst: 'Same tal, ulik eining. Kor mange liter?'
+      par:
+        - id: vo-liter-k1
+          stamme: 'Ein tank er $2$ m lang, $1$ m brei og $1$ m høg. Kor mange liter rommar han?'
+          figur:
+            type: prisme
+            alt: 'Tank med lengd 2 m, breidd 1 m og høgd 1 m.'
+            maal: {lengd: '2 m', breidd: '1 m', hogd: '1 m'}
+          alternativ:
+            - tekst: '$2000$ liter'
+              rett: true
+            - tekst: '$200$ liter'
+              misoppfatning: 'At ein kubikkmeter er $100$ liter fordi $1$ m er $100$ cm. Ein kubikkmeter er $1000$ liter.'
+            - tekst: '$20\,000$ liter'
+              misoppfatning: 'At ein gongar med $100 \cdot 100$ fordi $1$ m er $100$ cm. Det gjeld areal, ikkje volum.'
+            - tekst: '$2$ liter'
+              misoppfatning: 'At talet på kubikkmeter er det same som talet på liter. Ein kubikkmeter er $1000$ liter.'
+          forklaring: 'Volumet er $2 \cdot 1 \cdot 1 = 2\ \text{m}^3$. Ein kubikkmeter er $1000$ liter, så tanken rommar $2000$ liter.'
+        - id: vo-liter-k2
+          stamme: 'Ein tank er $2$ dm lang, $1$ dm brei og $1$ dm høg. Kor mange liter rommar han?'
+          figur:
+            type: prisme
+            alt: 'Tank med lengd 2 dm, breidd 1 dm og høgd 1 dm.'
+            maal: {lengd: '2 dm', breidd: '1 dm', hogd: '1 dm'}
+          alternativ:
+            - tekst: '$2$ liter'
+              rett: true
+            - tekst: '$2000$ liter'
+              misoppfatning: 'At ein kubikkdesimeter er $1000$ liter. Det er ein kubikkmeter som er $1000$ liter.'
+            - tekst: '$200$ liter'
+              misoppfatning: 'At ein kubikkdesimeter er $100$ liter. Ein kubikkdesimeter er ein liter.'
+            - tekst: '$0{,}002$ liter'
+              misoppfatning: 'At ein deler på $1000$ når ein går frå kubikkdesimeter til liter. Ein kubikkdesimeter er ein liter.'
+          forklaring: 'Volumet er $2 \cdot 1 \cdot 1 = 2\ \text{dm}^3$. Ein kubikkdesimeter er ein liter, så tanken rommar $2$ liter.'
+      kvifor:
+        stamme: 'Same tal, ulik eining. Kvifor blir svaret ulikt?'
+        alternativ:
+          - tekst: 'Ein $\text{m}^3$ er $1000$ liter, medan ein $\text{dm}^3$ er ein liter.'
+            rett: true
+          - tekst: 'Ein meter er lengre enn ein desimeter, så ein skal alltid dele.'
+            hint: 'Større eining gir større volum, så ein skal gonge.'
+          - tekst: 'Ein kubikkdesimeter er $1000$ liter, akkurat som ein kubikkmeter.'
+            hint: 'Ein kubikkdesimeter er berre ein liter.'
+    generalisering:
+      leietekst: 'Tre situasjonar. Kor mange liter, eller kor mykje volum?'
+      oppgaver:
+        - id: vo-liter-g1
+          stamme: 'Eit akvarium er $50$ cm langt, $40$ cm breitt og $30$ cm høgt. Kor mange liter rommar det? Hugs at $1000\ \text{cm}^3$ er ein liter.'
+          figur:
+            type: prisme
+            alt: 'Akvarium med lengd 50 cm, breidd 40 cm og høgd 30 cm.'
+            maal: {lengd: '50 cm', breidd: '40 cm', hogd: '30 cm'}
+          alternativ:
+            - tekst: '$60$ liter'
+              rett: true
+            - tekst: '$600$ liter'
+              misoppfatning: 'At $100\ \text{cm}^3$ er ein liter. Det går $1000\ \text{cm}^3$ på ein liter.'
+            - tekst: '$6$ liter'
+              misoppfatning: 'At $10\,000\ \text{cm}^3$ er ein liter. Det går $1000\ \text{cm}^3$ på ein liter.'
+            - tekst: '$60\,000$ liter'
+              misoppfatning: 'At ein ikkje gjer om frå $\text{cm}^3$ til liter. Volumet er $60\,000\ \text{cm}^3$, som er $60$ liter.'
+          forklaring: 'Volumet er $50 \cdot 40 \cdot 30 = 60\,000\ \text{cm}^3$. Då er det $60\,000 : 1000 = 60$ liter.'
+        - id: vo-liter-g2
+          stamme: 'Tabellen viser volumet av to vasstankar. Kor mange liter rommar tank B?'
+          tabell:
+            hovud: ['Tank', 'Volum']
+            rader: [['A', '$3\ \text{m}^3$'], ['B', '$0{,}5\ \text{m}^3$']]
+          alternativ:
+            - tekst: '$500$ liter'
+              rett: true
+            - tekst: '$50$ liter'
+              misoppfatning: 'At ein kubikkmeter er $100$ liter. Ein kubikkmeter er $1000$ liter.'
+            - tekst: '$5000$ liter'
+              misoppfatning: 'At ein kubikkmeter er $10\,000$ liter. Ein kubikkmeter er $1000$ liter.'
+            - tekst: '$0{,}5$ liter'
+              misoppfatning: 'At talet på kubikkmeter er det same som talet på liter. Ein kubikkmeter er $1000$ liter.'
+          forklaring: 'Ein kubikkmeter er $1000$ liter, så $0{,}5 \cdot 1000 = 500$ liter.'
+        - id: vo-liter-g3
+          stamme: 'Ei flaske rommar $1{,}5$ liter. Kor mange kubikkcentimeter er det? Hugs at $1000\ \text{cm}^3$ er ein liter.'
+          alternativ:
+            - tekst: '$1500\ \text{cm}^3$'
+              rett: true
+            - tekst: '$150\ \text{cm}^3$'
+              misoppfatning: 'At ein liter er $100\ \text{cm}^3$. Ein liter er $1000\ \text{cm}^3$.'
+            - tekst: '$15\,000\ \text{cm}^3$'
+              misoppfatning: 'At ein liter er $10\,000\ \text{cm}^3$. Ein liter er $1000\ \text{cm}^3$.'
+            - tekst: '$0{,}0015\ \text{cm}^3$'
+              misoppfatning: 'At ein deler på $1000$ i staden for å gonge. Frå liter til $\text{cm}^3$ gongar ein.'
+          forklaring: 'Ein liter er $1000\ \text{cm}^3$, så $1{,}5 \cdot 1000 = 1500\ \text{cm}^3$.'
+  - aspekt: kpk-tredel
+    kontrast:
+      leietekst: 'Same mål, sylinder eller kjegle. Kva skjer med volumet?'
+      par:
+        - id: kpk-tredel-k1
+          stamme: 'Ein sylinder har radius $3$ cm og høgd $4$ cm. For sylinder er $V = \pi r^2 h$ og for kjegle $V = \frac{\pi r^2 h}{3}$. Kva er volumet?'
+          alternativ:
+            - tekst: '$36\pi\ \text{cm}^3$'
+              rett: true
+            - tekst: '$12\pi\ \text{cm}^3$'
+              misoppfatning: 'At ein deler på $3$ òg for sylinder. Berre kjegle og pyramide har ein tredjedel av volumet.'
+            - tekst: '$108\pi\ \text{cm}^3$'
+              misoppfatning: 'At ein gongar med $3$ i staden for å dele. Sylinderen har ikkje meir enn $\pi r^2 h$.'
+          forklaring: 'Sylinder: $V = \pi r^2 h = \pi \cdot 3^2 \cdot 4 = 36\pi\ \text{cm}^3$.'
+        - id: kpk-tredel-k2
+          stamme: 'Ei kjegle har radius $3$ cm og høgd $4$ cm. For sylinder er $V = \pi r^2 h$ og for kjegle $V = \frac{\pi r^2 h}{3}$. Kva er volumet?'
+          alternativ:
+            - tekst: '$12\pi\ \text{cm}^3$'
+              rett: true
+            - tekst: '$36\pi\ \text{cm}^3$'
+              misoppfatning: 'At ein gløymer å dele på $3$. Det er sylinderen som har volum $\pi r^2 h$.'
+            - tekst: '$3\pi\ \text{cm}^3$'
+              misoppfatning: 'At ein gløymer høgda og berre reknar $\frac{\pi r^2}{3}$. Volumet er $\frac{9\pi \cdot 4}{3}$.'
+          forklaring: 'Kjegle: $V = \frac{\pi r^2 h}{3} = \frac{\pi \cdot 3^2 \cdot 4}{3} = \frac{36\pi}{3} = 12\pi\ \text{cm}^3$.'
+      kvifor:
+        stamme: 'Same radius og høgd. Kvifor er volumet ulikt?'
+        alternativ:
+          - tekst: 'Kjegla har ein tredjedel av volumet til sylinderen.'
+            rett: true
+          - tekst: 'Kjegla har halvparten av volumet til sylinderen.'
+            hint: 'Det er ein tredjedel, ikkje halvparten.'
+          - tekst: 'Kjegla har like stort volum, for radius og høgd er like.'
+            hint: 'Kjegla spissar seg til og fyller mindre.'
+    generalisering:
+      leietekst: 'Tre romfigurar. Kva er volumet?'
+      oppgaver:
+        - id: kpk-tredel-g1
+          stamme: 'Ei pyramide har kvadratisk grunnflate med side $6$ cm og høgd $5$ cm. Bruk $V = \frac{G \cdot h}{3}$. Kva er volumet?'
+          alternativ:
+            - tekst: '$60\ \text{cm}^3$'
+              rett: true
+            - tekst: '$180\ \text{cm}^3$'
+              misoppfatning: 'At ein gløymer å dele på $3$. Då får ein volumet til eit prisme med same grunnflate og høgd.'
+            - tekst: '$36\ \text{cm}^3$'
+              misoppfatning: 'At ein gløymer høgda og berre reknar grunnflata. Volumet er $\frac{36 \cdot 5}{3}$.'
+          forklaring: 'Grunnflata er $G = 6 \cdot 6 = 36\ \text{cm}^2$. Volumet er $V = \frac{36 \cdot 5}{3} = 60\ \text{cm}^3$.'
+        - id: kpk-tredel-g2
+          stamme: 'Eit isbeger er ei kjegle med radius $3$ cm og høgd $10$ cm. Bruk $V = \frac{\pi r^2 h}{3}$. Kva er volumet?'
+          figur:
+            type: kjegle
+            alt: 'Kjegle med radius 3 cm og høgd 10 cm.'
+            maal: {radius: 'r = 3 cm', hogd: '10 cm'}
+          alternativ:
+            - tekst: '$30\pi\ \text{cm}^3$'
+              rett: true
+            - tekst: '$90\pi\ \text{cm}^3$'
+              misoppfatning: 'At ein gløymer å dele på $3$. Då får ein volumet til ein sylinder med same radius og høgd.'
+            - tekst: '$10\pi\ \text{cm}^3$'
+              misoppfatning: 'At ein gongar radius med $\pi$ i staden for å kvadrere han. Ein reknar $\frac{\pi \cdot 3 \cdot 10}{3}$.'
+          forklaring: '$V = \frac{\pi r^2 h}{3} = \frac{\pi \cdot 3^2 \cdot 10}{3} = \frac{90\pi}{3} = 30\pi\ \text{cm}^3$.'
+        - id: kpk-tredel-g3
+          stamme: 'Eit prisme og ei pyramide har same grunnflate og høgd. Kva er volumet av pyramida?'
+          tabell:
+            hovud: ['Figur', 'Grunnflate', 'Høgd', 'Volum']
+            rader: [['Prisme', '$15\ \text{cm}^2$', '$6$ cm', '$90\ \text{cm}^3$'], ['Pyramide', '$15\ \text{cm}^2$', '$6$ cm', '?']]
+          alternativ:
+            - tekst: '$30\ \text{cm}^3$'
+              rett: true
+            - tekst: '$90\ \text{cm}^3$'
+              misoppfatning: 'At pyramida har same volum som prismet. Pyramida har berre ein tredjedel av volumet.'
+            - tekst: '$45\ \text{cm}^3$'
+              misoppfatning: 'At pyramida har halvparten av volumet. Ho har ein tredjedel.'
+            - tekst: '$270\ \text{cm}^3$'
+              misoppfatning: 'At ein gongar med $3$ i staden for å dele. Pyramida har mindre volum enn prismet.'
+          forklaring: 'Pyramida har ein tredjedel av volumet til prismet: $\frac{90}{3} = 30\ \text{cm}^3$.'
+  - aspekt: kpk-hogd
+    kontrast:
+      leietekst: 'Same tal, høgd eller sidekant. Kva er volumet?'
+      par:
+        - id: kpk-hogd-k1
+          stamme: 'Ei kjegle har radius $3$ cm og høgd $5$ cm. Bruk $V = \frac{\pi r^2 h}{3}$. Kva er volumet?'
+          figur:
+            type: kjegle
+            alt: 'Kjegle med radius 3 cm og høgd 5 cm.'
+            maal: {radius: 'r = 3 cm', hogd: '5 cm'}
+          alternativ:
+            - tekst: '$15\pi\ \text{cm}^3$'
+              rett: true
+            - tekst: '$12\pi\ \text{cm}^3$'
+              misoppfatning: 'At ein reknar ut ei anna høgd frå Pytagoras, trass i at høgda er oppgitt. Høgda er $5$ cm.'
+            - tekst: '$45\pi\ \text{cm}^3$'
+              misoppfatning: 'At ein gløymer å dele på $3$. Volumet er $\frac{\pi \cdot 9 \cdot 5}{3}$.'
+          forklaring: '$V = \frac{\pi r^2 h}{3} = \frac{\pi \cdot 3^2 \cdot 5}{3} = \frac{45\pi}{3} = 15\pi\ \text{cm}^3$.'
+        - id: kpk-hogd-k2
+          stamme: 'Ei kjegle har radius $3$ cm og sidekant $5$ cm. Bruk $V = \frac{\pi r^2 h}{3}$. Kva er volumet?'
+          figur:
+            type: kjegle
+            alt: 'Kjegle med radius 3 cm og sidekant 5 cm.'
+            maal: {radius: 'r = 3 cm', sidekant: '5 cm'}
+          alternativ:
+            - tekst: '$12\pi\ \text{cm}^3$'
+              rett: true
+            - tekst: '$15\pi\ \text{cm}^3$'
+              misoppfatning: 'At ein brukar sidekanten som høgd. Høgda er $\sqrt{5^2 - 3^2} = 4$ cm.'
+            - tekst: '$36\pi\ \text{cm}^3$'
+              misoppfatning: 'At ein gløymer å dele på $3$. Volumet er $\frac{\pi \cdot 9 \cdot 4}{3}$.'
+          forklaring: 'Høgda er $h = \sqrt{5^2 - 3^2} = 4$ cm. Volumet er $V = \frac{\pi \cdot 3^2 \cdot 4}{3} = 12\pi\ \text{cm}^3$.'
+      kvifor:
+        stamme: 'Same tal, ulikt volum. Kvifor?'
+        alternativ:
+          - tekst: 'Høgda er $4$ cm, ikkje den skrå sidekanten på $5$ cm.'
+            rett: true
+          - tekst: 'Sidekanten er kortare enn høgda i den andre kjegla.'
+            hint: 'Sidekanten er alltid lengre enn høgda.'
+          - tekst: 'Radiusen er ulik i dei to kjeglene.'
+            hint: 'Radiusen er $3$ cm i begge kjeglene.'
+    generalisering:
+      leietekst: 'Tre situasjonar. Kva høgd skal ein bruke?'
+      oppgaver:
+        - id: kpk-hogd-g1
+          stamme: 'Eit telt er ei kjegle med radius $4$ m og sidekant $5$ m. Bruk $V = \frac{\pi r^2 h}{3}$. Kva er volumet?'
+          figur:
+            type: kjegle
+            alt: 'Kjegle med radius 4 m og sidekant 5 m.'
+            maal: {radius: 'r = 4 m', sidekant: '5 m'}
+          alternativ:
+            - tekst: '$16\pi\ \text{m}^3$'
+              rett: true
+            - tekst: '$\frac{80\pi}{3}\ \text{m}^3$'
+              misoppfatning: 'At ein brukar sidekanten som høgd. Høgda er $\sqrt{5^2 - 4^2} = 3$ m.'
+            - tekst: '$48\pi\ \text{m}^3$'
+              misoppfatning: 'At ein gløymer å dele på $3$. Volumet er $\frac{\pi \cdot 16 \cdot 3}{3}$.'
+          forklaring: 'Høgda er $h = \sqrt{5^2 - 4^2} = 3$ m. Volumet er $V = \frac{\pi \cdot 4^2 \cdot 3}{3} = 16\pi\ \text{m}^3$.'
+        - id: kpk-hogd-g2
+          stamme: 'Ei pyramide har kvadratisk grunnflate med side $6$ cm. Høgda er $4$ cm, og kvar sideflate er $5$ cm høg langs skråkanten. Bruk $V = \frac{G \cdot h}{3}$. Kva er volumet?'
+          alternativ:
+            - tekst: '$48\ \text{cm}^3$'
+              rett: true
+            - tekst: '$60\ \text{cm}^3$'
+              misoppfatning: 'At ein brukar skråkanten på $5$ cm som høgd. Høgda er $4$ cm.'
+            - tekst: '$144\ \text{cm}^3$'
+              misoppfatning: 'At ein gløymer å dele på $3$. Volumet er $\frac{36 \cdot 4}{3}$.'
+          forklaring: 'Grunnflata er $G = 6 \cdot 6 = 36\ \text{cm}^2$. Høgda er $4$ cm, så $V = \frac{36 \cdot 4}{3} = 48\ \text{cm}^3$.'
+        - id: kpk-hogd-g3
+          stamme: 'Tabellen viser to kjegler. Bruk $V = \frac{\pi r^2 h}{3}$. Kva er volumet av kjegle B?'
+          tabell:
+            hovud: ['Kjegle', 'Radius', 'Høgd', 'Sidekant']
+            rader: [['A', '$3$ cm', '$4$ cm', '$5$ cm'], ['B', '$6$ cm', '$8$ cm', '$10$ cm']]
+          alternativ:
+            - tekst: '$96\pi\ \text{cm}^3$'
+              rett: true
+            - tekst: '$120\pi\ \text{cm}^3$'
+              misoppfatning: 'At ein brukar sidekanten som høgd. Høgda er den normale avstanden opp, $8$ cm.'
+            - tekst: '$288\pi\ \text{cm}^3$'
+              misoppfatning: 'At ein gløymer å dele på $3$. Volumet er $\frac{\pi \cdot 36 \cdot 8}{3}$.'
+          forklaring: 'Bruk høgda $8$ cm: $V = \frac{\pi \cdot 6^2 \cdot 8}{3} = \frac{288\pi}{3} = 96\pi\ \text{cm}^3$.'
+fusjon:
+  - id: f-py-1
+    node: 2P/pytagoras
+    del: 1
+    aspekt: [py-retning, py-hypotenus]
+    stamme: 'Ei rektangulær tomt er $20$ m lang. Diagonalen er $25$ m. Kva er arealet av tomta?'
+    figur:
+      type: rektangel
+      alt: 'Rektangel med lengd 20 m. Diagonalen på 25 m går mellom to hjørne, og breidda er ukjend.'
+      maal: {breidd: '20 m', hogd: 'b'}
+    alternativ:
+      - tekst: '$300\ \text{m}^2$'
+        rett: true
+      - tekst: '$500\ \text{m}^2$'
+        misoppfatning: 'At ein brukar diagonalen, som er hypotenus, som breidd. Breidda er ein katet.'
+        aspekt: py-hypotenus
+      - tekst: '$100\ \text{m}^2$'
+        misoppfatning: 'At ein trekkjer frå sidene i staden for kvadrata. Ein reknar breidda som $25 - 20 = 5$.'
+        aspekt: py-retning
+    forklaring: 'Breidda er ein katet: $b^2 = 25^2 - 20^2 = 625 - 400 = 225$, så $b = 15$ m. Arealet er $20 \cdot 15 = 300\ \text{m}^2$.'
+  - id: f-py-2
+    node: 2P/pytagoras
+    del: 2
+    aspekt: [py-retning, py-hypotenus]
+    stamme: 'Ein stige er $5{,}0$ m lang og når $4{,}2$ m opp på ein vegg. Kor langt frå veggen står foten? Rund av til éin desimal.'
+    figur:
+      type: rettvinkla
+      alt: 'Rettvinkla trekant med vassrett katet x, loddrett katet på 4,2 m og hypotenus på 5,0 m.'
+      maal: {vassrett: 'x', loddrett: '4,2 m', hypotenus: '5,0 m'}
+    alternativ:
+      - tekst: '$2{,}7$ m'
+        rett: true
+      - tekst: '$6{,}5$ m'
+        misoppfatning: 'At ein legg saman kvadrata og let stigen vere ein katet. Stigen er hypotenusen.'
+        aspekt: py-hypotenus
+      - tekst: '$0{,}8$ m'
+        misoppfatning: 'At ein trekkjer frå sidene i staden for kvadrata. Ein reknar $5{,}0 - 4{,}2$.'
+        aspekt: py-retning
+      - tekst: '$7{,}4$ m'
+        misoppfatning: 'At ein gløymer kvadratrota. Då har ein berre $x^2 = 7{,}36$.'
+    forklaring: 'Stigen er hypotenusen: $x^2 = 5{,}0^2 - 4{,}2^2 = 25 - 17{,}64 = 7{,}36$. Då er $x = \sqrt{7{,}36} \approx 2{,}7$ m.'
+    sjekkliste:
+      - 'Likninga med hypotenusen åleine på éi side'
+      - 'Mellomrekning med kvadrata'
+      - 'Svaret med eining og rett avrunding'
+  - id: f-vo-1
+    node: 2P/volum
+    del: 1
+    aspekt: [vo-liter, sir-radius]
+    stamme: 'Ein sylinderforma tank har diameter $2$ m og høgd $3$ m. Kor mange liter rommar han? Svar med $\pi$.'
+    figur:
+      type: sylinder
+      alt: 'Sylinder med diameter 2 m og høgd 3 m.'
+      maal: {diameter: '2 m', hogd: '3 m'}
+    alternativ:
+      - tekst: '$3000\pi$ liter'
+        rett: true
+      - tekst: '$12\,000\pi$ liter'
+        misoppfatning: 'At ein brukar diameteren som radius i $\pi r^2$. Radius er $1$ m.'
+        aspekt: sir-radius
+      - tekst: '$300\pi$ liter'
+        misoppfatning: 'At ein kubikkmeter er $100$ liter. Ein kubikkmeter er $1000$ liter.'
+        aspekt: vo-liter
+      - tekst: '$3\pi$ liter'
+        misoppfatning: 'At ein gløymer å gjere om frå kubikkmeter til liter. Volumet er $3\pi\ \text{m}^3$.'
+        aspekt: vo-liter
+    forklaring: 'Radius er $1$ m, så $V = \pi r^2 h = \pi \cdot 1^2 \cdot 3 = 3\pi\ \text{m}^3$. Då er det $3\pi \cdot 1000 = 3000\pi$ liter.'
+  - id: f-vo-2
+    node: 2P/volum
+    del: 2
+    aspekt: [vo-grunnflate, vo-liter]
+    stamme: 'Eit basseng er $8{,}0$ m langt og $5{,}0$ m breitt. Vatnet er $1{,}2$ m djupt og blir fylt med $300$ liter per minutt. Kor mange timar tek det? Rund av til éin desimal.'
+    figur:
+      type: prisme
+      alt: 'Basseng med lengd 8,0 m, breidd 5,0 m og vassdjup 1,2 m.'
+      maal: {lengd: '8,0 m', breidd: '5,0 m', hogd: '1,2 m'}
+    alternativ:
+      - tekst: '$2{,}7$ timar'
+        rett: true
+      - tekst: '$0{,}3$ timar'
+        misoppfatning: 'At ein kubikkmeter er $100$ liter. Då blir volumet $4800$ liter i staden for $48\,000$.'
+        aspekt: vo-liter
+      - tekst: '$2{,}2$ timar'
+        misoppfatning: 'At ein gløymer djupna og brukar berre grunnflata på $40\ \text{m}^2$.'
+        aspekt: vo-grunnflate
+      - tekst: '$160$ timar'
+        misoppfatning: 'At ein ikkje gjer om frå minutt til timar. Svaret $160$ er talet på minutt.'
+    forklaring: 'Volumet er $8{,}0 \cdot 5{,}0 \cdot 1{,}2 = 48\ \text{m}^3 = 48\,000$ liter. Tida er $\frac{48\,000}{300} = 160$ minutt, som er $\frac{160}{60} \approx 2{,}7$ timar.'
+    sjekkliste:
+      - 'Volumet i kubikkmeter og i liter'
+      - 'Tida i minutt før ho blir gjord om til timar'
+      - 'Svaret med eining'
+  - id: f-kpk-1
+    node: 2P/kjegle-pyramide-kule
+    del: 1
+    aspekt: [kpk-hogd, kpk-tredel]
+    stamme: 'Ei kjegle har radius $9$ cm og sidekant $15$ cm. Bruk $V = \frac{\pi r^2 h}{3}$. Kva er volumet?'
+    figur:
+      type: kjegle
+      alt: 'Kjegle med radius 9 cm og sidekant 15 cm.'
+      maal: {radius: 'r = 9 cm', sidekant: '15 cm'}
+    alternativ:
+      - tekst: '$324\pi\ \text{cm}^3$'
+        rett: true
+      - tekst: '$405\pi\ \text{cm}^3$'
+        misoppfatning: 'At ein brukar sidekanten som høgd. Høgda er $\sqrt{15^2 - 9^2} = 12$ cm.'
+        aspekt: kpk-hogd
+      - tekst: '$972\pi\ \text{cm}^3$'
+        misoppfatning: 'At ein gløymer å dele på $3$. Kjegla har ein tredjedel av volumet til sylinderen.'
+        aspekt: kpk-tredel
+    forklaring: 'Høgda er $h = \sqrt{15^2 - 9^2} = \sqrt{144} = 12$ cm. Volumet er $V = \frac{\pi \cdot 9^2 \cdot 12}{3} = 324\pi\ \text{cm}^3$.'
+  - id: f-kpk-2
+    node: 2P/kjegle-pyramide-kule
+    del: 2
+    aspekt: [kpk-hogd, kpk-tredel, py-retning]
+    stamme: 'Eit isbeger er ei kjegle med radius $3{,}0$ cm og sidekant $12{,}0$ cm. Kor mange milliliter rommar det? Rund av til heile milliliter. Hugs at $1\ \text{cm}^3 = 1$ mL.'
+    figur:
+      type: kjegle
+      alt: 'Kjegle med radius 3,0 cm og sidekant 12,0 cm.'
+      maal: {radius: 'r = 3,0 cm', sidekant: '12,0 cm'}
+    alternativ:
+      - tekst: '$110$ mL'
+        rett: true
+      - tekst: '$113$ mL'
+        misoppfatning: 'At ein brukar sidekanten som høgd. Høgda er $\sqrt{12^2 - 3^2} \approx 11{,}6$ cm.'
+        aspekt: kpk-hogd
+      - tekst: '$329$ mL'
+        misoppfatning: 'At ein gløymer å dele på $3$. Då får ein volumet til ein sylinder med same radius og høgd.'
+        aspekt: kpk-tredel
+      - tekst: '$117$ mL'
+        misoppfatning: 'At ein legg saman kvadrata når ein skal finne høgda. Ein trekkjer frå: $h^2 = 12^2 - 3^2$.'
+        aspekt: py-retning
+    forklaring: 'Høgda er $h = \sqrt{12{,}0^2 - 3{,}0^2} = \sqrt{135} \approx 11{,}62$ cm. Volumet er $V = \frac{\pi \cdot 3{,}0^2 \cdot 11{,}62}{3} \approx 110\ \text{cm}^3 = 110$ mL.'
+    sjekkliste:
+      - 'Høgda frå Pytagoras'
+      - 'Innsetjing i formelen for volum av kjegle'
+      - 'Svaret i milliliter med rett avrunding'

@@ -1,0 +1,609 @@
+# Trening: omkrets og areal, samansette figurar og sirkel. Sjå trening/README.md for formatet.
+tema: geometri
+sett:
+  - aspekt: oa-hogd
+    kontrast:
+      leietekst: 'Same grunnlinje, same skråside. Kva er ulikt?'
+      par:
+        - id: oa-hogd-k1
+          stamme: 'Ein trekant har grunnlinje $6$ cm og ei skrå side på $5$ cm. Kva er arealet?'
+          figur:
+            type: trekant
+            alt: 'Trekant med grunnlinje 6 cm, høgd 4 cm og ei skrå side på 5 cm.'
+            maal: {grunnlinje: '6 cm', hogd: '4 cm', venstre: '5 cm'}
+          alternativ:
+            - tekst: '$12\ \text{cm}^2$'
+              rett: true
+            - tekst: '$15\ \text{cm}^2$'
+              misoppfatning: 'At den skrå sida er høgda. Då reknar ein $\frac{6 \cdot 5}{2} = 15$, men høgda er $4$ cm.'
+            - tekst: '$24\ \text{cm}^2$'
+              misoppfatning: 'At ein gløymer å dele på $2$. Arealet av ein trekant er $\frac{g \cdot h}{2}$.'
+          forklaring: 'Høgda er $4$ cm: $A = \frac{6 \cdot 4}{2} = 12\ \text{cm}^2$.'
+        - id: oa-hogd-k2
+          stamme: 'Ein trekant har grunnlinje $6$ cm og ei skrå side på $5$ cm. Kva er arealet?'
+          figur:
+            type: trekant
+            alt: 'Trekant med grunnlinje 6 cm, høgd 3 cm og ei skrå side på 5 cm.'
+            maal: {grunnlinje: '6 cm', hogd: '3 cm', venstre: '5 cm'}
+          alternativ:
+            - tekst: '$9\ \text{cm}^2$'
+              rett: true
+            - tekst: '$15\ \text{cm}^2$'
+              misoppfatning: 'At den skrå sida er høgda. Då reknar ein $\frac{6 \cdot 5}{2} = 15$, men høgda er $3$ cm.'
+            - tekst: '$18\ \text{cm}^2$'
+              misoppfatning: 'At ein gløymer å dele på $2$. Arealet av ein trekant er $\frac{g \cdot h}{2}$.'
+          forklaring: 'Høgda er $3$ cm: $A = \frac{6 \cdot 3}{2} = 9\ \text{cm}^2$.'
+      kvifor:
+        stamme: 'Same grunnlinje og same skråside. Kvifor er arealet ulikt?'
+        alternativ:
+          - tekst: 'Høgda er ulik, og areal bruker høgda.'
+            rett: true
+          - tekst: 'Skråsida avgjer arealet saman med grunnlinja.'
+            hint: 'Skråsida er lik i begge, men arealet er ulikt.'
+          - tekst: 'Ein av trekantane har ei lengre sidekant.'
+            hint: 'Arealet følgjer av grunnlinje og høgd.'
+    generalisering:
+      leietekst: 'Tre figurar. Kva er høgda, og kva er arealet?'
+      oppgaver:
+        - id: oa-hogd-g1
+          stamme: 'Eit golv er eit parallellogram med grunnlinje $9$ m, skrå side $5$ m og høgd $4$ m. Kva er arealet?'
+          alternativ:
+            - tekst: '$36\ \text{m}^2$'
+              rett: true
+            - tekst: '$45\ \text{m}^2$'
+              misoppfatning: 'At den skrå sida er høgda. Då reknar ein $9 \cdot 5 = 45$, men høgda er $4$ m.'
+            - tekst: '$18\ \text{m}^2$'
+              misoppfatning: 'At ein deler på $2$ som i ein trekant. Eit parallellogram har $A = g \cdot h$.'
+          forklaring: '$A = g \cdot h = 9 \cdot 4 = 36\ \text{m}^2$.'
+        - id: oa-hogd-g2
+          stamme: 'Ei trekanta tomt har grunnlinje $10$ m. Kva er arealet?'
+          figur:
+            type: trekant
+            alt: 'Trekant med grunnlinje 10 m, høgd 6 m og ei skrå side på 7 m.'
+            maal: {grunnlinje: '10 m', hogd: '6 m', hogre: '7 m'}
+          alternativ:
+            - tekst: '$30\ \text{m}^2$'
+              rett: true
+            - tekst: '$35\ \text{m}^2$'
+              misoppfatning: 'At den skrå sida er høgda. Då reknar ein $\frac{10 \cdot 7}{2} = 35$, men høgda er $6$ m.'
+            - tekst: '$60\ \text{m}^2$'
+              misoppfatning: 'At ein gløymer å dele på $2$. Arealet av ein trekant er $\frac{g \cdot h}{2}$.'
+          forklaring: '$A = \frac{10 \cdot 6}{2} = 30\ \text{m}^2$.'
+        - id: oa-hogd-g3
+          stamme: 'Eit trekanta seil har måla i tabellen. Kva er arealet?'
+          tabell:
+            hovud: ['Mål', 'Lengd']
+            rader: [['Grunnlinje', '$8$ dm'], ['Skrå side', '$10$ dm'], ['Høgd normalt på grunnlinja', '$6$ dm']]
+          alternativ:
+            - tekst: '$24\ \text{dm}^2$'
+              rett: true
+            - tekst: '$40\ \text{dm}^2$'
+              misoppfatning: 'At den skrå sida er høgda. Då reknar ein $\frac{8 \cdot 10}{2} = 40$, men høgda er $6$ dm.'
+            - tekst: '$48\ \text{dm}^2$'
+              misoppfatning: 'At ein gløymer å dele på $2$. Arealet av ein trekant er $\frac{g \cdot h}{2}$.'
+          forklaring: '$A = \frac{8 \cdot 6}{2} = 24\ \text{dm}^2$.'
+  - aspekt: oa-lengd-flate
+    kontrast:
+      leietekst: 'Same tomt. Kanten rundt eller flata inni?'
+      par:
+        - id: oa-lengd-flate-k1
+          stamme: 'Ei tomt er eit rektangel på $12$ m $\cdot$ $8$ m. Kor mykje gjerde trengst rundt heile tomta?'
+          figur:
+            type: rektangel
+            alt: 'Rektangel med breidd 12 m og høgd 8 m.'
+            maal: {breidd: '12 m', hogd: '8 m'}
+          alternativ:
+            - tekst: '$40$ m'
+              rett: true
+            - tekst: '$96$ m'
+              misoppfatning: 'At ein reknar arealet. Gjerde går rundt kanten, så ein treng omkrets.'
+            - tekst: '$20$ m'
+              misoppfatning: 'At ein berre legg saman to sider. Omkrets er $2 \cdot 12 + 2 \cdot 8$.'
+          forklaring: 'Omkrets: $2 \cdot 12 + 2 \cdot 8 = 40$ m.'
+        - id: oa-lengd-flate-k2
+          stamme: 'Ei tomt er eit rektangel på $12$ m $\cdot$ $8$ m. Kor mykje plen trengst til å dekkje heile tomta?'
+          figur:
+            type: rektangel
+            alt: 'Rektangel med breidd 12 m og høgd 8 m.'
+            maal: {breidd: '12 m', hogd: '8 m'}
+          alternativ:
+            - tekst: '$96\ \text{m}^2$'
+              rett: true
+            - tekst: '$40\ \text{m}^2$'
+              misoppfatning: 'At ein reknar omkrets. Plen dekkjer flata, så ein treng areal.'
+            - tekst: '$48\ \text{m}^2$'
+              misoppfatning: 'At ein deler på $2$ som i ein trekant. Eit rektangel har $A = g \cdot h$.'
+          forklaring: 'Areal: $12 \cdot 8 = 96\ \text{m}^2$.'
+      kvifor:
+        stamme: 'Same tomt, same tal. Kvifor er svaret ulikt?'
+        alternativ:
+          - tekst: 'Kanten rundt og flata inni er ulike mål.'
+            rett: true
+          - tekst: 'Tomta har ulik storleik i dei to oppgåvene.'
+            hint: 'Tomta er den same begge gonger.'
+          - tekst: 'Ein skal alltid gonge alle tala med kvarandre.'
+            hint: 'Omkrets og areal blir rekna ut på ulike måtar.'
+    generalisering:
+      leietekst: 'Tre situasjonar. Er det lengda rundt eller flata inni?'
+      oppgaver:
+        - id: oa-lengd-flate-g1
+          stamme: 'Tabellen viser eit rektangulært golv. Du skal leggje ei list heilt rundt golvet. Kor lang list trengst?'
+          tabell:
+            hovud: ['Mål', 'Lengd']
+            rader: [['Lengd', '$5$ m'], ['Breidd', '$4$ m']]
+          alternativ:
+            - tekst: '$18$ m'
+              rett: true
+            - tekst: '$20$ m'
+              misoppfatning: 'At ein reknar arealet. Lista går rundt kanten, så ein treng omkrets.'
+            - tekst: '$9$ m'
+              misoppfatning: 'At ein berre legg saman lengd og breidd. Alle fire sidene skal med.'
+          forklaring: 'Omkrets: $2 \cdot 5 + 2 \cdot 4 = 18$ m.'
+        - id: oa-lengd-flate-g2
+          stamme: 'Ein vegg er $8$ m lang og $3$ m høg. Heile veggen skal malast. Kor stor er flata?'
+          alternativ:
+            - tekst: '$24\ \text{m}^2$'
+              rett: true
+            - tekst: '$22\ \text{m}^2$'
+              misoppfatning: 'At ein reknar omkrets. Maling dekkjer flata, så ein treng areal.'
+            - tekst: '$11\ \text{m}^2$'
+              misoppfatning: 'At ein legg saman lengd og høgd. Arealet er lengd gonga med høgd.'
+          forklaring: 'Areal: $8 \cdot 3 = 24\ \text{m}^2$.'
+        - id: oa-lengd-flate-g3
+          stamme: 'Eit basseng er eit rektangel. Ein svømmer ein runde langs kanten. Kor langt svømmer ho?'
+          figur:
+            type: rektangel
+            alt: 'Rektangel med breidd 10 m og høgd 5 m.'
+            maal: {breidd: '10 m', hogd: '5 m'}
+          alternativ:
+            - tekst: '$30$ m'
+              rett: true
+            - tekst: '$50$ m'
+              misoppfatning: 'At ein reknar arealet. Ein runde langs kanten er omkrets.'
+            - tekst: '$15$ m'
+              misoppfatning: 'At ein berre legg saman to sider. Heile vegen rundt er $2 \cdot 10 + 2 \cdot 5$.'
+          forklaring: 'Omkrets: $2 \cdot 10 + 2 \cdot 5 = 30$ m.'
+  - aspekt: sf-del-opp
+    kontrast:
+      leietekst: 'Same hage. Før eller etter at hjørnet er klipt bort?'
+      par:
+        - id: sf-del-opp-k1
+          stamme: 'Ein hage er eit rektangel på $8$ m $\cdot$ $6$ m. Eit hjørne på $4$ m $\cdot$ $3$ m blir klipt bort. Kva er arealet av hagen etter klippinga?'
+          figur:
+            type: lform
+            alt: 'L-forma hage frå eit rektangel på 8 m ganger 6 m med eit hjørne på 4 m ganger 3 m klipt bort øvst til høgre.'
+            maal: {botn: '8 m', venstre: '6 m', innhakk_breidd: '4 m', innhakk_hogd: '3 m'}
+          alternativ:
+            - tekst: '$36\ \text{m}^2$'
+              rett: true
+            - tekst: '$48\ \text{m}^2$'
+              misoppfatning: 'At ein gløymer å trekkje frå hjørnet. Det som er klipt bort, skal ikkje med.'
+            - tekst: '$60\ \text{m}^2$'
+              misoppfatning: 'At ein legg til hjørnet i staden for å trekkje det frå: $48 + 12$.'
+          forklaring: 'Rektangelet er $8 \cdot 6 = 48\ \text{m}^2$. Hjørnet er $4 \cdot 3 = 12\ \text{m}^2$. Att: $48 - 12 = 36\ \text{m}^2$.'
+        - id: sf-del-opp-k2
+          stamme: 'Ein hage er eit rektangel på $8$ m $\cdot$ $6$ m. Eit hjørne på $4$ m $\cdot$ $3$ m blir klipt bort. Kva er arealet av hagen før klippinga?'
+          figur:
+            type: lform
+            alt: 'L-forma hage frå eit rektangel på 8 m ganger 6 m med eit hjørne på 4 m ganger 3 m klipt bort øvst til høgre.'
+            maal: {botn: '8 m', venstre: '6 m', innhakk_breidd: '4 m', innhakk_hogd: '3 m'}
+          alternativ:
+            - tekst: '$48\ \text{m}^2$'
+              rett: true
+            - tekst: '$36\ \text{m}^2$'
+              misoppfatning: 'At ein trekkjer frå hjørnet òg før klippinga. Før klippinga er hjørnet med.'
+            - tekst: '$12\ \text{m}^2$'
+              misoppfatning: 'At ein berre reknar arealet av hjørnet. Heile rektangelet er $8 \cdot 6$.'
+          forklaring: 'Før klippinga er hagen heile rektangelet: $8 \cdot 6 = 48\ \text{m}^2$.'
+      kvifor:
+        stamme: 'Same hage, same tal. Kvifor er svaret ulikt?'
+        alternativ:
+          - tekst: 'Hjørnet er med i det eine, men ikkje i det andre.'
+            rett: true
+          - tekst: 'Hagen har ulik storleik i dei to oppgåvene.'
+            hint: 'Hagen er den same, men spørsmålet gjeld ulik tid.'
+          - tekst: 'Ein legg alltid saman alle areala i ein samansett figur.'
+            hint: 'Ein skal trekkje frå delen som manglar.'
+    generalisering:
+      leietekst: 'Tre figurar. Del opp, eller trekk frå det som manglar.'
+      oppgaver:
+        - id: sf-del-opp-g1
+          stamme: 'Eit rom har L-form og er klipt ut av eit rektangel. Kva er arealet av rommet?'
+          figur:
+            type: lform
+            alt: 'L-forma rom frå eit rektangel på 9 m ganger 6 m med eit hjørne på 3 m ganger 2 m klipt bort øvst til høgre.'
+            maal: {botn: '9 m', venstre: '6 m', innhakk_breidd: '3 m', innhakk_hogd: '2 m'}
+          alternativ:
+            - tekst: '$48\ \text{m}^2$'
+              rett: true
+            - tekst: '$54\ \text{m}^2$'
+              misoppfatning: 'At ein gløymer å trekkje frå hjørnet. Det som manglar, skal ikkje med.'
+            - tekst: '$60\ \text{m}^2$'
+              misoppfatning: 'At ein legg til hjørnet i staden for å trekkje det frå: $54 + 6$.'
+          forklaring: '$9 \cdot 6 - 3 \cdot 2 = 54 - 6 = 48\ \text{m}^2$.'
+        - id: sf-del-opp-g2
+          stamme: 'Ein figur er sett saman av to rektangel som ligg inntil kvarandre. Kva er arealet av heile figuren?'
+          tabell:
+            hovud: ['Del', 'Breidd', 'Høgd']
+            rader: [['A', '$6$ m', '$4$ m'], ['B', '$3$ m', '$2$ m']]
+          alternativ:
+            - tekst: '$30\ \text{m}^2$'
+              rett: true
+            - tekst: '$24\ \text{m}^2$'
+              misoppfatning: 'At ein berre tek med den største delen. Begge delane skal med.'
+            - tekst: '$18\ \text{m}^2$'
+              misoppfatning: 'At ein trekkjer frå del B i staden for å leggje han til: $24 - 6$.'
+          forklaring: 'Del A: $6 \cdot 4 = 24$. Del B: $3 \cdot 2 = 6$. Saman: $30\ \text{m}^2$.'
+        - id: sf-del-opp-g3
+          stamme: 'Ein husvegg er eit rektangel på $8$ m $\cdot$ $5$ m med eit trekanta gavlfelt oppå. Gavlfeltet har grunnlinje $8$ m og høgd $3$ m. Kva er arealet av heile veggen?'
+          alternativ:
+            - tekst: '$52\ \text{m}^2$'
+              rett: true
+            - tekst: '$64\ \text{m}^2$'
+              misoppfatning: 'At ein gløymer å dele på $2$ i trekanten: $40 + 24$.'
+            - tekst: '$28\ \text{m}^2$'
+              misoppfatning: 'At ein trekkjer frå gavlfeltet i staden for å leggje det til: $40 - 12$.'
+          forklaring: 'Rektangel: $8 \cdot 5 = 40$. Trekant: $\frac{8 \cdot 3}{2} = 12$. Saman: $52\ \text{m}^2$.'
+  - aspekt: sf-ytterkant
+    kontrast:
+      leietekst: 'Same rektangel, same delelinje. Kva er omkrets?'
+      par:
+        - id: sf-ytterkant-k1
+          stamme: 'Eit rektangel på $12$ m $\cdot$ $4$ m er delt i to like delar av ei line på $4$ m. Kva er omkrets av heile rektangelet?'
+          figur:
+            type: rektangel
+            alt: 'Rektangel med breidd 12 m og høgd 4 m.'
+            maal: {breidd: '12 m', hogd: '4 m'}
+          alternativ:
+            - tekst: '$32$ m'
+              rett: true
+            - tekst: '$36$ m'
+              misoppfatning: 'At ein tek med delelinja. Ho ligg inni figuren og er ikkje ein del av kanten.'
+            - tekst: '$24$ m'
+              misoppfatning: 'At ein berre tek med dei to lange sidene. Alle fire sidene er kant.'
+          forklaring: 'Omkrets: $2 \cdot 12 + 2 \cdot 4 = 32$ m. Delelinja er ikkje med.'
+        - id: sf-ytterkant-k2
+          stamme: 'Eit rektangel på $12$ m $\cdot$ $4$ m er delt i to like delar av ei line på $4$ m. Kva er omkrets av éin av delane?'
+          figur:
+            type: rektangel
+            alt: 'Rektangel med breidd 12 m og høgd 4 m.'
+            maal: {breidd: '12 m', hogd: '4 m'}
+          alternativ:
+            - tekst: '$20$ m'
+              rett: true
+            - tekst: '$16$ m'
+              misoppfatning: 'At ein gløymer delelinja. For éin del er ho ein kant: $6 + 4 + 6 + 4$.'
+            - tekst: '$32$ m'
+              misoppfatning: 'At ein reknar omkrets av heile rektangelet. Spørsmålet gjeld éin del.'
+          forklaring: 'Kvar del er $6$ m $\cdot$ $4$ m. Omkrets: $2 \cdot 6 + 2 \cdot 4 = 20$ m.'
+      kvifor:
+        stamme: 'Same rektangel og same delelinje. Kvifor er svaret ulikt?'
+        alternativ:
+          - tekst: 'Delelinja er kant for ein del, men ikkje for heile figuren.'
+            rett: true
+          - tekst: 'Delane er større enn det heile rektangelet, så omkrets er større.'
+            hint: 'Kvar del er berre halvparten av rektangelet.'
+          - tekst: 'Delelinja tel alltid med i omkrets, uansett kva ein måler.'
+            hint: 'For heile rektangelet ligg ho inni og er ikkje kant.'
+    generalisering:
+      leietekst: 'Tre figurar. Berre kanten utanpå tel.'
+      oppgaver:
+        - id: sf-ytterkant-g1
+          stamme: 'Ein L-forma plan har sidene som vist. Kva er omkrets?'
+          figur:
+            type: lform
+            alt: 'L-form frå eit rektangel på 8 m ganger 6 m med eit hjørne på 4 m ganger 3 m klipt bort øvst til høgre.'
+            maal: {botn: '8 m', venstre: '6 m', innhakk_breidd: '4 m', innhakk_hogd: '3 m'}
+          alternativ:
+            - tekst: '$28$ m'
+              rett: true
+            - tekst: '$32$ m'
+              misoppfatning: 'At ein tek med ei delelinje på $4$ m. Ho ligg inni figuren og er ikkje kant.'
+            - tekst: '$21$ m'
+              misoppfatning: 'At ein berre legg saman dei fire oppgitte sidene. Dei to andre sidene skal òg med.'
+          forklaring: 'Omkrets er lik omkrets av rektangelet: $2 \cdot 8 + 2 \cdot 6 = 28$ m.'
+        - id: sf-ytterkant-g2
+          stamme: 'Ein terrasse er sett saman av to kvadrat. Det vesle kvadratet ligg inntil sida på det store, og $3$ m av ei side er felles. Kva er omkrets av heile terrassen?'
+          tabell:
+            hovud: ['Del', 'Side']
+            rader: [['Stort kvadrat', '$5$ m'], ['Lite kvadrat', '$3$ m']]
+          alternativ:
+            - tekst: '$26$ m'
+              rett: true
+            - tekst: '$32$ m'
+              misoppfatning: 'At ein legg saman omkretsen til begge kvadrata: $20 + 12$. Den felles sida ligg inni.'
+            - tekst: '$29$ m'
+              misoppfatning: 'At ein tek med den felles sida ein gong. Ho ligg inni figuren og er ikkje kant.'
+          forklaring: 'Stort kvadrat: $20$ m. Det vesle gir $3 + 3 + 3 = 9$ m, men $3$ m av det store er dekt: $20 + 9 - 3 = 26$ m.'
+        - id: sf-ytterkant-g3
+          stamme: 'Eit vindauge er eit rektangel på $6$ dm $\cdot$ $4$ dm med ein halvsirkel oppå den øvre sida. Halvsirkelen har diameter $6$ dm. Kor lang er karmen rundt heile kanten?'
+          alternativ:
+            - tekst: '$14 + 3\pi$ dm'
+              rett: true
+            - tekst: '$20 + 3\pi$ dm'
+              misoppfatning: 'At ein tek med den øvre sida på $6$ dm. Ho ligg inni figuren og er ikkje kant.'
+            - tekst: '$14 + 6\pi$ dm'
+              misoppfatning: 'At ein bruker omkretsen til ein heil sirkel. Berre ein halvsirkel er kant: $\frac{6\pi}{2}$.'
+          forklaring: 'Tre rette sider: $4 + 6 + 4 = 14$ dm. Halvsirkel: $\frac{\pi \cdot 6}{2} = 3\pi$ dm.'
+  - aspekt: sir-radius
+    kontrast:
+      leietekst: 'Same tal, radius eller diameter. Kva er ulikt?'
+      par:
+        - id: sir-radius-k1
+          stamme: 'Ein sirkel har radius $6$ cm. Kva er arealet?'
+          figur:
+            type: sirkel
+            alt: 'Sirkel med radius 6 cm.'
+            maal: {radius: 'r = 6 cm'}
+          alternativ:
+            - tekst: '$36\pi\ \text{cm}^2$'
+              rett: true
+            - tekst: '$9\pi\ \text{cm}^2$'
+              misoppfatning: 'At ein deler radius på $2$ som om han var diameter. Radius $6$ cm skal setjast rett inn.'
+            - tekst: '$12\pi\ \text{cm}^2$'
+              misoppfatning: 'At ein bruker omkretsformelen $2\pi r$. Arealet er $\pi r^2$.'
+          forklaring: '$A = \pi r^2 = \pi \cdot 6^2 = 36\pi\ \text{cm}^2$.'
+        - id: sir-radius-k2
+          stamme: 'Ein sirkel har diameter $6$ cm. Kva er arealet?'
+          figur:
+            type: sirkel
+            alt: 'Sirkel med diameter 6 cm.'
+            maal: {diameter: 'd = 6 cm'}
+          alternativ:
+            - tekst: '$9\pi\ \text{cm}^2$'
+              rett: true
+            - tekst: '$36\pi\ \text{cm}^2$'
+              misoppfatning: 'At ein set diameteren inn som radius. Radius er halvparten av $6$ cm.'
+            - tekst: '$3\pi\ \text{cm}^2$'
+              misoppfatning: 'At ein gløymer å kvadrere radius. Arealet er $\pi r^2$, ikkje $\pi r$.'
+          forklaring: 'Radius er $3$ cm. $A = \pi \cdot 3^2 = 9\pi\ \text{cm}^2$.'
+      kvifor:
+        stamme: 'Same tal, ulike svar. Kva er skilnaden?'
+        alternativ:
+          - tekst: 'Radius er halve diameteren, og formelen brukar radius.'
+            rett: true
+          - tekst: 'Diameteren set ein rett inn i arealformelen, utan å endre han.'
+            hint: 'Arealformelen $\pi r^2$ brukar radius.'
+          - tekst: 'Sirklane har ulik form i dei to oppgåvene.'
+            hint: 'Begge er sirklar, men målet $6$ cm er ulikt definert.'
+    generalisering:
+      leietekst: 'Tre sirklar. Finn radius først.'
+      oppgaver:
+        - id: sir-radius-g1
+          stamme: 'Eit rundt bord har diameter $12$ dm. Kva er arealet av bordplata?'
+          alternativ:
+            - tekst: '$36\pi\ \text{dm}^2$'
+              rett: true
+            - tekst: '$144\pi\ \text{dm}^2$'
+              misoppfatning: 'At ein set diameteren inn som radius. Radius er $6$ dm.'
+            - tekst: '$6\pi\ \text{dm}^2$'
+              misoppfatning: 'At ein gløymer å kvadrere radius. Arealet er $\pi r^2$.'
+          forklaring: 'Radius er $6$ dm. $A = \pi \cdot 6^2 = 36\pi\ \text{dm}^2$.'
+        - id: sir-radius-g2
+          stamme: 'Ein rund dam har radius som vist. Kva er arealet?'
+          figur:
+            type: sirkel
+            alt: 'Sirkel med radius 4 m.'
+            maal: {radius: 'r = 4 m'}
+          alternativ:
+            - tekst: '$16\pi\ \text{m}^2$'
+              rett: true
+            - tekst: '$64\pi\ \text{m}^2$'
+              misoppfatning: 'At ein dobbar radius før ein set inn, som om $4$ m var halve radius.'
+            - tekst: '$8\pi\ \text{m}^2$'
+              misoppfatning: 'At ein bruker omkretsformelen $2\pi r$. Arealet er $\pi r^2$.'
+          forklaring: '$A = \pi \cdot 4^2 = 16\pi\ \text{m}^2$.'
+        - id: sir-radius-g3
+          stamme: 'Ei mynt har måla i tabellen. Kva er arealet av framsida?'
+          tabell:
+            hovud: ['Mål', 'Verdi']
+            rader: [['Diameter', '$10$ mm'], ['Tjukkleik', '$2$ mm']]
+          alternativ:
+            - tekst: '$25\pi\ \text{mm}^2$'
+              rett: true
+            - tekst: '$100\pi\ \text{mm}^2$'
+              misoppfatning: 'At ein set diameteren inn som radius. Radius er $5$ mm.'
+            - tekst: '$5\pi\ \text{mm}^2$'
+              misoppfatning: 'At ein gløymer å kvadrere radius. Arealet er $\pi r^2$.'
+          forklaring: 'Radius er $5$ mm. $A = \pi \cdot 5^2 = 25\pi\ \text{mm}^2$. Tjukkleiken trengst ikkje.'
+  - aspekt: sir-kvadrat
+    kontrast:
+      leietekst: 'Same sirkel, radius dobla. Omkrets eller areal?'
+      par:
+        - id: sir-kvadrat-k1
+          stamme: 'Ein sirkel har radius $3$ cm. Radius blir dobla til $6$ cm. Kor mange gonger så stor blir omkrets?'
+          figur:
+            type: sirkel
+            alt: 'Sirkel med radius 3 cm.'
+            maal: {radius: 'r = 3 cm'}
+          alternativ:
+            - tekst: '$2$ gonger'
+              rett: true
+            - tekst: '$4$ gonger'
+              misoppfatning: 'At omkrets følgjer kvadratregelen. Omkrets $2\pi r$ vil berre dobbelt seg.'
+            - tekst: '$8$ gonger'
+              misoppfatning: 'At ein tenkjer på volum. Omkrets er ei lengd og blir berre dobla.'
+          forklaring: 'Omkrets går frå $6\pi$ til $12\pi$ cm. Han blir $2$ gonger så stor.'
+        - id: sir-kvadrat-k2
+          stamme: 'Ein sirkel har radius $3$ cm. Radius blir dobla til $6$ cm. Kor mange gonger så stort blir areal?'
+          figur:
+            type: sirkel
+            alt: 'Sirkel med radius 3 cm.'
+            maal: {radius: 'r = 3 cm'}
+          alternativ:
+            - tekst: '$4$ gonger'
+              rett: true
+            - tekst: '$2$ gonger'
+              misoppfatning: 'At arealet berre dobblar seg når radius dobblar seg. Radius står i andre i $\pi r^2$.'
+            - tekst: '$8$ gonger'
+              misoppfatning: 'At ein tenkjer på volum. Areal følgjer $r^2$, ikkje $r^3$.'
+          forklaring: 'Areal går frå $9\pi$ til $36\pi\ \text{cm}^2$. Det blir $4$ gonger så stort.'
+      kvifor:
+        stamme: 'Same sirkel, same dobling. Kvifor er svaret ulikt?'
+        alternativ:
+          - tekst: 'Radius står i første i omkrets, men i andre i areal.'
+            rett: true
+          - tekst: 'Arealet vaks meir fordi sirkelen er større.'
+            hint: 'Storleiken er lik, men radius har ulik potens i formlane.'
+          - tekst: 'Omkrets og areal bruker ulike einingar, så dei veks ulikt.'
+            hint: 'Skilnaden kjem av potensen til radius.'
+    generalisering:
+      leietekst: 'Tre sirklar. Kva gjer ein ny radius med arealet?'
+      oppgaver:
+        - id: sir-kvadrat-g1
+          stamme: 'Ein liten pizza har diameter $20$ cm. Ein stor har diameter $40$ cm. Kor mange gonger så stort er arealet til den store?'
+          alternativ:
+            - tekst: '$4$ gonger'
+              rett: true
+            - tekst: '$2$ gonger'
+              misoppfatning: 'At arealet dobblar seg fordi diameteren dobblar seg. Areal følgjer $r^2$.'
+            - tekst: '$8$ gonger'
+              misoppfatning: 'At ein tenkjer på volum. Areal følgjer $r^2$, ikkje $r^3$.'
+          forklaring: 'Diameteren er $2$ gonger så stor, så arealet blir $2^2 = 4$ gonger så stort.'
+        - id: sir-kvadrat-g2
+          stamme: 'Tabellen viser to sirklar. Kva skal stå i cella med spørsmålsteikn?'
+          tabell:
+            hovud: ['Sirkel', 'Radius', 'Areal']
+            rader: [['A', '$2$ cm', '$4\pi\ \text{cm}^2$'], ['B', '$6$ cm', '?']]
+          alternativ:
+            - tekst: '$36\pi\ \text{cm}^2$'
+              rett: true
+            - tekst: '$12\pi\ \text{cm}^2$'
+              misoppfatning: 'At arealet berre blir gonga med $3$. Radius er $3$ gonger så stor, så arealet blir gonga med $9$.'
+            - tekst: '$108\pi\ \text{cm}^2$'
+              misoppfatning: 'At ein gongar med $3 \cdot 3 \cdot 3$ som i volum. Areal blir gonga med $3^2$.'
+          forklaring: 'Radius er gonga med $3$, så arealet er gonga med $9$: $4\pi \cdot 9 = 36\pi\ \text{cm}^2$.'
+        - id: sir-kvadrat-g3
+          stamme: 'Ein rund dam har radius $10$ m. Ein ny dam har halvparten så stor radius. Kva er arealet av den nye dammen?'
+          figur:
+            type: sirkel
+            alt: 'Sirkel med radius 10 m.'
+            maal: {radius: 'r = 10 m'}
+          alternativ:
+            - tekst: '$25\pi\ \text{m}^2$'
+              rett: true
+            - tekst: '$50\pi\ \text{m}^2$'
+              misoppfatning: 'At halv radius gir halvt areal. Arealet blir ein fjerdedel: $\frac{100\pi}{4}$.'
+            - tekst: '$5\pi\ \text{m}^2$'
+              misoppfatning: 'At ein gløymer å kvadrere den nye radiusen $5$ m. Arealet er $\pi r^2$.'
+          forklaring: 'Ny radius er $5$ m. $A = \pi \cdot 5^2 = 25\pi\ \text{m}^2$.'
+fusjon:
+  - id: f-oa-1
+    node: 2P/omkrets-og-areal
+    del: 1
+    aspekt: [oa-hogd, oa-lengd-flate]
+    stamme: 'Ei tomt er ein trekant med sidene $13$ m, $14$ m og $15$ m. Høgda ned på sida på $14$ m er $12$ m. Kva er arealet av tomta?'
+    figur:
+      type: trekant
+      alt: 'Trekant med grunnlinje 14 m, høgd 12 m og sidene 13 m og 15 m.'
+      maal: {grunnlinje: '14 m', hogd: '12 m', venstre: '13 m', hogre: '15 m'}
+    alternativ:
+      - tekst: '$84\ \text{m}^2$'
+        rett: true
+      - tekst: '$105\ \text{m}^2$'
+        misoppfatning: 'At den skrå sida på $15$ m er høgda. Då reknar ein $\frac{14 \cdot 15}{2}$.'
+        aspekt: oa-hogd
+      - tekst: '$42\ \text{m}^2$'
+        misoppfatning: 'At ein legg saman sidene og reknar omkrets: $13 + 14 + 15$. Areal er flata inni.'
+        aspekt: oa-lengd-flate
+    forklaring: '$A = \frac{g \cdot h}{2} = \frac{14 \cdot 12}{2} = 84\ \text{m}^2$.'
+  - id: f-oa-2
+    node: 2P/omkrets-og-areal
+    del: 2
+    aspekt: [oa-hogd, oa-lengd-flate]
+    stamme: 'Eit seil er ein trekant med grunnlinje $3{,}6$ m, høgd $4{,}8$ m og lengste side $6{,}0$ m. Seilduk kostar $120$ kr per kvadratmeter. Kva kostar duken til seilet? Rund av til heile kroner.'
+    figur:
+      type: trekant
+      alt: 'Rettvinkla trekant med grunnlinje 3,6 m, høgd 4,8 m og lengste side 6,0 m.'
+      maal: {grunnlinje: '3,6 m', hogd: '4,8 m', hogre: '6,0 m'}
+      topp: 0
+    alternativ:
+      - tekst: '$1037$ kr'
+        rett: true
+      - tekst: '$1296$ kr'
+        misoppfatning: 'At den lengste sida på $6{,}0$ m er høgda. Då blir arealet $10{,}8\ \text{m}^2$.'
+        aspekt: oa-hogd
+      - tekst: '$1728$ kr'
+        misoppfatning: 'At ein bruker omkrets på $14{,}4$ m i staden for areal. Duk kjøper ein per flate.'
+        aspekt: oa-lengd-flate
+    forklaring: 'Areal: $\frac{3{,}6 \cdot 4{,}8}{2} = 8{,}64\ \text{m}^2$. Pris: $8{,}64 \cdot 120 = 1036{,}8 \approx 1037$ kr.'
+    sjekkliste:
+      - 'Høgda merkt normalt på grunnlinja'
+      - 'Areal rekna med $\frac{g \cdot h}{2}$'
+      - 'Pris med eining kr'
+  - id: f-sf-1
+    node: 2P/samansette-figurar
+    del: 1
+    aspekt: [sf-del-opp, sf-ytterkant]
+    stamme: 'Ein L-forma hage er klipt ut av eit rektangel på $10$ m $\cdot$ $8$ m. Hjørnet som manglar, er $4$ m $\cdot$ $3$ m. Gjerde rundt kostar $20$ kr per meter, og gras kostar $10$ kr per kvadratmeter. Kva blir prisen for gjerde og gras?'
+    figur:
+      type: lform
+      alt: 'L-forma hage frå eit rektangel på 10 m ganger 8 m med eit hjørne på 4 m ganger 3 m klipt bort øvst til høgre.'
+      maal: {botn: '10 m', venstre: '8 m', innhakk_breidd: '4 m', innhakk_hogd: '3 m'}
+    alternativ:
+      - tekst: '$1400$ kr'
+        rett: true
+      - tekst: '$1480$ kr'
+        misoppfatning: 'At ein tek med ei delelinje på $4$ m i omkretsen. Ho ligg inni og er ikkje kant.'
+        aspekt: sf-ytterkant
+      - tekst: '$1520$ kr'
+        misoppfatning: 'At ein gløymer å trekkje frå hjørnet i arealet: $10 \cdot 8 = 80$.'
+        aspekt: sf-del-opp
+    forklaring: 'Omkrets: $2 \cdot 10 + 2 \cdot 8 = 36$ m, så gjerde kostar $720$ kr. Areal: $80 - 12 = 68\ \text{m}^2$, så gras kostar $680$ kr. Saman: $1400$ kr.'
+  - id: f-sf-2
+    node: 2P/samansette-figurar
+    del: 2
+    aspekt: [sf-del-opp, sf-ytterkant]
+    stamme: 'Ein terrasse er eit rektangel på $6{,}0$ m $\cdot$ $4{,}0$ m med ein halvsirkel på ei av kortsidene. Halvsirkelen har diameter $4{,}0$ m. Kor stort er arealet, og kor lang er kanten rundt? Rund av til éin desimal.'
+    alternativ:
+      - tekst: '$30{,}3\ \text{m}^2$ og $22{,}3$ m'
+        rett: true
+      - tekst: '$30{,}3\ \text{m}^2$ og $26{,}3$ m'
+        misoppfatning: 'At ein tek med diameteren på $4{,}0$ m i kanten. Han ligg inni terrassen.'
+        aspekt: sf-ytterkant
+      - tekst: '$24{,}0\ \text{m}^2$ og $16{,}0$ m'
+        misoppfatning: 'At ein berre bruker rektangelet og gløymer halvsirkelen. Begge delane skal med.'
+        aspekt: sf-del-opp
+    forklaring: 'Areal: $6 \cdot 4 + \frac{\pi \cdot 2^2}{2} \approx 24 + 6{,}28 \approx 30{,}3\ \text{m}^2$. Kant: $6 + 6 + 4 + \pi \cdot 2 \approx 22{,}3$ m. Diameteren er ikkje kant.'
+    sjekkliste:
+      - 'Figuren delt i rektangel og halvsirkel'
+      - 'Areal og omkrets rekna kvar for seg'
+      - 'Svar med $\text{m}^2$ og m'
+  - id: f-sir-1
+    node: 2P/sirkel
+    del: 1
+    aspekt: [sir-radius, sir-kvadrat]
+    stamme: 'Ein rund dam har diameter $8$ m. Radius blir dobla. Kva er arealet av den nye dammen?'
+    figur:
+      type: sirkel
+      alt: 'Sirkel med diameter 8 m.'
+      maal: {diameter: 'd = 8 m'}
+    alternativ:
+      - tekst: '$64\pi\ \text{m}^2$'
+        rett: true
+      - tekst: '$256\pi\ \text{m}^2$'
+        misoppfatning: 'At ein set diameteren $8$ m inn som radius og så dobblar han til $16$ m.'
+        aspekt: sir-radius
+      - tekst: '$32\pi\ \text{m}^2$'
+        misoppfatning: 'At dobbel radius gir dobbelt areal. Arealet blir fire gonger så stort.'
+        aspekt: sir-kvadrat
+    forklaring: 'Radius er $4$ m, og ny radius er $8$ m. $A = \pi \cdot 8^2 = 64\pi\ \text{m}^2$.'
+  - id: f-sir-2
+    node: 2P/sirkel
+    del: 2
+    aspekt: [sir-radius, sir-kvadrat]
+    stamme: 'Ein rund trampoline har diameter $3{,}6$ m. Ein ny har dobbel radius og skal dekkjast med ein presenning. Kor stor må presenningen minst vere? Rund av til éin desimal.'
+    alternativ:
+      - tekst: '$40{,}7\ \text{m}^2$'
+        rett: true
+      - tekst: '$162{,}9\ \text{m}^2$'
+        misoppfatning: 'At ein set diameteren $3{,}6$ m inn som radius og så dobblar han til $7{,}2$ m.'
+        aspekt: sir-radius
+      - tekst: '$20{,}4\ \text{m}^2$'
+        misoppfatning: 'At dobbel radius gir dobbelt areal. Arealet blir fire gonger så stort.'
+        aspekt: sir-kvadrat
+    forklaring: 'Radius er $1{,}8$ m, og ny radius er $3{,}6$ m. $A = \pi \cdot 3{,}6^2 \approx 40{,}7\ \text{m}^2$.'
+    sjekkliste:
+      - 'Radius funnen frå diameteren'
+      - 'Arealformelen med tal innsett'
+      - 'Svar med eining og avrunding'
