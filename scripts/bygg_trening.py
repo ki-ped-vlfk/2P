@@ -18,6 +18,7 @@ from bygg import FORKUNNSKAP, KART, LOEYPE, ROOT, check_longest, check_text, loa
 
 TRENING = ROOT / "trening"
 UT = ROOT / "site" / "data" / "trening.json"
+NODAR_UT = ROOT / "site" / "data" / "trening-nodar.json"
 ROLLER = (None, "fakta", "stoy", "sporsmal")
 
 
@@ -249,6 +250,14 @@ def build(kart: dict, filer: list[dict]) -> tuple[dict, list[str], list[str]]:
     return bank, errors, warnings
 
 
+def treningsnodar(bank: dict) -> list[str]:
+    """Nodes the trainer has steps for: a variation set or a fusion task."""
+    ut: set[str] = set()
+    for t in bank["tema"]:
+        ut |= {s["node"] for s in t["sett"]} | {f["node"] for f in t["fusjon"]}
+    return sorted(ut)
+
+
 def main() -> int:
     kart = json.loads(KART.read_text(encoding="utf-8"))
     bank, errors, warnings = build(kart, load_tema_files(TRENING))
@@ -260,6 +269,8 @@ def main() -> int:
         return 1
     UT.parent.mkdir(parents=True, exist_ok=True)
     UT.write_text(json.dumps(bank, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    # A small list for the map, so it can link a node to the trainer without loading the whole bank.
+    NODAR_UT.write_text(json.dumps(treningsnodar(bank), ensure_ascii=False) + "\n", encoding="utf-8")
     n_sett = sum(len(t["sett"]) for t in bank["tema"])
     n_fus = sum(len(t["fusjon"]) for t in bank["tema"])
     n_store = sum(len(t["store"]) for t in bank["tema"])

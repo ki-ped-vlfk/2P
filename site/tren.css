@@ -31,15 +31,18 @@
 .val.kolonne .valknapp { width: 100%; }
 .valknapp:hover { background: var(--t-roleg); }
 .valknapp.rett { border-color: var(--t-kan); background: var(--t-kan-mjuk); }
-.valknapp.feil { border-color: var(--t-ov); background: var(--t-ov-mjuk); }
+/* A wrong answer is "not yet": the soft yellow of "På veg", never red. The cross keeps it clear without colour. */
+.valknapp.feil { border-color: var(--t-delvis); background: var(--t-delvis-mjuk); }
 .valknapp.rett::after { content: " ✓"; }
 .valknapp.feil::after { content: " ✗"; }
 /* Profile colours are fills and lines, never text on a light background. */
 .melding { margin: 0; padding: .45rem .75rem; border-left: 4px solid var(--t-kant-sterk); border-radius: var(--t-r-sm); color: var(--t-tekst); }
 .melding.rett { border-left-color: var(--t-kan); background: var(--t-kan-mjuk); font-weight: 600; }
-.melding.feil { border-left-color: var(--t-ov); background: var(--t-ov-mjuk); }
+.melding.feil { border-left-color: var(--t-delvis); background: var(--t-delvis-mjuk); }
 .panel { display: flex; flex-direction: column; gap: .75rem; margin-top: 1rem; padding: 1.1rem 1.25rem; background: var(--t-roleg); border-radius: var(--t-r-lg); }
 .panel p { margin: 0; }
+.panel-knappar { display: flex; flex-wrap: wrap; gap: .5rem; }
+.melding .prikk { display: inline-grid; vertical-align: -.15em; }
 .panel-rad { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; }
 .delval { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-bottom: 1rem; }
 .delknapp { border-radius: var(--t-r-pill); background: var(--t-flate); color: var(--t-tekst-sterk); border: 1px solid var(--t-kant-sterk); }
@@ -90,7 +93,6 @@
 .temakort b { color: var(--t-tekst-sterk); }
 .temastrek { display: flex; gap: 3px; }
 .temastrek i { flex: 1; height: .5rem; border-radius: var(--t-r-pill); background: var(--t-kant); }
-.temastrek .s-ferdig, .temastrek .s-heilt { background: var(--t-kan); }
+.temastrek .s-ferdig, .temastrek .s-heilt, .temastrek .s-ovd { background: var(--t-kan); }
 .temastrek .s-delvis { background: var(--t-delvis); }
-.temastrek .s-ikkje { background: var(--t-ov); }
 .temarutenett, .liste + h2 { margin-top: 0; } .liste + h2 { margin-top: 2rem; }

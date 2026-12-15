@@ -1,11 +1,12 @@
-import { startsteg, stegFor, finnSteg, nodeForAspekt, faktaVurdering, nodeFerdig, forslag } from "./trening.js";
+import { startsteg, stegFor, finnSteg, nodeForAspekt, faktaVurdering, nodeFerdig, forslag, synleg, ovingsmerke } from "./trening.js";
 
 const KARTLEGGING = "kartleggar-2P-status"; // written by the mapper, read-only here
 const FRAMGANG = "trening-2P-framgang";
 const app = document.getElementById("app");
 
 let bank;
-let framgang = { fusjon: {}, stor: {}, sist: null };
+// node: practice marks the map reads, node -> { v: "paveg" | "ovd", tid }
+let framgang = { fusjon: {}, stor: {}, node: {}, sist: null };
 let vis = null; // state of the open view
 
 // ---------- helpers ----------
@@ -33,8 +34,11 @@ function teikn(html, tilTopp = false) {
   }
 }
 
-const ETIKETT = { heilt: "Kan", truleg: "Truleg", delvis: "Delvis", ikkje: "Øv på", ukjend: "Ikkje kartlagt" };
-const TEIKN = { heilt: "✓", truleg: "✓", delvis: "~", ikkje: "!", ukjend: "" };
+const ETIKETT = { heilt: "Kan", ovd: "Øvd", truleg: "Truleg", delvis: "På veg", ikkje: "Ikkje enno", ukjend: "Ikkje kartlagt" };
+const TEIKN = { heilt: "✓", ovd: "✓", truleg: "✓", delvis: "~", ikkje: "", ukjend: "" };
+// Decoration only, hidden from screen readers. Same idea as in app.js.
+const EMOJI = { ferdig: "🎉", tid: "⏱" };
+const emo = (k) => (EMOJI[k] ? `<span class="emo" aria-hidden="true">${EMOJI[k]}</span>` : "");
 
 function kartdata() {
   try {
@@ -46,6 +50,18 @@ function kartdata() {
 function kartstatus(node) {
   const v = kartdata()[node]?.verdi;
   return v in ETIKETT ? v : "ukjend";
+}
+// What is shown: the mapping result, lifted by practice done here after it.
+function visstatus(node) {
+  const v = synleg(kartdata()[node], framgang.node[node]);
+  return v in ETIKETT ? v : "ukjend";
+}
+// Update the practice mark for the open node. Returns true when it changed.
+function merkOving(naaddFusjon = false) {
+  const ny = ovingsmerke(vis.tema, vis.node, framgang, naaddFusjon);
+  if (!ny || framgang.node[vis.node]?.v === ny) return false;
+  framgang.node[vis.node] = { v: ny, tid: Date.now() };
+  return true;
 }
 const prikk = (v) => `<span class="prikk p-${v}" aria-hidden="true">${TEIKN[v]}</span><span class="sr">${ETIKETT[v]}</span>`;
 
@@ -59,7 +75,8 @@ function lagre() {
 function les() {
   try {
     const d = JSON.parse(localStorage.getItem(FRAMGANG) ?? "null");
-    if (d && typeof d.fusjon === "object" && typeof d.stor === "object") framgang = { fusjon: d.fusjon, stor: d.stor, sist: typeof d.sist === "string" ? d.sist : null };
+    if (d && typeof d.fusjon === "object" && typeof d.stor === "object")
+      framgang = { fusjon: d.fusjon, stor: d.stor, node: d.node && typeof d.node === "object" ? d.node : {}, sist: typeof d.sist === "string" ? d.sist : null };
   } catch {
     /* ignore */
   }
@@ -81,7 +98,7 @@ function oppgaveHtml(q, svar, { kolonne = false, brei = false } = {}) {
   const a = valt == null ? null : q.alternativ[valt];
   let melding = "";
   if (a?.rett) melding = `<p class="melding rett">${tekst(q.forklaring)}</p>`;
-  else if (a) melding = `<p class="melding feil"><b>Svaret ditt tyder på at du tenkjer:</b> ${tekst(a.misoppfatning)}</p>`;
+  else if (a) melding = `<p class="melding feil"><b>Vanleg felle:</b> ${tekst(a.misoppfatning)} Prøv ein gong til.</p>`;
   return `<div class="kort${brei ? " brei" : ""}">
     <p>${tekst(q.stamme)}</p>
     ${q.tabell ? tabellHtml(q.tabell) : ""}
@@ -109,7 +126,8 @@ const erRett = (q, svar) => q.alternativ[svar[q.id]]?.rett === true;
 
 // ---------- start page and topic pages ----------
 
-const stegnamn = { kontrast: "Start med kontrast", generalisering: "Start med generalisering", fusjon: "Eksamensoppgåve" };
+// Plain words for the pupil. The terms from variation theory stay in the code and the authoring guide.
+const stegnamn = { kontrast: "Ca. 5 min · to like oppgåver", generalisering: "Ca. 5 min · fleire av same slag", fusjon: "Eksamensoppgåve" };
 
 function visStart() {
   vis = null;
@@ -122,7 +140,7 @@ function visStart() {
         return `<li><a class="neste${i === 0 ? " hovud" : ""}" href="#stor/${encodeURIComponent(f.id)}"><span class="prikk p-ukjend" aria-hidden="true"></span>
           <span class="neste-tekst"><b>Bryt ned ei oppgåve</b><small>${esc(tema.namn)} · Del ${f.del}</small></span>${go}</a></li>`;
       const held = f.node === framgang.sist ? "Hald fram" : stegnamn[startsteg(f.verdi)];
-      return `<li><a class="neste${i === 0 ? " hovud" : ""}" href="#node/${encodeURIComponent(f.node)}">${prikk(f.verdi)}
+      return `<li><a class="neste${i === 0 ? " hovud" : ""}" href="#node/${encodeURIComponent(f.node)}">${prikk(visstatus(f.node))}
         <span class="neste-tekst"><b>${esc(nodenamn(f.node))}</b><small>${esc(tema.namn)} · ${held}</small></span>${go}</a></li>`;
     })
     .join("");
@@ -130,15 +148,16 @@ function visStart() {
     .map((t) => {
       const nodar = t.nodar.filter((n) => stegFor(t, n).length);
       const klart = nodar.filter((n) => nodeFerdig(t, n, framgang)).length;
-      const strek = nodar.map((n) => `<i class="s-${nodeFerdig(t, n, framgang) ? "ferdig" : kartstatus(n)}"></i>`).join("");
+      // Only progress is coloured: done is green, on the way is yellow, the rest is neutral.
+      const strek = nodar.map((n) => `<i class="s-${nodeFerdig(t, n, framgang) ? "ferdig" : visstatus(n)}"></i>`).join("");
       return `<li><a class="temakort" href="${temaHash(t)}"><b>${esc(t.namn)}</b>
         <span class="temastrek" aria-hidden="true">${strek}</span>
-        <span class="meta">${klart}/${nodar.length}<span class="sr"> delferdigheiter ferdige</span></span></a></li>`;
+        <span class="meta">${klart ? `${klart}/${nodar.length}<span class="sr"> delferdigheiter ferdige</span>` : "Ikkje starta"}</span></a></li>`;
     })
     .join("");
   teikn(
     `<h1>Tren til eksamen</h1>
-    <p class="leie">${harKart ? "Vald ut frå kartlegginga di." : `Vil du ha forslag som passar deg? <a href="./">Ta kartlegginga</a>.`}</p>
+    <p class="leie">${harKart ? "Eitt steg om gongen. Start med det øvste." : `Vil du ha forslag som passar deg? <a href="./">Sjekk kvar du står</a> (5 min).`}</p>
     ${kort ? `<h2 class="sr">Neste for deg</h2><ul class="liste">${kort}</ul>` : `<p class="melding rett">Du har gjort alt som ligg her no.</p>`}
     <h2>Alle tema</h2><ul class="temarutenett">${temakort}</ul>`,
     true,
@@ -166,13 +185,17 @@ function visTema(id, spor) {
       .map((n) => {
         const fus = t.fusjon.filter((f) => f.node === n);
         const klart = fus.filter((f) => framgang.fusjon[f.id]).length;
-        return `<li><a class="rad" href="#node/${encodeURIComponent(n)}">${prikk(kartstatus(n))}
+        return `<li><a class="rad" href="#node/${encodeURIComponent(n)}">${prikk(visstatus(n))}
           <span class="rad-namn">${esc(nodenamn(n))}</span>
-          <span class="merkelapp${klart && klart === fus.length ? " ok" : ""}">${klart}/${fus.length}</span></a></li>`;
+          ${klart ? `<span class="merkelapp${klart === fus.length ? " ok" : ""}">${klart}/${fus.length}</span>` : ""}</a></li>`;
       })
       .join("");
   }
-  teikn(`<a class="tilbake" href="#">← Oversikt</a><h1>${esc(t.namn)}</h1>${faner(t, spor)}<ul class="liste">${rader}</ul>`, true);
+  // Not mapped yet: offer the short check first, so training starts at the right place.
+  const sjekk = t.nodar.some((n) => kartstatus(n) !== "ukjend")
+    ? ""
+    : `<p class="leie">Usikker på kvar du står? <a href="./#kartlegg/${encodeURIComponent(t.id)}">Sjekk med nokre spørsmål</a> (5 min).</p>`;
+  teikn(`<a class="tilbake" href="#">← Oversikt</a><h1>${esc(t.namn)}</h1>${sjekk}${faner(t, spor)}<ul class="liste">${rader}</ul>`, true);
 }
 
 // ---------- track 1: sub-skills ----------
@@ -183,7 +206,7 @@ function opneNode(node, type, aspekt) {
   const steg = stegFor(tema, node);
   if (!steg.length) return visStart();
   const status = kartstatus(node);
-  vis = { slag: "node", tema, node, steg, i: finnSteg(steg, type ?? startsteg(status), aspekt), svar: {}, kvifor: {}, del: 1, status };
+  vis = { slag: "node", tema, node, steg, i: finnSteg(steg, type ?? startsteg(status), aspekt), svar: {}, kvifor: {}, del: 1, status, fraa: visstatus(node) };
   framgang.sist = node;
   lagre();
   teiknNode(true);
@@ -193,9 +216,9 @@ function teiknNode(tilTopp = false) {
   const { tema, node, steg, i } = vis;
   const no = steg[i];
   const typar = [
-    ["kontrast", "Kontrast", "Éin ting er ulik"],
-    ["generalisering", "Generalisering", "Alt anna er ulikt"],
-    ["fusjon", "Fusjon", "Eksamensoppgåve"],
+    ["kontrast", "Sjå skilnaden", "Éin ting er ulik"],
+    ["generalisering", "Prøv fleire", "Alt anna er ulikt"],
+    ["fusjon", "Eksamen", "Som på eksamen"],
   ].filter(([t]) => steg.some((s) => s.type === t));
   const stegrad = typar
     .map(
@@ -210,7 +233,7 @@ function teiknNode(tilTopp = false) {
   teikn(
     `<a class="tilbake" href="${temaHash(tema)}">← ${esc(tema.namn)}</a>
     <div class="tren-topp"><div><p class="meta">${esc(tema.namn)}</p><h1>${esc(nodenamn(node))}</h1></div>
-      <p class="status-merke">${prikk(vis.status)} ${ETIKETT[vis.status]}</p></div>
+      <p class="status-merke">${prikk(visstatus(node))} ${ETIKETT[visstatus(node)]}</p></div>
     <div class="stegrad">${stegrad}</div>${innhald}`,
     tilTopp,
   );
@@ -266,8 +289,20 @@ function fusjonHtml() {
     .join("");
   const hjelp = vis.del === 1 ? "Utan hjelpemiddel" : "Kalkulator, notat og bøker";
   let etter = "";
-  if (a && !a.rett && a.aspekt) etter = `<div class="panel"><div class="panel-rad"><span>Tren på akkurat dette.</span><button class="sekundar" data-h="kontrast:${a.aspekt}">Sjå kontrastparet</button></div></div>`;
-  if (a?.rett) etter = `<div class="panel"><div class="panel-rad"><span class="melding rett">Rett. Dette er eksamensnivå.</span><a class="knapp primar" href="#">Vidare</a></div></div>`;
+  if (a && !a.rett && a.aspekt) etter = `<div class="panel"><div class="panel-rad"><span>Tren på akkurat dette.</span><button class="sekundar" data-h="kontrast:${a.aspekt}">Sjå skilnaden</button></div></div>`;
+  if (a?.rett) {
+    const att = alle.find((f) => !framgang.fusjon[f.id]);
+    const no = visstatus(vis.node);
+    // The small win: the status moved because of the pupil's own work.
+    const flytta = !att && no === "ovd" && vis.fraa !== "ovd" && vis.fraa !== "heilt";
+    const ros = flytta
+      ? `<span class="melding rett">${emo("ferdig")} ${esc(nodenamn(vis.node))}: frå ${ETIKETT[vis.fraa]} til <span class="prikk p-ovd" aria-hidden="true">✓</span> Øvd</span>`
+      : `<span class="melding rett">Rett. Dette er eksamensnivå.</span>`;
+    const vidare = att
+      ? `<button class="primar" data-h="del:${att.del}">Prøv Del ${att.del}</button>`
+      : `<span class="panel-knappar"><a class="knapp sekundar" href="./">Sjå kartet</a><a class="knapp primar" href="#">Vidare</a></span>`;
+    etter = `<div class="panel"><div class="panel-rad">${ros}${vidare}</div></div>`;
+  }
   const sjekk = q.sjekkliste
     ? `<div class="panel"><p><b>Dette skal stå på papiret</b></p><ul class="sjekkliste">${q.sjekkliste
         .map((p) => `<li><label><input type="checkbox"><span>${tekst(p)}</span></label></li>`)
@@ -323,7 +358,7 @@ function teiknStor(tilTopp = false) {
     const a = valt == null ? null : alternativ[valt];
     rett = a?.rett === true;
     if (rett) melding = `<p class="melding rett">${grep.key === "svar" ? tekst(oppg.svar.forklaring) : "Ja."}</p>`;
-    else if (a) melding = `<p class="melding feil">${grep.key === "svar" ? `<b>Svaret ditt tyder på at du tenkjer:</b> ${tekst(a.misoppfatning)}` : tekst(a.hint)}</p>`;
+    else if (a) melding = `<p class="melding feil">${grep.key === "svar" ? `<b>Vanleg felle:</b> ${tekst(a.misoppfatning)} Prøv ein gong til.` : tekst(a.hint)}</p>`;
     if (a && !a.rett && a.aspekt) melding += `<p><button class="sekundar" data-h="kontrast:${a.aspekt}">Tren på delferdigheita</button></p>`;
   }
   const framdrift = GREP.map((_, i) => `<span class="${i < g || (i === g && rett) ? "ferdig" : i === g ? "no" : ""}"></span>`).join("");
@@ -367,11 +402,16 @@ app.addEventListener("click", (e) => {
       const fus = vis.tema.fusjon.find((f) => f.id === a);
       if (fus && erRett(fus, vis.svar)) {
         framgang.fusjon[a] = true;
+        merkOving();
         lagre();
       }
     } else if (h === "kvifor") vis.kvifor[a] = Number(b);
     else if (h === "type") vis.i = finnSteg(vis.steg, a);
-    else if (h === "neste") vis.i = Math.min(vis.i + 1, vis.steg.length - 1);
+    else if (h === "neste") {
+      vis.i = Math.min(vis.i + 1, vis.steg.length - 1);
+      // Through contrast and generalization: the node is on its way.
+      if (vis.steg[vis.i].type === "fusjon" && merkOving(true)) lagre();
+    }
     else if (h === "del") vis.del = Number(a);
     teiknNode(h === "type" || h === "neste");
   } else {
