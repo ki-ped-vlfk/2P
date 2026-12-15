@@ -66,7 +66,7 @@ function kartSkjerm() {
       <span class="prikk prikk-${st}" aria-hidden="true"></span>${esc(bank.nodar[id].namn)}<span class="sr">, ${ETIKETT[st]}</span></button></li>`;
   };
 
-  const grupper = bank.kart
+  const grupper = bank.kartgrupper
     .map(
       (g) => `<section class="gruppe">
       <h2>${esc(g.namn)}</h2>

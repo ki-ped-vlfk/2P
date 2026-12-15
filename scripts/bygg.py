@@ -152,7 +152,7 @@ def build(kart: dict, tema_filer: list[dict]) -> tuple[dict, list[str], list[str
         "format": "kartleggar/1",
         "kart": {"kode": kart["kode"], "versjon": kart["versjon"], "namn": kart["namn"]},
         "tema": tema_ut,
-        "kart": kart_ut,
+        "kartgrupper": kart_ut,
         "forkunnskap": forkunnskap,
         "nodar": {
             n: {
