@@ -151,25 +151,6 @@ function oversikt() {
   teiknObs.observe(app);
 }
 
-// Layers by prerequisites inside the cluster: a node sits one layer below its deepest prerequisite.
-function lag(k) {
-  const inne = new Set(k.nodar);
-  const djupn = {};
-  const d = (n) => (djupn[n] ??= Math.max(0, ...bank.nodar[n].pre.filter((p) => inne.has(p)).map((p) => d(p) + 1)));
-  k.nodar.forEach(d);
-  const rader = [];
-  for (const n of k.nodar) (rader[djupn[n]] ??= []).push(n);
-  return rader;
-}
-
-// Prerequisite edges inside the cluster, without those implied by a longer chain.
-function reduserte(nodar) {
-  const inne = new Set(nodar);
-  const pre = (n) => bank.nodar[n].pre.filter((p) => inne.has(p));
-  const naar = (fra, mal, seen = new Set()) => pre(fra).some((p) => p === mal || (!seen.has(p) && (seen.add(p), naar(p, mal, seen))));
-  return nodar.flatMap((n) => pre(n).filter((p) => !pre(n).some((q) => q !== p && naar(q, p))).map((p) => [p, n]));
-}
-
 function klyngeSkjerm(id) {
   const k = klyngjer().find((x) => x.id === id);
   const stopp = stoppunkt();
@@ -180,28 +161,17 @@ function klyngeSkjerm(id) {
     <div class="klynge-topp g-${k.gi}">
       <span class="ikon">${IKON[k.id] ?? ""}</span>
       <div class="klynge-tittel"><h1>${esc(k.namn)}</h1>
-      <span class="meta">${kartlagt ? `${t.heilt} av ${k.nodar.length} kan du` : esc(k.gruppe.namn)}</span></div>
+      <span class="gruppemerke">${esc(k.gruppe.namn)}</span>${kartlagt ? `<span class="meta">${t.heilt} av ${k.nodar.length} kan du</span>` : ""}</div>
       ${
         k.kartlegg
           ? `<button class="${kartlagt ? "sekundar" : "primar"}" data-kartlegg="${esc(k.id)}">${kartlagt ? "Kartlegg på nytt" : "Kartlegg"}</button>`
           : `<span class="meta">Kartlegging kjem</span>`
       }
     </div>
-    <div class="lagkart">
-      <svg class="liner" aria-hidden="true"></svg>
-      ${lag(k)
-        .map((rad, i) => `<div class="lagrad"><span class="steg" aria-hidden="true">${i + 1}</span>${rad.map((n) => nodeKnapp(n, stopp)).join("")}</div>`)
-        .join("")}
-    </div>
-    <p class="meta hint">Det øvst kjem først. Pila viser kva som byggjer på kva.</p>
+    <ul class="kvister g-${k.gi}">${k.nodar.map((n) => `<li>${nodeKnapp(n, stopp)}</li>`).join("")}</ul>
     ${forklaring()}
     <dialog id="detalj"></dialog>`);
   bind();
-  const kantar = reduserte(k.nodar);
-  teikn(() => {
-    const el = (n) => app.querySelector(`.lagkart [data-node="${CSS.escape(n)}"]`);
-    return kantar.map(([p, n]) => ({ fra: el(p), til: el(n) }));
-  });
 }
 
 function bind() {
@@ -217,38 +187,8 @@ function bind() {
   document.getElementById("slett")?.addEventListener("click", slettDialog);
 }
 
-// Draw connector lines in the view's SVG layer, and redraw when the layout changes size.
+// Watches the home map's width; disconnected whenever another view is shown.
 let teiknObs = null;
-function teikn(kantar) {
-  const flate = app.querySelector(".lagkart");
-  const svgEl = flate.querySelector("svg.liner");
-  const draw = () => {
-    if (!flate.isConnected) return teiknObs?.disconnect();
-    const r0 = flate.getBoundingClientRect();
-    svgEl.setAttribute("width", r0.width);
-    svgEl.setAttribute("height", r0.height);
-    const pos = (el) => {
-      const r = el.getBoundingClientRect();
-      return { x: r.left - r0.left + r.width / 2, y: r.top - r0.top + r.height / 2, top: r.top - r0.top, bot: r.bottom - r0.top };
-    };
-    svgEl.innerHTML =
-      `<defs><marker id="pil" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" class="pilhovud"/></marker></defs>` +
-      kantar()
-        .filter((e) => e.fra && e.til)
-        .map((e) => {
-          const a = pos(e.fra);
-          const b = pos(e.til);
-          if (b.top < a.bot) return "";
-          const m = (a.bot + b.top) / 2;
-          return `<path d="M${a.x} ${a.bot} C${a.x} ${m} ${b.x} ${m} ${b.x} ${b.top - 2}" class="kant" marker-end="url(#pil)"/>`;
-        })
-        .join("");
-  };
-  draw();
-  teiknObs = new ResizeObserver(draw);
-  teiknObs.observe(flate);
-  document.fonts?.ready.then(draw);
-}
 
 // ---------- dialogs ----------
 
