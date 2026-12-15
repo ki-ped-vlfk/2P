@@ -52,10 +52,6 @@ button:focus-visible, a:focus-visible, summary:focus-visible { outline: 2px soli
 .s-ukjend { background: var(--t-ukjend); }
 
 /* ===== Mind map ===== */
-.tankekart, .lagkart { position: relative; }
-svg.liner { position: absolute; inset: 0; pointer-events: none; overflow: visible; }
-svg .kant { stroke: var(--t-kant-sterk); stroke-width: 1.5; fill: none; }
-svg .pilhovud { fill: var(--t-kant-sterk); }
 .g-1 { --g: var(--t-gruppe-1); } .g-2 { --g: var(--t-gruppe-2); } .g-3 { --g: var(--t-gruppe-3); } .g-4 { --g: var(--t-gruppe-4); }
 
 /* The home map is one SVG (site/kart.js). Group colours are fills and lines, text stays dark. */
@@ -109,14 +105,18 @@ svg.kart.smal { max-height: none; }
 /* topic map */
 .tilbake { display: inline-flex; align-items: center; min-height: 44px; color: var(--t-lenkje); text-decoration: none; font-weight: 600; }
 .tilbake:hover { text-decoration: underline; }
-.klynge-topp { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin: .25rem 0 1.75rem; }
-.klynge-topp .ikon { display: grid; place-items: center; flex: 0 0 auto; width: 3.5rem; height: 3.5rem; border-radius: 50%; background: var(--g); color: var(--t-paa-aksent); }
-.klynge-tittel { margin-right: auto; }
-.lagkart { display: flex; flex-direction: column; gap: 2.4rem; padding: .5rem 0; }
-.lagrad { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem 1rem; }
-.steg { display: none; }
-.hint { text-align: center; margin: 1.5rem 0 1rem; }
-.lagkart + .hint + .forklaring { justify-content: center; }
+.klynge-topp { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1rem; margin: .25rem 0 0; }
+.klynge-topp .ikon { display: grid; place-items: center; flex: 0 0 auto; width: 4.5rem; height: 4.5rem; border-radius: 50%; background: var(--g); color: var(--t-paa-aksent); }
+.klynge-topp .ikon svg { width: 44px; height: 44px; }
+.klynge-tittel { flex: 1 1 10rem; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .6rem; }
+.klynge-tittel h1 { flex-basis: 100%; margin: 0; }
+.gruppemerke { background: var(--g); color: var(--t-paa-aksent); border-radius: var(--t-r-pill); padding: 0 .6rem; font-size: .8125rem; font-weight: 700; }
+/* The topic page: a stem down from the icon, with a twig to each thing to know. */
+.kvister { list-style: none; max-width: 36rem; margin: 0 0 1.5rem 2.1rem; padding: .75rem 0 0; }
+.kvister li { position: relative; padding: .3rem 0 .3rem 2.1rem; }
+.kvister li::before { content: ""; position: absolute; left: 0; top: 0; width: 1.6rem; height: 50%; border-left: 4px solid var(--g); border-bottom: 4px solid var(--g); border-bottom-left-radius: 1.3rem; }
+.kvister li:not(:last-child)::after { content: ""; position: absolute; left: 0; top: 0; bottom: 0; border-left: 4px solid var(--g); }
+.kvister .node { display: flex; width: 100%; text-align: left; min-height: 2.75rem; font-size: 1rem; }
 
 /* ===== Question ===== */
 .sporsmal { max-width: 42rem; margin: 0 auto; }
@@ -163,18 +163,9 @@ dialog details p { margin: .4rem 0; }
 @media (max-width: 40rem) {
   main { padding: 1rem .75rem 2.5rem; }
   h1 { font-size: 1.6rem; }
-  /* The topic map becomes a numbered list without arrows; prerequisites are in the node card. */
-  .lagkart svg.liner { display: none; }
-  .lagkart { gap: .75rem; }
-  .lagrad { display: grid; grid-template-columns: 1.75rem minmax(0, 1fr); grid-auto-flow: row dense; gap: .4rem .6rem; justify-items: start; }
-  .lagrad .steg { grid-row: 1; }
-  .lagrad .node { grid-column: 2; }
-  .steg { grid-column: 1; display: grid; place-items: center; align-self: start; width: 1.75rem; height: 1.75rem; margin-top: .4rem; border-radius: 50%;
-    background: var(--t-roleg); font: 600 .8125rem/1 var(--t-font-mono); color: var(--t-dempa); }
-  .hint { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .kart .rund { transition: none; } }
 @media print {
   body { background: #fff; color: #000; }
-  .knapperad, .fot-knappar, .topp, svg.liner { display: none; }
+  .knapperad, .fot-knappar, .topp { display: none; }
 }
