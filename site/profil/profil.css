@@ -1,0 +1,81 @@
+/* ===== Profile: Vestland fylkeskommune / Nettskulen =====
+   Shared by every page in this repo (the mapper now, the exam trainer later).
+   Link it before the page's own stylesheet. Pages use only the role tokens (--t-*).
+
+   Rules from the profile:
+   - Twelve palette colours (--v-*). The blue in the coat of arms (#0070A1) is NOT a
+     profile colour: it is used only inside the logo, never for anything else.
+   - Roboto for body text, Roboto Slab for headings, Roboto Mono for short facts and numbers.
+
+   Contrast (WCAG 2.2): every palette colour is light, so none of them is used as text
+   on white. On white they are fills, with dark text (--v-mork) on top (4.98:1 or more).
+   In dark mode they may be text and lines on --v-mork (5.4:1 or more). */
+
+@font-face { font-family: 'Roboto'; font-style: normal; font-weight: 400 700; font-display: swap;
+  src: url(fonts/roboto-latin.woff2) format('woff2'); }
+@font-face { font-family: 'Roboto Slab'; font-style: normal; font-weight: 400 700; font-display: swap;
+  src: url(fonts/roboto-slab-latin.woff2) format('woff2'); }
+@font-face { font-family: 'Roboto Mono'; font-style: normal; font-weight: 400 600; font-display: swap;
+  src: url(fonts/roboto-mono-latin.woff2) format('woff2'); }
+
+:root {
+  /* The twelve profile colours */
+  --v-lysbla: #9ADBE8;   --v-rosa: #E06287;     --v-lilla: #CAA2DD;    --v-oliven: #E1D555;
+  --v-turkis: #00C7B1;   --v-lime: #B7DD79;     --v-gul: #FDDA25;      --v-raud: #FF5C39;
+  --v-gron: #50A684;     --v-mynte: #3CDBC0;    --v-oransje: #FF9E1B;  --v-lysrosa: #F8B5C4;
+  /* Neutrals: the dark ink of the logo, and white */
+  --v-mork: #1E1E1C;
+  --v-kvit: #FFFFFF;
+
+  color-scheme: light dark;
+  /* Surfaces and text */
+  --t-bg: light-dark(var(--v-kvit), var(--v-mork));
+  --t-flate: light-dark(var(--v-kvit), color-mix(in srgb, var(--v-kvit) 6%, var(--v-mork)));
+  --t-roleg: light-dark(color-mix(in srgb, var(--v-lysbla) 18%, var(--v-kvit)), color-mix(in srgb, var(--v-kvit) 11%, var(--v-mork)));
+  --t-kant: light-dark(color-mix(in srgb, var(--v-mork) 14%, var(--v-kvit)), color-mix(in srgb, var(--v-kvit) 18%, var(--v-mork)));
+  --t-kant-sterk: light-dark(color-mix(in srgb, var(--v-mork) 58%, var(--v-kvit)), color-mix(in srgb, var(--v-kvit) 45%, var(--v-mork)));
+  --t-tekst: light-dark(var(--v-mork), color-mix(in srgb, var(--v-kvit) 92%, var(--v-mork)));
+  --t-tekst-sterk: light-dark(var(--v-mork), var(--v-kvit));
+  --t-dempa: light-dark(color-mix(in srgb, var(--v-mork) 75%, var(--v-kvit)), color-mix(in srgb, var(--v-kvit) 72%, var(--v-mork)));
+  /* Accent: turquoise as a fill with dark text on it */
+  --t-aksent: var(--v-turkis);
+  --t-aksent-hover: var(--v-mynte);
+  --t-aksent-mjuk: light-dark(color-mix(in srgb, var(--v-turkis) 16%, var(--v-kvit)), color-mix(in srgb, var(--v-turkis) 22%, var(--v-mork)));
+  --t-paa-aksent: var(--v-mork);
+  --t-lenkje: light-dark(var(--v-mork), var(--v-lysbla));
+  --t-lenkje-strek: light-dark(var(--v-turkis), var(--v-lysbla));
+  --t-fokus: light-dark(var(--v-mork), var(--v-gul));
+  --t-val: var(--v-gul);
+  --t-paa-val: var(--v-mork);
+  /* Status: green = kan, yellow = delvis, red = øv på. Always with a sign as well. */
+  --t-kan: var(--v-gron);
+  --t-kan-mjuk: light-dark(color-mix(in srgb, var(--v-gron) 22%, var(--v-kvit)), color-mix(in srgb, var(--v-gron) 30%, var(--v-mork)));
+  --t-delvis: var(--v-gul);
+  --t-delvis-mjuk: light-dark(color-mix(in srgb, var(--v-gul) 28%, var(--v-kvit)), color-mix(in srgb, var(--v-gul) 24%, var(--v-mork)));
+  --t-ov: var(--v-raud);
+  --t-ov-mjuk: light-dark(color-mix(in srgb, var(--v-raud) 18%, var(--v-kvit)), color-mix(in srgb, var(--v-raud) 28%, var(--v-mork)));
+  --t-ukjend: var(--t-kant-sterk);
+  /* The four topic groups */
+  --t-gruppe-1: var(--v-lysbla);
+  --t-gruppe-2: var(--v-oransje);
+  --t-gruppe-3: var(--v-lilla);
+  --t-gruppe-4: var(--v-lime);
+  /* Type */
+  --t-font-tittel: 'Roboto Slab', Georgia, serif;
+  --t-font: 'Roboto', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --t-font-mono: 'Roboto Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
+  --t-tittel-vekt: 600;
+  /* Shape */
+  --t-r-sm: 4px; --t-r: 8px; --t-r-lg: 12px; --t-r-pill: 999px;
+  --t-skugge: 0 1px 2px rgba(30, 30, 28, .10);
+  --t-skugge-dialog: 0 12px 32px rgba(30, 30, 28, .28);
+}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+
+/* The logo keeps its own colours. On a dark page it sits on a white plate so the
+   dark wordmark and the coat-of-arms blue stay readable. */
+.v-logo { display: inline-block; height: 2rem; width: auto; vertical-align: middle; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .v-logo-plate { background: var(--v-kvit); } }
+:root[data-theme="dark"] .v-logo-plate { background: var(--v-kvit); }
+.v-logo-plate { display: inline-flex; align-items: center; padding: .25rem .5rem; border-radius: var(--t-r-sm); }
