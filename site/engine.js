@@ -1,13 +1,18 @@
 // Adaptive engine for the 2P competence mapper. Pure functions, no DOM.
 //
 // Strategy per topic:
-//  1. Ask the untested node with the most untested prerequisites ("start high").
-//  2. Correct and sure: the node is "heilt", and its prerequisites are inferred "heilt".
+//  1. The first question is in the middle of the chain, so a weak student does not start
+//     with the hardest question. After that, ask the untested node with most untested
+//     prerequisites.
+//  2. Correct and sure: the node is "heilt". Its prerequisites in the same topic become
+//     "truleg" (probably known), a weaker state that is shown lighter, is not counted as
+//     known and is not exported. Questions marked `utlei: false` (recall) infer nothing.
 //  3. Correct but guessed: the node is "delvis", and its direct prerequisites are checked.
-//  4. Wrong: the node is "ikkje", and its direct prerequisites are checked ("go down the chain").
-//     If they all hold, the node is asked again with its second question; a correct
-//     answer then lifts it to "delvis". This way one slip does not decide a node.
-//  5. Nodes whose prerequisite failed are not asked; they stay unknown.
+//  4. Wrong: the node is "ikkje", and its direct prerequisites are checked ("go down the
+//     chain"), also those that are only "truleg". If they hold, the node gets a second
+//     question; a correct answer then lifts it to "delvis".
+//  5. When nothing untested is left, one "truleg" node is spot-checked per topic.
+//  6. Nodes whose prerequisite failed are not asked; they stay unknown.
 
 export const VERDIAR = ["ikkje", "delvis", "heilt"];
 
@@ -16,6 +21,8 @@ export function createSession(bank, temaIds, opts = {}) {
   const maxPerTema = opts.maxPerTema ?? 14;
   const byNode = {};
   for (const q of bank.sporsmal) (byNode[q.node] ??= []).push(q);
+  // A different question first each time when a node has several.
+  for (const n of Object.keys(byNode)) byNode[n] = shuffled(byNode[n], rng).map((o) => o.x);
   return {
     bank,
     rng,
@@ -23,12 +30,13 @@ export function createSession(bank, temaIds, opts = {}) {
     byNode,
     temaQueue: temaIds.filter((id) => bank.tema.some((t) => t.id === id)),
     temaIdx: 0,
-    status: {}, // node -> { verdi, kjelde: "testa" | "utleidd", misoppfatning? }
+    status: {}, // node -> { verdi, kjelde: "testa" | "utleidd", sikker?, misoppfatning? }
     asked: {}, // node -> number of questions asked
     stack: [], // pending steps: { node, confirm?: boolean }
     svar: [], // answer log
     current: null,
     perTema: {},
+    stikk: {}, // tema -> spot check done
   };
 }
 
@@ -63,6 +71,8 @@ function testablePre(s, node) {
   return (s.bank.nodar[node]?.pre ?? []).filter((p) => s.byNode[p]);
 }
 
+const testa = (st) => st?.kjelde === "testa";
+
 function blocked(s, node) {
   for (const a of ancestors(s, node)) if (s.status[a]?.verdi === "ikkje") return true;
   return false;
@@ -75,15 +85,31 @@ function questionFor(s, node) {
 
 function pickStart(s, temaId) {
   const tema = s.bank.tema.find((t) => t.id === temaId);
-  const order = (n) => {
-    const i = tema.nodar.indexOf(n);
-    return i < 0 ? -1 : i;
-  };
-  const cands = scope(s, temaId).filter((n) => !s.status[n] && !blocked(s, n) && questionFor(s, n));
-  if (!cands.length) return null;
+  const order = (n) => tema.nodar.indexOf(n);
+  const inScope = scope(s, temaId);
   const score = (n) => [...ancestors(s, n)].filter((a) => !s.status[a] && s.byNode[a]).length;
-  cands.sort((a, b) => score(b) - score(a) || order(a) - order(b));
-  return cands[0];
+  const cands = inScope.filter((n) => !s.status[n] && !blocked(s, n) && questionFor(s, n));
+
+  if (cands.length) {
+    if (!s.perTema[temaId]) {
+      // First question: the node nearest the middle of the longest chain.
+      const maks = Math.max(...cands.map(score));
+      const mal = Math.round(maks / 2);
+      cands.sort((a, b) => Math.abs(score(a) - mal) - Math.abs(score(b) - mal) || order(a) - order(b));
+    } else {
+      cands.sort((a, b) => score(b) - score(a) || order(a) - order(b));
+    }
+    return cands[0];
+  }
+
+  // Spot check: one "truleg" node in the middle of what was inferred.
+  if (s.stikk[temaId]) return null;
+  const truleg = inScope.filter((n) => s.status[n]?.verdi === "truleg" && questionFor(s, n));
+  if (!truleg.length) return null;
+  s.stikk[temaId] = true;
+  const djupn = (n) => ancestors(s, n).size;
+  truleg.sort((a, b) => djupn(a) - djupn(b) || order(a) - order(b));
+  return truleg[Math.floor(truleg.length / 2)];
 }
 
 function shuffled(arr, rng) {
@@ -109,14 +135,15 @@ export function next(s) {
     if (count < s.maxPerTema) {
       while (s.stack.length && !node) {
         const step = s.stack.pop();
+        const st = s.status[step.node];
         if (step.confirm) {
-          const st = s.status[step.node];
           const preOk = testablePre(s, step.node).every((p) => s.status[p]?.verdi !== "ikkje");
-          if (st?.verdi === "ikkje" && st.kjelde === "testa" && preOk && questionFor(s, step.node)) {
+          if (st?.verdi === "ikkje" && testa(st) && preOk && questionFor(s, step.node)) {
             node = step.node;
             confirm = true;
           }
-        } else if (!s.status[step.node] && !blocked(s, step.node) && questionFor(s, step.node)) {
+        } else if (!testa(st) && !blocked(s, step.node) && questionFor(s, step.node)) {
+          // An inferred status never stops a check.
           node = step.node;
         }
       }
@@ -140,7 +167,7 @@ export function next(s) {
   return null;
 }
 
-// altIndex: index into q.alternativ (original order), or null for "Eg veit ikkje".
+// altIndex: index into q.alternativ (original order), or null for "Veit ikkje".
 export function answer(s, altIndex, sikker) {
   const { q, confirm, tema } = s.current;
   const node = q.node;
@@ -159,36 +186,43 @@ export function answer(s, altIndex, sikker) {
 
   if (rett && sikker) {
     s.status[node] = { verdi: "heilt", kjelde: "testa" };
-    for (const a of ancestors(s, node)) {
-      if (!s.status[a]) s.status[a] = { verdi: "heilt", kjelde: "utleidd" };
+    if (q.utlei !== false) {
+      const inScope = new Set(scope(s, tema));
+      for (const a of ancestors(s, node)) {
+        if (!s.status[a] && (inScope.has(a) || s.bank.tema.find((t) => t.id === tema).nodar.includes(a))) {
+          s.status[a] = { verdi: "truleg", kjelde: "utleidd" };
+        }
+      }
     }
   } else if (rett) {
     s.status[node] = { verdi: "delvis", kjelde: "testa" };
     for (const p of testablePre(s, node).reverse()) s.stack.push({ node: p });
   } else {
-    s.status[node] = { verdi: "ikkje", kjelde: "testa", misoppfatning: alt?.misoppfatning ?? null };
+    s.status[node] = { verdi: "ikkje", kjelde: "testa", sikker: !!sikker, misoppfatning: alt?.misoppfatning ?? null };
     if ((s.byNode[node]?.length ?? 0) > s.asked[node]) s.stack.push({ node, confirm: true });
     for (const p of testablePre(s, node).reverse()) s.stack.push({ node: p });
   }
   s.current = null;
 }
 
-// Summary for the result screen.
+// Summary: counts per topic, stop points and what is known.
 export function result(s) {
   const tema = s.temaQueue.map((id) => {
     const t = s.bank.tema.find((x) => x.id === id);
     const nodar = t.nodar.map((n) => ({ id: n, ...(s.status[n] ?? { verdi: null }) }));
-    const tal = { heilt: 0, delvis: 0, ikkje: 0, ukjend: 0 };
+    const tal = { heilt: 0, truleg: 0, delvis: 0, ikkje: 0, ukjend: 0 };
     for (const n of nodar) tal[n.verdi ?? "ukjend"]++;
     return { id, namn: t.namn, nodar, tal };
   });
 
-  // Stop points: failing nodes whose own prerequisites did not fail.
+  // Stop points: tested, failing nodes whose own prerequisites did not fail.
+  // Wrong and sure comes first: it is the strongest sign of a misconception.
+  const vekt = (st) => (st.verdi === "ikkje" ? (st.sikker ? 0 : 1) : 2);
   const stopp = Object.entries(s.status)
-    .filter(([, st]) => st.verdi !== "heilt" && st.kjelde === "testa")
+    .filter(([, st]) => (st.verdi === "ikkje" || st.verdi === "delvis") && testa(st))
     .filter(([n]) => !(s.bank.nodar[n]?.pre ?? []).some((p) => s.status[p]?.verdi === "ikkje"))
     .map(([n, st]) => ({ node: n, ...st, djupn: ancestors(s, n).size }))
-    .sort((a, b) => (a.verdi === b.verdi ? 0 : a.verdi === "ikkje" ? -1 : 1) || a.djupn - b.djupn);
+    .sort((a, b) => vekt(a) - vekt(b) || a.djupn - b.djupn);
 
   const kan = Object.entries(s.status)
     .filter(([, st]) => st.verdi === "heilt")
@@ -198,9 +232,10 @@ export function result(s) {
 }
 
 // Overlay in the fagkart format (docs/FORMAT.md § Overleggsformat, type eigenvurdering).
+// Only tested results are exported: an unmarked node means unknown.
 export function overlegg(s, now = new Date(), visning = "0.1.0") {
   const merke = {};
-  for (const [n, st] of Object.entries(s.status)) merke[n] = st.verdi;
+  for (const [n, st] of Object.entries(s.status)) if (VERDIAR.includes(st.verdi)) merke[n] = st.verdi;
   const notat = result(s)
     .stopp.filter((x) => x.misoppfatning)
     .map((x) => ({ node: x.node, tekst: `Kartleggaren: svaret tyder på denne misoppfatninga: ${x.misoppfatning}` }));

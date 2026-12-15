@@ -26,20 +26,44 @@ function run(temaIds, policy) {
   return s;
 }
 
-test("all correct and sure: few questions, everything in scope is heilt", () => {
+test("all correct and sure: fewer questions than nodes, nothing failing, inferred nodes are only truleg", () => {
   const s = run(["prosent"], (q) => [rett(q), true]);
   const r = result(s);
   assert.ok(s.svar.length < scope(s, "prosent").length, `asked ${s.svar.length}`);
   assert.equal(r.tema[0].tal.ikkje, 0);
   assert.equal(r.tema[0].tal.ukjend, 0);
   assert.equal(r.stopp.length, 0);
+  for (const st of Object.values(s.status)) assert.ok(st.kjelde === "testa" ? st.verdi === "heilt" : st.verdi === "truleg");
 });
 
-test("starts high in the chain", () => {
-  const s = createSession(bank, ["prosent"], { rng: fixedRng });
-  const first = next(s).q.node;
-  assert.notEqual(first, "2P/brok-desimal-prosent");
-  assert.ok(bank.nodar[first].pre.length > 0);
+test("starts in the middle of the chain, not at the top or bottom", () => {
+  for (const tema of ["prosent", "statistikk"]) {
+    const s = createSession(bank, [tema], { rng: fixedRng });
+    const first = next(s).q.node;
+    const all = scope(s, tema).map((n) => ancestorsOf(n).size);
+    const d = ancestorsOf(first).size;
+    assert.ok(d > 0 && d < Math.max(...all), `${tema}: ${first} has ${d} ancestors`);
+  }
+});
+
+test("inference stays inside the topic and skips recall questions", () => {
+  const s = run(["prosent", "statistikk"], (q) => [rett(q), true]);
+  assert.equal(s.status["2P/likning-og-losing"], undefined);
+  assert.equal(s.status["2P/grafisk-losing"], undefined);
+  const s13 = s.svar.find((x) => x.id === "s13");
+  if (s13) assert.equal(s.status["2P/kvartilar"]?.kjelde ?? "testa", "testa");
+});
+
+test("a spot check asks one inferred node per topic", () => {
+  const s = run(["statistikk"], (q) => [rett(q), true]);
+  assert.ok(s.stikk.statistikk);
+});
+
+test("truleg is not exported", () => {
+  const s = run(["prosent"], (q) => [rett(q), true]);
+  const o = overlegg(s);
+  for (const v of Object.values(o.merke)) assert.notEqual(v, "truleg");
+  assert.ok(Object.values(s.status).some((x) => x.verdi === "truleg"));
 });
 
 test("a gap in vekstfaktor is found as the stop point, and nodes above it are not marked heilt", () => {
@@ -48,7 +72,7 @@ test("a gap in vekstfaktor is found as the stop point, and nodes above it are no
   const noder = r.stopp.map((x) => x.node);
   assert.ok(noder.includes("2P/vekstfaktor"), JSON.stringify(r.stopp));
   assert.notEqual(s.status["2P/fleire-endringar"]?.verdi, "heilt");
-  assert.equal(s.status["2P/brok-desimal-prosent"]?.verdi, "heilt");
+  assert.ok(["heilt", "truleg"].includes(s.status["2P/brok-desimal-prosent"]?.verdi));
   const vf = r.stopp.find((x) => x.node === "2P/vekstfaktor");
   assert.ok(vf.misoppfatning);
 });

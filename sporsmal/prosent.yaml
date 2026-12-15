@@ -56,17 +56,17 @@ sporsmal:
     node: 2P/prosentvis-endring
     del: 1
     kritisk_aspekt: 'Den prosentvise endringa blir rekna av startverdien.'
-    stamme: 'Talet på elevar ved ein skule aukar frå $400$ til $500$. Kor mange prosent er auken?'
+    stamme: 'Talet på elevar ved ein skule aukar frå $400$ til $460$. Kor mange prosent er auken?'
     alternativ:
-      - tekst: '$25\,\%$'
+      - tekst: '$15\,\%$'
         rett: true
-      - tekst: '$20\,\%$'
+      - tekst: '$13\,\%$'
         misoppfatning: 'At ein kan dele endringa på den nye verdien. Ein deler på startverdien $400$.'
-      - tekst: '$100\,\%$'
-        misoppfatning: 'At auken i tal kan lesast som prosent. $100$ elevar må setjast i forhold til $400$.'
-      - tekst: '$125\,\%$'
-        misoppfatning: 'At ny verdi delt på gammal verdi er auken. $125\,\%$ er den nye verdien i prosent av den gamle, auken er $25\,\%$.'
-    forklaring: 'Auken er $100$. $\frac{100}{400} = 0{,}25 = 25\,\%$.'
+      - tekst: '$60\,\%$'
+        misoppfatning: 'At auken i tal kan lesast som prosent. $60$ elevar må setjast i forhold til $400$.'
+      - tekst: '$115\,\%$'
+        misoppfatning: 'At ny verdi delt på gammal verdi er auken. $115\,\%$ er den nye verdien i prosent av den gamle, auken er $15\,\%$.'
+    forklaring: 'Auken er $60$. $\frac{60}{400} = 0{,}15 = 15\,\%$.'
 
   - id: p05
     node: 2P/prosentpoeng
@@ -76,11 +76,11 @@ sporsmal:
     alternativ:
       - tekst: 'Renta har auka med $1$ prosentpoeng, som er ein auke på $25\,\%$.'
         rett: true
-      - tekst: 'Renta har auka med $1\,\%$.'
+      - tekst: 'Renta har auka med $1\,\%$, som er $1$ prosentpoeng.'
         misoppfatning: 'At «auke med $1$ prosent» og «auke med $1$ prosentpoeng» betyr det same.'
-      - tekst: 'Renta har auka med $25$ prosentpoeng.'
+      - tekst: 'Renta har auka med $25$ prosentpoeng, som er $1\,\%$.'
         misoppfatning: 'At prosentpoeng er den relative endringa. Prosentpoeng er differansen $5 - 4 = 1$.'
-      - tekst: 'Renta har auka med $20\,\%$.'
+      - tekst: 'Renta har auka med $1$ prosentpoeng, som er ein auke på $20\,\%$.'
         misoppfatning: 'At ein kan dele endringa på den nye renta. Ein deler på startverdien: $\frac{1}{4} = 25\,\%$.'
     forklaring: 'Differansen er $5 - 4 = 1$ prosentpoeng. I forhold til startverdien er det $\frac{1}{4} = 25\,\%$.'
 
@@ -104,7 +104,7 @@ sporsmal:
     node: 2P/vekstfaktor
     del: 1
     kritisk_aspekt: 'Vekstfaktoren er $1$ pluss eller minus endringa som desimaltal.'
-    stamme: 'Ein vare blir sett ned med $20\,\%$. Kva er vekstfaktoren?'
+    stamme: 'Ei vare blir sett ned med $20\,\%$. Kva er vekstfaktoren?'
     alternativ:
       - tekst: '$0{,}80$'
         rett: true
@@ -205,23 +205,24 @@ sporsmal:
     node: 2P/eksponentiell-modell
     del: 1
     kritisk_aspekt: 'Vekstfaktoren under $1$ fortel kor mange prosent som forsvinn kvar periode.'
-    stamme: 'Modellen $f(x) = 2400 \cdot 0{,}92^x$ viser kor mange hjortar det er i eit område $x$ år etter 2025. Kva fortel modellen?'
+    stamme: 'Modellen $f(x) = 2400 \cdot 0{,}92^x$ viser kor mange hjortar det er i eit område $x$ år etter $2025$. Kva fortel modellen?'
     alternativ:
-      - tekst: 'Det var $2400$ hjortar i 2025, og talet minkar med $8\,\%$ per år.'
+      - tekst: 'Det var $2400$ hjortar i $2025$, og talet minkar med $8\,\%$ per år.'
         rett: true
-      - tekst: 'Det var $2400$ hjortar i 2025, og talet minkar med $92\,\%$ per år.'
+      - tekst: 'Det var $2400$ hjortar i $2025$, og talet minkar med $92\,\%$ per år.'
         misoppfatning: 'At vekstfaktoren er nedgangen. $0{,}92$ betyr at $92\,\%$ er att, så nedgangen er $8\,\%$.'
-      - tekst: 'Det var $2400$ hjortar i 2025, og talet minkar med $8$ dyr per år.'
+      - tekst: 'Det var $2400$ hjortar i $2025$, og talet minkar med $8$ dyr per år.'
         misoppfatning: 'At ein eksponentiell modell minkar med eit fast tal. Han minkar med ein fast prosent.'
-      - tekst: 'Det var $2400 \cdot 0{,}92$ hjortar i 2025.'
+      - tekst: 'Det var $2400 \cdot 0{,}92$ hjortar i $2025$.'
         misoppfatning: 'At startverdien er $a \cdot b$. Når $x = 0$, er $0{,}92^0 = 1$, så startverdien er $a = 2400$.'
     forklaring: '$a = 2400$ er talet når $x = 0$. $b = 0{,}92 = 1 - 0{,}08$, altså $8\,\%$ nedgang per år.'
 
   - id: p14
     node: 2P/eksponentiell-regresjon
     del: 2
+    utlei: false
     kritisk_aspekt: 'Prosentvis vekst les du av $b$ som $(b - 1) \cdot 100\,\%$.'
-    stamme: 'Eksponentiell regresjon i GeoGebra gir modellen $f(x) = 812 \cdot 1{,}058^x$ for prisen på ei vare $x$ år etter 2020. Kor mange prosent aukar prisen per år ifølgje modellen?'
+    stamme: 'Eksponentiell regresjon i GeoGebra gir modellen $f(x) = 812 \cdot 1{,}058^x$ for prisen på ei vare $x$ år etter $2020$. Kor mange prosent aukar prisen per år ifølgje modellen?'
     alternativ:
       - tekst: '$5{,}8\,\%$'
         rett: true
@@ -237,7 +238,7 @@ sporsmal:
     node: 2P/finne-tid-eller-prosent
     del: 2
     kritisk_aspekt: 'Når tida er ukjend, står ho i eksponenten, og ein må løyse ei likning.'
-    stamme: 'Du set inn $50\,000$ kr med $5{,}5\,\%$ rente per år. Du vil vite kor mange år det tek før du har $75\,000$ kr. Kva likning skal du løyse, til dømes i CAS?'
+    stamme: 'Du set inn $50\,000$ kr med $5{,}5\,\%$ rente per år. Du vil vite kor mange år det tek før du har $75\,000$ kr. Kva likning skal du løyse?'
     alternativ:
       - tekst: '$50\,000 \cdot 1{,}055^x = 75\,000$'
         rett: true
@@ -247,7 +248,7 @@ sporsmal:
         misoppfatning: 'At ein kan finne tida ved å dele. Tida står i eksponenten, så likninga må løysast.'
       - tekst: '$x = 50\,000 \cdot 1{,}055^{75\,000}$'
         misoppfatning: 'At sluttverdien skal stå i eksponenten. Eksponenten er talet på år.'
-    forklaring: 'Saldoen etter $x$ år er $50\,000 \cdot 1{,}055^x$. Set han lik $75\,000$ og løys med `Løs(...)` i CAS eller skjering mellom grafar.'
+    forklaring: 'Saldoen etter $x$ år er $50\,000 \cdot 1{,}055^x$. Set han lik $75\,000$ og løys likninga i CAS eller med skjeringspunkt mellom grafar.'
 
   - id: p16
     node: 2P/lese-program

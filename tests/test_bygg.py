@@ -23,6 +23,15 @@ class TestBygg(unittest.TestCase):
         bank, _, warnings = bygg.build(KART, FILER)
         self.assertEqual(warnings, [])
 
+    def test_map_covers_the_whole_core_path(self):
+        bank, _, _ = bygg.build(KART, FILER)
+        loeype = next(l for l in KART["loeyper"] if l["id"] == bygg.LOEYPE)["nodar"]
+        i_kartet = [n for g in bank["kartgrupper"] for k in g["klyngjer"] for n in k["nodar"]]
+        self.assertEqual(sorted(i_kartet), sorted(loeype))
+        self.assertEqual(bank["kart"]["kode"], "2P")
+        for n in i_kartet:
+            self.assertIn(n, bank["nodar"])
+
     def test_unknown_node_is_an_error(self):
         filer = copy.deepcopy(FILER)
         filer[0]["sporsmal"][0]["node"] = "2P/finst-ikkje"
