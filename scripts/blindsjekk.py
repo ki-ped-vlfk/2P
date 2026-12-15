@@ -54,6 +54,8 @@ def _walk(node, path, context, out):
     here = [*path[:-1], str(ident)] if ident else path
     if isinstance(node.get("tekst"), list):  # a large task: the text is the context for its steps
         context = "".join(str(bit.get("t", "")) for bit in node["tekst"])
+        if isinstance(node.get("figur"), dict):  # the figure of a large task belongs to its text
+            context += f" [Figur: {node['figur'].get('alt', '')}]"
     if _is_task(node):
         out.append({"key": "/".join(here), "node": node, "context": context})
     for name, child in node.items():

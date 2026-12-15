@@ -1,0 +1,54 @@
+# Kritiske aspekt for Geometri. Dei same aspekta står som `kritisk_aspekt` i sporsmal/geometri.yaml.
+tema: geometri
+aspekt:
+  - id: oa-hogd
+    node: 2P/omkrets-og-areal
+    tekst: 'Høgda står normalt på grunnlinja. Ho er ikkje den skrå sida.'
+  - id: oa-lengd-flate
+    node: 2P/omkrets-og-areal
+    tekst: 'Omkrets er lengda rundt. Areal er flata inni.'
+  - id: sf-del-opp
+    node: 2P/samansette-figurar
+    tekst: 'Del figuren i enkle former, eller trekk frå den delen som manglar.'
+  - id: sf-ytterkant
+    node: 2P/samansette-figurar
+    tekst: 'Omkrets er berre kanten utanpå. Delelinjer tel ikkje.'
+  - id: sir-radius
+    node: 2P/sirkel
+    tekst: 'Radius er halve diameteren. Arealformelen brukar radius.'
+  - id: sir-kvadrat
+    node: 2P/sirkel
+    tekst: 'Dobbel radius gir dobbel omkrets, men fire gonger så stort areal.'
+  - id: py-retning
+    node: 2P/pytagoras
+    tekst: 'Ukjend hypotenus: legg saman kvadrata. Ukjend katet: trekk frå.'
+  - id: py-hypotenus
+    node: 2P/pytagoras
+    tekst: 'Hypotenusen er den lengste sida og ligg mot den rette vinkelen.'
+  - id: vo-grunnflate
+    node: 2P/volum
+    tekst: 'Volum er arealet av grunnflata gonga med høgda.'
+  - id: vo-liter
+    node: 2P/volum
+    tekst: 'Ein kubikkdesimeter er ein liter, og ein kubikkmeter er $1000$ liter.'
+  - id: kpk-tredel
+    node: 2P/kjegle-pyramide-kule
+    tekst: 'Kjegle og pyramide har ein tredjedel av volumet til sylinder og prisme.'
+  - id: kpk-hogd
+    node: 2P/kjegle-pyramide-kule
+    tekst: 'Bruk høgda rett opp, ikkje den skrå sidekanten.'
+  - id: fo-forhold
+    node: 2P/formlikskap
+    tekst: 'I formlike figurar er alle lengder gonga med det same talet.'
+  - id: fo-areal
+    node: 2P/formlikskap
+    tekst: 'Når lengdene blir gonga med $k$, blir arealet gonga med $k^2$.'
+  - id: ftr-samsvar
+    node: 2P/formlike-trekantar
+    tekst: 'Set opp forholdet mellom sider som svarar til kvarandre.'
+  - id: ma-lengder
+    node: 2P/maalestokk
+    tekst: 'Målestokk $1 : n$ tyder at $1$ cm på kartet er $n$ cm i røynda.'
+  - id: rm-veg
+    node: 2P/rekne-med-maalestokk
+    tekst: 'Frå kart til røynd gongar du med $n$. Frå røynd til kart deler du på $n$.'
