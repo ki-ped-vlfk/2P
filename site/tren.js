@@ -1,3 +1,4 @@
+import { figurSvg } from "./figur.js";
 import { startsteg, stegFor, finnSteg, nodeForAspekt, faktaVurdering, nodeFerdig, forslag, synleg, ovingsmerke } from "./trening.js";
 
 const KARTLEGGING = "kartleggar-2P-status"; // written by the mapper, read-only here
@@ -102,6 +103,7 @@ function oppgaveHtml(q, svar, { kolonne = false, brei = false } = {}) {
   return `<div class="kort${brei ? " brei" : ""}">
     <p>${tekst(q.stamme)}</p>
     ${q.tabell ? tabellHtml(q.tabell) : ""}
+    ${figurSvg(q.figur)}
     ${q.kode ? `<pre class="kode"><code>${esc(q.kode)}</code></pre>` : ""}
     ${valHtml(q.alternativ, valt, `svar:${q.id}`, kolonne)}
     <div aria-live="polite">${melding}</div>
@@ -372,6 +374,7 @@ function teiknStor(tilTopp = false) {
     <div class="tren-topp"><h1>${hjelp}</h1>
       <div class="framdrift" role="img" aria-label="Grep ${g + 1} av ${GREP.length}">${framdrift}</div></div>
     <p class="oppgavetekst">${tekstHtml}</p>
+    ${figurSvg(oppg.figur)}
     <section class="panel">
       <p><span class="grep-nr">${g < 4 ? `Grep ${g + 1} av 4` : "No er du klar"}</span></p>
       <h2 class="grep-tittel">${grep.tittel}</h2>

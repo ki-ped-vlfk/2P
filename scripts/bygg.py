@@ -14,6 +14,8 @@ from pathlib import Path
 
 import yaml
 
+from figur import check_figur
+
 ROOT = Path(__file__).resolve().parent.parent
 KART = ROOT / "data" / "2P.json"
 SPORSMAL = ROOT / "sporsmal"
@@ -154,6 +156,7 @@ def build(kart: dict, tema_filer: list[dict]) -> tuple[dict, list[str], list[str
             if tabell:
                 for celle in [*tabell.get("hovud", []), *(c for r in tabell.get("rader", []) for c in r)]:
                     check_text(errors, f"{where} tabell", str(celle))
+            figur = check_figur(errors, where, q.get("figur"))
 
             sporsmal.append({
                 "id": qid,
@@ -163,6 +166,7 @@ def build(kart: dict, tema_filer: list[dict]) -> tuple[dict, list[str], list[str
                 "kritisk_aspekt": q.get("kritisk_aspekt"),
                 "stamme": q.get("stamme"),
                 **({"tabell": tabell} if tabell else {}),
+                **({"figur": figur} if figur else {}),
                 **({"kode": q["kode"].rstrip("\n")} if q.get("kode") else {}),
                 "alternativ": [
                     {"tekst": a["tekst"], **({"rett": True} if a.get("rett") else {"misoppfatning": a.get("misoppfatning")})}

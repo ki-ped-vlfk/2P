@@ -60,9 +60,12 @@ store:
 ```
 
 Ei `<oppgåve>` har same form som i spørsmålsbanken (`sporsmal/README.md`): `id`, `stamme`, valfri
-`tabell` og `kode`, `alternativ` (2 til 5, nøyaktig eitt rett, kvart feilsvar med `misoppfatning`)
+`tabell`, `figur` og `kode`, `alternativ` (2 til 5, nøyaktig eitt rett, kvart feilsvar med `misoppfatning`)
 og `forklaring`. Eit feilsvar kan i tillegg ha `aspekt`: då sender trenaren eleven til kontrastparet
 for det aspektet.
+
+`figur` (enkel teikning av trekant, rektangel, sirkel, prisme osv.) er skildra i `sporsmal/README.md`
+under «Figur». Ei stor oppgåve kan òg ha `figur`, på same nivå som `tekst`; ho blir vist under teksten.
 
 Reglar:
 

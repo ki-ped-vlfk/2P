@@ -15,6 +15,10 @@ sporsmal:
     tabell:                          # valfri
       hovud: ['$x$', '$0$']
       rader: [['A', '$100$']]
+    figur:                           # valfri, sjå «Figur» under
+      type: rettvinkla
+      alt: Rettvinkla trekant med katetar 3 m og 4 m.
+      maal: {vassrett: '4 m', loddrett: '3 m', hypotenus: 'x'}
     kode: |                          # valfri, Python o.l.
       print(1)
     alternativ:                      # 2 til 5, nøyaktig eitt rett
@@ -33,3 +37,28 @@ Reglar:
   når eleven svarte feil på det første, men kan føresetnadene.
 - Misoppfatninga blir vist til eleven som «Svaret ditt tyder på at du tenkjer: …», så skriv ho
   som ein tanke («At …») og gjerne med ei kort retting.
+
+## Figur
+
+Eit spørsmål kan ha ein enkel figur. Du skildrar han, og sida teiknar han i profilfargane
+(`site/figur.js`). Figuren er ei skisse og ikkje i målestokk: måla står som etikettar.
+
+| `type` | Etikettar i `maal` (alle valfrie) | Ekstra |
+|---|---|---|
+| `trekant` | `grunnlinje`, `hogd` (teiknar høgda stipla), `venstre`, `hogre` | `topp` |
+| `rettvinkla` | `vassrett`, `loddrett`, `hypotenus` | `forhold` |
+| `rektangel` | `breidd`, `hogd` | `forhold` |
+| `lform` | `botn`, `venstre`, `topp`, `hogre`, `innhakk_breidd`, `innhakk_hogd` | |
+| `sirkel` | `radius`, `diameter` | |
+| `formlike` | `liten_grunnlinje`, `liten_venstre`, `liten_hogre`, `stor_grunnlinje`, `stor_venstre`, `stor_hogre` | `topp` |
+| `prisme` | `lengd`, `breidd`, `hogd` | |
+| `sylinder` | `radius`, `diameter`, `hogd` | |
+| `kjegle` | `radius`, `hogd`, `sidekant` | |
+| `kule` | `radius`, `diameter` | |
+
+- `alt` er påkravd: ei setning som skildrar figuren med måla, for dei som ikkje ser han. Rein tekst.
+- Etikettane er rein tekst utan LaTeX, maks 14 teikn: `'8 cm'`, `'x'`, `'r = 3 cm'`. Ein etikett du
+  ikkje skriv, blir ikkje vist. Ikkje set fasiten på figuren.
+- `forhold: [breidd, høgd]` gjer skissa breiare eller høgare (standard `[3, 2]`).
+- `topp` (0 til 1) flyttar toppunktet i trekanten sidelengs (standard `0.35`).
+- Byggjeskriptet stoppar på ukjend type, ukjend etikett og manglande `alt`.
