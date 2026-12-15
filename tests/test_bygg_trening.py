@@ -1,0 +1,84 @@
+import copy
+import json
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+
+import bygg  # noqa: E402
+import bygg_trening  # noqa: E402
+
+KART = json.loads((ROOT / "data" / "2P.json").read_text(encoding="utf-8"))
+FILER = bygg.load_tema_files(ROOT / "trening")
+
+
+def fil(namn):
+    return next(f for f in FILER if f["_fil"] == namn)
+
+
+class TestByggTrening(unittest.TestCase):
+    def test_bank_builds_without_errors_or_gaps(self):
+        bank, errors, warnings = bygg_trening.build(KART, FILER)
+        self.assertEqual(errors, [])
+        self.assertEqual(warnings, [])
+        tema = bank["tema"][0]
+        self.assertEqual(tema["id"], "prosent")
+        self.assertGreaterEqual(len(tema["sett"]), 13)
+
+    def test_every_task_is_marked_with_node_and_del(self):
+        bank, _, _ = bygg_trening.build(KART, FILER)
+        for tema in bank["tema"]:
+            oppg = [q for s in tema["sett"] for q in [*s["kontrast"]["par"], *s["generalisering"]["oppgaver"]]]
+            for q in [*oppg, *tema["fusjon"]]:
+                self.assertIn(q["node"], bank["nodar"])
+                self.assertIn(q["del"], (1, 2))
+            for s in tema["store"]:
+                self.assertIn(s["del"], (1, 2))
+                self.assertTrue(s["nodar"])
+
+    def test_aspect_texts_match_the_question_bank(self):
+        # Where the mapper already names an aspect for a node, the trainer uses the same wording.
+        kartleggar = {q["kritisk_aspekt"] for f in bygg.load_tema_files(ROOT / "sporsmal") for q in f["sporsmal"]}
+        tekstar = {a["tekst"] for a in fil("prosent-aspekt.yaml")["aspekt"]}
+        self.assertGreaterEqual(len(tekstar & kartleggar), 12)
+
+    def test_contrast_needs_exactly_two_tasks(self):
+        filer = copy.deepcopy(FILER)
+        fil_ = next(f for f in filer if f["_fil"] == "prosent-endring.yaml")
+        fil_["sett"][0]["kontrast"]["par"].pop()
+        _, errors, _ = bygg_trening.build(KART, filer)
+        self.assertTrue(any("nøyaktig to" in e for e in errors))
+
+    def test_del_2_fusion_needs_a_checklist(self):
+        filer = copy.deepcopy(FILER)
+        fil_ = next(f for f in filer if f["_fil"] == "prosent-endring.yaml")
+        del next(q for q in fil_["fusjon"] if q["del"] == 2)["sjekkliste"]
+        _, errors, _ = bygg_trening.build(KART, filer)
+        self.assertTrue(any("sjekkliste" in e for e in errors))
+
+    def test_unknown_aspect_on_a_wrong_answer_is_an_error(self):
+        filer = copy.deepcopy(FILER)
+        fil_ = next(f for f in filer if f["_fil"] == "prosent-endring.yaml")
+        fil_["fusjon"][0]["alternativ"][1]["aspekt"] = "finst-ikkje"
+        _, errors, _ = bygg_trening.build(KART, filer)
+        self.assertTrue(any("finst ikkje" in e for e in errors))
+
+    def test_large_task_needs_question_fact_and_noise(self):
+        filer = copy.deepcopy(FILER)
+        fil_ = next(f for f in filer if f["_fil"] == "prosent-endring.yaml")
+        fil_["store"][0]["tekst"] = [s for s in fil_["store"][0]["tekst"] if s.get("rolle") != "stoy"]
+        _, errors, _ = bygg_trening.build(KART, filer)
+        self.assertTrue(any("støydel" in e for e in errors))
+
+    def test_duplicate_task_id_is_an_error(self):
+        filer = copy.deepcopy(FILER)
+        fil_ = next(f for f in filer if f["_fil"] == "prosent-endring.yaml")
+        fil_["fusjon"][1]["id"] = fil_["fusjon"][0]["id"]
+        _, errors, _ = bygg_trening.build(KART, filer)
+        self.assertTrue(any("brukt før" in e for e in errors))
+
+
+if __name__ == "__main__":
+    unittest.main()
