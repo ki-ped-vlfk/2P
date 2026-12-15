@@ -3,7 +3,7 @@
 .faner { display: flex; flex-wrap: wrap; gap: .25rem; border-bottom: 1px solid var(--t-kant); margin-bottom: 1.5rem; }
 .fane { display: inline-flex; align-items: center; min-height: 44px; padding: 0 .9rem; font-weight: 600; color: var(--t-tekst);
   text-decoration: none; border-bottom: 3px solid transparent; }
-.fane[aria-current="page"] { color: var(--t-aksent); border-bottom-color: var(--t-aksent); }
+.fane[aria-current="page"] { color: var(--t-tekst-sterk); border-bottom-color: var(--t-aksent); }
 .liste { display: grid; gap: .5rem; list-style: none; padding: 0; margin: 0; }
 .rad { display: flex; align-items: center; gap: .75rem; min-height: 52px; padding: .6rem 1rem; text-decoration: none; color: var(--t-tekst);
   background: var(--t-flate); border: 1px solid var(--t-kant-sterk); border-radius: var(--t-r); }
@@ -32,11 +32,12 @@
 .valknapp:hover { background: var(--t-roleg); }
 .valknapp.rett { border-color: var(--t-kan); background: var(--t-kan-mjuk); }
 .valknapp.feil { border-color: var(--t-ov); background: var(--t-ov-mjuk); }
-.valknapp.rett::after { content: " ✓"; color: var(--t-kan); }
-.valknapp.feil::after { content: " ✗"; color: var(--t-ov); }
-.melding { margin: 0; }
-.melding.rett { color: var(--t-kan); font-weight: 600; }
-.melding.feil { color: var(--t-ov); }
+.valknapp.rett::after { content: " ✓"; }
+.valknapp.feil::after { content: " ✗"; }
+/* Profile colours are fills and lines, never text on a light background. */
+.melding { margin: 0; padding: .45rem .75rem; border-left: 4px solid var(--t-kant-sterk); border-radius: var(--t-r-sm); color: var(--t-tekst); }
+.melding.rett { border-left-color: var(--t-kan); background: var(--t-kan-mjuk); font-weight: 600; }
+.melding.feil { border-left-color: var(--t-ov); background: var(--t-ov-mjuk); }
 .panel { display: flex; flex-direction: column; gap: .75rem; margin-top: 1rem; padding: 1.1rem 1.25rem; background: var(--t-roleg); border-radius: var(--t-r-lg); }
 .panel p { margin: 0; }
 .panel-rad { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; }
@@ -60,7 +61,7 @@
 .seg-knapp[aria-pressed="true"] { border-style: solid; }
 .seg-spm { background: var(--t-aksent-mjuk); border-radius: var(--t-r-sm); padding: .05rem .25rem; font-weight: 600; }
 .seg-stoy { color: var(--t-dempa); text-decoration: line-through; }
-.grep-nr { font: 600 .8125rem/1 var(--t-font-mono); color: var(--t-aksent); }
+.grep-nr { font: 600 .8125rem/1 var(--t-font-mono); color: var(--t-dempa); }
 .grep-tittel { font-size: 1.15rem; font-weight: 700; color: var(--t-tekst-sterk); margin: 0; }
 @media (max-width: 40rem) {
   .stegknapp small { display: none; }
