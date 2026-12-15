@@ -10,7 +10,9 @@ Several files may share a `tema`; they are merged. Exits with code 1 on any erro
 """
 from __future__ import annotations
 
+import hashlib
 import json
+import random
 import sys
 from pathlib import Path
 
@@ -75,6 +77,10 @@ class Checker:
                     self.err(f"{where} alternativ {j + 1}", f"aspektet «{a['aspekt']}» finst ikkje")
                 o["aspekt"] = a["aspekt"]
             ut.append(o)
+        # The files list the correct alternative first. Shuffle here, with a seed from the task,
+        # so the order is stable between builds and the position never gives the answer away.
+        seed = int(hashlib.sha256(where.encode("utf-8")).hexdigest()[:8], 16)
+        random.Random(seed).shuffle(ut)
         return ut
 
     def oppgave(self, where: str, q: dict, node: str, del_: int) -> dict:

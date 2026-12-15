@@ -75,6 +75,7 @@ Reglar:
 - I eit kontrastpar skal berre éin ting vere ulik. Skriv dei to stammene så like som mogleg.
 - Del 2 er utan datamaskin. Oppgåvene skal kunne løysast med kalkulator (funksjonsverdiar, $n$-te rot,
   systematisk prøving). Ingen GeoGebra, rekneark eller køyring av kode.
+- Skriv det rette alternativet først. Byggjeskriptet stokkar alternativa, med fast rekkjefølgje per oppgåve.
 - ID-ar blir aldri endra.
 
 Sjå `SKRIVEGUIDE.md` for arbeidsgang og sjekkliste når eit nytt tema blir skrive.
