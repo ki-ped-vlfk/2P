@@ -1,0 +1,54 @@
+import copy
+import json
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+
+import bygg  # noqa: E402
+
+KART = json.loads((ROOT / "data" / "2P.json").read_text(encoding="utf-8"))
+FILER = bygg.load_tema_files(ROOT / "sporsmal")
+
+
+class TestBygg(unittest.TestCase):
+    def test_bank_builds_without_errors(self):
+        bank, errors, _ = bygg.build(KART, FILER)
+        self.assertEqual(errors, [])
+        self.assertGreaterEqual(len(bank["sporsmal"]), 30)
+
+    def test_every_path_node_in_a_tema_has_a_question(self):
+        bank, _, warnings = bygg.build(KART, FILER)
+        self.assertEqual(warnings, [])
+
+    def test_unknown_node_is_an_error(self):
+        filer = copy.deepcopy(FILER)
+        filer[0]["sporsmal"][0]["node"] = "2P/finst-ikkje"
+        _, errors, _ = bygg.build(KART, filer)
+        self.assertTrue(any("finst ikkje" in e for e in errors))
+
+    def test_wrong_alternative_needs_misconception(self):
+        filer = copy.deepcopy(FILER)
+        alt = next(a for a in filer[0]["sporsmal"][0]["alternativ"] if not a.get("rett"))
+        del alt["misoppfatning"]
+        _, errors, _ = bygg.build(KART, filer)
+        self.assertTrue(any("misoppfatning" in e for e in errors))
+
+    def test_exactly_one_correct(self):
+        filer = copy.deepcopy(FILER)
+        for a in filer[0]["sporsmal"][0]["alternativ"]:
+            a["rett"] = True
+        _, errors, _ = bygg.build(KART, filer)
+        self.assertTrue(any("nøyaktig eitt" in e for e in errors))
+
+    def test_unbalanced_dollars(self):
+        filer = copy.deepcopy(FILER)
+        filer[0]["sporsmal"][0]["stamme"] = "Kva er $5\\,\\% ?"
+        _, errors, _ = bygg.build(KART, filer)
+        self.assertTrue(any("ujamt" in e for e in errors))
+
+
+if __name__ == "__main__":
+    unittest.main()

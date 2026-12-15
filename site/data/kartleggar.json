@@ -1,0 +1,1470 @@
+{
+ "format": "kartleggar/1",
+ "kart": {
+  "kode": "2P",
+  "versjon": "2026.1",
+  "namn": "Matematikk 2P"
+ },
+ "tema": [
+  {
+   "id": "prosent",
+   "namn": "Prosent og vekst",
+   "nodar": [
+    "2P/prosentvis-endring",
+    "2P/prosentpoeng",
+    "2P/vekstfaktor",
+    "2P/fleire-endringar",
+    "2P/lineaer-mot-eksponentiell",
+    "2P/eksponentiell-modell",
+    "2P/eksponentiell-regresjon",
+    "2P/lese-program",
+    "2P/finne-tid-eller-prosent"
+   ]
+  },
+  {
+   "id": "statistikk",
+   "namn": "Sentralmål og spreiingsmål",
+   "nodar": [
+    "2P/frekvens",
+    "2P/kumulativ-frekvens",
+    "2P/frekvenstabell",
+    "2P/sentralmaal",
+    "2P/sentralmaal-fraa-tabell",
+    "2P/velje-sentralmaal",
+    "2P/spreiingsmaal",
+    "2P/kvartilar",
+    "2P/standardavvik",
+    "2P/statistikk-digitalt",
+    "2P/samanlikne-datasett",
+    "2P/gruppert-materiale",
+    "2P/histogram",
+    "2P/gjennomsnitt-gruppert",
+    "2P/median-gruppert"
+   ]
+  }
+ ],
+ "forkunnskap": [
+  "2P/brok-desimal-prosent"
+ ],
+ "nodar": {
+  "2P/brok-desimal-prosent": {
+   "namn": "Brøk, desimaltal og prosent",
+   "klynge": "forkunnskap",
+   "nivaa": 1,
+   "tekst_elev": "Du må kunne skrive same del som brøk, desimaltal og prosent, til dømes $\\frac{3}{4} = 0{,}75 = 75\\,\\%$.",
+   "doeme": "Av 25 elevar er 6 borte: $\\frac{6}{25} = 0{,}24 = 24\\,\\%$.",
+   "misoppfatning": "At $5\\,\\%$ er det same som $0{,}5$ i staden for $0{,}05$.",
+   "pre": []
+  },
+  "2P/eksponentialfunksjon-1p": {
+   "namn": "Eksponentialfunksjon frå 1P",
+   "klynge": "forkunnskap",
+   "nivaa": 1,
+   "tekst_elev": "I $f(x) = a \\cdot b^x$ er $a$ startverdien og $b$ kor mykje det blir gonga med for kvar $x$.",
+   "doeme": "Ein bil som kostar $200\\,000$ kr og mistar $10\\,\\%$ per år: $f(x) = 200\\,000 \\cdot 0{,}9^x$.",
+   "misoppfatning": "At $b^x$ er det same som $b \\cdot x$. Med $b = 1{,}05$ er $1{,}05^3 \\neq 3{,}15$.",
+   "pre": []
+  },
+  "2P/eksponentiell-modell": {
+   "namn": "Eksponentiell modell",
+   "klynge": "prosent",
+   "nivaa": 1,
+   "tekst_elev": "$f(x) = a \\cdot b^x$: $a$ er startverdien, $b$ er vekstfaktoren. Éin periode til gir ein ny multiplikasjon med $b$.",
+   "doeme": "Eit innskot på $50\\,000$ kr med $5{,}5\\,\\%$ rente per år: $B(x) = 50\\,000 \\cdot 1{,}055^x$. Etter $6$ år er $B(6) \\approx 68\\,942$ kr.",
+   "misoppfatning": "At ein skriv $B(x) = 50\\,000 \\cdot 5{,}5^x$ eller $50\\,000 \\cdot 0{,}055^x$ i staden for vekstfaktoren $1{,}055$.",
+   "pre": [
+    "2P/eksponentialfunksjon-1p",
+    "2P/vekstfaktor",
+    "2P/funksjon-og-graf",
+    "2P/fleire-endringar"
+   ]
+  },
+  "2P/eksponentiell-regresjon": {
+   "namn": "Eksponentiell regresjon",
+   "klynge": "prosent",
+   "nivaa": 1,
+   "tekst_elev": "Legg tala i ein tabell og vel regresjon med modellen «Eksponentiell». Då får du $a$ og $b$. Prosentvis vekst er $(b - 1) \\cdot 100\\,\\%$.",
+   "doeme": "Ein sum var $50\\,000$ kr ved start og $55\\,600$, $66\\,500$ og $87\\,400$ kr etter $2$, $5$ og $10$ år. Eksponentiell regresjon på dei fire punkta gir $a \\approx 49\\,940$ og $b \\approx 1{,}058$, altså ei gjennomsnittleg rente på om lag $5{,}8\\,\\%$ per år.",
+   "misoppfatning": "At $b = 1{,}058$ betyr $1{,}058\\,\\%$ rente. Renta er $b - 1 = 0{,}058 = 5{,}8\\,\\%$.",
+   "pre": [
+    "2P/eksponentiell-modell",
+    "2P/geogebra-grunnar"
+   ]
+  },
+  "2P/finne-tid-eller-prosent": {
+   "namn": "Finne tid eller prosent i vekstmodellen",
+   "klynge": "prosent",
+   "nivaa": 1,
+   "tekst_elev": "Set modellen lik verdien du vil nå. Løys med skjeringspunkt i GeoGebra eller `Løs(...)` i CAS.",
+   "doeme": "$50\\,000 \\cdot 1{,}055^x = 75\\,000$ gir $x \\approx 7{,}6$ år. Skal $10\\,000$ kr bli $15\\,000$ kr på $8$ år, må $b^8 = 1{,}5$, altså $b \\approx 1{,}052$ og rente $5{,}2\\,\\%$.",
+   "misoppfatning": "At ein kan finne tida ved å dele: $75\\,000 / 50\\,000 = 1{,}5$ og dele på $1{,}055$. Tida står i eksponenten, så likninga må løysast.",
+   "pre": [
+    "2P/eksponentiell-modell",
+    "2P/geogebra-grunnar",
+    "2P/grafisk-losing"
+   ]
+  },
+  "2P/fleire-endringar": {
+   "namn": "Fleire prosentvise endringar etter kvarandre",
+   "klynge": "prosent",
+   "nivaa": 1,
+   "tekst_elev": "Gonger vekstfaktorane. Same endring $n$ gonger gir $b^n$. Ikkje legg saman prosentane.",
+   "doeme": "Ein pris stig $10\\,\\%$ og så $10\\,\\%$ til. Faktor $1{,}10 \\cdot 1{,}10 = 1{,}21$, altså $21\\,\\%$ og ikkje $20\\,\\%$. Fem år med $4\\,\\%$: $1{,}04^5 \\approx 1{,}217$.",
+   "misoppfatning": "At to aukar på $10\\,\\%$ og $20\\,\\%$ gir ein samla auke på $30\\,\\%$. Faktoren er $1{,}1 \\cdot 1{,}2 = 1{,}32$, altså $32\\,\\%$.",
+   "pre": [
+    "2P/vekstfaktor",
+    "2P/prosentvis-endring",
+    "2P/potensar-og-rotter"
+   ]
+  },
+  "2P/frekvens": {
+   "namn": "Frekvens og relativ frekvens",
+   "klynge": "statistikk",
+   "nivaa": 1,
+   "tekst_elev": "Frekvensen seier kor mange gonger ein verdi er med. Relativ frekvens er frekvensen delt på alle observasjonane, ofte skriven i prosent.",
+   "doeme": "I ein klasse på 20 elevar fekk 6 karakteren 3. Frekvensen er $6$, og den relative frekvensen er $\\frac{6}{20} = 0{,}30 = 30\\,\\%$. Ein annan klasse på 25 elevar har 7 med karakteren 3, så relativ frekvens er $\\frac{7}{25} = 28\\,\\%$. Fleire elevar i den siste klassen, men mindre del.",
+   "misoppfatning": "At flest i tal betyr størst del. Klassen med $7$ av $25$ har fleire med karakteren 3 enn klassen med $6$ av $20$, men mindre del ($28\\,\\%$ mot $30\\,\\%$). Når gruppene er ulike store, må ein samanlikne relative frekvensar.",
+   "pre": [
+    "2P/brok-desimal-prosent"
+   ]
+  },
+  "2P/frekvenstabell": {
+   "namn": "Frekvenstabell",
+   "klynge": "statistikk",
+   "nivaa": 1,
+   "tekst_elev": "Ein frekvenstabell viser kor mange gonger kvar verdi er med. Han kan òg ha kolonner for relativ og kumulativ frekvens.",
+   "doeme": "Karakterar i ein klasse: verdi 1, 2, 3, 4, 5, 6 har frekvens 1, 3, 6, 5, 3, 2, relativ frekvens $5\\,\\%,\\ 15\\,\\%,\\ 30\\,\\%,\\ 25\\,\\%,\\ 15\\,\\%,\\ 10\\,\\%$ og kumulativ frekvens 1, 4, 10, 15, 18, 20.",
+   "misoppfatning": "At ein kan rekne gjennomsnittet ved å leggje saman dei ulike verdiane og dele på kor mange dei er. For karakterane $1$ til $6$ gir det $3{,}5$, men det riktige gjennomsnittet er $3{,}6$ fordi verdiane har ulik frekvens.",
+   "pre": [
+    "2P/frekvens",
+    "2P/kumulativ-frekvens"
+   ]
+  },
+  "2P/funksjon-og-graf": {
+   "namn": "Funksjon, verditabell og graf",
+   "klynge": "forkunnskap",
+   "nivaa": 1,
+   "tekst_elev": "Ein funksjon knyter kvar $x$ til éin $y$. Du kan vise han som formel, tabell og graf, og lese av verdiar frå grafen.",
+   "doeme": "Ein taxi tek $60$ kr i startpris og $18$ kr per km: $f(x) = 18x + 60$. Etter $10$ km er prisen $f(10) = 240$ kr.",
+   "misoppfatning": "At ein les av på feil akse. Prisen for ein gitt avstand finn ein ved å gå opp frå $x$-aksen til grafen og så bort til $y$-aksen.",
+   "pre": []
+  },
+  "2P/geogebra-grunnar": {
+   "namn": "GeoGebra: algebrafelt, CAS og rekneark",
+   "klynge": "forkunnskap",
+   "nivaa": 1,
+   "tekst_elev": "Skriv funksjonen i algebrafeltet, så teiknar GeoGebra grafen. CAS-feltet løyser likningar med `Løs(...)`.",
+   "doeme": "Skriv `f(x)=2x+3` og `g(x)=x+5`. Verktøyet «Skjæring mellom to objekt» gir $(2, 7)$.",
+   "misoppfatning": "At CAS og vanleg algebrafelt er det same. CAS kan løyse og forenkle symbolsk, algebrafeltet reknar ut tal.",
+   "pre": []
+  },
+  "2P/gjennomsnitt-gruppert": {
+   "namn": "Gjennomsnitt i gruppert materiale",
+   "klynge": "statistikk",
+   "nivaa": 1,
+   "tekst_elev": "Gonge kvart klassemidtpunkt med frekvensen, legg saman, og del på talet observasjonar.",
+   "doeme": "For høgdene $[150, 160\\rangle$: 10, $[160, 170\\rangle$: 30, $[170, 180\\rangle$: 40, $[180, 190\\rangle$: 20 blir $\\bar{x} \\approx \\frac{155 \\cdot 10 + 165 \\cdot 30 + 175 \\cdot 40 + 185 \\cdot 20}{100} = \\frac{17\\,200}{100} = 172$ cm.",
+   "misoppfatning": "At ein skal dele på talet klassar i staden for talet observasjonar. Her ville det gitt $\\frac{17\\,200}{4}$, som er meiningslaust.",
+   "pre": [
+    "2P/gruppert-materiale",
+    "2P/sentralmaal-fraa-tabell"
+   ]
+  },
+  "2P/grafisk-losing": {
+   "namn": "Grafisk løysing",
+   "klynge": "likningar",
+   "nivaa": 1,
+   "tekst_elev": "Teikn begge grafane. Skjeringspunktet gir løysinga. Les av $x$ og $y$, og set prøve.",
+   "doeme": "$2x + 3 = -x + 12$: skriv $f(x) = 2x + 3$ og $g(x) = -x + 12$ i GeoGebra. Skjeringspunktet er $(3, 9)$, så $x = 3$ er løysinga.",
+   "misoppfatning": "At $y$-koordinaten er løysinga på likninga. Løysinga på $f(x) = g(x)$ er $x$-koordinaten til skjeringspunktet.",
+   "pre": [
+    "2P/funksjon-og-graf",
+    "2P/geogebra-grunnar",
+    "2P/likning-og-losing"
+   ]
+  },
+  "2P/gruppert-materiale": {
+   "namn": "Gruppert datamateriale",
+   "klynge": "statistikk",
+   "nivaa": 1,
+   "tekst_elev": "Gruppert materiale er sortert i klassar, til dømes $[160, 170\\rangle$. Midten i klassen står som representant for alle verdiane i han.",
+   "doeme": "Høgda til 100 elevar: $[150, 160\\rangle$: 10, $[160, 170\\rangle$: 30, $[170, 180\\rangle$: 40, $[180, 190\\rangle$: 20. Klassebreidda er $10$ cm og klassemidtpunkta er $155,\\ 165,\\ 175,\\ 185$. Ein elev på akkurat $170$ cm høyrer til klassen $[170, 180\\rangle$.",
+   "misoppfatning": "At ein kan finne eksakt gjennomsnitt frå gruppert materiale. Rett nok kan ein rekne ut eit tal, men det er berre eit overslag fordi ein har gjort om alle verdiar i klassen til midtpunktet.",
+   "pre": [
+    "2P/frekvenstabell"
+   ]
+  },
+  "2P/histogram": {
+   "namn": "Histogram",
+   "klynge": "statistikk",
+   "nivaa": 1,
+   "tekst_elev": "Eit histogram viser klassar som søyler utan mellomrom. Arealet av søyla viser kor mange observasjonar som er i klassen.",
+   "doeme": "Klassen $[20, 30\\rangle$ har 40 observasjonar og breidd $10$, så histogramhøgda er $4$. Klassen $[30, 50\\rangle$ har 40 observasjonar og breidd $20$, så høgda er $2$. Begge søylene har areal $40$.",
+   "misoppfatning": "At høgda alltid er frekvensen. Ved ulik klassebreidd blir den breiaste klassen elles framstilt som mykje større enn han er.",
+   "pre": [
+    "2P/gruppert-materiale"
+   ]
+  },
+  "2P/kumulativ-frekvens": {
+   "namn": "Kumulativ frekvens",
+   "klynge": "statistikk",
+   "nivaa": 1,
+   "tekst_elev": "Kumulativ frekvens er summen av frekvensane til og med ein verdi. Han fortel kor mange observasjonar som er lik eller under denne verdien.",
+   "doeme": "Karakterfordelinga $1$: 1, $2$: 3, $3$: 6, $4$: 5, $5$: 3, $6$: 2 gir kumulativ frekvens $1,\\ 4,\\ 10,\\ 15,\\ 18,\\ 20$. Til og med karakteren 3 er det $10$ elevar, altså $\\frac{10}{20} = 50\\,\\%$ med 3 eller lågare.",
+   "misoppfatning": "At kumulativ frekvens for ein verdi er det same som frekvensen til verdien. Karakteren 4 har frekvens $5$, men kumulativ frekvens $15$.",
+   "pre": [
+    "2P/frekvens"
+   ]
+  },
+  "2P/kvartilar": {
+   "namn": "Kvartilar og kvartilbreidd",
+   "klynge": "statistikk",
+   "nivaa": 1,
+   "tekst_elev": "Kvartilane deler dataa i fire delar. $Q_1$ er medianen i nedre halvdel, $Q_3$ medianen i øvre halvdel. Kvartilbreidda er $Q_3 - Q_1$.",
+   "doeme": "For $3,\\ 4,\\ 6,\\ 7,\\ 9,\\ 10,\\ 12,\\ 13$ er medianen $\\frac{7 + 9}{2} = 8$. Nedre halvdel $3,\\ 4,\\ 6,\\ 7$ har median $Q_1 = 5$, og øvre halvdel $9,\\ 10,\\ 12,\\ 13$ har $Q_3 = 11$. Kvartilbreidda er $11 - 5 = 6$.",
+   "misoppfatning": "At kvartilbreidda er det same som variasjonsbreidda. Her er variasjonsbreidda $10$ og kvartilbreidda $6$, og kvartilbreidda endrar seg knapt om ein legg til ein uteliggjar.",
+   "pre": [
+    "2P/sentralmaal",
+    "2P/spreiingsmaal"
+   ]
+  },
+  "2P/lese-program": {
+   "namn": "Lese program for vekst og sparing",
+   "klynge": "prosent",
+   "nivaa": 1,
+   "tekst_elev": "Gå gjennom løkka for hand. Skriv ned verdiane etter kvar runde, og sjå kva `print` viser til slutt.",
+   "doeme": "`b = 1000` og `for i in range(3): b = b * 1.05`, så `print(b)`. Etter tre rundar er $b$ lik $1050$, $1102{,}5$ og $1157{,}625$. Programmet skriv ut berre sluttverdien, `1157.625` (Python skriv punktum som desimaltegn).",
+   "misoppfatning": "At `print` inne i løkka og `print` etter løkka gir same utskrift. Den første skriv ut kvar runde, den andre berre sluttverdien.",
+   "pre": [
+    "2P/python-grunnar",
+    "2P/fleire-endringar"
+   ]
+  },
+  "2P/likning-og-losing": {
+   "namn": "Likning og løysing",
+   "klynge": "likningar",
+   "nivaa": 1,
+   "tekst_elev": "Ei likning har ein ukjend, til dømes $x$. Løysinga er talet som gjer at begge sidene blir like. Set alltid prøve: set talet inn i likninga og sjekk.",
+   "doeme": "Likninga $3x + 12 = 45$ har løysinga $x = 11$. Prøve: $3 \\cdot 11 + 12 = 33 + 12 = 45$, så løysinga stemmer.",
+   "misoppfatning": "At likskapsteiknet berre betyr «og svaret er». I $3x + 12 = 45$ seier teiknet at dei to sidene har same verdi, og det er berre sant for ein bestemt $x$.",
+   "pre": []
+  },
+  "2P/lineaer-mot-eksponentiell": {
+   "namn": "Lineær mot eksponentiell vekst",
+   "klynge": "prosent",
+   "nivaa": 1,
+   "tekst_elev": "Lineær: same tal legg til kvar gong. Eksponentiell: same prosent kvar gong. Sjå på differansen og forholdet i tabellen.",
+   "doeme": "Spar $500$ kr i månaden: $500, 1000, 1500, \\dots$ er lineært. Ein sum på $5000$ kr med $5\\,\\%$ rente: $5000, 5250, 5512{,}50, \\dots$ er eksponentielt.",
+   "misoppfatning": "At vekst som blir større hastig må vere eksponentiell. Ein tabell med differansar $2, 4, 6$ er kvadratisk, ikkje eksponentiell.",
+   "pre": [
+    "2P/funksjon-og-graf",
+    "2P/vekstfaktor"
+   ]
+  },
+  "2P/median-gruppert": {
+   "namn": "Tilnærma median i gruppert materiale",
+   "klynge": "statistikk",
+   "nivaa": 1,
+   "tekst_elev": "Finn klassen der kumulativ frekvens går forbi halvparten. Anta jamn fordeling i klassen og rekn ut kvar i klassen midten ligg.",
+   "doeme": "Høgdene gir kumulativ frekvens $10,\\ 40,\\ 80,\\ 100$. Halvparten er $50$, så medianklassen er $[170, 180\\rangle$. Median $\\approx 170 + \\frac{50 - 40}{40} \\cdot 10 = 172{,}5$ cm. Del som er høgare enn $175$ cm: $175$ ligg midt i klassen $[170, 180\\rangle$, så halvparten av klassen, $20$ elevar, er over, og $20$ elevar ligg i klassen over. Det gir $\\frac{20 + 20}{100} = 40\\,\\%$.",
+   "misoppfatning": "At medianen er midtpunktet i medianklassen. Det er berre rett når akkurat halvparten av klassen ligg under midtpunktet. Elles må ein interpolere.",
+   "pre": [
+    "2P/gruppert-materiale",
+    "2P/kumulativ-frekvens"
+   ]
+  },
+  "2P/potensar-og-rotter": {
+   "namn": "Potensar og kvadratrot",
+   "klynge": "forkunnskap",
+   "nivaa": 1,
+   "tekst_elev": "$a^n$ betyr $a$ gonga med seg sjølv $n$ gonger. Kvadratrota $\\sqrt{a}$ er talet som gir $a$ når du gongar det med seg sjølv.",
+   "doeme": "$1{,}05^3 = 1{,}05 \\cdot 1{,}05 \\cdot 1{,}05 \\approx 1{,}158$, og $\\sqrt{25} = 5$ fordi $5^2 = 25$.",
+   "misoppfatning": "At $\\sqrt{a^2 + b^2}$ er det same som $a + b$. Med $a = 3$ og $b = 4$ er $\\sqrt{9 + 16} = 5$, ikkje $7$.",
+   "pre": []
+  },
+  "2P/prosentpoeng": {
+   "namn": "Prosentpoeng",
+   "klynge": "prosent",
+   "nivaa": 1,
+   "tekst_elev": "Prosentpoeng er differansen mellom to prosenttal. Prosent endring er ein del av startverdien.",
+   "doeme": "Renta går frå $4\\,\\%$ til $5\\,\\%$. Det er ein auke på $1$ prosentpoeng, men ein auke på $\\frac{1}{4} = 25\\,\\%$ i renta.",
+   "misoppfatning": "At «auke med $1$ prosent» og «auke med $1$ prosentpoeng» betyr det same.",
+   "pre": [
+    "2P/brok-desimal-prosent"
+   ]
+  },
+  "2P/prosentvis-endring": {
+   "namn": "Prosentvis endring",
+   "klynge": "prosent",
+   "nivaa": 1,
+   "tekst_elev": "Prosentvis endring $=$ endring delt på startverdien. Startverdien er alltid den du samanliknar med.",
+   "doeme": "Ei jakke går frå $1200$ kr til $900$ kr. Endringa er $-300$ kr, og $\\frac{-300}{1200} = -0{,}25$, altså ein nedgang på $25\\,\\%$.",
+   "misoppfatning": "At ein kan dele på den nye verdien. Går prisen frå $1200$ til $900$, er nedgangen $25\\,\\%$, ikkje $33\\,\\%$. Auke frå $900$ til $1200$ er $33\\,\\%$.",
+   "pre": [
+    "2P/brok-desimal-prosent"
+   ]
+  },
+  "2P/python-grunnar": {
+   "namn": "Python: variablar, løkker og vilkår",
+   "klynge": "forkunnskap",
+   "nivaa": 1,
+   "tekst_elev": "I Python gir `x = 5` ein variabel. `for`-løkka gjentek kode eit bestemt tal gonger, og `if` vel kva som skal skje.",
+   "doeme": "`for i in range(3): print(i)` skriv ut $0$, $1$ og $2$, ikkje $1$ til $3$.",
+   "misoppfatning": "At `x = x + 1` er ei likning utan løysing. Det er ei tilordning: ta verdien til `x`, legg til $1$ og lagre.",
+   "pre": []
+  },
+  "2P/rekneark-grunnar": {
+   "namn": "Rekneark: celler og formlar",
+   "klynge": "forkunnskap",
+   "nivaa": 1,
+   "tekst_elev": "Ein formel startar med `=`. Skriv til dømes `=B2*1,05` og dra i hjørnet for å kopiere formelen nedover.",
+   "doeme": "I `B2` står $1000$. Formelen `=B2*1,05` i `B3` gir $1050$.",
+   "misoppfatning": "At ein kan skrive tal rett inn i formelen og forvente at han blir oppdatert når tala i cellene endrar seg. Bruk cellereferansar.",
+   "pre": []
+  },
+  "2P/samanlikne-datasett": {
+   "namn": "Samanlikne datasett",
+   "klynge": "statistikk",
+   "nivaa": 1,
+   "tekst_elev": "Samanlikn både sentralmål og spreiingsmål. Same gjennomsnitt kan skjule stor skilnad i spreiing.",
+   "doeme": "Klasse A og B har gjennomsnitt $3{,}5$. Standardavvik $0{,}5$ mot $1{,}5$ viser at A er jamnare, medan B har fleire som ligg langt over og langt under. Dermed treng B truleg meir variert oppfølging.",
+   "misoppfatning": "At det er nok å samanlikne gjennomsnitt. Då overser ein kva som skjer med spreiinga.",
+   "pre": [
+    "2P/sentralmaal",
+    "2P/spreiingsmaal",
+    "2P/standardavvik"
+   ]
+  },
+  "2P/sentralmaal": {
+   "namn": "Sentralmål: typetal, gjennomsnitt og median",
+   "klynge": "statistikk",
+   "nivaa": 1,
+   "tekst_elev": "Typetalet er den verdien som er med flest gonger. Gjennomsnittet får du ved å leggje saman alt og dele på talet observasjonar. Medianen er midtverdien når tala står i rekkjefølgje.",
+   "doeme": "Verdiane $2,\\ 3,\\ 3,\\ 5,\\ 7$ har typetal $3$, median $3$ og gjennomsnitt $\\frac{20}{5} = 4$. Med $2,\\ 3,\\ 3,\\ 5,\\ 7,\\ 8$ er medianen $\\frac{3 + 5}{2} = 4$.",
+   "misoppfatning": "At medianen er verdien midt i lista slik ho står. Tala må sorterast først.",
+   "pre": [
+    "2P/frekvens"
+   ]
+  },
+  "2P/sentralmaal-fraa-tabell": {
+   "namn": "Gjennomsnitt og median frå frekvenstabell",
+   "klynge": "statistikk",
+   "nivaa": 1,
+   "tekst_elev": "Gjennomsnitt: gonge kvar verdi med frekvensen, summer, og del på $n$. Median: bruk kumulativ frekvens og finn verdien der den passerer halvparten av $n$.",
+   "doeme": "Karakterane $1$ til $6$ med frekvens 1, 3, 6, 5, 3, 2 gir sum $1 + 6 + 18 + 20 + 15 + 12 = 72$ og $\\bar{x} = \\frac{72}{20} = 3{,}6$. Kumulativ frekvens til og med 3 er 10, og til og med 4 er 15. Observasjon 10 er $3$ og observasjon 11 er $4$, så medianen er $3{,}5$. Typetalet er $3$.",
+   "misoppfatning": "At ein finn medianen ved å ta midtverdien av dei ulike verdiane i tabellen. Med frekvens $1,\\ 2,\\ 3,\\ 6,\\ 5,\\ 3$ for karakterane $1$ til $6$ ($n = 20$) gir det $3{,}5$. Kumulativ frekvens er $1,\\ 3,\\ 6,\\ 12,\\ 17,\\ 20$, så observasjon 10 og 11 er begge $4$, og medianen er $4$. Frekvensane avgjer kvar midten ligg.",
+   "pre": [
+    "2P/sentralmaal",
+    "2P/frekvenstabell",
+    "2P/kumulativ-frekvens"
+   ]
+  },
+  "2P/spreiingsmaal": {
+   "namn": "Spreiingsmål og variasjonsbreidd",
+   "klynge": "statistikk",
+   "nivaa": 1,
+   "tekst_elev": "Spreiingsmål seier kor langt frå kvarandre tala ligg. Variasjonsbreidda er største verdi minus minste verdi.",
+   "doeme": "Målingane $3,\\ 4,\\ 6,\\ 7,\\ 9,\\ 10,\\ 12,\\ 13$ har variasjonsbreidd $13 - 3 = 10$. Karakterane i klassen går frå 1 til 6, så variasjonsbreidda er $5$.",
+   "misoppfatning": "At to datasett med same gjennomsnitt er like. $4,\\ 4,\\ 4,\\ 4$ og $0,\\ 2,\\ 6,\\ 8$ har begge gjennomsnitt $4$, men variasjonsbreidd $0$ og $8$.",
+   "pre": [
+    "2P/sentralmaal"
+   ]
+  },
+  "2P/standardavvik": {
+   "namn": "Standardavvik",
+   "klynge": "statistikk",
+   "nivaa": 1,
+   "tekst_elev": "Standardavviket seier kor langt frå gjennomsnittet tala ligg i snitt. Stort standardavvik gir stor spreiing, og lite gir tett samla tal.",
+   "doeme": "To klassar har gjennomsnittskarakter $3{,}5$. Klasse A har standardavvik $0{,}5$ og klasse B har $1{,}5$. Dei fleste i A har ein karakter nær 3 eller 4, i B finst både mange lågare og høgare karakterar.",
+   "misoppfatning": "At eit stort standardavvik betyr at gjennomsnittet er stort. Standardavviket seier berre noko om spreiinga, ikkje om storleiken på verdiane.",
+   "pre": [
+    "2P/sentralmaal",
+    "2P/spreiingsmaal"
+   ]
+  },
+  "2P/statistikk-digitalt": {
+   "namn": "Rekne statistikk digitalt",
+   "klynge": "statistikk",
+   "nivaa": 1,
+   "tekst_elev": "Legg dataa i ei liste i GeoGebra eller ei kolonne i rekneark, og bruk innebygde funksjonar for gjennomsnitt, median og standardavvik. Bruk GeoGebra til kvartilar: rekneark kan gi andre svar.",
+   "doeme": "I GeoGebra gir `Gjennomsnitt({2, 4, 4, 4, 5, 5, 7, 9})` verdien $5$, og `stavvp({2, 4, 4, 4, 5, 5, 7, 9})` gir $2$. I rekneark gir `=MEDIAN(A1:A8)` medianen $4{,}5$. For $3,\\ 4,\\ 6,\\ 7,\\ 9,\\ 10,\\ 12,\\ 13$ gir `Q1` og `Q3` i GeoGebra $5$ og $11$, men `=KVARTIL(A1:A8; 1)` og `=KVARTIL(A1:A8; 3)` i rekneark gir $5{,}5$ og $10{,}5$.",
+   "misoppfatning": "At alle verktøy gir same standardavvik. `stavvp` deler på $n$, `stavv` på $n - 1$. For dataa over gir den siste $\\approx 2{,}14$.",
+   "pre": [
+    "2P/sentralmaal",
+    "2P/kvartilar",
+    "2P/standardavvik",
+    "2P/geogebra-grunnar",
+    "2P/rekneark-grunnar"
+   ]
+  },
+  "2P/vekstfaktor": {
+   "namn": "Vekstfaktor",
+   "klynge": "prosent",
+   "nivaa": 1,
+   "tekst_elev": "Vekstfaktor er talet du gonger med. Auke på $8\\,\\%$ gir $1{,}08$, nedgang på $8\\,\\%$ gir $0{,}92$. Kjenner du den nye verdien, finn du den opphavlege ved å dele på vekstfaktoren.",
+   "doeme": "Ei månadslønn på $40\\,000$ kr aukar med $3\\,\\%$. Vekstfaktoren er $1{,}03$, og ny lønn er $40\\,000 \\cdot 1{,}03 = 41\\,200$ kr. Ei jakke er sett ned med $20\\,\\%$ og kostar no $400$ kr. Vekstfaktoren er $0{,}80$, så prisen før var $\\frac{400}{0{,}80} = 500$ kr.",
+   "misoppfatning": "At vekstfaktoren ved ein nedgang på $20\\,\\%$ er $0{,}20$. Han er $1 - 0{,}20 = 0{,}80$. Ein feil er òg å finne den opphavlege prisen ved å leggje prosenten til den nye: $20\\,\\%$ avslag og ny pris $400$ kr gir ikkje $400 \\cdot 1{,}2 = 480$ kr. Avslaget er rekna av den opphavlege prisen, så han var $\\frac{400}{0{,}8} = 500$ kr.",
+   "pre": [
+    "2P/brok-desimal-prosent"
+   ]
+  },
+  "2P/velje-sentralmaal": {
+   "namn": "Kva sentralmål passar?",
+   "klynge": "statistikk",
+   "nivaa": 1,
+   "tekst_elev": "Gjennomsnittet blir dratt mot uvanleg store eller små verdiar. Medianen gjer ikkje det. Ligg det uteliggjarar i dataa, passar medianen ofte betre.",
+   "doeme": "Fem lønningar i ei lita bedrift: $480\\,000,\\ 500\\,000,\\ 520\\,000,\\ 540\\,000$ og $2\\,000\\,000$ kr. Gjennomsnittet er $808\\,000$ kr, men medianen er $520\\,000$ kr. Medianen gir best bilete av ei vanleg lønn. Styret vil kanskje bruke gjennomsnittet, og tilsette medianen.",
+   "misoppfatning": "At gjennomsnittet alltid er det beste og mest rettferdige sentralmålet. I dømet ligg fire av fem lønningar under gjennomsnittet.",
+   "pre": [
+    "2P/sentralmaal",
+    "2P/sentralmaal-fraa-tabell"
+   ]
+  }
+ },
+ "sporsmal": [
+  {
+   "id": "p01",
+   "tema": "prosent",
+   "node": "2P/brok-desimal-prosent",
+   "del": 1,
+   "kritisk_aspekt": "Prosent betyr hundredelar, så $5\\,\\%$ er $\\frac{5}{100}$.",
+   "stamme": "Kva er $5\\,\\%$ skrive som desimaltal?",
+   "alternativ": [
+    {
+     "tekst": "$0{,}05$",
+     "rett": true
+    },
+    {
+     "tekst": "$0{,}5$",
+     "misoppfatning": "At $5\\,\\%$ er det same som $0{,}5$. Prosent er hundredelar, så $5\\,\\%$ er $0{,}05$."
+    },
+    {
+     "tekst": "$5$",
+     "misoppfatning": "At prosenttalet kan brukast som det er. Du må dele på $100$."
+    },
+    {
+     "tekst": "$0{,}005$",
+     "misoppfatning": "At ein skal dele på $1000$. Prosent er hundredelar, så ein deler på $100$."
+    }
+   ],
+   "forklaring": "$5\\,\\% = \\frac{5}{100} = 0{,}05$."
+  },
+  {
+   "id": "p02",
+   "tema": "prosent",
+   "node": "2P/brok-desimal-prosent",
+   "del": 1,
+   "kritisk_aspekt": "Ein brøk blir prosent når du deler teljaren på nemnaren og gongar med $100$.",
+   "stamme": "$\\frac{3}{8}$ av elevane i ein klasse syklar til skulen. Kor mange prosent er det?",
+   "alternativ": [
+    {
+     "tekst": "$37{,}5\\,\\%$",
+     "rett": true
+    },
+    {
+     "tekst": "$0{,}375\\,\\%$",
+     "misoppfatning": "At desimaltalet er prosenten. $0{,}375$ må gongast med $100$ for å bli prosent."
+    },
+    {
+     "tekst": "$3{,}8\\,\\%$",
+     "misoppfatning": "At teljar og nemnar kan skrivast etter kvarandre som eit desimaltal. Ein må dele $3$ på $8$."
+    },
+    {
+     "tekst": "$267\\,\\%$",
+     "misoppfatning": "At ein deler nemnaren på teljaren. Delen er teljaren delt på nemnaren."
+    }
+   ],
+   "forklaring": "$3 : 8 = 0{,}375$, og $0{,}375 \\cdot 100\\,\\% = 37{,}5\\,\\%$."
+  },
+  {
+   "id": "p03",
+   "tema": "prosent",
+   "node": "2P/prosentvis-endring",
+   "del": 1,
+   "kritisk_aspekt": "Den prosentvise endringa blir rekna av startverdien.",
+   "stamme": "Ei jakke kostar $1200$ kr. På sal kostar ho $900$ kr. Kor mange prosent er prisen sett ned?",
+   "alternativ": [
+    {
+     "tekst": "$25\\,\\%$",
+     "rett": true
+    },
+    {
+     "tekst": "$33\\,\\%$",
+     "misoppfatning": "At ein kan dele endringa på den nye verdien. Ein deler alltid på startverdien: $\\frac{300}{1200}$."
+    },
+    {
+     "tekst": "$30\\,\\%$",
+     "misoppfatning": "At endringa i kroner kan lesast som prosent. $300$ kr må setjast i forhold til startverdien."
+    },
+    {
+     "tekst": "$75\\,\\%$",
+     "misoppfatning": "At den nye prisen sin del av den gamle er nedgangen. $75\\,\\%$ er det som er att, ikkje det som er trekt frå."
+    }
+   ],
+   "forklaring": "Endringa er $1200 - 900 = 300$ kr. $\\frac{300}{1200} = 0{,}25 = 25\\,\\%$."
+  },
+  {
+   "id": "p04",
+   "tema": "prosent",
+   "node": "2P/prosentvis-endring",
+   "del": 1,
+   "kritisk_aspekt": "Den prosentvise endringa blir rekna av startverdien.",
+   "stamme": "Talet på elevar ved ein skule aukar frå $400$ til $500$. Kor mange prosent er auken?",
+   "alternativ": [
+    {
+     "tekst": "$25\\,\\%$",
+     "rett": true
+    },
+    {
+     "tekst": "$20\\,\\%$",
+     "misoppfatning": "At ein kan dele endringa på den nye verdien. Ein deler på startverdien $400$."
+    },
+    {
+     "tekst": "$100\\,\\%$",
+     "misoppfatning": "At auken i tal kan lesast som prosent. $100$ elevar må setjast i forhold til $400$."
+    },
+    {
+     "tekst": "$125\\,\\%$",
+     "misoppfatning": "At ny verdi delt på gammal verdi er auken. $125\\,\\%$ er den nye verdien i prosent av den gamle, auken er $25\\,\\%$."
+    }
+   ],
+   "forklaring": "Auken er $100$. $\\frac{100}{400} = 0{,}25 = 25\\,\\%$."
+  },
+  {
+   "id": "p05",
+   "tema": "prosent",
+   "node": "2P/prosentpoeng",
+   "del": 1,
+   "kritisk_aspekt": "Prosentpoeng er differansen mellom to prosenttal, prosent er endringa i forhold til startverdien.",
+   "stamme": "Renta på eit lån går opp frå $4\\,\\%$ til $5\\,\\%$. Kva er rett?",
+   "alternativ": [
+    {
+     "tekst": "Renta har auka med $1$ prosentpoeng, som er ein auke på $25\\,\\%$.",
+     "rett": true
+    },
+    {
+     "tekst": "Renta har auka med $1\\,\\%$.",
+     "misoppfatning": "At «auke med $1$ prosent» og «auke med $1$ prosentpoeng» betyr det same."
+    },
+    {
+     "tekst": "Renta har auka med $25$ prosentpoeng.",
+     "misoppfatning": "At prosentpoeng er den relative endringa. Prosentpoeng er differansen $5 - 4 = 1$."
+    },
+    {
+     "tekst": "Renta har auka med $20\\,\\%$.",
+     "misoppfatning": "At ein kan dele endringa på den nye renta. Ein deler på startverdien: $\\frac{1}{4} = 25\\,\\%$."
+    }
+   ],
+   "forklaring": "Differansen er $5 - 4 = 1$ prosentpoeng. I forhold til startverdien er det $\\frac{1}{4} = 25\\,\\%$."
+  },
+  {
+   "id": "p06",
+   "tema": "prosent",
+   "node": "2P/prosentpoeng",
+   "del": 1,
+   "kritisk_aspekt": "Prosentpoeng er differansen mellom to prosenttal, prosent er endringa i forhold til startverdien.",
+   "stamme": "Oppslutnaden til eit parti går ned frå $20\\,\\%$ til $15\\,\\%$. Kor mange prosent har oppslutnaden gått ned?",
+   "alternativ": [
+    {
+     "tekst": "$25\\,\\%$",
+     "rett": true
+    },
+    {
+     "tekst": "$5\\,\\%$",
+     "misoppfatning": "At nedgangen i prosentpoeng er det same som nedgangen i prosent. $5$ prosentpoeng er $25\\,\\%$ av $20$."
+    },
+    {
+     "tekst": "$33{,}3\\,\\%$",
+     "misoppfatning": "At ein kan dele endringa på den nye verdien. Ein deler på startverdien $20$."
+    },
+    {
+     "tekst": "$75\\,\\%$",
+     "misoppfatning": "At den nye verdien sin del av den gamle er nedgangen. $75\\,\\%$ er det som er att."
+    }
+   ],
+   "forklaring": "Nedgangen er $5$ prosentpoeng. $\\frac{5}{20} = 0{,}25 = 25\\,\\%$."
+  },
+  {
+   "id": "p07",
+   "tema": "prosent",
+   "node": "2P/vekstfaktor",
+   "del": 1,
+   "kritisk_aspekt": "Vekstfaktoren er $1$ pluss eller minus endringa som desimaltal.",
+   "stamme": "Ein vare blir sett ned med $20\\,\\%$. Kva er vekstfaktoren?",
+   "alternativ": [
+    {
+     "tekst": "$0{,}80$",
+     "rett": true
+    },
+    {
+     "tekst": "$0{,}20$",
+     "misoppfatning": "At vekstfaktoren ved ein nedgang på $20\\,\\%$ er $0{,}20$. Han er $1 - 0{,}20 = 0{,}80$."
+    },
+    {
+     "tekst": "$1{,}20$",
+     "misoppfatning": "At vekstfaktoren alltid er over $1$. Ved nedgang trekkjer ein frå: $1 - 0{,}20$."
+    },
+    {
+     "tekst": "$0{,}98$",
+     "misoppfatning": "At $20\\,\\%$ er $0{,}02$. Det er $0{,}20$, så faktoren blir $0{,}80$."
+    }
+   ],
+   "forklaring": "Det er att $100\\,\\% - 20\\,\\% = 80\\,\\%$ av prisen. Vekstfaktoren er $0{,}80$."
+  },
+  {
+   "id": "p08",
+   "tema": "prosent",
+   "node": "2P/vekstfaktor",
+   "del": 1,
+   "kritisk_aspekt": "Den opphavlege verdien finn du ved å dele den nye verdien på vekstfaktoren.",
+   "stamme": "Etter $20\\,\\%$ avslag kostar ei jakke $400$ kr. Kva kosta jakka før avslaget?",
+   "alternativ": [
+    {
+     "tekst": "$500$ kr",
+     "rett": true
+    },
+    {
+     "tekst": "$480$ kr",
+     "misoppfatning": "At ein finn den opphavlege prisen ved å leggje $20\\,\\%$ til den nye. Avslaget er rekna av den opphavlege prisen, så ein deler på $0{,}8$."
+    },
+    {
+     "tekst": "$320$ kr",
+     "misoppfatning": "At ein skal trekkje frå avslaget ein gong til. $400$ kr er alt prisen etter avslaget."
+    },
+    {
+     "tekst": "$2000$ kr",
+     "misoppfatning": "At ein deler på prosentsatsen $0{,}2$. Ein deler på vekstfaktoren $0{,}8$."
+    }
+   ],
+   "forklaring": "Vekstfaktoren er $0{,}8$, så den opphavlege prisen er $\\frac{400}{0{,}8} = 500$ kr."
+  },
+  {
+   "id": "p09",
+   "tema": "prosent",
+   "node": "2P/fleire-endringar",
+   "del": 1,
+   "kritisk_aspekt": "Fleire prosentvise endringar gongar ein saman som vekstfaktorar, ein legg ikkje saman prosentane.",
+   "stamme": "Ein pris aukar først med $10\\,\\%$ og så med $20\\,\\%$. Kor mange prosent har prisen auka til saman?",
+   "alternativ": [
+    {
+     "tekst": "$32\\,\\%$",
+     "rett": true
+    },
+    {
+     "tekst": "$30\\,\\%$",
+     "misoppfatning": "At ein kan leggje saman prosentane. Den andre auken blir rekna av ein høgare pris, så faktoren er $1{,}1 \\cdot 1{,}2 = 1{,}32$."
+    },
+    {
+     "tekst": "$15\\,\\%$",
+     "misoppfatning": "At samla endring er gjennomsnittet av endringane. Ein gongar vekstfaktorane."
+    },
+    {
+     "tekst": "$2\\,\\%$",
+     "misoppfatning": "At ein gongar prosentane, $0{,}1 \\cdot 0{,}2$. Ein gongar vekstfaktorane $1{,}1$ og $1{,}2$."
+    }
+   ],
+   "forklaring": "$1{,}1 \\cdot 1{,}2 = 1{,}32$, så prisen har auka med $32\\,\\%$."
+  },
+  {
+   "id": "p10",
+   "tema": "prosent",
+   "node": "2P/fleire-endringar",
+   "del": 1,
+   "kritisk_aspekt": "Same endring $n$ gonger gir vekstfaktoren opphøgd i $n$.",
+   "stamme": "Ein bil kostar $300\\,000$ kr no og fell i verdi med $15\\,\\%$ per år. Kva uttrykk gir verdien om $4$ år?",
+   "alternativ": [
+    {
+     "tekst": "$300\\,000 \\cdot 0{,}85^4$",
+     "rett": true
+    },
+    {
+     "tekst": "$300\\,000 \\cdot (1 - 4 \\cdot 0{,}15)$",
+     "misoppfatning": "At ein kan leggje saman prosentane, $4 \\cdot 15\\,\\% = 60\\,\\%$. Kvart år blir rekna av ein lågare verdi."
+    },
+    {
+     "tekst": "$300\\,000 \\cdot 0{,}15^4$",
+     "misoppfatning": "At prosentsatsen er vekstfaktoren. Ved $15\\,\\%$ nedgang er faktoren $0{,}85$."
+    },
+    {
+     "tekst": "$300\\,000 \\cdot 0{,}85 \\cdot 4$",
+     "misoppfatning": "At $b^n$ er det same som $b \\cdot n$. Fire år gir $0{,}85 \\cdot 0{,}85 \\cdot 0{,}85 \\cdot 0{,}85$."
+    }
+   ],
+   "forklaring": "Vekstfaktoren er $0{,}85$ per år. Etter $4$ år: $300\\,000 \\cdot 0{,}85^4$."
+  },
+  {
+   "id": "p11",
+   "tema": "prosent",
+   "node": "2P/lineaer-mot-eksponentiell",
+   "del": 1,
+   "kritisk_aspekt": "Lineær vekst har fast differanse, eksponentiell vekst har fast forhold mellom verdiane.",
+   "stamme": "Kva tabell viser eksponentiell vekst?",
+   "tabell": {
+    "hovud": [
+     "$x$",
+     "$0$",
+     "$1$",
+     "$2$",
+     "$3$"
+    ],
+    "rader": [
+     [
+      "A",
+      "$100$",
+      "$120$",
+      "$140$",
+      "$160$"
+     ],
+     [
+      "B",
+      "$100$",
+      "$120$",
+      "$144$",
+      "$172{,}8$"
+     ]
+    ]
+   },
+   "alternativ": [
+    {
+     "tekst": "B, fordi kvar verdi er $1{,}2$ gonger den førre.",
+     "rett": true
+    },
+    {
+     "tekst": "A, fordi verdiane aukar like mykje kvar gong.",
+     "misoppfatning": "At fast tillegg er eksponentiell vekst. Fast tillegg er lineær vekst, eksponentiell vekst er fast prosent."
+    },
+    {
+     "tekst": "Begge, fordi verdiane aukar.",
+     "misoppfatning": "At all vekst er eksponentiell. Ein må sjekke om forholdet mellom verdiane er fast."
+    },
+    {
+     "tekst": "Ingen av dei, eksponentiell vekst aukar mykje raskare.",
+     "misoppfatning": "At eksponentiell vekst alltid er dramatisk. Med vekstfaktor $1{,}2$ aukar det roleg i starten."
+    }
+   ],
+   "forklaring": "I A er differansen $20$ kvar gong (lineær). I B er forholdet $\\frac{120}{100} = \\frac{144}{120} = 1{,}2$ kvar gong (eksponentiell)."
+  },
+  {
+   "id": "p12",
+   "tema": "prosent",
+   "node": "2P/eksponentiell-modell",
+   "del": 1,
+   "kritisk_aspekt": "I $a \\cdot b^x$ er $a$ startverdien og $b$ vekstfaktoren.",
+   "stamme": "Du set inn $50\\,000$ kr i banken med $5{,}5\\,\\%$ rente per år. Kva modell gir saldoen $B(x)$ etter $x$ år?",
+   "alternativ": [
+    {
+     "tekst": "$B(x) = 50\\,000 \\cdot 1{,}055^x$",
+     "rett": true
+    },
+    {
+     "tekst": "$B(x) = 50\\,000 \\cdot 5{,}5^x$",
+     "misoppfatning": "At prosenttalet kan brukast som vekstfaktor. Vekstfaktoren er $1 + 0{,}055 = 1{,}055$."
+    },
+    {
+     "tekst": "$B(x) = 50\\,000 \\cdot 0{,}055^x$",
+     "misoppfatning": "At renta som desimaltal er vekstfaktoren. Ein må leggje til $1$: $1{,}055$."
+    },
+    {
+     "tekst": "$B(x) = 50\\,000 \\cdot 1{,}055 \\cdot x$",
+     "misoppfatning": "At $b^x$ er det same som $b \\cdot x$. Kvart år blir saldoen gonga med $1{,}055$ ein gong til."
+    }
+   ],
+   "forklaring": "Startverdien er $50\\,000$ og vekstfaktoren $1{,}055$, så $B(x) = 50\\,000 \\cdot 1{,}055^x$."
+  },
+  {
+   "id": "p13",
+   "tema": "prosent",
+   "node": "2P/eksponentiell-modell",
+   "del": 1,
+   "kritisk_aspekt": "Vekstfaktoren under $1$ fortel kor mange prosent som forsvinn kvar periode.",
+   "stamme": "Modellen $f(x) = 2400 \\cdot 0{,}92^x$ viser kor mange hjortar det er i eit område $x$ år etter 2025. Kva fortel modellen?",
+   "alternativ": [
+    {
+     "tekst": "Det var $2400$ hjortar i 2025, og talet minkar med $8\\,\\%$ per år.",
+     "rett": true
+    },
+    {
+     "tekst": "Det var $2400$ hjortar i 2025, og talet minkar med $92\\,\\%$ per år.",
+     "misoppfatning": "At vekstfaktoren er nedgangen. $0{,}92$ betyr at $92\\,\\%$ er att, så nedgangen er $8\\,\\%$."
+    },
+    {
+     "tekst": "Det var $2400$ hjortar i 2025, og talet minkar med $8$ dyr per år.",
+     "misoppfatning": "At ein eksponentiell modell minkar med eit fast tal. Han minkar med ein fast prosent."
+    },
+    {
+     "tekst": "Det var $2400 \\cdot 0{,}92$ hjortar i 2025.",
+     "misoppfatning": "At startverdien er $a \\cdot b$. Når $x = 0$, er $0{,}92^0 = 1$, så startverdien er $a = 2400$."
+    }
+   ],
+   "forklaring": "$a = 2400$ er talet når $x = 0$. $b = 0{,}92 = 1 - 0{,}08$, altså $8\\,\\%$ nedgang per år."
+  },
+  {
+   "id": "p14",
+   "tema": "prosent",
+   "node": "2P/eksponentiell-regresjon",
+   "del": 2,
+   "kritisk_aspekt": "Prosentvis vekst les du av $b$ som $(b - 1) \\cdot 100\\,\\%$.",
+   "stamme": "Eksponentiell regresjon i GeoGebra gir modellen $f(x) = 812 \\cdot 1{,}058^x$ for prisen på ei vare $x$ år etter 2020. Kor mange prosent aukar prisen per år ifølgje modellen?",
+   "alternativ": [
+    {
+     "tekst": "$5{,}8\\,\\%$",
+     "rett": true
+    },
+    {
+     "tekst": "$1{,}058\\,\\%$",
+     "misoppfatning": "At $b = 1{,}058$ betyr $1{,}058\\,\\%$. Veksten er $b - 1 = 0{,}058 = 5{,}8\\,\\%$."
+    },
+    {
+     "tekst": "$105{,}8\\,\\%$",
+     "misoppfatning": "At $b$ gonga med $100$ er veksten. $105{,}8\\,\\%$ er den nye prisen i prosent av den gamle."
+    },
+    {
+     "tekst": "$0{,}058\\,\\%$",
+     "misoppfatning": "At desimaltalet er prosenten. $0{,}058$ må gongast med $100$."
+    }
+   ],
+   "forklaring": "$b - 1 = 1{,}058 - 1 = 0{,}058 = 5{,}8\\,\\%$ per år."
+  },
+  {
+   "id": "p15",
+   "tema": "prosent",
+   "node": "2P/finne-tid-eller-prosent",
+   "del": 2,
+   "kritisk_aspekt": "Når tida er ukjend, står ho i eksponenten, og ein må løyse ei likning.",
+   "stamme": "Du set inn $50\\,000$ kr med $5{,}5\\,\\%$ rente per år. Du vil vite kor mange år det tek før du har $75\\,000$ kr. Kva likning skal du løyse, til dømes i CAS?",
+   "alternativ": [
+    {
+     "tekst": "$50\\,000 \\cdot 1{,}055^x = 75\\,000$",
+     "rett": true
+    },
+    {
+     "tekst": "$50\\,000 \\cdot 1{,}055 \\cdot x = 75\\,000$",
+     "misoppfatning": "At tida står som ein faktor. Tida står i eksponenten, fordi saldoen blir gonga med $1{,}055$ kvart år."
+    },
+    {
+     "tekst": "$x = \\dfrac{75\\,000}{50\\,000 \\cdot 1{,}055}$",
+     "misoppfatning": "At ein kan finne tida ved å dele. Tida står i eksponenten, så likninga må løysast."
+    },
+    {
+     "tekst": "$x = 50\\,000 \\cdot 1{,}055^{75\\,000}$",
+     "misoppfatning": "At sluttverdien skal stå i eksponenten. Eksponenten er talet på år."
+    }
+   ],
+   "forklaring": "Saldoen etter $x$ år er $50\\,000 \\cdot 1{,}055^x$. Set han lik $75\\,000$ og løys med `Løs(...)` i CAS eller skjering mellom grafar."
+  },
+  {
+   "id": "p16",
+   "tema": "prosent",
+   "node": "2P/lese-program",
+   "del": 1,
+   "kritisk_aspekt": "Gå gjennom løkka runde for runde, og sjå kvar `print` står.",
+   "stamme": "Kva skriv programmet ut?",
+   "kode": "saldo = 10000\nfor aar in range(3):\n    saldo = saldo * 1.1\nprint(saldo)",
+   "alternativ": [
+    {
+     "tekst": "Om lag $13\\,310$",
+     "rett": true
+    },
+    {
+     "tekst": "$13\\,000$",
+     "misoppfatning": "At saldoen aukar med like mykje kvar runde. Kvar runde blir saldoen gonga med $1{,}1$, så auken blir større og større."
+    },
+    {
+     "tekst": "$11\\,000$, $12\\,100$ og $13\\,310$ på kvar si linje",
+     "misoppfatning": "At `print` etter løkka skriv ut kvar runde. Han står utanfor løkka og skriv berre sluttverdien."
+    },
+    {
+     "tekst": "Om lag $14\\,641$",
+     "misoppfatning": "At `range(3)` gir fire rundar. Han gir rundane $0$, $1$ og $2$, altså tre."
+    }
+   ],
+   "forklaring": "Tre rundar: $10\\,000 \\cdot 1{,}1^3 = 13\\,310$. `print` står etter løkka, så berre sluttverdien blir skriven ut."
+  },
+  {
+   "id": "s01",
+   "tema": "statistikk",
+   "node": "2P/frekvens",
+   "del": 1,
+   "kritisk_aspekt": "Når gruppene er ulike store, samanliknar ein relativ frekvens, ikkje tal.",
+   "stamme": "I klasse A fekk $7$ av $25$ elevar karakteren 3. I klasse B fekk $6$ av $20$ elevar karakteren 3. Kva klasse har størst del elevar med karakteren 3?",
+   "alternativ": [
+    {
+     "tekst": "Klasse B, fordi $30\\,\\%$ er meir enn $28\\,\\%$.",
+     "rett": true
+    },
+    {
+     "tekst": "Klasse A, fordi $7$ er meir enn $6$.",
+     "misoppfatning": "At flest i tal betyr størst del. Når klassane er ulike store, må ein samanlikne relativ frekvens."
+    },
+    {
+     "tekst": "Ein kan ikkje samanlikne når klassane er ulike store.",
+     "misoppfatning": "At ulik storleik hindrar samanlikning. Relativ frekvens gjer at ein kan samanlikne."
+    }
+   ],
+   "forklaring": "A: $\\frac{7}{25} = 0{,}28 = 28\\,\\%$. B: $\\frac{6}{20} = 0{,}30 = 30\\,\\%$."
+  },
+  {
+   "id": "s02",
+   "tema": "statistikk",
+   "node": "2P/kumulativ-frekvens",
+   "del": 1,
+   "kritisk_aspekt": "Kumulativ frekvens er summen av frekvensane til og med verdien.",
+   "stamme": "Tabellen viser karakterane på ein prøve. Kva er den kumulative frekvensen for karakteren 4?",
+   "tabell": {
+    "hovud": [
+     "Karakter",
+     "$1$",
+     "$2$",
+     "$3$",
+     "$4$",
+     "$5$",
+     "$6$"
+    ],
+    "rader": [
+     [
+      "Frekvens",
+      "$1$",
+      "$2$",
+      "$3$",
+      "$6$",
+      "$5$",
+      "$3$"
+     ]
+    ]
+   },
+   "alternativ": [
+    {
+     "tekst": "$12$",
+     "rett": true
+    },
+    {
+     "tekst": "$6$",
+     "misoppfatning": "At kumulativ frekvens er det same som frekvensen. Han er summen av frekvensane til og med karakteren 4."
+    },
+    {
+     "tekst": "$14$",
+     "misoppfatning": "At ein summerer frå og med verdien og oppover. Kumulativ frekvens summerer frå den minste verdien."
+    }
+   ],
+   "forklaring": "$1 + 2 + 3 + 6 = 12$ elevar fekk 4 eller lågare."
+  },
+  {
+   "id": "s03",
+   "tema": "statistikk",
+   "node": "2P/frekvenstabell",
+   "del": 1,
+   "kritisk_aspekt": "Ein frekvenstabell viser kor mange som har kvar verdi, og ein kan summere delar av han.",
+   "stamme": "Same tabell som før. Kor mange elevar fekk 4 eller betre?",
+   "tabell": {
+    "hovud": [
+     "Karakter",
+     "$1$",
+     "$2$",
+     "$3$",
+     "$4$",
+     "$5$",
+     "$6$"
+    ],
+    "rader": [
+     [
+      "Frekvens",
+      "$1$",
+      "$2$",
+      "$3$",
+      "$6$",
+      "$5$",
+      "$3$"
+     ]
+    ]
+   },
+   "alternativ": [
+    {
+     "tekst": "$14$",
+     "rett": true
+    },
+    {
+     "tekst": "$6$",
+     "misoppfatning": "At ein berre skal ta med frekvensen for 4. «4 eller betre» tek med 4, 5 og 6."
+    },
+    {
+     "tekst": "$12$",
+     "misoppfatning": "At ein summerer frå den lågaste karakteren. Då får ein 4 eller dårlegare."
+    },
+    {
+     "tekst": "$8$",
+     "misoppfatning": "At ein kan trekkje kumulativ frekvens for 4 frå $n$. Då manglar dei som fekk 4."
+    }
+   ],
+   "forklaring": "$6 + 5 + 3 = 14$ elevar fekk 4, 5 eller 6."
+  },
+  {
+   "id": "s04",
+   "tema": "statistikk",
+   "node": "2P/sentralmaal",
+   "del": 1,
+   "kritisk_aspekt": "Medianen er midtverdien når tala står sorterte.",
+   "stamme": "Finn medianen til tala $7,\\ 2,\\ 9,\\ 4,\\ 5$.",
+   "alternativ": [
+    {
+     "tekst": "$5$",
+     "rett": true
+    },
+    {
+     "tekst": "$9$",
+     "misoppfatning": "At medianen er verdien midt i lista slik ho står. Tala må sorterast først."
+    },
+    {
+     "tekst": "$5{,}4$",
+     "misoppfatning": "At medianen og gjennomsnittet er det same. $5{,}4$ er gjennomsnittet."
+    },
+    {
+     "tekst": "$5{,}5$",
+     "misoppfatning": "At medianen ligg midt mellom minste og største verdi. Han er midtverdien i den sorterte lista."
+    }
+   ],
+   "forklaring": "Sortert: $2,\\ 4,\\ 5,\\ 7,\\ 9$. Midtverdien er $5$."
+  },
+  {
+   "id": "s05",
+   "tema": "statistikk",
+   "node": "2P/sentralmaal",
+   "del": 1,
+   "kritisk_aspekt": "Typetalet er den verdien som er med flest gonger.",
+   "stamme": "Kva er typetalet i $3,\\ 5,\\ 5,\\ 6,\\ 8,\\ 8,\\ 8,\\ 10$?",
+   "alternativ": [
+    {
+     "tekst": "$8$",
+     "rett": true
+    },
+    {
+     "tekst": "$3$",
+     "misoppfatning": "At typetalet er kor mange gonger den vanlegaste verdien er med. Typetalet er sjølve verdien."
+    },
+    {
+     "tekst": "$6{,}625$",
+     "misoppfatning": "At typetalet er gjennomsnittet. $6{,}625$ er gjennomsnittet."
+    },
+    {
+     "tekst": "$7$",
+     "misoppfatning": "At typetalet er medianen. $7$ er medianen."
+    }
+   ],
+   "forklaring": "$8$ er med tre gonger, fleire enn nokon annan verdi."
+  },
+  {
+   "id": "s06",
+   "tema": "statistikk",
+   "node": "2P/sentralmaal-fraa-tabell",
+   "del": 1,
+   "kritisk_aspekt": "Frekvensane avgjer kvar midten ligg. Bruk kumulativ frekvens.",
+   "stamme": "Tabellen viser karakterane til $20$ elevar. Kva er medianen?",
+   "tabell": {
+    "hovud": [
+     "Karakter",
+     "$1$",
+     "$2$",
+     "$3$",
+     "$4$",
+     "$5$",
+     "$6$"
+    ],
+    "rader": [
+     [
+      "Frekvens",
+      "$1$",
+      "$2$",
+      "$3$",
+      "$6$",
+      "$5$",
+      "$3$"
+     ]
+    ]
+   },
+   "alternativ": [
+    {
+     "tekst": "$4$",
+     "rett": true
+    },
+    {
+     "tekst": "$3{,}5$",
+     "misoppfatning": "At medianen er midtverdien av dei ulike karakterane. Frekvensane avgjer kvar midten ligg."
+    },
+    {
+     "tekst": "$3$",
+     "misoppfatning": "At ein finn medianen av frekvensane. Medianen er ein karakter, ikkje ein frekvens."
+    },
+    {
+     "tekst": "$4{,}05$",
+     "misoppfatning": "At medianen og gjennomsnittet er det same. $4{,}05$ er gjennomsnittet."
+    }
+   ],
+   "forklaring": "Kumulativ frekvens: $1,\\ 3,\\ 6,\\ 12,\\ 17,\\ 20$. Observasjon nummer $10$ og $11$ er begge $4$, så medianen er $4$."
+  },
+  {
+   "id": "s07",
+   "tema": "statistikk",
+   "node": "2P/sentralmaal-fraa-tabell",
+   "del": 1,
+   "kritisk_aspekt": "Gjennomsnittet frå tabell: gong kvar verdi med frekvensen og del på talet på observasjonar.",
+   "stamme": "Same tabell. Kva er gjennomsnittskarakteren?",
+   "tabell": {
+    "hovud": [
+     "Karakter",
+     "$1$",
+     "$2$",
+     "$3$",
+     "$4$",
+     "$5$",
+     "$6$"
+    ],
+    "rader": [
+     [
+      "Frekvens",
+      "$1$",
+      "$2$",
+      "$3$",
+      "$6$",
+      "$5$",
+      "$3$"
+     ]
+    ]
+   },
+   "alternativ": [
+    {
+     "tekst": "$4{,}05$",
+     "rett": true
+    },
+    {
+     "tekst": "$3{,}5$",
+     "misoppfatning": "At ein kan rekne gjennomsnittet av dei ulike karakterane. Kvar karakter må vektast med frekvensen."
+    },
+    {
+     "tekst": "$3{,}33$",
+     "misoppfatning": "At ein reknar gjennomsnittet av frekvensane. Det er karakterane som skal ha gjennomsnitt."
+    },
+    {
+     "tekst": "$13{,}5$",
+     "misoppfatning": "At ein deler på talet på ulike karakterar. Ein deler på talet på elevar, $n = 20$."
+    }
+   ],
+   "forklaring": "$1 \\cdot 1 + 2 \\cdot 2 + 3 \\cdot 3 + 4 \\cdot 6 + 5 \\cdot 5 + 6 \\cdot 3 = 81$. $\\frac{81}{20} = 4{,}05$."
+  },
+  {
+   "id": "s08",
+   "tema": "statistikk",
+   "node": "2P/velje-sentralmaal",
+   "del": 1,
+   "kritisk_aspekt": "Gjennomsnittet blir dratt mot uteliggjarar, medianen gjer ikkje det.",
+   "stamme": "Lønningane i ei lita bedrift er $420\\,000$, $440\\,000$, $450\\,000$, $460\\,000$ og $2\\,400\\,000$ kr. Kva sentralmål gir best bilete av ei vanleg lønn?",
+   "alternativ": [
+    {
+     "tekst": "Medianen, fordi han ikkje blir dratt opp av den eine høge lønna.",
+     "rett": true
+    },
+    {
+     "tekst": "Gjennomsnittet, fordi alle lønningane er med.",
+     "misoppfatning": "At gjennomsnittet alltid er det beste og mest rettferdige sentralmålet. Her ligg fire av fem lønningar under gjennomsnittet."
+    },
+    {
+     "tekst": "Typetalet, fordi det er den vanlegaste lønna.",
+     "misoppfatning": "At det alltid finst eit typetal. Her er alle lønningane ulike."
+    },
+    {
+     "tekst": "Variasjonsbreidda, fordi ho viser kor ulike lønningane er.",
+     "misoppfatning": "At variasjonsbreidda er eit sentralmål. Ho er eit spreiingsmål."
+    }
+   ],
+   "forklaring": "Gjennomsnittet er $834\\,000$ kr, høgare enn fire av fem lønningar. Medianen er $450\\,000$ kr."
+  },
+  {
+   "id": "s09",
+   "tema": "statistikk",
+   "node": "2P/spreiingsmaal",
+   "del": 1,
+   "kritisk_aspekt": "Same gjennomsnitt kan skjule ulik spreiing.",
+   "stamme": "Datasett A er $4,\\ 4,\\ 4,\\ 4$. Datasett B er $0,\\ 2,\\ 6,\\ 8$. Kva er rett?",
+   "alternativ": [
+    {
+     "tekst": "Dei har same gjennomsnitt, men B har større spreiing.",
+     "rett": true
+    },
+    {
+     "tekst": "Dei er like, fordi gjennomsnittet er det same.",
+     "misoppfatning": "At to datasett med same gjennomsnitt er like. Variasjonsbreidda er $0$ i A og $8$ i B."
+    },
+    {
+     "tekst": "B har høgast gjennomsnitt, fordi han har det største talet.",
+     "misoppfatning": "At den største verdien bestemmer gjennomsnittet. Begge har gjennomsnitt $4$."
+    }
+   ],
+   "forklaring": "Begge har gjennomsnitt $4$. Variasjonsbreidda er $0$ i A og $8 - 0 = 8$ i B."
+  },
+  {
+   "id": "s10",
+   "tema": "statistikk",
+   "node": "2P/spreiingsmaal",
+   "del": 1,
+   "kritisk_aspekt": "Variasjonsbreidda er største verdi minus minste verdi.",
+   "stamme": "Kva er variasjonsbreidda til $12,\\ 5,\\ 19,\\ 8,\\ 14$?",
+   "alternativ": [
+    {
+     "tekst": "$14$",
+     "rett": true
+    },
+    {
+     "tekst": "$2$",
+     "misoppfatning": "At ein tek siste minus første tal i lista. Ein tek største minus minste verdi."
+    },
+    {
+     "tekst": "$12$",
+     "misoppfatning": "At variasjonsbreidda er midtverdien. $12$ er medianen."
+    },
+    {
+     "tekst": "$19$",
+     "misoppfatning": "At variasjonsbreidda er den største verdien. Ein må trekkje frå den minste."
+    }
+   ],
+   "forklaring": "$19 - 5 = 14$."
+  },
+  {
+   "id": "s11",
+   "tema": "statistikk",
+   "node": "2P/kvartilar",
+   "del": 1,
+   "kritisk_aspekt": "Kvartilbreidda er $Q_3 - Q_1$, spreiinga i den midtre halvdelen.",
+   "stamme": "Tala $2,\\ 3,\\ 5,\\ 6,\\ 8,\\ 9,\\ 11,\\ 14$ står sorterte. Kva er kvartilbreidda?",
+   "alternativ": [
+    {
+     "tekst": "$6$",
+     "rett": true
+    },
+    {
+     "tekst": "$12$",
+     "misoppfatning": "At kvartilbreidda er det same som variasjonsbreidda. $12$ er variasjonsbreidda."
+    },
+    {
+     "tekst": "$7$",
+     "misoppfatning": "At kvartilbreidda er medianen. $7$ er medianen."
+    },
+    {
+     "tekst": "$10$",
+     "misoppfatning": "At kvartilbreidda er øvre kvartil. Ein må trekkje frå nedre kvartil."
+    }
+   ],
+   "forklaring": "Nedre halvdel $2,\\ 3,\\ 5,\\ 6$ gir $Q_1 = 4$. Øvre halvdel $8,\\ 9,\\ 11,\\ 14$ gir $Q_3 = 10$. $Q_3 - Q_1 = 6$."
+  },
+  {
+   "id": "s12",
+   "tema": "statistikk",
+   "node": "2P/standardavvik",
+   "del": 1,
+   "kritisk_aspekt": "Standardavviket seier noko om spreiinga, ikkje om kor store verdiane er.",
+   "stamme": "To klassar har same gjennomsnitt på ein prøve. Klasse A har standardavvik $0{,}6$, og klasse B har standardavvik $1{,}4$. Kva er rett?",
+   "alternativ": [
+    {
+     "tekst": "Karakterane i B er meir spreidde enn i A.",
+     "rett": true
+    },
+    {
+     "tekst": "B har betre karakterar enn A.",
+     "misoppfatning": "At eit stort standardavvik betyr at verdiane er store. Det seier berre noko om spreiinga."
+    },
+    {
+     "tekst": "Karakterane i A er meir spreidde, fordi standardavviket er mindre.",
+     "misoppfatning": "At lite standardavvik betyr stor spreiing. Det er motsett: lite standardavvik betyr tett samla verdiar."
+    },
+    {
+     "tekst": "Ein kan ikkje seie noko utan å sjå alle karakterane.",
+     "misoppfatning": "At standardavviket ikkje fortel noko åleine. Det seier kor spreidde verdiane er."
+    }
+   ],
+   "forklaring": "Større standardavvik betyr at verdiane ligg lenger frå gjennomsnittet. B har mest spreiing."
+  },
+  {
+   "id": "s13",
+   "tema": "statistikk",
+   "node": "2P/statistikk-digitalt",
+   "del": 2,
+   "kritisk_aspekt": "Rekneark har innebygde funksjonar for sentralmål og spreiingsmål.",
+   "stamme": "Du har $30$ målingar i cellene A2 til A31 i eit rekneark. Kva formel gir gjennomsnittet?",
+   "alternativ": [
+    {
+     "tekst": "`=GJENNOMSNITT(A2:A31)`",
+     "rett": true
+    },
+    {
+     "tekst": "`=SUMMER(A2:A31)`",
+     "misoppfatning": "At summen er gjennomsnittet. Summen må delast på talet på målingar."
+    },
+    {
+     "tekst": "`=MEDIAN(A2:A31)`",
+     "misoppfatning": "At medianen og gjennomsnittet er det same."
+    },
+    {
+     "tekst": "`=GJENNOMSNITT(A2:A31)/30`",
+     "misoppfatning": "At ein må dele på talet på målingar etter `GJENNOMSNITT`. Funksjonen har alt delt."
+    }
+   ],
+   "forklaring": "`GJENNOMSNITT` summerer og deler på talet på målingar."
+  },
+  {
+   "id": "s14",
+   "tema": "statistikk",
+   "node": "2P/samanlikne-datasett",
+   "del": 1,
+   "kritisk_aspekt": "Ein samanliknar både sentralmål og spreiingsmål.",
+   "stamme": "To løparar har sprunge $100$ m ti gonger. Løpar A: gjennomsnitt $12{,}1$ s, standardavvik $0{,}2$ s. Løpar B: gjennomsnitt $12{,}0$ s, standardavvik $0{,}9$ s. Kva er den beste samanlikninga?",
+   "alternativ": [
+    {
+     "tekst": "B er litt raskare i snitt, men A er mykje jamnare.",
+     "rett": true
+    },
+    {
+     "tekst": "B er best, fordi gjennomsnittet er lågast.",
+     "misoppfatning": "At det er nok å samanlikne gjennomsnitt. Då overser ein spreiinga."
+    },
+    {
+     "tekst": "A er raskast, fordi standardavviket er lågast.",
+     "misoppfatning": "At standardavviket seier kor rask løparen er. Det seier kor jamn løparen er."
+    },
+    {
+     "tekst": "Dei er like gode, fordi gjennomsnitta er nesten like.",
+     "misoppfatning": "At same gjennomsnitt betyr like datasett. Spreiinga er svært ulik."
+    }
+   ],
+   "forklaring": "Gjennomsnittet seier kven som er raskast i snitt (B). Standardavviket seier kven som er jamnast (A)."
+  },
+  {
+   "id": "s15",
+   "tema": "statistikk",
+   "node": "2P/gruppert-materiale",
+   "del": 1,
+   "kritisk_aspekt": "Midten i klassen står som representant for alle verdiane i han.",
+   "stamme": "Høgder er gruppert i klassar. Kva verdi brukar du for klassen $[160, 170\\rangle$ når du reknar ut gjennomsnittet?",
+   "alternativ": [
+    {
+     "tekst": "$165$",
+     "rett": true
+    },
+    {
+     "tekst": "$160$",
+     "misoppfatning": "At nedre klassegrense representerer klassen. Ein brukar midtpunktet."
+    },
+    {
+     "tekst": "$170$",
+     "misoppfatning": "At øvre klassegrense representerer klassen. Ein brukar midtpunktet."
+    },
+    {
+     "tekst": "$10$",
+     "misoppfatning": "At klassebreidda representerer klassen. Ein brukar midtpunktet."
+    }
+   ],
+   "forklaring": "Klassemidtpunktet er $\\frac{160 + 170}{2} = 165$."
+  },
+  {
+   "id": "s16",
+   "tema": "statistikk",
+   "node": "2P/histogram",
+   "del": 1,
+   "kritisk_aspekt": "I eit histogram viser arealet av søyla kor mange observasjonar klassen har.",
+   "stamme": "I eit histogram har klassane ulik breidd. Kva viser kor mange observasjonar det er i ein klasse?",
+   "alternativ": [
+    {
+     "tekst": "Arealet av søyla.",
+     "rett": true
+    },
+    {
+     "tekst": "Høgda på søyla.",
+     "misoppfatning": "At høgda alltid er frekvensen. Ved ulik klassebreidd er det arealet som viser frekvensen."
+    },
+    {
+     "tekst": "Breidda på søyla.",
+     "misoppfatning": "At breidda viser frekvensen. Breidda er klassebreidda."
+    }
+   ],
+   "forklaring": "Areal = klassebreidd $\\cdot$ høgd. Høgda er frekvensen delt på klassebreidda."
+  },
+  {
+   "id": "s17",
+   "tema": "statistikk",
+   "node": "2P/gjennomsnitt-gruppert",
+   "del": 1,
+   "kritisk_aspekt": "Gong kvart klassemidtpunkt med frekvensen og del på talet på observasjonar.",
+   "stamme": "Tabellen viser kor mange minutt $20$ elevar brukar på skulevegen. Kva er gjennomsnittet?",
+   "tabell": {
+    "hovud": [
+     "Minutt",
+     "$[0, 10\\rangle$",
+     "$[10, 20\\rangle$",
+     "$[20, 30\\rangle$"
+    ],
+    "rader": [
+     [
+      "Frekvens",
+      "$4$",
+      "$10$",
+      "$6$"
+     ]
+    ]
+   },
+   "alternativ": [
+    {
+     "tekst": "$16$ minutt",
+     "rett": true
+    },
+    {
+     "tekst": "$106{,}7$ minutt",
+     "misoppfatning": "At ein deler på talet på klassar. Ein deler på talet på observasjonar, $n = 20$."
+    },
+    {
+     "tekst": "$15$ minutt",
+     "misoppfatning": "At gjennomsnittet er midtpunktet i midtklassen. Frekvensane må vere med."
+    },
+    {
+     "tekst": "$6{,}67$ minutt",
+     "misoppfatning": "At ein reknar gjennomsnittet av frekvensane. Det er minutta som skal ha gjennomsnitt."
+    }
+   ],
+   "forklaring": "$5 \\cdot 4 + 15 \\cdot 10 + 25 \\cdot 6 = 320$. $\\frac{320}{20} = 16$ minutt."
+  },
+  {
+   "id": "s18",
+   "tema": "statistikk",
+   "node": "2P/median-gruppert",
+   "del": 1,
+   "kritisk_aspekt": "Finn klassen der kumulativ frekvens passerer halvparten, og rekn ut kvar i klassen midten ligg.",
+   "stamme": "Same tabell. Kva er den tilnærma medianen?",
+   "tabell": {
+    "hovud": [
+     "Minutt",
+     "$[0, 10\\rangle$",
+     "$[10, 20\\rangle$",
+     "$[20, 30\\rangle$"
+    ],
+    "rader": [
+     [
+      "Frekvens",
+      "$4$",
+      "$10$",
+      "$6$"
+     ]
+    ]
+   },
+   "alternativ": [
+    {
+     "tekst": "$16$ minutt",
+     "rett": true
+    },
+    {
+     "tekst": "$15$ minutt",
+     "misoppfatning": "At medianen er midtpunktet i medianklassen. Det stemmer berre når halvparten av klassen ligg under midtpunktet."
+    },
+    {
+     "tekst": "$10$ minutt",
+     "misoppfatning": "At $\\frac{n}{2} = 10$ er medianen. $10$ er plassnummeret, ikkje verdien."
+    }
+   ],
+   "forklaring": "Kumulativ frekvens: $4,\\ 14,\\ 20$. Midten (observasjon $10$) ligg i $[10, 20\\rangle$, $6$ av $10$ inn i klassen: $10 + \\frac{6}{10} \\cdot 10 = 16$."
+  }
+ ]
+}

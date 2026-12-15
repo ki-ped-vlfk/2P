@@ -1,0 +1,39 @@
+# 2P: kompetansekartleggar
+
+Ein enkel, adaptiv kartleggar for matematikk 2P. Eleven svarar på eitt fleirvalsspørsmål om gongen.
+Kartleggaren startar høgt i kvart tema og går nedover i føresetnadene når eleven svarer feil, til han
+finn kvar det stoppar. Kvart feilsvar er knytt til ei misoppfatning. Resultatet kan lastast ned som
+eigenvurdering i overleggsformatet til fagkartet.
+
+Kartet kjem frå [lektorodd/fagkart-dev](https://github.com/lektorodd/fagkart-dev) (`dist/2P.json`, sjå `data/KJELDE.md`).
+
+## Køyre lokalt
+
+```sh
+python3 scripts/bygg.py          # sjekkar spørsmåla og lagar site/data/kartleggar.json
+cd site && python3 -m http.server
+```
+
+Opne <http://localhost:8000>. Sida er statisk og kan liggje på kva vevtenar som helst.
+
+## Testar
+
+```sh
+python3 -m unittest discover -s tests   # byggjesjekken
+node --test                       # den adaptive motoren
+```
+
+## Mapper
+
+| Mappe | Innhald |
+|---|---|
+| `data/` | Kopi av fagkartet `2P.json` |
+| `sporsmal/` | Spørsmålsbanken, éi fil per tema (sjå `sporsmal/README.md`) |
+| `scripts/bygg.py` | Validerer spørsmåla og byggjer `site/data/kartleggar.json` |
+| `site/` | Nettsida: `engine.js` (adaptiv logikk), `app.js` (visning), `style.css` (Lektorodd-stilen) |
+| `tests/` | Testar |
+
+## Personvern
+
+Ingen elevdata blir lagra i repoet eller sendt nokon stad. Siste resultat ligg i nettlesaren
+(`localStorage`) på eininga eleven brukte. Den nedlasta fila har ikkje namn i seg.

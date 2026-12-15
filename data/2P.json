@@ -1,0 +1,4605 @@
+{
+  "format": "fagkart/1",
+  "kode": "2P",
+  "laereplan": "MAT05-04",
+  "namn": "Matematikk 2P",
+  "versjon": "2026.1",
+  "forkunnskapsfag": [
+    "1P"
+  ],
+  "kjerneelement": [
+    {
+      "id": "utforsking",
+      "namn": "Utforsking og problemløysing"
+    },
+    {
+      "id": "modellering",
+      "namn": "Modellering og anvendingar"
+    },
+    {
+      "id": "resonnering",
+      "namn": "Resonnering og argumentasjon"
+    },
+    {
+      "id": "representasjon",
+      "namn": "Representasjon og kommunikasjon"
+    },
+    {
+      "id": "abstraksjon",
+      "namn": "Abstraksjon og generalisering"
+    }
+  ],
+  "klyngjer": [
+    {
+      "id": "forkunnskap",
+      "namn": "Forkunnskapar"
+    },
+    {
+      "id": "prosent",
+      "namn": "Prosent og vekst"
+    },
+    {
+      "id": "likningar",
+      "namn": "Likningar og likningssett"
+    },
+    {
+      "id": "ulikskapar",
+      "namn": "Ulikskapar"
+    },
+    {
+      "id": "indeksar",
+      "namn": "Lønn, indeksar og reallønn"
+    },
+    {
+      "id": "personleg-okonomi",
+      "namn": "Personleg økonomi"
+    },
+    {
+      "id": "statistikk",
+      "namn": "Sentralmål og spreiingsmål"
+    },
+    {
+      "id": "datasett",
+      "namn": "Datasett og presentasjon"
+    },
+    {
+      "id": "geometri",
+      "namn": "Geometri i praksis"
+    }
+  ],
+  "nivaa2": "ekstra",
+  "temagrupper": [
+    {
+      "id": "tal-og-algebra",
+      "namn": "Tal og algebra",
+      "farge": "havbla",
+      "klyngjer": [
+        "prosent",
+        "likningar",
+        "ulikskapar"
+      ]
+    },
+    {
+      "id": "okonomi",
+      "namn": "Økonomi",
+      "farge": "molte",
+      "klyngjer": [
+        "indeksar",
+        "personleg-okonomi"
+      ]
+    },
+    {
+      "id": "statistikk-gruppe",
+      "namn": "Statistikk",
+      "farge": "lyng",
+      "klyngjer": [
+        "statistikk",
+        "datasett"
+      ]
+    },
+    {
+      "id": "geometri-gruppe",
+      "namn": "Geometri",
+      "farge": "tare",
+      "klyngjer": [
+        "geometri"
+      ]
+    }
+  ],
+  "nodar": [
+    {
+      "id": "2P/km01",
+      "type": "kompetansemaal",
+      "namn": "km01",
+      "tekst": "forklare og bruke prosent, prosentpoeng og vekstfaktor til modellering av praktiske situasjonar med digitale verktøy",
+      "verb": [
+        "forklare",
+        "bruke"
+      ],
+      "klynge": "prosent"
+    },
+    {
+      "id": "2P/km02",
+      "type": "kompetansemaal",
+      "namn": "km02",
+      "tekst": "utforske og forklare samanhengar mellom prisindeks, kroneverdi, reallønn, nominell lønn og brutto- og nettoinntekt",
+      "verb": [
+        "utforske",
+        "forklare"
+      ],
+      "klynge": "indeksar"
+    },
+    {
+      "id": "2P/km03",
+      "type": "kompetansemaal",
+      "namn": "km03",
+      "tekst": "utforske strategiar for å løyse likningar, likningssystem og ulikskapar og argumentere for tenkjemåtane sine",
+      "verb": [
+        "utforske",
+        "argumentere"
+      ],
+      "klynge": "likningar"
+    },
+    {
+      "id": "2P/km04",
+      "type": "kompetansemaal",
+      "namn": "km04",
+      "tekst": "vurdere val knytte til personleg økonomi og reflektere over konsekvensar av å ta opp lån og å bruke kredittkort",
+      "verb": [
+        "vurdere",
+        "reflektere"
+      ],
+      "klynge": "personleg-okonomi"
+    },
+    {
+      "id": "2P/km05",
+      "type": "kompetansemaal",
+      "namn": "km05",
+      "tekst": "analysere og presentere funn i datasett frå lokalsamfunn og media",
+      "verb": [
+        "analysere",
+        "presentere"
+      ],
+      "klynge": "datasett"
+    },
+    {
+      "id": "2P/km06",
+      "type": "kompetansemaal",
+      "namn": "km06",
+      "tekst": "bruke og vurdere val av formålstenlege sentralmål og spreiingsmål for statistisk datamateriale",
+      "verb": [
+        "bruke",
+        "vurdere"
+      ],
+      "klynge": "statistikk"
+    },
+    {
+      "id": "2P/km07",
+      "type": "kompetansemaal",
+      "namn": "km07",
+      "tekst": "utforske og forklare korleis formlikskap, målestokk og eigenskapar ved geometriske figurar kan brukast i berekningar og i praktisk arbeid",
+      "verb": [
+        "utforske",
+        "forklare"
+      ],
+      "klynge": "geometri"
+    },
+    {
+      "id": "2P/statistisk-sporsmaal",
+      "type": "omgrep",
+      "namn": "Statistisk spørsmål",
+      "klynge": "datasett",
+      "nivaa": 1,
+      "km": [
+        "2P/km05"
+      ],
+      "kjerneelement": [
+        "utforsking",
+        "resonnering"
+      ],
+      "verbnivaa": "forklare",
+      "forkjennskap": {
+        "1P": "delvis"
+      },
+      "tekst_laerar": "Eit statistisk spørsmål er eit spørsmål som kan svarast på med data som varierer, og som er presist nok til å avgrense kva ein skal måle, kven som er med (populasjonen) og når. Dårleg avgrensa spørsmål gir data ein ikkje kan tolke. Spørsmålet styrer kva data ein samlar inn, kva ein reknar ut og kva diagram som passar.",
+      "tekst_elev": "Eit statistisk spørsmål kan svarast på med data som varierer, og seier kven og kva ein undersøker.",
+      "doeme": "«Kor mange timar søv elevane på skulen vår i vekedagane?» er eit statistisk spørsmål. «Søv folk nok?» er det ikkje, for det er uklart kva «nok» er og kven «folk» er.",
+      "misoppfatning": "At eit spørsmål som «Kva er best?» kan svarast på med statistikk. Utan ei presis avgrensing kan ikkje ei måling avgjere noko."
+    },
+    {
+      "id": "2P/statistisk-undersoking",
+      "type": "prosedyre",
+      "namn": "Gjennomføre ei statistisk undersøking",
+      "klynge": "datasett",
+      "nivaa": 1,
+      "km": [
+        "2P/km05"
+      ],
+      "kjerneelement": [
+        "utforsking",
+        "modellering"
+      ],
+      "verbnivaa": "bruke",
+      "forkjennskap": {
+        "1P": "delvis"
+      },
+      "tekst_laerar": "Ei statistisk undersøking har fire steg: planleggje (spørsmål, populasjon, utval, metode), samle inn data, ordne data (tabell, frekvens) og presentere og analysere funna. Skeive utval, bortfall og leiande spørsmål gir skeive resultat. Elevane skal kunne gå gjennom stega i eit konkret datasett frå lokalsamfunnet.",
+      "tekst_elev": "Planlegg, samle inn, ordne og presenter. Tenk gjennom kven som er med i utvalet.",
+      "doeme": "Ein klasse vil undersøke kor lenge elevane brukar til skulen. Dei spør alle 30 i klassen, noterer minutt i ei liste, lagar ein frekvenstabell og reknar gjennomsnitt og median. Dei merkar seg at ein elev bur svært langt unna.",
+      "misoppfatning": "At eit stort utval alltid er eit godt utval. Spør du berre dei som tek buss, får du eit skeivt bilete av alle elevane."
+    },
+    {
+      "id": "2P/finne-data",
+      "type": "prosedyre",
+      "namn": "Finne og vurdere data",
+      "klynge": "datasett",
+      "nivaa": 1,
+      "km": [
+        "2P/km05"
+      ],
+      "kjerneelement": [
+        "utforsking",
+        "resonnering"
+      ],
+      "verbnivaa": "vurdere",
+      "forkjennskap": {
+        "1P": "nei"
+      },
+      "tekst_laerar": "Offentlege datasett finst hos Statistisk sentralbyrå (SSB), kommunar og andre offentlege kjelder. Ein vurderer kjelda: kven har samla dataa, når, på kva måte, kva er populasjonen, og kva er definisjonen av storleiken. Tabellar frå SSB kan lastast ned som fil og opnast i rekneark. Sjå òg etter om tala er absolutte tal eller delar, og om perioden og området er det same i alle tabellane ein samanliknar.",
+      "tekst_elev": "Finn tal frå SSB eller ei anna sikker kjelde. Sjekk kven som har samla dei, når og korleis.",
+      "doeme": "Ein elev finn folketalet i kommunen frå SSB: 8 000 i 2015 og 8 800 i 2025. Eleven sjekkar at begge tala er folketal per 1. januar og gjeld same kommunegrenser, slik at samanlikninga er rimeleg.",
+      "misoppfatning": "At alle tal på nettet er like pålitelege. Ei kjelde utan opplysning om kven som har samla dataa eller korleis, kan ein ikkje stole på utan vidare."
+    },
+    {
+      "id": "2P/velje-diagram",
+      "type": "representasjon",
+      "namn": "Velje diagram",
+      "klynge": "datasett",
+      "nivaa": 1,
+      "km": [
+        "2P/km05"
+      ],
+      "kjerneelement": [
+        "representasjon",
+        "resonnering"
+      ],
+      "verbnivaa": "vurdere",
+      "forkjennskap": {
+        "1P": "ja"
+      },
+      "tekst_laerar": "Val av diagram avheng av kva ein vil vise. Søylediagram samanliknar kategoriar eller verdiar, sektordiagram viser kvar kategori som del av ein heilskap, linjediagram viser utvikling over tid, og histogram viser fordelinga av gruppert materiale. Eit diagram skal ha tittel, aksetitlar med eining og ein rimeleg skala. Avkorta y-akse og uheldige skalaer kan gi eit villeiande inntrykk, noko elevane skal kunne sjå i media.",
+      "tekst_elev": "Søyler samanliknar, sektor viser delar av ein heilskap, linje viser utvikling over tid. Sjekk at aksane er ærlege.",
+      "doeme": "Folketalet i kommunen kvart femte år (8 000 i 2015, 8 400 i 2020, 8 800 i 2025) passar i eit linjediagram. Kor mange som bur i ulike delar av kommunen på eitt tidspunkt, passar i søyle- eller sektordiagram. Eit søylediagram der aksen startar på 7 900 får auken frå 8 000 til 8 800 til å sjå mykje større ut enn han er.",
+      "misoppfatning": "At eit diagram med stor skilnad mellom søylene viser ein stor skilnad. Sjå på aksen: ved avkorta akse blir små skilnader store."
+    },
+    {
+      "id": "2P/presentere-funn",
+      "type": "prosedyre",
+      "namn": "Analysere og presentere funn",
+      "klynge": "datasett",
+      "nivaa": 1,
+      "km": [
+        "2P/km05",
+        "2P/km06"
+      ],
+      "kjerneelement": [
+        "resonnering",
+        "representasjon",
+        "modellering"
+      ],
+      "verbnivaa": "vurdere",
+      "forkjennskap": {
+        "1P": "delvis"
+      },
+      "tekst_laerar": "Analysen kombinerer utrekning (sentralmål, spreiingsmål, prosentvis endring), samanlikning og kommentarar. Ein god presentasjon svarar på det statistiske spørsmålet, brukar diagram og tal som støttar det, gir rimeleg avrunding og eining, og seier kva ein ikkje kan konkludere. På del 2 av eksamen skal elevane kunne presentere eit datasett med eit passande diagram, samanlikne og kommentere resultat.",
+      "tekst_elev": "Svar på spørsmålet ditt med tal og diagram, og forklar kva tala seier. Ikkje konkluder meir enn dataa tillèt.",
+      "doeme": "Folketalet i kommunen auka frå 8 000 til 8 800, eller $\\frac{800}{8000} = 10\\,\\%$ på ti år, altså om lag $0{,}96\\,\\%$ per år i snitt. Ein kommenterer at tala ikkje seier kvifor auken kom, og at nabokommunen kan ha hatt ei anna utvikling.",
+      "misoppfatning": "At ein berre må vise tala og diagrammet. Utan kommentar og tolking er det ikkje ein analyse, og ein kan sjå ut til å påstå meir enn tala viser."
+    },
+    {
+      "id": "2P/datasett-python",
+      "type": "prosedyre",
+      "namn": "Lese og summere datasett med Python",
+      "klynge": "datasett",
+      "nivaa": 2,
+      "km": [
+        "2P/km05"
+      ],
+      "kjerneelement": [
+        "utforsking",
+        "representasjon"
+      ],
+      "verbnivaa": "bruke",
+      "forkjennskap": {
+        "1P": "nei"
+      },
+      "tekst_laerar": "Med biblioteket pandas kan ein lese ei datafil, til dømes ei CSV-fil frå SSB, med `pd.read_csv(...)`. For ei SSB-fil brukar ein ofte argument som `sep=\";\"`, `skiprows`, `na_values` og `encoding`. `data.describe()` gir talet på observasjonar, gjennomsnitt, standardavvik, minste verdi, kvartilane og største verdi for kvar kolonne. Dette er ei utviding av kjerne-statistikken og er derfor ekstra: elevane kan løyse dei same oppgåvene i GeoGebra eller rekneark.",
+      "tekst_elev": "Med `pd.read_csv` les du ei datafil, og `data.describe()` gir gjennomsnitt, standardavvik, kvartilar og meir for kvar kolonne.",
+      "doeme": "`data = pd.read_csv(\"folketal.csv\", sep=\";\")` les ei fil med folketal, og `data.describe()` viser mellom anna `mean` og `std` for kvar kolonne, slik at ein får sentral- og spreiingsmål utan å skrive inn tala for hand.",
+      "misoppfatning": "At `describe()` gir riktig svar sjølv om filene er lesne feil. Ei kolonne med tekst i staden for tal blir ikkje med, og manglande verdiar kan gi skeive resultat."
+    },
+    {
+      "id": "2P/grafar-med-python",
+      "type": "representasjon",
+      "namn": "Lage diagram med pyplot",
+      "klynge": "datasett",
+      "nivaa": 2,
+      "km": [
+        "2P/km05"
+      ],
+      "kjerneelement": [
+        "representasjon"
+      ],
+      "verbnivaa": "bruke",
+      "forkjennskap": {
+        "1P": "nei"
+      },
+      "tekst_laerar": "Biblioteket `matplotlib.pyplot` teiknar grafar. `plt.plot(x, y)` teiknar linje mellom punkta, `plt.scatter(x, y)` teiknar punkt, og `plt.show()` viser figuren. Finpussing med `plt.xlabel`, `plt.ylabel`, `plt.grid(True)` og `plt.legend()` gjer grafen lettare å lese. Å teikne diagram for hand eller i rekneark og GeoGebra er kjerne, medan pyplot er ei utviding.",
+      "tekst_elev": "Med `plt.plot` og `plt.scatter` teiknar du grafar i Python. Legg til aksetitlar med `plt.xlabel` og `plt.ylabel`.",
+      "doeme": "`x = [2015, 2020, 2025]` og `y = [8000, 8400, 8800]`. `plt.plot(x, y)` og `plt.show()` gir ei rett linje som viser at folketalet auka med $400$ kvart femte år.",
+      "misoppfatning": "At `plt.plot` viser dei faktiske målingane mellom punkta. Linja mellom punkta er berre ei rett linje, ikkje noko målt."
+    },
+    {
+      "id": "2P/sjolvstendig-arbeid",
+      "type": "prosedyre",
+      "namn": "Sjølvstendig arbeid med eige datasett",
+      "klynge": "datasett",
+      "nivaa": 2,
+      "km": [
+        "2P/km05"
+      ],
+      "kjerneelement": [
+        "utforsking",
+        "modellering",
+        "representasjon"
+      ],
+      "verbnivaa": "vurdere",
+      "forkjennskap": {
+        "1P": "nei"
+      },
+      "tekst_laerar": "Elevane vel eit reelt datasett frå SSB eller liknande kjelder, set opp eit statistisk spørsmål, behandlar dataa med passande verktøy (rekneark, GeoGebra eller Python), presenterer funna med diagram og tal, og vurderer kjelda og kor langt konklusjonane rekk. Her får elevane samla alle delane i kartet, frå spørsmål til presentasjon, i ei eiga oppgåve. Det er nivå 2 fordi det er ein større arbeidsmåte som byggjer på kjerne-delane, ikkje eit eige emne.",
+      "tekst_elev": "Vel eit datasett frå lokalsamfunnet eller media, still eit spørsmål, rekn ut og presenter funna dine, og vurder kjelda.",
+      "doeme": "Ein elev hentar frå SSB tal på nybygde bustader i kommunen per år, lagar eit linjediagram, reknar gjennomsnitt og standardavvik, og drøftar om ein topp i eitt år kan skuldast eit enkelt byggjeprosjekt.",
+      "misoppfatning": "At ein heile tida må bruke Python for å gjere eit godt prosjekt. Verktøyet er ikkje poenget, men kva spørsmål ein svarar på og korleis ein tolkar funna."
+    },
+    {
+      "id": "2P/brok-desimal-prosent",
+      "type": "omgrep",
+      "namn": "Brøk, desimaltal og prosent",
+      "klynge": "forkunnskap",
+      "nivaa": 1,
+      "forkunnskap": {
+        "1P": "ja"
+      },
+      "tekst_laerar": "Prosent som del av heile, og å skifte mellom brøk, desimaltal og prosent. Kjend frå 7. trinn og brukt i 1P (prosent, prosentpoeng, vekstfaktor). Grunnlaget for all prosentrekning i 2P.",
+      "tekst_elev": "Du må kunne skrive same del som brøk, desimaltal og prosent, til dømes $\\frac{3}{4} = 0{,}75 = 75\\,\\%$.",
+      "doeme": "Av 25 elevar er 6 borte: $\\frac{6}{25} = 0{,}24 = 24\\,\\%$.",
+      "misoppfatning": "At $5\\,\\%$ er det same som $0{,}5$ i staden for $0{,}05$."
+    },
+    {
+      "id": "2P/proporsjonalitet",
+      "type": "omgrep",
+      "namn": "Proporsjonalitet og forholdstal",
+      "klynge": "forkunnskap",
+      "nivaa": 1,
+      "forkunnskap": {
+        "1P": "ja"
+      },
+      "tekst_laerar": "Forholdstal og proporsjonale storleikar, også «per»-storleikar som kroner per time. Proporsjonalitet og omvend proporsjonalitet er eige kompetansemål i 1P.",
+      "tekst_elev": "To storleikar er proporsjonale når forholdet mellom dei er fast. Dobbel mengd gir dobbel pris.",
+      "doeme": "Ein vare kostar $12$ kr per stykk. Då kostar $5$ stykke $5 \\cdot 12 = 60$ kr.",
+      "misoppfatning": "At alle samanhengar der begge storleikane aukar, er proporsjonale. Ei timelønn med fast tillegg er ikkje proporsjonal med talet på timar."
+    },
+    {
+      "id": "2P/funksjon-og-graf",
+      "type": "omgrep",
+      "namn": "Funksjon, verditabell og graf",
+      "klynge": "forkunnskap",
+      "nivaa": 1,
+      "forkunnskap": {
+        "1P": "ja"
+      },
+      "tekst_laerar": "Ein funksjon gir for kvar $x$-verdi éin $y$-verdi. Eleven kan lese av verdiar i grafen og i verditabellen, teikne graf digitalt og bruke lineære funksjonar $f(x) = ax + b$. Funksjonar i modellering er kompetansemål i 1P.",
+      "tekst_elev": "Ein funksjon knyter kvar $x$ til éin $y$. Du kan vise han som formel, tabell og graf, og lese av verdiar frå grafen.",
+      "doeme": "Ein taxi tek $60$ kr i startpris og $18$ kr per km: $f(x) = 18x + 60$. Etter $10$ km er prisen $f(10) = 240$ kr.",
+      "misoppfatning": "At ein les av på feil akse. Prisen for ein gitt avstand finn ein ved å gå opp frå $x$-aksen til grafen og så bort til $y$-aksen."
+    },
+    {
+      "id": "2P/eksponentialfunksjon-1p",
+      "type": "omgrep",
+      "namn": "Eksponentialfunksjon frå 1P",
+      "klynge": "forkunnskap",
+      "nivaa": 1,
+      "forkunnskap": {
+        "1P": "delvis"
+      },
+      "sist_sett": "10. trinn",
+      "tekst_laerar": "Funksjonar på forma $f(x) = a \\cdot b^x$ der $a$ er startverdien og $b$ er vekstfaktoren. Konstant prosentvis endring og vekstfaktor står i 10. trinn og i 1P. Eksponentialfunksjonar som funksjonstype er ikkje eige kompetansemål i 1P, så eleven kan ha sett dei berre kort.",
+      "tekst_elev": "I $f(x) = a \\cdot b^x$ er $a$ startverdien og $b$ kor mykje det blir gonga med for kvar $x$.",
+      "doeme": "Ein bil som kostar $200\\,000$ kr og mistar $10\\,\\%$ per år: $f(x) = 200\\,000 \\cdot 0{,}9^x$.",
+      "misoppfatning": "At $b^x$ er det same som $b \\cdot x$. Med $b = 1{,}05$ er $1{,}05^3 \\neq 3{,}15$."
+    },
+    {
+      "id": "2P/potensar-og-rotter",
+      "type": "omgrep",
+      "namn": "Potensar og kvadratrot",
+      "klynge": "forkunnskap",
+      "nivaa": 1,
+      "forkunnskap": {
+        "1P": "ja"
+      },
+      "sist_sett": "1P",
+      "tekst_laerar": "Ein potens $a^n$ er $a$ gonga med seg sjølv $n$ gonger, med $a^0 = 1$ og $a^{-n} = \\frac{1}{a^n}$. Kvadratrota $\\sqrt{a}$ er det ikkje-negative talet som gir $a$ når det blir kvadrert. Potensar og rotuttrykk er kompetansemål i 1P, og 10. trinn har potensar og kvadratrøter. I 2P trengst dei til vekstfaktor opphøgd i $n$ og til Pytagoras, der svaret er ei kvadratrot.",
+      "tekst_elev": "$a^n$ betyr $a$ gonga med seg sjølv $n$ gonger. Kvadratrota $\\sqrt{a}$ er talet som gir $a$ når du gongar det med seg sjølv.",
+      "doeme": "$1{,}05^3 = 1{,}05 \\cdot 1{,}05 \\cdot 1{,}05 \\approx 1{,}158$, og $\\sqrt{25} = 5$ fordi $5^2 = 25$.",
+      "misoppfatning": "At $\\sqrt{a^2 + b^2}$ er det same som $a + b$. Med $a = 3$ og $b = 4$ er $\\sqrt{9 + 16} = 5$, ikkje $7$."
+    },
+    {
+      "id": "2P/einingar",
+      "type": "prosedyre",
+      "namn": "Omgjering av einingar",
+      "klynge": "forkunnskap",
+      "nivaa": 1,
+      "forkunnskap": {
+        "1P": "ja"
+      },
+      "tekst_laerar": "Å gjere om mellom lengd-, areal- og volumeiningar og liter. Samansette måleiningar og val av eigna eining er kompetansemål i 1P. Areal- og volumeiningar vil ofte gi feil når omgjeringstalet ikkje blir kvadrert eller kubert.",
+      "tekst_elev": "Gjer om mellom m, cm og mm, og mellom volum og liter. Husk at $1\\ \\text{m}^2 = 10\\,000\\ \\text{cm}^2$.",
+      "doeme": "$1\\ \\text{m}^3 = 1000$ liter, og $1\\ \\text{dm}^3 = 1$ liter.",
+      "misoppfatning": "At $1\\ \\text{m}^2$ er $100\\ \\text{cm}^2$. Omgjeringstalet blir kvadrert for areal, så det er $100^2 = 10\\,000$."
+    },
+    {
+      "id": "2P/rekneark-grunnar",
+      "type": "prosedyre",
+      "namn": "Rekneark: celler og formlar",
+      "klynge": "forkunnskap",
+      "nivaa": 1,
+      "forkunnskap": {
+        "1P": "delvis"
+      },
+      "sist_sett": "1P",
+      "tekst_laerar": "Å skrive tal og formlar i celler, bruke cellereferansar og kopiere formlar nedover. Rekneark er ikkje nemnt i kompetansemåla i 1P, men blir brukt i grunnskulen og i undervisninga. Eleven kan ha svært ulik røynsle.",
+      "tekst_elev": "Ein formel startar med `=`. Skriv til dømes `=B2*1,05` og dra i hjørnet for å kopiere formelen nedover.",
+      "doeme": "I `B2` står $1000$. Formelen `=B2*1,05` i `B3` gir $1050$.",
+      "misoppfatning": "At ein kan skrive tal rett inn i formelen og forvente at han blir oppdatert når tala i cellene endrar seg. Bruk cellereferansar."
+    },
+    {
+      "id": "2P/geogebra-grunnar",
+      "type": "prosedyre",
+      "namn": "GeoGebra: algebrafelt, CAS og rekneark",
+      "klynge": "forkunnskap",
+      "nivaa": 1,
+      "forkunnskap": {
+        "1P": "delvis"
+      },
+      "tekst_laerar": "Å skrive inn funksjonar og likningar i algebrafeltet, finne skjeringspunkt, og bruke CAS og rekneark i GeoGebra. Digitale verktøy i utforsking av funksjonar er kompetansemål i 1P. NDLA 1P har `Løs(...)` i CAS og lineær regresjon i GeoGebra, men CAS-feltet og eksponentiell regresjon er ofte ikkje møtt.",
+      "tekst_elev": "Skriv funksjonen i algebrafeltet, så teiknar GeoGebra grafen. CAS-feltet løyser likningar med `Løs(...)`.",
+      "doeme": "Skriv `f(x)=2x+3` og `g(x)=x+5`. Verktøyet «Skjæring mellom to objekt» gir $(2, 7)$.",
+      "misoppfatning": "At CAS og vanleg algebrafelt er det same. CAS kan løyse og forenkle symbolsk, algebrafeltet reknar ut tal."
+    },
+    {
+      "id": "2P/python-grunnar",
+      "type": "prosedyre",
+      "namn": "Python: variablar, løkker og vilkår",
+      "klynge": "forkunnskap",
+      "nivaa": 1,
+      "forkunnskap": {
+        "1P": "delvis"
+      },
+      "sist_sett": "1P",
+      "tekst_laerar": "Variablar, `print`, `for`- og `while`-løkker og `if`. 1P har ikkje programmering i kompetansemåla, men grunnskulen har lese og forklare Python-kode. Eleven kan lese enkle program, men sjeldan skrive eigne.",
+      "tekst_elev": "I Python gir `x = 5` ein variabel. `for`-løkka gjentek kode eit bestemt tal gonger, og `if` vel kva som skal skje.",
+      "doeme": "`for i in range(3): print(i)` skriv ut $0$, $1$ og $2$, ikkje $1$ til $3$.",
+      "misoppfatning": "At `x = x + 1` er ei likning utan løysing. Det er ei tilordning: ta verdien til `x`, legg til $1$ og lagre."
+    },
+    {
+      "id": "2P/omkrets-og-areal",
+      "type": "prosedyre",
+      "namn": "Omkrets og areal av plane figurar",
+      "klynge": "geometri",
+      "nivaa": 1,
+      "km": [
+        "2P/km07"
+      ],
+      "kjerneelement": [
+        "modellering",
+        "representasjon"
+      ],
+      "verbnivaa": "bruke",
+      "forkjennskap": {
+        "1P": "ja"
+      },
+      "tekst_laerar": "Omkrets er summen av sidelengdene. Areal av rektangel og parallellogram er $A = g \\cdot h$, av trekant $A = \\frac{g \\cdot h}{2}$ og av trapes $A = \\frac{(a+b) \\cdot h}{2}$. Høgda står normalt på grunnlinja. Utan hjelpemiddel er formlane kjende, og ein set inn og reknar med enkle tal. Med hjelpemiddel kan ein setje formelen inn i GeoGebra eller rekneark.",
+      "tekst_elev": "Omkrets er lengda rundt figuren. Areal er kor mykje flate figuren dekkjer. Trekant: $A = \\frac{g \\cdot h}{2}$. Rektangel: $A = g \\cdot h$. Høgda står alltid normalt på grunnlinja.",
+      "doeme": "Ei tomt er eit rektangel på $18$ m $\\cdot$ $25$ m. Omkrets: $2 \\cdot 18 + 2 \\cdot 25 = 86$ m gjerde. Areal: $18 \\cdot 25 = 450\\ \\text{m}^2$. Ein trekanta hage med grunnlinje $12$ m og høgd $7$ m har areal $\\frac{12 \\cdot 7}{2} = 42\\ \\text{m}^2$.",
+      "misoppfatning": "At høgda i ein trekant eller eit parallellogram er den skrå sida. Høgda skal målast normalt på grunnlinja, ikkje langs sida."
+    },
+    {
+      "id": "2P/samansette-figurar",
+      "type": "prosedyre",
+      "namn": "Samansette figurar",
+      "klynge": "geometri",
+      "nivaa": 1,
+      "km": [
+        "2P/km07"
+      ],
+      "kjerneelement": [
+        "modellering",
+        "resonnering"
+      ],
+      "verbnivaa": "bruke",
+      "forkjennskap": {
+        "1P": "ja"
+      },
+      "tekst_laerar": "Ein samansett figur blir delt i enklare delar, til dømes rektangel, trekantar og halvsirklar. Arealet er summen av delane, eller arealet av ein stor figur minus det som er klipt bort. Omkrets er berre dei ytre kantane; ei delelinje inni figuren høyrer ikkje med. Gode val av oppdeling gir enklare rekning.",
+      "tekst_elev": "Del figuren opp i enkle former du kan rekne ut. Legg saman areala. Du kan òg rekne ut ein stor form og trekkje frå delen som manglar. Omkrets er berre kanten utanpå.",
+      "doeme": "Eit L-forma rom er $6$ m $\\cdot$ $4$ m med eit hjørne på $2$ m $\\cdot$ $3$ m borte. Areal: $6 \\cdot 4 - 2 \\cdot 3 = 24 - 6 = 18\\ \\text{m}^2$. Rommet kan òg delast i to rektangel, $6 \\cdot 1 + 4 \\cdot 3 = 18\\ \\text{m}^2$.",
+      "misoppfatning": "At ein skal ta med delelinjene når ein reknar omkrets. Dei ligg inni figuren og er ikkje ein del av kanten."
+    },
+    {
+      "id": "2P/sirkel",
+      "type": "prosedyre",
+      "namn": "Sirkel, omkrets og areal",
+      "klynge": "geometri",
+      "nivaa": 1,
+      "km": [
+        "2P/km07"
+      ],
+      "kjerneelement": [
+        "representasjon",
+        "abstraksjon"
+      ],
+      "verbnivaa": "bruke",
+      "forkjennskap": {
+        "1P": "ja"
+      },
+      "tekst_laerar": "For ein sirkel med radius $r$ og diameter $d = 2r$ er omkrets $O = \\pi \\cdot d = 2\\pi r$ og areal $A = \\pi r^2$. Talet $\\pi \\approx 3{,}14$ er forholdet mellom omkrets og diameter, likt for alle sirklar. Utan hjelpemiddel kan svaret stå som eit eksakt uttrykk, til dømes $12\\pi$, eller reknast med $\\pi \\approx 3{,}14$. Med kalkulator brukar ein $\\pi$-tasten. Sirkelsektor er ein brøkdel av sirkelen.",
+      "tekst_elev": "Omkrets: $O = 2\\pi r$. Areal: $A = \\pi r^2$. Radius $r$ er halvparten av diameteren. Hugs å kvadrere berre $r$, ikkje $\\pi r$.",
+      "doeme": "Ei rund trampoline har diameter $3{,}6$ m, så $r = 1{,}8$ m. Omkrets: $\\pi \\cdot 3{,}6 \\approx 11{,}3$ m. Areal: $\\pi \\cdot 1{,}8^2 \\approx 10{,}2\\ \\text{m}^2$. Ein sirkel med $r = 6$ cm har $A = 36\\pi\\ \\text{cm}^2 \\approx 113\\ \\text{cm}^2$.",
+      "misoppfatning": "At ein dobbel radius gir dobbelt areal. Arealet blir fire gonger så stort fordi $r$ står i andre. Ein annan feil er å setje inn diameteren i staden for radius i $\\pi r^2$."
+    },
+    {
+      "id": "2P/pytagoras",
+      "type": "omgrep",
+      "namn": "Pytagoras' setning",
+      "klynge": "geometri",
+      "nivaa": 1,
+      "km": [
+        "2P/km07"
+      ],
+      "kjerneelement": [
+        "resonnering",
+        "abstraksjon"
+      ],
+      "verbnivaa": "forklare",
+      "forkjennskap": {
+        "1P": "delvis"
+      },
+      "tekst_laerar": "I ein rettvinkla trekant er kvadratet av hypotenusen lik summen av kvadrata av katetane: $c^2 = a^2 + b^2$. Hypotenusen $c$ er den lengste sida og ligg rett over den rette vinkelen. Ein finn ei ukjend side ved å setje inn og løyse likninga; hypotenusen blir $c = \\sqrt{a^2 + b^2}$ og ein katet $a = \\sqrt{c^2 - b^2}$. Utan hjelpemiddel er tala enkle eller svaret står som kvadratrot. Med hjelpemiddel kan ein bruke kalkulator, CAS eller GeoGebra. Setninga gjeld berre for trekantar med $90^\\circ$ vinkel.",
+      "tekst_elev": "I ein rettvinkla trekant er $c^2 = a^2 + b^2$, der $c$ er den lengste sida (hypotenusen). Då kan du finne ei side når du kjenner dei to andre.",
+      "doeme": "Ein stige står $2{,}4$ m frå veggen og er $5{,}2$ m lang. Kor høgt når han? $a^2 + 2{,}4^2 = 5{,}2^2$, så $a = \\sqrt{27{,}04 - 5{,}76} = \\sqrt{21{,}28} \\approx 4{,}6$ m. Ein trekant med katetar $3$ og $4$ har hypotenus $\\sqrt{9 + 16} = 5$.",
+      "misoppfatning": "At ein alltid adderer kvadrata. Er hypotenusen ukjend, adderer ein, men er ein katet ukjend, må ein subtrahere. Ein gløymer òg ofte å ta kvadratrota til slutt."
+    },
+    {
+      "id": "2P/volum",
+      "type": "omgrep",
+      "namn": "Volum av prisme og sylinder",
+      "klynge": "geometri",
+      "nivaa": 1,
+      "km": [
+        "2P/km07"
+      ],
+      "kjerneelement": [
+        "representasjon",
+        "modellering"
+      ],
+      "verbnivaa": "forklare",
+      "forkjennskap": {
+        "1P": "ja"
+      },
+      "tekst_laerar": "Volumet av eit prisme eller ein sylinder er grunnflata gonger høgda: $V = G \\cdot h$. For sylinder er $G = \\pi r^2$, så $V = \\pi r^2 h$. Volum blir målt i kubikkeiningar, og $1\\ \\text{dm}^3 = 1$ liter. Ein må ha same eining på alle lengdene før ein reknar.",
+      "tekst_elev": "Volum er kor mykje som får plass inni. For prisme og sylinder er $V = G \\cdot h$, altså grunnflata gonger høgda. For sylinder er $V = \\pi r^2 h$.",
+      "doeme": "Ein vasstank er ein sylinder med $r = 0{,}5$ m og høgd $1{,}2$ m. $V = \\pi \\cdot 0{,}5^2 \\cdot 1{,}2 \\approx 0{,}94\\ \\text{m}^3$, som er om lag $940$ liter. Ein boks på $20$ cm $\\cdot$ $10$ cm $\\cdot$ $5$ cm har $V = 1000\\ \\text{cm}^3 = 1$ liter.",
+      "misoppfatning": "At $1\\ \\text{m}^3$ er $100$ liter fordi $1\\ \\text{m} = 100\\ \\text{cm}$. Ein kubikkmeter er $1000$ liter, for ein må gonge med $100$ tre gonger i volum."
+    },
+    {
+      "id": "2P/kjegle-pyramide-kule",
+      "type": "prosedyre",
+      "namn": "Volum av kjegle, pyramide og kule",
+      "klynge": "geometri",
+      "nivaa": 1,
+      "km": [
+        "2P/km07"
+      ],
+      "kjerneelement": [
+        "representasjon",
+        "modellering"
+      ],
+      "verbnivaa": "bruke",
+      "forkjennskap": {
+        "1P": "delvis"
+      },
+      "tekst_laerar": "Kjegle og pyramide har volum $V = \\frac{G \\cdot h}{3}$, ein tredjedel av prismet eller sylinderen med same grunnflate og høgd. For kjegle er $V = \\frac{\\pi r^2 h}{3}$. For kule er $V = \\frac{4\\pi r^3}{3}$. Høgda $h$ er den normale avstanden frå grunnflata til toppen, ikkje den skrå sida. Formlane er ofte oppgitt i formelhefte på eksamen; ein må kunne setje inn og velje rett storleik. Med hjelpemiddel brukar ein kalkulator eller CAS.",
+      "tekst_elev": "Kjegle og pyramide: $V = \\frac{G \\cdot h}{3}$. Kule: $V = \\frac{4\\pi r^3}{3}$. Bruk høgda rett opp, ikkje den skrå sida.",
+      "doeme": "Eit kjegleforma isbeger har $r = 3$ cm og $h = 10$ cm: $V = \\frac{\\pi \\cdot 3^2 \\cdot 10}{3} \\approx 94\\ \\text{cm}^3$. Ein ball med $r = 11$ cm har $V = \\frac{4\\pi \\cdot 11^3}{3} \\approx 5575\\ \\text{cm}^3 \\approx 5{,}6$ liter.",
+      "misoppfatning": "At ei kjegle har same volum som ein sylinder med same grunnflate og høgd. Kjeglevolumet er berre ein tredjedel. Ein brukar òg ofte skråsida i staden for høgda."
+    },
+    {
+      "id": "2P/formlikskap",
+      "type": "omgrep",
+      "namn": "Formlikskap",
+      "klynge": "geometri",
+      "nivaa": 1,
+      "km": [
+        "2P/km07"
+      ],
+      "kjerneelement": [
+        "resonnering",
+        "abstraksjon"
+      ],
+      "verbnivaa": "forklare",
+      "forkjennskap": {
+        "1P": "delvis"
+      },
+      "tekst_laerar": "To figurar er formlike når den eine er ei forstørring eller forminsking av den andre: alle vinklar er parvis like, og alle samsvarande sider står i same forhold $k$ (forstørringsfaktoren eller forholdstalet). Lengder blir gonga med $k$, areal med $k^2$ og volum med $k^3$. Alle sirklar er formlike, men for firkantar held det ikkje å samanlikne vinklar; sidene må òg stå i same forhold.",
+      "tekst_elev": "Formlike figurar har same form, men ulik storleik. Vinklane er like, og sidene står i same forhold $k$. Lengder gonger du med $k$, areal med $k^2$.",
+      "doeme": "Eit foto på $10$ cm $\\cdot$ $15$ cm blir forstørra til $20$ cm $\\cdot$ $30$ cm. Forholdstalet er $k = 2$. Lengdene doblar seg, men arealet går frå $150\\ \\text{cm}^2$ til $600\\ \\text{cm}^2$, fire gonger så stort.",
+      "misoppfatning": "At eit rektangel med dobbel sidelengd også har dobbelt areal. Når alle sidene blir dobla, blir arealet firedobla. Ein annan feil er å tru at to rektangel er formlike berre fordi vinklane er like."
+    },
+    {
+      "id": "2P/formlike-trekantar",
+      "type": "prosedyre",
+      "namn": "Formlike trekantar og ukjende sider",
+      "klynge": "geometri",
+      "nivaa": 1,
+      "km": [
+        "2P/km07"
+      ],
+      "kjerneelement": [
+        "resonnering",
+        "modellering"
+      ],
+      "verbnivaa": "bruke",
+      "forkjennskap": {
+        "1P": "delvis"
+      },
+      "tekst_laerar": "Trekantar er formlike når to vinklar er parvis like, eller når alle samsvarande sider står i same forhold. For å finne ei ukjend side set ein opp eit forholdstal mellom samsvarande sider, $\\frac{a}{a'} = \\frac{b}{b'}$, og løyser likninga. Det er viktig å vere nøyaktig med kva side som svarar til kva. Praktisk bruk er å finne høgder ved skuggelengd eller avstand over vatn.",
+      "tekst_elev": "Finn kva sider som svarar til kvarandre. Set opp forholdet mellom dei og løys likninga. To like vinklar er nok til å vite at trekantane er formlike.",
+      "doeme": "Ein stong på $2{,}0$ m kastar skugge på $1{,}5$ m. Samtidig kastar eit tre skugge på $9$ m. Treet har høgd $x$, og $\\frac{x}{9} = \\frac{2{,}0}{1{,}5}$, så $x = \\frac{2{,}0 \\cdot 9}{1{,}5} = 12$ m.",
+      "misoppfatning": "At ein kan setje saman sider som ikkje svarar til kvarandre, til dømes den korte sida i den eine trekanten mot den lange i den andre. Teikn begge trekantane likt orienterte og merk samsvarande sider."
+    },
+    {
+      "id": "2P/maalestokk",
+      "type": "omgrep",
+      "namn": "Målestokk",
+      "klynge": "geometri",
+      "nivaa": 1,
+      "km": [
+        "2P/km07"
+      ],
+      "kjerneelement": [
+        "representasjon",
+        "modellering"
+      ],
+      "verbnivaa": "forklare",
+      "forkjennskap": {
+        "1P": "delvis"
+      },
+      "tekst_laerar": "Målestokken $1 : n$ seier at ei lengd på $1$ eining på kartet eller teikninga svarar til $n$ same einingar i verkelegheita. Målestokken er forholdstalet mellom modell og røyndom, og han gjeld lengder. Ei teikning i målestokk $1 : 50$ er ei forminsking, og $5 : 1$ er ei forstørring. Areal blir endra med kvadratet av forholdstalet.",
+      "tekst_elev": "Målestokk $1 : 50\\,000$ betyr at $1$ cm på kartet er $50\\,000$ cm, altså $500$ m, i verkelegheita. Målestokken gjeld lengder, ikkje areal.",
+      "doeme": "På eit kart i målestokk $1 : 50\\,000$ er det $12$ cm mellom to toppar. Det svarar til $12 \\cdot 50\\,000 = 600\\,000$ cm $= 6$ km i terrenget.",
+      "misoppfatning": "At målestokk $1 : 100$ betyr at arealet er $100$ gonger mindre. Det er lengdene som er $100$ gonger mindre; arealet er $100^2 = 10\\,000$ gonger mindre."
+    },
+    {
+      "id": "2P/rekne-med-maalestokk",
+      "type": "prosedyre",
+      "namn": "Rekne med målestokk",
+      "klynge": "geometri",
+      "nivaa": 1,
+      "km": [
+        "2P/km07"
+      ],
+      "kjerneelement": [
+        "modellering",
+        "representasjon"
+      ],
+      "verbnivaa": "bruke",
+      "forkjennskap": {
+        "1P": "delvis"
+      },
+      "tekst_laerar": "Frå kart til verkelegheit: gonge lengda på kartet med $n$. Frå verkelegheit til kart: dele med $n$. Svaret må gjerast om til passande eining (cm til m eller km). På arbeidsteikningar kan ein lese mål og rekne ut materialbehov. Utan hjelpemiddel er målestokken enkel, som $1 : 100$. Med hjelpemiddel kan ein bruke rekneark eller GeoGebra til å måle og skalere.",
+      "tekst_elev": "Kart til verkelegheit: gonge med $n$. Verkelegheit til kart: dele på $n$. Gjer svaret om til eining som passar.",
+      "doeme": "Ein vegg er $4{,}5$ m lang. På ei teikning i målestokk $1 : 50$ blir han $450 : 50 = 9$ cm. Ein gangsti på $15$ km er $\\frac{1\\,500\\,000}{50\\,000} = 30$ cm på eit kart i målestokk $1 : 50\\,000$.",
+      "misoppfatning": "At ein skal gonge når ein skal dele. Ein tenkjer ikkje over om svaret skal bli større eller mindre enn det ein starta med: ei lengd på kartet må bli større i verkelegheita."
+    },
+    {
+      "id": "2P/vinklar",
+      "type": "omgrep",
+      "namn": "Vinklar",
+      "klynge": "geometri",
+      "nivaa": 2,
+      "km": [
+        "2P/km07"
+      ],
+      "kjerneelement": [
+        "resonnering",
+        "abstraksjon"
+      ],
+      "verbnivaa": "forklare",
+      "forkjennskap": {
+        "1P": "delvis"
+      },
+      "tekst_laerar": "Ein vinkel blir målt i grader; ein heil sirkel er $360^\\circ$, ein rett vinkel $90^\\circ$ og ei rett linje $180^\\circ$. Toppvinklar er like store. Vinkelsummen i ein trekant er $180^\\circ$ og i ein firkant $360^\\circ$. Når to parallelle linjer blir skorne av ei tredje, er samsvarande vinklar like. Dette gir grunnlaget for å grunngi at to trekantar er formlike.",
+      "tekst_elev": "Vinklane i ein trekant summerer seg til $180^\\circ$. Toppvinklar er like store. Ein rett vinkel er $90^\\circ$.",
+      "doeme": "I ein trekant er to vinklar $50^\\circ$ og $70^\\circ$. Den tredje er $180^\\circ - 50^\\circ - 70^\\circ = 60^\\circ$. Når to linjer kryssar kvarandre og ein vinkel er $35^\\circ$, er toppvinkelen òg $35^\\circ$, og dei to andre er $145^\\circ$.",
+      "misoppfatning": "At vinkelsummen i ein firkant også er $180^\\circ$. Han er $360^\\circ$, for ein firkant kan delast i to trekantar."
+    },
+    {
+      "id": "2P/mangekantar",
+      "type": "omgrep",
+      "namn": "Mangekantar",
+      "klynge": "geometri",
+      "nivaa": 2,
+      "km": [
+        "2P/km07"
+      ],
+      "kjerneelement": [
+        "resonnering",
+        "abstraksjon"
+      ],
+      "verbnivaa": "forklare",
+      "forkjennskap": {
+        "1P": "delvis"
+      },
+      "tekst_laerar": "Ein mangekant er ein lukka figur avgrensa av rette linjestykke. Trekantar kan vere likesida, likebeina eller rettvinkla. Firkantar er mellom anna trapes (eitt par parallelle sider), parallellogram (to par), rektangel, rombe og kvadrat. Eigenskapane byggjer på kvarandre: kvadratet er både rombe og rektangel. Ein regulær mangekant har alle sider og vinklar like.",
+      "tekst_elev": "Eit kvadrat er både eit rektangel og ein rombe. Eit trapes har minst eitt par parallelle sider.",
+      "doeme": "Ei rutete flis på kjøkkenet er eit kvadrat med $4$ like sider og $4$ rette vinklar. Eit tak med to like lange sider er ein likebeina trekant. Ein regulær sekskant har seks like sider og seks vinklar på $120^\\circ$.",
+      "misoppfatning": "At eit kvadrat ikkje kan vere eit rektangel. Eit rektangel er ein firkant med fire rette vinklar, og det oppfyller kvadratet, så kvadratet er eit spesialtilfelle."
+    },
+    {
+      "id": "2P/overflate",
+      "type": "prosedyre",
+      "namn": "Overflate av romfigurar",
+      "klynge": "geometri",
+      "nivaa": 2,
+      "km": [
+        "2P/km07"
+      ],
+      "kjerneelement": [
+        "modellering",
+        "representasjon"
+      ],
+      "verbnivaa": "bruke",
+      "forkjennskap": {
+        "1P": "delvis"
+      },
+      "tekst_laerar": "Overflata er summen av areala av alle sideflatene. For eit prisme er det grunnflatene pluss sideflatene. Sylinder: $O = 2\\pi r^2 + 2\\pi r h$. Kjegle: $O = \\pi r^2 + \\pi r s$, der $s$ er skråsida og kan finnast med Pytagoras. Kule: $O = 4\\pi r^2$. Nyttig i praktiske oppgåver som maling og emballasje.",
+      "tekst_elev": "Overflate er arealet av alle flatene til figuren. Sylinder: $O = 2\\pi r^2 + 2\\pi r h$. Kule: $O = 4\\pi r^2$.",
+      "doeme": "Ein boks på $20$ cm $\\cdot$ $10$ cm $\\cdot$ $5$ cm har overflate $2 \\cdot (200 + 100 + 50) = 700\\ \\text{cm}^2$. Ein boks med lokk som sylinder, $r = 4$ cm og $h = 10$ cm, har $O = 2\\pi \\cdot 16 + 2\\pi \\cdot 40 \\approx 352\\ \\text{cm}^2$.",
+      "misoppfatning": "At overflata til ein sylinder er berre den buga flata. Botn og lokk må vere med når sylinderen er lukka."
+    },
+    {
+      "id": "2P/pytagoras-i-praksis",
+      "type": "prosedyre",
+      "namn": "Pytagoras i praksis",
+      "klynge": "geometri",
+      "nivaa": 2,
+      "km": [
+        "2P/km07"
+      ],
+      "kjerneelement": [
+        "modellering",
+        "utforsking"
+      ],
+      "verbnivaa": "bruke",
+      "forkjennskap": {
+        "1P": "nei"
+      },
+      "tekst_laerar": "Det omvende av Pytagoras gjeld: har ein trekant sider som oppfyller $c^2 = a^2 + b^2$, er han rettvinkla. I praktisk arbeid, som å setje ut grunnmur eller leggje eit rett hjørne, brukar ein $3 : 4 : 5$ og multiplum av dei, som $6 : 8 : 10$. Kontroll av diagonalar i ein firkant viser om han er rektangulær. Pytagoras kan òg gi avstanden mellom to punkt.",
+      "tekst_elev": "Er sidene $3$, $4$ og $5$ (eller eit multiplum), har du ein rett vinkel. Slik set ein ut eit rett hjørne utan vinkelmålar.",
+      "doeme": "Ein snekkar måler $1{,}2$ m langs den eine veggen og $1{,}6$ m langs den andre. Er avstanden mellom markeringane $2{,}0$ m, er hjørnet rett, for $1{,}2^2 + 1{,}6^2 = 2{,}0^2$. Ein terrasse på $4$ m $\\cdot$ $3$ m skal ha diagonal $5$ m.",
+      "misoppfatning": "At ein berre treng å kontrollere to sider. Ein må sjekke at $c^2 = a^2 + b^2$ med $c$ som den lengste sida."
+    },
+    {
+      "id": "2P/pytagoras-bevis",
+      "type": "forklaring",
+      "namn": "Bevis for Pytagoras' setning",
+      "klynge": "geometri",
+      "nivaa": 2,
+      "km": [
+        "2P/km07"
+      ],
+      "kjerneelement": [
+        "resonnering",
+        "abstraksjon"
+      ],
+      "verbnivaa": "forklare",
+      "forkjennskap": {
+        "1P": "nei"
+      },
+      "tekst_laerar": "Eit geometrisk bevis: sett fire kongruente rettvinkla trekantar med katetar $a$, $b$ og hypotenus $c$ inn i eit kvadrat med side $a + b$. Dei kan leggjast slik at det blir att eit kvadrat med side $c$, eller to kvadrat med sider $a$ og $b$. Arealet av trekantane er likt i begge, så $c^2 = a^2 + b^2$. Beviset kan lagast for hand med papir eller i GeoGebra.",
+      "tekst_elev": "Fire like trekantar i eit stort kvadrat kan leggjast på to måtar. Det som er igjen, er $c^2$ i den eine og $a^2 + b^2$ i den andre. Då er dei like.",
+      "doeme": "Med $a = 3$ og $b = 4$ er det store kvadratet $7 \\cdot 7 = 49$. Fire trekantar har til saman areal $4 \\cdot \\frac{3 \\cdot 4}{2} = 24$. Det som er att er $49 - 24 = 25 = c^2$, og $9 + 16 = 25$.",
+      "misoppfatning": "At eit døme med talet $3, 4, 5$ er eit bevis. Eit døme viser at setninga stemmer éin gong; beviset gjeld for alle rettvinkla trekantar."
+    },
+    {
+      "id": "2P/brutto-og-nettolonn",
+      "type": "omgrep",
+      "namn": "Bruttolønn og nettolønn",
+      "klynge": "indeksar",
+      "nivaa": 1,
+      "km": [
+        "2P/km02"
+      ],
+      "kjerneelement": [
+        "modellering",
+        "representasjon"
+      ],
+      "verbnivaa": "forklare",
+      "forkjennskap": {
+        "1P": "delvis"
+      },
+      "tekst_laerar": "Bruttolønn er lønna i avtalen mellom arbeidsgivar og arbeidstakar. Nettolønn er det som blir utbetalt etter at skatt og andre trekk er tekne ut. Månadslønn er årslønn delt på $12$, og timelønn er årslønn delt på talet på arbeidstimar i året (til dømes $37{,}5 \\cdot 52 = 1\\,950$ timar). Utan hjelpemiddel reknar eleven med enkle tal. Med rekneark brukar eleven inndata og utdata og cellereferansar, slik at nye inndata gir nye utrekningar.",
+      "tekst_elev": "Bruttolønn er lønna i avtalen. Nettolønn er det du får utbetalt etter skatt og andre trekk.",
+      "doeme": "Per har årslønn $564\\,000$ kr. Månadslønna er $564\\,000 / 12 = 47\\,000$ kr, og timelønna er $564\\,000 / 1\\,950 \\approx 289{,}23$ kr.",
+      "misoppfatning": "At lønna i arbeidsavtalen er det som kjem inn på kontoen. Det er bruttolønna; nettolønna er lågare."
+    },
+    {
+      "id": "2P/skatt-og-trekk",
+      "type": "omgrep",
+      "namn": "Skatt og trekk",
+      "klynge": "indeksar",
+      "nivaa": 1,
+      "km": [
+        "2P/km02"
+      ],
+      "kjerneelement": [
+        "modellering",
+        "resonnering"
+      ],
+      "verbnivaa": "forklare",
+      "forkjennskap": {
+        "1P": "nei"
+      },
+      "tekst_laerar": "Arbeidsgivaren trekkjer forskotsskatt etter skattekortet: frikort (inntekt under $100\\,000$ kr i året; grensa for 2026, sjekk gjeldande sats), prosentkort eller tabellkort. Pensjonssparing og fagforeiningskontingent som blir trekte automatisk, går frå før skattetrekket, så trekkgrunnlaget er bruttolønn minus desse. Nettolønn er trekkgrunnlaget minus skatt. Oppgåver med brutto frå netto reknar baklengs: er skattesatsen $p\\,\\%$ og berre skatt er trekt, er brutto $= \\text{netto}/(1 - p/100)$.",
+      "tekst_elev": "Skatt og andre trekk går ut av bruttolønna. Fagforeiningskontingenten blir trekt før skatten blir rekna ut. Frå netto til brutto: når berre skatt er trekt, deler du netto på $1$ minus trekkprosenten, til dømes $0{,}73$ ved $27\\,\\%$.",
+      "doeme": "Olav har månadslønn $40\\,000$ kr, fagforeining $450$ kr og $27\\,\\%$ skatt. Trekkgrunnlag $40\\,000 - 450 = 39\\,550$ kr. Skatt $39\\,550 \\cdot 0{,}27 = 10\\,678{,}50$ kr. Netto $39\\,550 - 10\\,678{,}50 = 28\\,871{,}50$ kr. Baklengs: netto $36\\,500$ kr etter $27\\,\\%$ skatt gir brutto $36\\,500 / 0{,}73 = 50\\,000$ kr.",
+      "misoppfatning": "At brutto finst ved å leggje $27\\,\\%$ til nettobeløpet. Skatten er $27\\,\\%$ av brutto, ikkje av netto, så du må dele på $0{,}73$."
+    },
+    {
+      "id": "2P/prisindeks",
+      "type": "omgrep",
+      "namn": "Prisindeks",
+      "klynge": "indeksar",
+      "nivaa": 1,
+      "km": [
+        "2P/km02"
+      ],
+      "kjerneelement": [
+        "modellering",
+        "abstraksjon"
+      ],
+      "verbnivaa": "forklare",
+      "forkjennskap": {
+        "1P": "nei"
+      },
+      "tekst_laerar": "Ein prisindeks måler prisutvikling i forhold til eit basisår, der indeksen er $100$. Han er proporsjonal med prisen: dobla pris gir dobla indeks. Indeks $110$ betyr $10\\,\\%$ høgare pris enn i basisåret. Prisendring i prosent er $\\frac{\\text{ny indeks} - \\text{gammal indeks}}{\\text{gammal indeks}}$; endring i indekspoeng er berre differansen. Poeng og prosent er berre like når utgangspunktet er $100$.",
+      "tekst_elev": "Ein indeks viser prisen i forhold til eit basisår, der indeksen er $100$. Indeks $125$ betyr $25\\,\\%$ dyrare enn i basisåret.",
+      "doeme": "KPI var $81{,}5$ i 2020 og $97{,}1$ i 2024. Endringa er $15{,}6$ poeng, men prosentvis $15{,}6 / 81{,}5 \\approx 19{,}1\\,\\%$. Frå $100$ til $101{,}6$ er det både $1{,}6$ poeng og $1{,}6\\,\\%$.",
+      "misoppfatning": "At indeksauke i poeng er lik auke i prosent. Det stemmer berre når utgangspunktet er $100$."
+    },
+    {
+      "id": "2P/rekne-med-indeks",
+      "type": "prosedyre",
+      "namn": "Rekne med indeks",
+      "klynge": "indeksar",
+      "nivaa": 1,
+      "km": [
+        "2P/km02"
+      ],
+      "kjerneelement": [
+        "modellering",
+        "representasjon"
+      ],
+      "verbnivaa": "bruke",
+      "forkjennskap": {
+        "1P": "nei"
+      },
+      "tekst_laerar": "Pris og indeks er proporsjonale, så $\\frac{\\text{indeks}_1}{\\text{indeks}_2} = \\frac{\\text{pris}_1}{\\text{pris}_2}$. Eleven set opp ein oversiktstabell med same år i same rad, plasserer den ukjende øvst til venstre, og løyser proporsjonen. Utan hjelpemiddel går det med enkle tal; med hjelpemiddel kan likninga løysast i CAS. Same metode finn indeks når prisen er kjend, og pris når indeksen er kjend.",
+      "tekst_elev": "Forholdet mellom to indeksar er lik forholdet mellom dei to prisane. Set opp ein proporsjon og løys han for den ukjende.",
+      "doeme": "Ei vare kosta $500$ kr då indeksen var $94{,}2$. Prisen er no $650$ kr. Då er $\\frac{x}{94{,}2} = \\frac{650}{500}$, så $x = 94{,}2 \\cdot 1{,}3 \\approx 122{,}5$.",
+      "misoppfatning": "At ein finn ny indeks ved å leggje prisendringa i kroner til den gamle indeksen. Det er forholdet som er fast."
+    },
+    {
+      "id": "2P/kpi",
+      "type": "omgrep",
+      "namn": "Konsumprisindeksen (KPI)",
+      "klynge": "indeksar",
+      "nivaa": 1,
+      "km": [
+        "2P/km02"
+      ],
+      "kjerneelement": [
+        "modellering",
+        "representasjon"
+      ],
+      "verbnivaa": "forklare",
+      "forkjennskap": {
+        "1P": "nei"
+      },
+      "tekst_laerar": "Konsumprisindeksen er eit gjennomsnitt av prisindeksane for varer og tenester ein gjennomsnittleg hushaldning kjøper. SSB publiserer han kvar månad, og han er $100$ i basisåret (2025). Vekstfaktoren mellom to år er $\\frac{\\text{KPI}_2}{\\text{KPI}_1}$. KPI blir brukt til å samanlikne prisen på ei einskild vare med det generelle prisnivået.",
+      "tekst_elev": "KPI måler korleis prisane på eit vanleg kjøp har endra seg. Han er $100$ i basisåret.",
+      "doeme": "KPI var $59{,}7$ i 2005 og $97{,}1$ i 2024. Vekstfaktor $97{,}1 / 59{,}7 \\approx 1{,}626$, altså $62{,}6\\,\\%$ høgare prisnivå. Bensinindeksen steig $100{,}4\\,\\%$, så bensin vart dyrare enn gjennomsnittet.",
+      "misoppfatning": "At KPI viser prisen på alle varer likt. Han er eit vekta gjennomsnitt, og enkeltvarer kan stige meir eller mindre."
+    },
+    {
+      "id": "2P/kroneverdi",
+      "type": "omgrep",
+      "namn": "Kroneverdi",
+      "klynge": "indeksar",
+      "nivaa": 1,
+      "km": [
+        "2P/km02"
+      ],
+      "kjerneelement": [
+        "modellering",
+        "abstraksjon"
+      ],
+      "verbnivaa": "forklare",
+      "forkjennskap": {
+        "1P": "nei"
+      },
+      "tekst_laerar": "Kroneverdien seier kor mykje ei krone kan kjøpe samanlikna med basisåret: $\\text{kroneverdi} = \\frac{100}{\\text{KPI}}$. KPI og kroneverdi er omvendt proporsjonale. Basisåret har kroneverdi $1$, og når prisane stig, blir kroneverdien under $1$. Dette er kjøpekrafta til krona i Noreg, ikkje kursen mot utanlandsk valuta.",
+      "tekst_elev": "Kroneverdi $= 100 / \\text{KPI}$. Når prisane stig, kan ei krone kjøpe mindre, og kroneverdien går ned.",
+      "doeme": "KPI var $9{,}3$ i 1970: kroneverdi $100 / 9{,}3 \\approx 10{,}75$. I januar 2026 var KPI $101{,}6$: kroneverdi $100 / 101{,}6 \\approx 0{,}98$.",
+      "misoppfatning": "At ein høgare kroneverdi betyr høgare KPI. Dei er omvendt proporsjonale."
+    },
+    {
+      "id": "2P/nominell-og-reallonn",
+      "type": "omgrep",
+      "namn": "Nominell lønn og reallønn",
+      "klynge": "indeksar",
+      "nivaa": 1,
+      "km": [
+        "2P/km02"
+      ],
+      "kjerneelement": [
+        "modellering",
+        "resonnering"
+      ],
+      "verbnivaa": "forklare",
+      "forkjennskap": {
+        "1P": "nei"
+      },
+      "tekst_laerar": "Nominell lønn er lønna ein avtalar, målt i kroner det året. Reallønn er kva lønna svarar til i basisåret, altså kjøpekrafta. Er $L$ nominell lønn og KPI er indeksen same år, er $\\frac{\\text{reallønn}}{L} = \\frac{100}{\\text{KPI}}$. Stig nominell lønn like mykje som prisane, er reallønna uendra.",
+      "tekst_elev": "Nominell lønn er lønna i kroner. Reallønn viser kva lønna er verdt når vi tek omsyn til prisane.",
+      "doeme": "Grete tente $520\\,000$ kr i 2023 og $536\\,640$ kr i 2024. Lønna steig $3{,}2\\,\\%$, og KPI steig også om lag $3{,}2\\,\\%$. Då fekk ho ikkje betre råd, og reallønna var om lag lik.",
+      "misoppfatning": "At høgare lønn alltid gir betre råd. Stig prisane like mykje, er reallønna den same."
+    },
+    {
+      "id": "2P/rekne-reallonn",
+      "type": "prosedyre",
+      "namn": "Rekne reallønn",
+      "klynge": "indeksar",
+      "nivaa": 1,
+      "km": [
+        "2P/km02"
+      ],
+      "kjerneelement": [
+        "modellering",
+        "representasjon"
+      ],
+      "verbnivaa": "bruke",
+      "forkjennskap": {
+        "1P": "nei"
+      },
+      "tekst_laerar": "Reallønn $= \\text{nominell lønn} \\cdot \\frac{100}{\\text{KPI}}$. Eleven set opp $\\frac{\\text{reallønn}}{\\text{nominell}} = \\frac{100}{\\text{KPI}}$ og løyser for den ukjende, anten nominell lønn eller reallønn. Utan hjelpemiddel med enkle tal; med hjelpemiddel kan likninga løysast i CAS eller ein kalkulator, og indeksar kan hentast frå SSB.",
+      "tekst_elev": "Reallønn $=$ nominell lønn $\\cdot \\, 100 / \\text{KPI}$. Set opp ein proporsjon og løys for det du ikkje veit.",
+      "doeme": "Grete 2023: $520\\,000 \\cdot 100 / 94{,}1 \\approx 552\\,604$ kr. Trine hadde reallønn $550\\,000$ kr når KPI var $61{,}1$, så nominell lønn var $550\\,000 \\cdot 61{,}1 / 100 = 336\\,050$ kr.",
+      "misoppfatning": "At ein gongar nominell lønn med KPI. Reallønna får ein ved å gonge med $100/\\text{KPI}$."
+    },
+    {
+      "id": "2P/timelonn-og-overtid",
+      "type": "prosedyre",
+      "namn": "Timelønn og overtid",
+      "klynge": "indeksar",
+      "nivaa": 2,
+      "km": [
+        "2P/km02"
+      ],
+      "kjerneelement": [
+        "modellering",
+        "representasjon"
+      ],
+      "verbnivaa": "bruke",
+      "forkjennskap": {
+        "1P": "delvis"
+      },
+      "tekst_laerar": "Overtidstillegg er eit prosenttillegg på timelønna for timar utover avtalt arbeidstid. Med tillegg på $p\\,\\%$ er timelønna for overtid $\\text{timelønn} \\cdot (1 + p/100)$. Vekstfaktoren er til dømes $1{,}40$ for $40\\,\\%$ tillegg. Lønna blir fast månadslønn pluss overtidstillegget, gjerne sett opp i rekneark med timar som inndata.",
+      "tekst_elev": "For overtid får du timelønna pluss eit prosenttillegg. Tillegg på $40\\,\\%$ betyr å gonge timelønna med $1{,}40$.",
+      "doeme": "Månadslønn $42\\,175$ kr og $162{,}5$ timar gir timelønn $42\\,175 / 162{,}5 \\approx 259{,}54$ kr. Ein overtidstime med $40\\,\\%$ tillegg gir $259{,}54 \\cdot 1{,}40 \\approx 363{,}36$ kr.",
+      "misoppfatning": "At $40\\,\\%$ tillegg betyr $40$ kr ekstra. Det er $40\\,\\%$ av timelønna."
+    },
+    {
+      "id": "2P/feriepengar",
+      "type": "prosedyre",
+      "namn": "Feriepengar",
+      "klynge": "indeksar",
+      "nivaa": 2,
+      "km": [
+        "2P/km02"
+      ],
+      "kjerneelement": [
+        "modellering",
+        "representasjon"
+      ],
+      "verbnivaa": "bruke",
+      "forkjennskap": {
+        "1P": "delvis"
+      },
+      "tekst_laerar": "Feriepengar er betaling for ferie og blir rekna av lønna ein tente opp året før: minst $10{,}2\\,\\%$ (for dei over $60$ år $12{,}5\\,\\%$). Dei blir utbetalde i det året ein tek ferie, og då held arbeidsgivaren tilbake vanleg lønn for feriedagane: feriepengane kjem i staden for lønna, ikkje i tillegg. Reglane kan endre seg, så tala bør sjekkast mot gjeldande reglar.",
+      "tekst_elev": "Feriepengane er ein prosent av lønna di frå året før, minst $10{,}2\\,\\%$. Dei blir utbetalde i staden for lønna for feriedagane, ikkje i tillegg.",
+      "doeme": "Tente du $300\\,000$ kr i fjor, er feriepengane minst $300\\,000 \\cdot 0{,}102 = 30\\,600$ kr. (Oppdikta tal.)",
+      "misoppfatning": "At feriepengane kjem i tillegg til full lønn same månad. Dei erstattar lønna i ferien."
+    },
+    {
+      "id": "2P/reallonnsvekst",
+      "type": "forklaring",
+      "namn": "Reallønnsvekst",
+      "klynge": "indeksar",
+      "nivaa": 2,
+      "km": [
+        "2P/km02"
+      ],
+      "kjerneelement": [
+        "resonnering",
+        "modellering"
+      ],
+      "verbnivaa": "forklare",
+      "forkjennskap": {
+        "1P": "nei"
+      },
+      "tekst_laerar": "Prosentvis endring i reallønn er vekstfaktoren for nominell lønn delt på vekstfaktoren for KPI: $\\frac{\\text{vekstfaktor lønn}}{\\text{vekstfaktor KPI}} - 1$. Er nominell vekst større enn prisveksten, aukar reallønna, og motsett. Stig lønna prosentvis nøyaktig like mykje som KPI, er reallønna uendra. Merk at poengendring og prosentendring i KPI ikkje er det same når startåret ikkje har KPI $100$.",
+      "tekst_elev": "Reallønna aukar berre om lønna stig meir enn prisane. Del vekstfaktoren for lønna på vekstfaktoren for KPI.",
+      "doeme": "Lønna stig $4\\,\\%$ og prisane $2{,}5\\,\\%$ (oppdikta tal). Då er $1{,}04 / 1{,}025 \\approx 1{,}0146$, så reallønna aukar om lag $1{,}5\\,\\%$.",
+      "misoppfatning": "At reallønnsveksten er differansen $4\\,\\% - 2{,}5\\,\\%$ nøyaktig. Det er ei god tilnærming, men den rette utrekninga er ein kvotient av vekstfaktorar."
+    },
+    {
+      "id": "2P/likning-og-losing",
+      "type": "omgrep",
+      "namn": "Likning og løysing",
+      "klynge": "likningar",
+      "nivaa": 1,
+      "km": [
+        "2P/km03"
+      ],
+      "kjerneelement": [
+        "abstraksjon",
+        "resonnering"
+      ],
+      "verbnivaa": "forklare",
+      "forkjennskap": {
+        "1P": "ja"
+      },
+      "tekst_laerar": "Ei likning er ei utsegn om at to uttrykk er like, og ho inneheld ein eller fleire ukjende. Ei løysing er ein verdi av den ukjende som gjer utsegna sann. Prøva er å setje løysinga inn i den opphavlege likninga og sjå at venstre og høgre side blir like. Prøva er venta både utan og med hjelpemiddel, og ho avslører rekne- og oppsettsfeil.",
+      "tekst_elev": "Ei likning har ein ukjend, til dømes $x$. Løysinga er talet som gjer at begge sidene blir like. Set alltid prøve: set talet inn i likninga og sjekk.",
+      "doeme": "Likninga $3x + 12 = 45$ har løysinga $x = 11$. Prøve: $3 \\cdot 11 + 12 = 33 + 12 = 45$, så løysinga stemmer.",
+      "misoppfatning": "At likskapsteiknet berre betyr «og svaret er». I $3x + 12 = 45$ seier teiknet at dei to sidene har same verdi, og det er berre sant for ein bestemt $x$."
+    },
+    {
+      "id": "2P/losingsstrategi",
+      "type": "prosedyre",
+      "namn": "Løyse lineære likningar",
+      "klynge": "likningar",
+      "nivaa": 1,
+      "km": [
+        "2P/km03"
+      ],
+      "kjerneelement": [
+        "resonnering",
+        "abstraksjon"
+      ],
+      "verbnivaa": "bruke",
+      "forkjennskap": {
+        "1P": "ja"
+      },
+      "tekst_laerar": "Ei lineær likning blir løyst ved å gjere same operasjon på begge sider av likskapsteiknet, slik at den ukjende blir isolert: ordne ledd, forenkle parentesar og brøkar, og del til slutt med koeffisienten. Strategiane kan samanliknast og grunngivast (algoritme med fast rekkjefølgje, eller «flytt over og bytt forteikn» forstått som same operasjon på begge sider). Dette er venta utan hjelpemiddel. Med hjelpemiddel kan ein kontrollere svaret i CAS eller grafisk.",
+      "tekst_elev": "Gjer det same på begge sidene til $x$ står aleine. Ordne først parentesar og brøkar. Set prøve til slutt.",
+      "doeme": "$2(x - 3) = 14$. Gongar ut: $2x - 6 = 14$. Legg til $6$: $2x = 20$. Del på $2$: $x = 10$. Prøve: $2(10 - 3) = 14$.",
+      "misoppfatning": "At ein berre kan «flytte» eit tal over likskapsteiknet utan å endre noko anna. Frå $x + 5 = 12$ til $x = 12 + 5$ gir $17$, men rett er $x = 12 - 5 = 7$."
+    },
+    {
+      "id": "2P/setje-opp-likning",
+      "type": "prosedyre",
+      "namn": "Setje opp likning frå tekst",
+      "klynge": "likningar",
+      "nivaa": 1,
+      "km": [
+        "2P/km03"
+      ],
+      "kjerneelement": [
+        "modellering",
+        "representasjon"
+      ],
+      "verbnivaa": "bruke",
+      "forkjennskap": {
+        "1P": "ja"
+      },
+      "tekst_laerar": "Å setje opp ei likning frå ein tekst inneber å velje ein variabel og definere han med eining, omsetje relasjonar i teksten til eit uttrykk, og løyse og tolke svaret i samanheng. Svaret skal vurderast: gir det meining som tal på personar, kroner eller liknande? Slike oppgåver kjem ofte med tre ledd: «skriv opp likninga», «løys» og «tolk».",
+      "tekst_elev": "Vel ein bokstav for det ukjende, og skriv kva han tyder. Gjer teksten om til ei likning, løys ho og skriv svaret med eining.",
+      "doeme": "Ei teneste kostar $200$ kr i startgebyr og $150$ kr per time. Totalprisen er $1\\,100$ kr. Likninga er $200 + 150x = 1\\,100$, som gir $x = 6$ timar.",
+      "misoppfatning": "At ein skal starte å rekne før ein har sagt kva $x$ står for. Utan definisjon blir svaret ofte feiltolka, til dømes kroner i staden for timar."
+    },
+    {
+      "id": "2P/formelregning",
+      "type": "prosedyre",
+      "namn": "Formelrekning",
+      "klynge": "likningar",
+      "nivaa": 1,
+      "km": [
+        "2P/km03"
+      ],
+      "kjerneelement": [
+        "abstraksjon",
+        "representasjon"
+      ],
+      "verbnivaa": "bruke",
+      "forkjennskap": {
+        "1P": "ja"
+      },
+      "tekst_laerar": "Ein formel kan brukast på tre måtar: å setje inn verdiar og rekne ut (framlengs), å løyse han med omsyn på ein ukjend storleik når alt anna er kjent (ei likning), og å snu han slik at ein storleik står aleine på éi side. Ordna formlar til forma $h = \\ldots$ er òg venta utan hjelpemiddel. Arbeidet byggjer på same operasjon på begge sider.",
+      "tekst_elev": "Ein formel er ei likning med fleire bokstavar. Set inn dei tala du veit, og løys for den ukjende. Du kan òg snu formelen slik at det du leitar etter står aleine.",
+      "doeme": "Arealet av eit trapes er $A = \\frac{(a + b) \\cdot h}{2}$. Med $A = 36$, $a = 5$ og $b = 7$ er $36 = \\frac{12 \\cdot h}{2}$, så $h = 6$. Snudd formel: $h = \\frac{2A}{a + b}$.",
+      "misoppfatning": "At ein kan stryke bokstavar som «ser like ut» på kvar side. I $h = \\frac{2A}{a + b}$ kan ein ikkje stryke $a$ mot $A$."
+    },
+    {
+      "id": "2P/likningssett",
+      "type": "omgrep",
+      "namn": "Likningssett",
+      "klynge": "likningar",
+      "nivaa": 1,
+      "km": [
+        "2P/km03"
+      ],
+      "kjerneelement": [
+        "abstraksjon",
+        "modellering"
+      ],
+      "verbnivaa": "forklare",
+      "forkjennskap": {
+        "1P": "delvis"
+      },
+      "tekst_laerar": "Eit likningssett er to eller fleire likningar med fleire ukjende som skal gjelde samtidig. Ei løysing er eit talpar (eller ein trippel) som gjer alle likningane sanne. For to lineære likningar med to ukjende er løysinga skjeringspunktet mellom to rette linjer: eitt punkt, ingen punkt (parallelle linjer) eller uendeleg mange (same linje). Likningssett oppstår når to storleikar er knytte saman i ein praktisk situasjon. Frå ein tekst definerer ein éin variabel per ukjend storleik (med eining) og skriv éi likning per opplysning.",
+      "tekst_elev": "Eit likningssett har to likningar og to ukjende. Løysinga er eit par $(x, y)$ som passar i begge likningane på same tid. Frå ein tekst: kall dei ukjende $x$ og $y$, og skriv kva dei tyder. Lag så éi likning for kvar opplysning.",
+      "doeme": "To billettprisar: $3x + 2y = 380$ og $4x + 3y = 540$. Løysinga er $x = 60$ og $y = 100$. Prøve i den første: $3 \\cdot 60 + 2 \\cdot 100 = 380$. Frå tekst: tre vaksne og to barn betaler $380$ kr, og ein vaksen og fire barn betaler $260$ kr. La $x$ vere prisen for ein vaksen og $y$ prisen for eit barn, begge i kroner. Då er $3x + 2y = 380$ og $x + 4y = 260$. Frå den siste er $x = 260 - 4y$. Innsett: $3(260 - 4y) + 2y = 380$, så $780 - 10y = 380$ og $y = 40$, og $x = 260 - 160 = 100$. Ein vaksen kostar $100$ kr og eit barn $40$ kr. Prøve: $3 \\cdot 100 + 2 \\cdot 40 = 380$ og $100 + 4 \\cdot 40 = 260$.",
+      "misoppfatning": "At det held at paret passar i ei av likningane. $(x, y) = (80, 70)$ passar i $3x + 2y = 380$, men ikkje i $4x + 3y = 540$."
+    },
+    {
+      "id": "2P/innsetjingsmetoden",
+      "type": "prosedyre",
+      "namn": "Innsetjingsmetoden",
+      "klynge": "likningar",
+      "nivaa": 1,
+      "km": [
+        "2P/km03"
+      ],
+      "kjerneelement": [
+        "resonnering",
+        "abstraksjon"
+      ],
+      "verbnivaa": "bruke",
+      "forkjennskap": {
+        "1P": "delvis"
+      },
+      "tekst_laerar": "Innsetjingsmetoden: løys den eine likninga med omsyn på ein ukjend, set uttrykket inn i den andre likninga, løys likninga med éin ukjend, og finn så den andre ukjende. Metoden er venta for hand i likningssett med to ukjende, helst når ei likning alt har ein ukjend aleine eller med koeffisient $1$. Med hjelpemiddel kan svaret kontrollerast i CAS eller grafisk.",
+      "tekst_elev": "Få ein ukjend aleine i den eine likninga. Set uttrykket inn i den andre. Då har du berre ein ukjend att.",
+      "doeme": "$y = 2x - 1$ og $3x + y = 14$. Set inn: $3x + 2x - 1 = 14$, så $5x = 15$ og $x = 3$. Då er $y = 2 \\cdot 3 - 1 = 5$.",
+      "misoppfatning": "At ein set uttrykket inn i den same likninga som det kom frå. Då får ein $y = y$ eller $0 = 0$, og ingen informasjon."
+    },
+    {
+      "id": "2P/grafisk-losing",
+      "type": "prosedyre",
+      "namn": "Grafisk løysing",
+      "klynge": "likningar",
+      "nivaa": 1,
+      "km": [
+        "2P/km03"
+      ],
+      "kjerneelement": [
+        "representasjon",
+        "utforsking"
+      ],
+      "verbnivaa": "bruke",
+      "forkjennskap": {
+        "1P": "delvis"
+      },
+      "tekst_laerar": "Ei likning $f(x) = g(x)$ kan løysast ved å teikne grafane til $f$ og $g$ og lese av $x$-koordinaten til skjeringspunktet. Eit likningssett kan løysast ved å teikne begge likningane som grafar og lese av skjeringspunktet. I GeoGebra skriv ein inn funksjonane i algebrafeltet og brukar «Skjæring mellom to objekt» eller kommandoen `Skjæring(f, g)`. Metoden er kjerne og gir ei tilnærma eller nøyaktig løysing som må tolkast i samanheng.",
+      "tekst_elev": "Teikn begge grafane. Skjeringspunktet gir løysinga. Les av $x$ og $y$, og set prøve.",
+      "doeme": "$2x + 3 = -x + 12$: skriv $f(x) = 2x + 3$ og $g(x) = -x + 12$ i GeoGebra. Skjeringspunktet er $(3, 9)$, så $x = 3$ er løysinga.",
+      "misoppfatning": "At $y$-koordinaten er løysinga på likninga. Løysinga på $f(x) = g(x)$ er $x$-koordinaten til skjeringspunktet."
+    },
+    {
+      "id": "2P/losing-med-cas",
+      "type": "prosedyre",
+      "namn": "Løysing med CAS",
+      "klynge": "likningar",
+      "nivaa": 1,
+      "km": [
+        "2P/km03"
+      ],
+      "kjerneelement": [
+        "representasjon",
+        "utforsking"
+      ],
+      "verbnivaa": "bruke",
+      "forkjennskap": {
+        "1P": "delvis"
+      },
+      "tekst_laerar": "CAS (Computer Algebra System, til dømes CAS-feltet i GeoGebra) løyser likningar og likningssett symbolsk. Ein skriv `Løs(3x+2y=380)` for ei likning, eller `Løs({3x+2y=380, 4x+3y=540})` for eit likningssett, og kan velje å løyse med omsyn på ein bestemt variabel, til dømes `Løs(A=(a+b)*h/2, h)`. Eleven må kunne setje opp likninga, lese svaret (òg når det er fleire løysingar) og kontrollere at det er rimeleg. Ved prøve utan verktøy skal likninga løysast for hand.",
+      "tekst_elev": "Skriv likninga eller likningssettet i CAS med `Løs(…)`. Les svaret og tolk det. Sjekk at det gir meining.",
+      "doeme": "`Løs(3x+12=45)` gir $x = 11$. `Løs({3x+2y=380, 4x+3y=540})` gir $x = 60$ og $y = 100$.",
+      "misoppfatning": "At CAS alltid gir eit ferdig svar med eining. Verktøyet løyser berre likninga som er tasta inn, og tolkinga i samanhengen må eleven gjere sjølv."
+    },
+    {
+      "id": "2P/andregradslikning",
+      "type": "omgrep",
+      "namn": "Andregradslikning",
+      "klynge": "likningar",
+      "nivaa": 1,
+      "km": [
+        "2P/km03"
+      ],
+      "kjerneelement": [
+        "abstraksjon",
+        "representasjon"
+      ],
+      "verbnivaa": "forklare",
+      "forkjennskap": {
+        "1P": "nei"
+      },
+      "tekst_laerar": "Ei andregradslikning kan skrivast $ax^2 + bx + c = 0$ med $a \\neq 0$. Ho kan ha to, éi eller ingen reelle løysingar. Grafisk er løysingane nullpunkta til $f(x) = ax^2 + bx + c$ (eller skjeringspunkt mellom to grafar). Elevane skal kjenne att ei andregradslikning, løyse ho med digitale verktøy (grafisk eller CAS) og forklare kvifor det er null, éi eller to løysingar. Å løyse ho for hand er ekstra (sjå abc-formelen og ufullstendige andregradslikningar).",
+      "tekst_elev": "Ei andregradslikning har $x^2$ i seg, til dømes $x^2 - 5x + 4 = 0$. Ho kan ha to, éi eller ingen løysingar. Med GeoGebra finn du dei som nullpunkt eller med `Løs`.",
+      "doeme": "$x^2 - 5x + 4 = 0$ har løysingane $x = 1$ og $x = 4$ (to nullpunkt). $x^2 - 4x + 4 = 0$ har berre $x = 2$ (parabelen rører $x$-aksen). $x^2 + 1 = 0$ har ingen løysing (parabelen ligg over aksen).",
+      "misoppfatning": "At ei likning med $x^2$ alltid har to løysingar. $x^2 - 4x + 4 = 0$ har éi løysing, og $x^2 + 1 = 0$ har ingen."
+    },
+    {
+      "id": "2P/likningssett-andre-grad",
+      "type": "prosedyre",
+      "namn": "Likningssett av første og andre grad",
+      "klynge": "likningar",
+      "nivaa": 1,
+      "km": [
+        "2P/km03"
+      ],
+      "kjerneelement": [
+        "representasjon",
+        "utforsking"
+      ],
+      "verbnivaa": "bruke",
+      "forkjennskap": {
+        "1P": "nei"
+      },
+      "tekst_laerar": "Eit likningssett med ei lineær og ei andregradslikning kan ha to, éi eller ingen løysingar: ei rett linje kan skjere ein parabel i to punkt, røre han i eitt eller gå utanfor. Kjerne er å løyse slike sett med digitale verktøy: grafisk (skjeringspunkt) eller `Løs({…})` i CAS. Å løyse dei for hand med innsetjing og abc-formelen er ekstra.",
+      "tekst_elev": "Teikn linja og parabelen i GeoGebra. Skjeringspunkta er løysingane. Du kan òg bruke `Løs({…})` i CAS.",
+      "doeme": "$y = x^2$ og $y = x + 2$. Skjeringspunkta er $(-1, 1)$ og $(2, 4)$, så løysingane er $x = -1, y = 1$ og $x = 2, y = 4$.",
+      "misoppfatning": "At eit likningssett alltid har akkurat ei løysing. Her er det to løysingspar, og begge må oppgjevast."
+    },
+    {
+      "id": "2P/addisjonsmetoden",
+      "type": "prosedyre",
+      "namn": "Addisjonsmetoden",
+      "klynge": "likningar",
+      "nivaa": 2,
+      "km": [
+        "2P/km03"
+      ],
+      "kjerneelement": [
+        "resonnering",
+        "abstraksjon"
+      ],
+      "verbnivaa": "bruke",
+      "forkjennskap": {
+        "1P": "delvis"
+      },
+      "tekst_laerar": "Addisjonsmetoden: multipliser likningane med passande tal slik at ein ukjend får like store, men motsette, koeffisientar, og legg så venstre- og høgresidene saman slik at den ukjende fell bort. Metoden er ekstra og for hand. Han er mest nyttig når ingen ukjend kan isolerast enkelt.",
+      "tekst_elev": "Gjer koeffisientane til ein ukjend like store med motsett forteikn, og legg likningane saman. Då fell den ukjende bort.",
+      "doeme": "$3x + 2y = 380$ og $4x + 3y = 540$. Gonge første med $3$ og andre med $-2$: $9x + 6y = 1\\,140$ og $-8x - 6y = -1\\,080$. Sum: $x = 60$. Då er $y = 100$.",
+      "misoppfatning": "At ein berre multipliserer den eine sida av likninga. Heile likninga må gongast, òg høgresida."
+    },
+    {
+      "id": "2P/abc-formelen",
+      "type": "prosedyre",
+      "namn": "abc-formelen",
+      "klynge": "likningar",
+      "nivaa": 2,
+      "km": [
+        "2P/km03"
+      ],
+      "kjerneelement": [
+        "abstraksjon",
+        "representasjon"
+      ],
+      "verbnivaa": "bruke",
+      "forkjennskap": {
+        "1P": "nei"
+      },
+      "tekst_laerar": "For $ax^2 + bx + c = 0$ med $a \\neq 0$ er løysingane $x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}$. Er $b^2 - 4ac > 0$, finst to løysingar, er det $0$, finst éi, og er han negativ, finst ingen reelle løysingar. Å bruke formelen for hand er ekstra; formelen kan òg stå på formelark, og digitale verktøy gir same svar. Likninga må vere ordna med null på ei side.",
+      "tekst_elev": "Formelen gir løysingane når likninga står som $ax^2 + bx + c = 0$. Sjå først på talet under rota: er det negativt, er det ingen løysing.",
+      "doeme": "$x^2 - 5x + 4 = 0$: $a = 1$, $b = -5$, $c = 4$. Då er $x = \\frac{5 \\pm \\sqrt{25 - 16}}{2} = \\frac{5 \\pm 3}{2}$, så $x = 4$ eller $x = 1$.",
+      "misoppfatning": "At ein kan setje inn $b$ utan forteikn. Med $b = -5$ blir $-b = 5$, ikkje $-5$."
+    },
+    {
+      "id": "2P/ufullstendig-andregradslikning",
+      "type": "prosedyre",
+      "namn": "Ufullstendige andregradslikningar",
+      "klynge": "likningar",
+      "nivaa": 2,
+      "km": [
+        "2P/km03"
+      ],
+      "kjerneelement": [
+        "resonnering",
+        "abstraksjon"
+      ],
+      "verbnivaa": "bruke",
+      "forkjennskap": {
+        "1P": "nei"
+      },
+      "tekst_laerar": "Når $b = 0$, isolerer ein $x^2$ og trekkjer ut kvadratrota: $ax^2 + c = 0$ gir $x = \\pm\\sqrt{-\\frac{c}{a}}$ når uttrykket under rota ikkje er negativt. Når $c = 0$, set ein $x$ utanfor parentes: $x(ax + b) = 0$ gir $x = 0$ eller $x = -\\frac{b}{a}$. Slike likningar er enklare enn abc-formelen og er ekstra for hand.",
+      "tekst_elev": "Manglar likninga $x$-leddet eller tal-leddet, er det enklare. Isoler $x^2$ og ta rota, eller set $x$ utanfor parentes.",
+      "doeme": "$x^2 - 9 = 0$ gir $x = 3$ eller $x = -3$. $x^2 - 4x = 0$ gir $x(x - 4) = 0$, så $x = 0$ eller $x = 4$.",
+      "misoppfatning": "At ein kan dele på $x$ i $x^2 = 4x$. Då mistar ein løysinga $x = 0$."
+    },
+    {
+      "id": "2P/budsjett-og-rekneskap",
+      "type": "omgrep",
+      "namn": "Budsjett og rekneskap",
+      "klynge": "personleg-okonomi",
+      "nivaa": 1,
+      "km": [
+        "2P/km04"
+      ],
+      "kjerneelement": [
+        "modellering",
+        "representasjon"
+      ],
+      "verbnivaa": "forklare",
+      "forkjennskap": {
+        "1P": "delvis"
+      },
+      "tekst_laerar": "Eit budsjett er ein plan for kva ein vil bruke pengane på, og ein rekneskap viser kva ein faktisk har brukt. Overskot (sparing) er inntekter minus kostnader. Avviket er rekneskap minus budsjett for kvar post. Rekneskapen frå ein månad gir grunnlag for eit betre budsjett neste månad. Budsjett og rekneskap blir sette opp i rekneark.",
+      "tekst_elev": "Budsjett er planen, rekneskap er det som skjedde. Overskot er inntekter minus kostnader.",
+      "doeme": "Thea budsjetterer med lønn $21\\,400$ kr og kostnader $18\\,400$ kr, altså overskot $3\\,000$ kr. Rekneskapen viser kostnader $20\\,700$ kr og overskot $700$ kr, så avviket er $2\\,300$ kr.",
+      "misoppfatning": "At eit budsjett er det same som ein rekneskap. Budsjettet er eit overslag i førevegen, rekneskapen er det som skjedde."
+    },
+    {
+      "id": "2P/rekneark-formlar",
+      "type": "prosedyre",
+      "namn": "Rekneark og formlar",
+      "klynge": "personleg-okonomi",
+      "nivaa": 1,
+      "km": [
+        "2P/km04"
+      ],
+      "kjerneelement": [
+        "representasjon",
+        "modellering"
+      ],
+      "verbnivaa": "bruke",
+      "forkjennskap": {
+        "1P": "delvis"
+      },
+      "tekst_laerar": "Eleven set opp rekneark med inndata og utdata, brukar cellereferansar og kopierer formlar (relative og absolutte referansar, `$B$2`). Vanlege funksjonar er `SUMMER` for sum av eit område og `HVIS` for val mellom to utfall. Tal blir skrivne utan eining i cella, elles blir innhaldet tolka som tekst. Det som er venta utan hjelpemiddel, er å forklare kva ein formel gjer; sjølve konstruksjonen gjer ein i rekneark.",
+      "tekst_elev": "Bruk cellereferansar i formlane, til dømes `=B2-B3`. `SUMMER(B2:B9)` legg saman eit område, og `HVIS` vel mellom to svar.",
+      "doeme": "Kostnadene til Thea står i `B5:B12`. `=SUMMER(B5:B12)` gir sum kostnader, og `=HVIS(B3-B13<0;\"underskot\";\"overskot\")` seier om budsjettet går i pluss.",
+      "misoppfatning": "At ein kan skrive «kr 564 000» i cella. Då blir det tekst, og formlane gir feilmelding."
+    },
+    {
+      "id": "2P/sparing-og-rente",
+      "type": "omgrep",
+      "namn": "Sparing og rente",
+      "klynge": "personleg-okonomi",
+      "nivaa": 1,
+      "km": [
+        "2P/km04"
+      ],
+      "kjerneelement": [
+        "modellering",
+        "abstraksjon"
+      ],
+      "verbnivaa": "forklare",
+      "forkjennskap": {
+        "1P": "delvis"
+      },
+      "tekst_laerar": "Eit innskot veks med renta. Er årsrenta $p\\,\\%$, er vekstfaktoren $1 + \\frac{p}{100}$, og saldoen etter $n$ år er $K \\cdot (1 + \\frac{p}{100})^n$ når renta blir lagd til kvart år og ingenting blir tatt ut. Utan hjelpemiddel går det med få år og enkle tal; med hjelpemiddel kan ein finne når ein når eit mål (grafisk eller i CAS).",
+      "tekst_elev": "Spararenta gir ein vekstfaktor. Med $4\\,\\%$ rente er han $1{,}04$, og saldoen etter $n$ år er innskotet gonga med $1{,}04^n$.",
+      "doeme": "$20\\,000$ kr med $4\\,\\%$ rente per år: etter $5$ år står det $20\\,000 \\cdot 1{,}04^5 \\approx 24\\,333$ kr.",
+      "misoppfatning": "At renta kvart år er den same summen i kroner. Renter på renter gjer at beløpet aukar meir og meir."
+    },
+    {
+      "id": "2P/sparing-i-rekneark",
+      "type": "prosedyre",
+      "namn": "Sparing i rekneark",
+      "klynge": "personleg-okonomi",
+      "nivaa": 1,
+      "km": [
+        "2P/km04",
+        "2P/km01"
+      ],
+      "kjerneelement": [
+        "modellering",
+        "representasjon"
+      ],
+      "verbnivaa": "bruke",
+      "forkjennskap": {
+        "1P": "delvis"
+      },
+      "tekst_laerar": "Ved faste innskot kvart år er saldoen etter eitt år $(\\text{førre saldo} + \\text{innskot}) \\cdot \\text{vekstfaktor}$. Eleven set opp ei rad per år i rekneark og kopierer formelen nedover, med innskot og rente som absolutte referansar. Dette er òg ei løkke i Python. Ein kan bruke tabellen eller grafen til å finne når målet er nådd.",
+      "tekst_elev": "Lag ei rad per år. Formelen tek saldoen frå året før, legg til innskotet og gongar med vekstfaktoren. Kopier han nedover.",
+      "doeme": "Innskot $10\\,000$ kr i starten av kvart år, rente $3\\,\\%$ (oppdikta). Saldo: år 1 $10\\,300$ kr, år 2 $(10\\,300 + 10\\,000) \\cdot 1{,}03 = 20\\,909$ kr, år 3 $31\\,836{,}27$ kr. Formel: `=(B2+$E$1)*(1+$E$2)`.",
+      "misoppfatning": "At saldoen er innskot $\\cdot$ tal på år. Då blir renta gløymd."
+    },
+    {
+      "id": "2P/rente-og-lan",
+      "type": "omgrep",
+      "namn": "Rente og lån",
+      "klynge": "personleg-okonomi",
+      "nivaa": 1,
+      "km": [
+        "2P/km04"
+      ],
+      "kjerneelement": [
+        "modellering",
+        "resonnering"
+      ],
+      "verbnivaa": "forklare",
+      "forkjennskap": {
+        "1P": "delvis"
+      },
+      "tekst_laerar": "Ein långivar (bank, Lånekassen, forretning med avbetaling) krev rente og gebyr og ofte sikkerheit (pant) i det lånet finansierer. Renta kan vere fast eller flytande. Renta per år er $\\text{restlån} \\cdot \\frac{p}{100}$, og per månad er ho årsrenta delt på $12$. Er det ikkje betalt inn noko, blir renta lagd til lånet.",
+      "tekst_elev": "Du betaler renter og gebyr for å låne. Banken kan krevje pant, og renta kan vere fast eller flytande.",
+      "doeme": "Boliglån $1\\,200\\,000$ kr med $5\\,\\%$ rente: renta det første året er $1\\,200\\,000 \\cdot 0{,}05 = 60\\,000$ kr. Per månad er det $60\\,000 / 12 = 5\\,000$ kr.",
+      "misoppfatning": "At lånet berre er det du låner. Rente og gebyr gjer at du betaler tilbake meir."
+    },
+    {
+      "id": "2P/terminbelop",
+      "type": "omgrep",
+      "namn": "Terminbeløp",
+      "klynge": "personleg-okonomi",
+      "nivaa": 1,
+      "km": [
+        "2P/km04"
+      ],
+      "kjerneelement": [
+        "modellering",
+        "representasjon"
+      ],
+      "verbnivaa": "forklare",
+      "forkjennskap": {
+        "1P": "delvis"
+      },
+      "tekst_laerar": "Eit lån blir betalt tilbake i terminar. Terminbeløpet er $\\text{avdrag} + \\text{renter} + \\text{termingebyr}$. Avdraget set ned restlånet; renta blir rekna av restlånet. Talet på terminar er terminar per år gonga med løpetida i år.",
+      "tekst_elev": "Terminbeløpet er det du betaler kvar gong: avdrag pluss renter pluss gebyr. Berre avdraget minkar lånet.",
+      "doeme": "Ei avbetaling på $14\\,999$ kr med $1{,}75\\,\\%$ rente per månad, $1\\,000$ kr i terminbeløp og $50$ kr i gebyr: første rente er $262{,}48$ kr, avdraget er $1\\,000 - 262{,}48 - 50 = 687{,}52$ kr, og restlånet er $14\\,311{,}48$ kr.",
+      "misoppfatning": "At heile terminbeløpet går til å betale ned lånet. Renter og gebyr kjem først."
+    },
+    {
+      "id": "2P/serielan",
+      "type": "prosedyre",
+      "namn": "Serielån",
+      "klynge": "personleg-okonomi",
+      "nivaa": 1,
+      "km": [
+        "2P/km04"
+      ],
+      "kjerneelement": [
+        "modellering",
+        "representasjon"
+      ],
+      "verbnivaa": "bruke",
+      "forkjennskap": {
+        "1P": "nei"
+      },
+      "tekst_laerar": "Eit serielån har fast avdrag: $\\frac{\\text{lån}}{\\text{talet på terminar}}$. Renta blir rekna av restlånet, så renta og dermed terminbeløpet minkar. Utan hjelpemiddel reknar eleven dei første terminane for hand (to eller tre). Heile planen kan lagast i rekneark.",
+      "tekst_elev": "Fast avdrag kvar termin. Renta blir mindre fordi restlånet minkar, så terminbeløpa blir mindre og mindre.",
+      "doeme": "Lån $100\\,000$ kr, $4\\,\\%$ rente, $10$ år med éin termin i året. Avdrag $10\\,000$ kr. Termin 1: $10\\,000 + 100\\,000 \\cdot 0{,}04 = 14\\,000$ kr. Termin 2: $10\\,000 + 90\\,000 \\cdot 0{,}04 = 13\\,600$ kr.",
+      "misoppfatning": "At terminbeløpet er likt kvar gong. Det er avdraget som er likt; renta og dermed terminbeløpet minkar."
+    },
+    {
+      "id": "2P/annuitetslan",
+      "type": "prosedyre",
+      "namn": "Annuitetslån",
+      "klynge": "personleg-okonomi",
+      "nivaa": 1,
+      "km": [
+        "2P/km04"
+      ],
+      "kjerneelement": [
+        "modellering",
+        "representasjon"
+      ],
+      "verbnivaa": "bruke",
+      "forkjennskap": {
+        "1P": "nei"
+      },
+      "tekst_laerar": "Eit annuitetslån har fast terminbeløp. Rentedelen minkar og avdragsdelen veks. Å finne terminbeløpet er ikkje enkelt for hand, så ein prøver seg fram i rekneark til restlånet blir $0$ til rett tid, eller brukar ein lånekalkulator. Utan hjelpemiddel kan eleven rekne første termin: renter, avdrag og nytt restlån.",
+      "tekst_elev": "Same terminbeløp kvar gong. Etter kvart går mindre til renter og meir til avdrag. Terminbeløpet finn du i rekneark eller med lånekalkulator.",
+      "doeme": "Eit lån på $200\\,000$ kr med $5\\,\\%$ rente og fem årlege terminar på $46\\,195$ kr. Termin 1: renter $200\\,000 \\cdot 0{,}05 = 10\\,000$ kr, avdrag $46\\,195 - 10\\,000 = 36\\,195$ kr, restlån $200\\,000 - 36\\,195 = 163\\,805$ kr. Termin 2: renter $163\\,805 \\cdot 0{,}05 \\approx 8\\,190$ kr, så avdraget blir $46\\,195 - 8\\,190 = 38\\,005$ kr.",
+      "misoppfatning": "At avdraget òg er likt kvar gong fordi terminbeløpet er likt. Rentedelen minkar, så avdragsdelen veks: $36\\,195$ kr i termin 1 og $38\\,005$ kr i termin 2."
+    },
+    {
+      "id": "2P/serie-mot-annuitet",
+      "type": "forklaring",
+      "namn": "Serielån eller annuitetslån",
+      "klynge": "personleg-okonomi",
+      "nivaa": 1,
+      "km": [
+        "2P/km04"
+      ],
+      "kjerneelement": [
+        "resonnering",
+        "modellering"
+      ],
+      "verbnivaa": "vurdere",
+      "forkjennskap": {
+        "1P": "nei"
+      },
+      "tekst_laerar": "Serielånet er dyrare i starten, men gir lågare samla renter fordi ein betaler ned meir tidleg. Annuitetslånet gir jamne og føreseielege terminbeløp, men høgare samla kostnad. Kva som passar, avheng av kva ein kan betale kvar månad. Samla kostnad er alt ein betaler minus lånebeløpet. Eleven skal samanlikne og grunngi eit val.",
+      "tekst_elev": "Serielån: høge første terminar, mindre renter til saman. Annuitetslån: jamne terminar, litt meir renter til saman. Vel ut frå kva du kan betale.",
+      "doeme": "Lån $100\\,000$ kr, $4\\,\\%$, $10$ år, årlege terminar (oppdikta samanlikning). Serielån: renter til saman $22\\,000$ kr, første termin $14\\,000$ kr. Annuitetslån: om lag $12\\,329$ kr per år, renter til saman om lag $23\\,290$ kr.",
+      "misoppfatning": "At lånet med lågast terminbeløp er billigast. Då er lånet ofte lengre, og samla kostnad er større."
+    },
+    {
+      "id": "2P/kredittkort",
+      "type": "forklaring",
+      "namn": "Kredittkort og konsekvensar",
+      "klynge": "personleg-okonomi",
+      "nivaa": 1,
+      "km": [
+        "2P/km04"
+      ],
+      "kjerneelement": [
+        "resonnering",
+        "modellering"
+      ],
+      "verbnivaa": "vurdere",
+      "forkjennskap": {
+        "1P": "delvis"
+      },
+      "tekst_laerar": "Med kredittkort låner ein pengar til ein handlar. Betaler ein ikkje heile rekninga, går resten over til eit lån, ofte som annuitetslån, med høg effektiv rente og gebyr. Eleven skal reflektere over konsekvensane: ein låner framtidig inntekt, og kostnaden kan bli høg. Å jamføre med sparing er ein del av vurderinga. Effektiv rente er den årlege renta når ein tek med at renta blir lagd til kvar månad (og gebyr), og ho er difor høgare enn nominell rente.",
+      "tekst_elev": "Kredittkort er eit lån. Betaler du ikkje alt i tide, blir renta høg, og du betaler mykje meir enn kjøpet kosta. Effektiv rente er renta per år når ein tek med at renta blir lagd til kvar månad.",
+      "doeme": "Du har $10\\,000$ kr uteståande på kredittkortet, med $1{,}75\\,\\%$ rente per månad. Første månad er renta $10\\,000 \\cdot 0{,}0175 = 175$ kr. Over eit år svarar det til effektiv rente $1{,}0175^{12} - 1 \\approx 23\\,\\%$, ikkje berre $12 \\cdot 1{,}75 = 21\\,\\%$. Eit forbrukslån på $100\\,000$ kr over fem år med $2\\,374{,}18$ kr i månaden (effektiv rente $16{,}0\\,\\%$) gir samla betaling $2\\,374{,}18 \\cdot 12 \\cdot 5 = 142\\,450{,}80$ kr, altså $42\\,450{,}80$ kr i kostnad.",
+      "misoppfatning": "At det er det same å bruke kredittkort og betalingskort. Med kredittkort låner du, og du betaler renter om du ikkje betaler i tide."
+    },
+    {
+      "id": "2P/effektiv-rente",
+      "type": "omgrep",
+      "namn": "Effektiv rente",
+      "klynge": "personleg-okonomi",
+      "nivaa": 2,
+      "km": [
+        "2P/km04"
+      ],
+      "kjerneelement": [
+        "abstraksjon",
+        "modellering"
+      ],
+      "verbnivaa": "forklare",
+      "forkjennskap": {
+        "1P": "nei"
+      },
+      "tekst_laerar": "Nominell rente er årsrenta på lånet. Effektiv rente er den verkelege prisen på lånet: ho tek med gebyr og at renta blir lagd til oftare enn éin gong i året, og er difor høgare enn den nominelle. Alle långivarar må oppgi effektiv rente, og ho blir brukt til å samanlikne lån.",
+      "tekst_elev": "Effektiv rente er den verkelege prisen på lånet, med gebyr. Ho er høgare enn nominell rente.",
+      "doeme": "Eit billån på $300\\,000$ kr over fem år med effektiv rente $5{,}2\\,\\%$ kostar om lag $5\\,699$ kr i månaden. Forbrukslånet over har effektiv rente $16{,}0\\,\\%$.",
+      "misoppfatning": "At nominell rente er den prisen du betaler. Gebyra gjer prisen høgare."
+    },
+    {
+      "id": "2P/spareformer",
+      "type": "forklaring",
+      "namn": "Spareformer",
+      "klynge": "personleg-okonomi",
+      "nivaa": 2,
+      "km": [
+        "2P/km04"
+      ],
+      "kjerneelement": [
+        "resonnering",
+        "modellering"
+      ],
+      "verbnivaa": "vurdere",
+      "forkjennskap": {
+        "1P": "nei"
+      },
+      "tekst_laerar": "Brukskonto gir låg rente og fri tilgang. Sparekonto gir høgare rente. BSU er spareavtale for unge med skattefråtrekk (satsar for 2023: til og med det året ein fyller 33, inntil $27\\,500$ kr i året og $300\\,000$ kr til saman, $10\\,\\%$ skattefråtrekk), og pengane skal i utgangspunktet brukast til bustad. Aksjar og fond kan gi høgare avkastning, men høgare risiko. Reglane kan endre seg, så tala må sjekkast.",
+      "tekst_elev": "Ulike spareformer gir ulik rente og ulik risiko. BSU er sparing for ungdom til bustad, med skattefråtrekk.",
+      "doeme": "Vil du ha pengane tilgjengelege, passar ein sparekonto. Skal du kjøpe bustad, kan BSU vere lurt. For langsiktig sparing kan fond gi meir, men verdien kan gå ned.",
+      "misoppfatning": "At høgast rente alltid er best. Høg avkastning har ofte høg risiko, og BSU har bindingar."
+    },
+    {
+      "id": "2P/prosentvis-endring",
+      "type": "prosedyre",
+      "namn": "Prosentvis endring",
+      "klynge": "prosent",
+      "nivaa": 1,
+      "km": [
+        "2P/km01"
+      ],
+      "kjerneelement": [
+        "modellering",
+        "abstraksjon"
+      ],
+      "verbnivaa": "bruke",
+      "forkjennskap": {
+        "1P": "ja"
+      },
+      "tekst_laerar": "Prosentvis endring er endringa delt på startverdien, $\\frac{\\text{ny} - \\text{gammal}}{\\text{gammal}} \\cdot 100\\,\\%$. Å finne ein prosentdel, ei endring og startverdien frå ein ny verdi er kjerne, og det skal gå utan hjelpemiddel med enkle tal. Mange feil kjem av at eleven delar på feil grunnlag.",
+      "tekst_elev": "Prosentvis endring $=$ endring delt på startverdien. Startverdien er alltid den du samanliknar med.",
+      "doeme": "Ei jakke går frå $1200$ kr til $900$ kr. Endringa er $-300$ kr, og $\\frac{-300}{1200} = -0{,}25$, altså ein nedgang på $25\\,\\%$.",
+      "misoppfatning": "At ein kan dele på den nye verdien. Går prisen frå $1200$ til $900$, er nedgangen $25\\,\\%$, ikkje $33\\,\\%$. Auke frå $900$ til $1200$ er $33\\,\\%$."
+    },
+    {
+      "id": "2P/prosentpoeng",
+      "type": "omgrep",
+      "namn": "Prosentpoeng",
+      "klynge": "prosent",
+      "nivaa": 1,
+      "km": [
+        "2P/km01"
+      ],
+      "kjerneelement": [
+        "resonnering",
+        "abstraksjon"
+      ],
+      "verbnivaa": "forklare",
+      "forkjennskap": {
+        "1P": "ja"
+      },
+      "tekst_laerar": "Prosentpoeng er differansen mellom to prosenttal, og seier noko om absolutt endring i prosentskalaen. Prosentvis endring er relativ endring i forhold til startverdien. På eksamen skal elevane kunne skilje dei og grunngi kva som er rett å bruke.",
+      "tekst_elev": "Prosentpoeng er differansen mellom to prosenttal. Prosent endring er ein del av startverdien.",
+      "doeme": "Renta går frå $4\\,\\%$ til $5\\,\\%$. Det er ein auke på $1$ prosentpoeng, men ein auke på $\\frac{1}{4} = 25\\,\\%$ i renta.",
+      "misoppfatning": "At «auke med $1$ prosent» og «auke med $1$ prosentpoeng» betyr det same."
+    },
+    {
+      "id": "2P/vekstfaktor",
+      "type": "omgrep",
+      "namn": "Vekstfaktor",
+      "klynge": "prosent",
+      "nivaa": 1,
+      "km": [
+        "2P/km01"
+      ],
+      "kjerneelement": [
+        "abstraksjon",
+        "representasjon"
+      ],
+      "verbnivaa": "forklare",
+      "forkjennskap": {
+        "1P": "ja"
+      },
+      "tekst_laerar": "Vekstfaktoren er talet ein multipliserer med for å gå frå gammal til ny verdi: $1 + \\frac{p}{100}$ ved ein auke på $p\\,\\%$ og $1 - \\frac{p}{100}$ ved ein nedgang. Faktoren er over $1$ ved auke og mellom $0$ og $1$ ved nedgang. Utan hjelpemiddel er enkle faktorar som $1{,}05$ og $0{,}8$ venta. Kjenner ein den nye verdien og vekstfaktoren, finn ein den opphavlege verdien ved å dele: $\\text{opphavleg} = \\frac{\\text{ny}}{\\text{vekstfaktor}}$.",
+      "tekst_elev": "Vekstfaktor er talet du gonger med. Auke på $8\\,\\%$ gir $1{,}08$, nedgang på $8\\,\\%$ gir $0{,}92$. Kjenner du den nye verdien, finn du den opphavlege ved å dele på vekstfaktoren.",
+      "doeme": "Ei månadslønn på $40\\,000$ kr aukar med $3\\,\\%$. Vekstfaktoren er $1{,}03$, og ny lønn er $40\\,000 \\cdot 1{,}03 = 41\\,200$ kr. Ei jakke er sett ned med $20\\,\\%$ og kostar no $400$ kr. Vekstfaktoren er $0{,}80$, så prisen før var $\\frac{400}{0{,}80} = 500$ kr.",
+      "misoppfatning": "At vekstfaktoren ved ein nedgang på $20\\,\\%$ er $0{,}20$. Han er $1 - 0{,}20 = 0{,}80$. Ein feil er òg å finne den opphavlege prisen ved å leggje prosenten til den nye: $20\\,\\%$ avslag og ny pris $400$ kr gir ikkje $400 \\cdot 1{,}2 = 480$ kr. Avslaget er rekna av den opphavlege prisen, så han var $\\frac{400}{0{,}8} = 500$ kr."
+    },
+    {
+      "id": "2P/fleire-endringar",
+      "type": "prosedyre",
+      "namn": "Fleire prosentvise endringar etter kvarandre",
+      "klynge": "prosent",
+      "nivaa": 1,
+      "km": [
+        "2P/km01"
+      ],
+      "kjerneelement": [
+        "modellering",
+        "resonnering"
+      ],
+      "verbnivaa": "bruke",
+      "forkjennskap": {
+        "1P": "ja"
+      },
+      "tekst_laerar": "Ved fleire endringar blir vekstfaktorane multipliserte. Same faktor $b$ over $n$ periodar gir $b^n$. Prosentane kan ikkje leggjast saman, fordi kvar endring har ny startverdi. Dette er grunnlaget for rente på rente.",
+      "tekst_elev": "Gonger vekstfaktorane. Same endring $n$ gonger gir $b^n$. Ikkje legg saman prosentane.",
+      "doeme": "Ein pris stig $10\\,\\%$ og så $10\\,\\%$ til. Faktor $1{,}10 \\cdot 1{,}10 = 1{,}21$, altså $21\\,\\%$ og ikkje $20\\,\\%$. Fem år med $4\\,\\%$: $1{,}04^5 \\approx 1{,}217$.",
+      "misoppfatning": "At to aukar på $10\\,\\%$ og $20\\,\\%$ gir ein samla auke på $30\\,\\%$. Faktoren er $1{,}1 \\cdot 1{,}2 = 1{,}32$, altså $32\\,\\%$."
+    },
+    {
+      "id": "2P/lineaer-mot-eksponentiell",
+      "type": "forklaring",
+      "namn": "Lineær mot eksponentiell vekst",
+      "klynge": "prosent",
+      "nivaa": 1,
+      "km": [
+        "2P/km01"
+      ],
+      "kjerneelement": [
+        "modellering",
+        "resonnering"
+      ],
+      "verbnivaa": "forklare",
+      "forkjennskap": {
+        "1P": "delvis"
+      },
+      "tekst_laerar": "Lineær vekst legg til det same talet kvar periode ($f(x) = ax + b$). Eksponentiell vekst multipliserer med same faktor ($f(x) = a \\cdot b^x$), altså same prosentvise endring. Å skilje typane er viktig for å velje modell. I ein verditabell er differansen fast ved lineær og forholdet fast ved eksponentiell vekst.",
+      "tekst_elev": "Lineær: same tal legg til kvar gong. Eksponentiell: same prosent kvar gong. Sjå på differansen og forholdet i tabellen.",
+      "doeme": "Spar $500$ kr i månaden: $500, 1000, 1500, \\dots$ er lineært. Ein sum på $5000$ kr med $5\\,\\%$ rente: $5000, 5250, 5512{,}50, \\dots$ er eksponentielt.",
+      "misoppfatning": "At vekst som blir større hastig må vere eksponentiell. Ein tabell med differansar $2, 4, 6$ er kvadratisk, ikkje eksponentiell."
+    },
+    {
+      "id": "2P/eksponentiell-modell",
+      "type": "omgrep",
+      "namn": "Eksponentiell modell",
+      "klynge": "prosent",
+      "nivaa": 1,
+      "km": [
+        "2P/km01"
+      ],
+      "kjerneelement": [
+        "modellering",
+        "representasjon"
+      ],
+      "verbnivaa": "forklare",
+      "forkjennskap": {
+        "1P": "delvis"
+      },
+      "tekst_laerar": "Ein eksponentiell modell er ein funksjon $f(x) = a \\cdot b^x$, der $a$ er startverdien ($f(0)$) og $b$ er vekstfaktoren per eining. Ved ein auke på $p\\,\\%$ per periode er $b = 1 + \\frac{p}{100}$. Utan hjelpemiddel kan eleven stille opp modellen og rekne ut enkle verdiar. Digitalt er grafar og verdiar venta.",
+      "tekst_elev": "$f(x) = a \\cdot b^x$: $a$ er startverdien, $b$ er vekstfaktoren. Éin periode til gir ein ny multiplikasjon med $b$.",
+      "doeme": "Eit innskot på $50\\,000$ kr med $5{,}5\\,\\%$ rente per år: $B(x) = 50\\,000 \\cdot 1{,}055^x$. Etter $6$ år er $B(6) \\approx 68\\,942$ kr.",
+      "misoppfatning": "At ein skriv $B(x) = 50\\,000 \\cdot 5{,}5^x$ eller $50\\,000 \\cdot 0{,}055^x$ i staden for vekstfaktoren $1{,}055$."
+    },
+    {
+      "id": "2P/eksponentiell-regresjon",
+      "type": "prosedyre",
+      "namn": "Eksponentiell regresjon",
+      "klynge": "prosent",
+      "nivaa": 1,
+      "km": [
+        "2P/km01"
+      ],
+      "kjerneelement": [
+        "modellering",
+        "utforsking"
+      ],
+      "verbnivaa": "bruke",
+      "forkjennskap": {
+        "1P": "nei"
+      },
+      "tekst_laerar": "Med regresjon i GeoGebra eller rekneark finn ein den eksponentielle funksjonen som passar best til ein tabell med målingar. GeoGebra (`RegEksp`) tilpassar ei rett linje til logaritmen av $y$-verdiane (log-lineær tilpassing), så resultatet kan avvike litt frå ei tilpassing som minimerer avvika i kroner direkte. Frå $f(x) = a \\cdot b^x$ gir $a$ startverdien, og den gjennomsnittlege prosentvise endringa er $(b - 1) \\cdot 100\\,\\%$. Prosedyren er digital, og eleven skal kunne tolke $a$ og $b$.",
+      "tekst_elev": "Legg tala i ein tabell og vel regresjon med modellen «Eksponentiell». Då får du $a$ og $b$. Prosentvis vekst er $(b - 1) \\cdot 100\\,\\%$.",
+      "doeme": "Ein sum var $50\\,000$ kr ved start og $55\\,600$, $66\\,500$ og $87\\,400$ kr etter $2$, $5$ og $10$ år. Eksponentiell regresjon på dei fire punkta gir $a \\approx 49\\,940$ og $b \\approx 1{,}058$, altså ei gjennomsnittleg rente på om lag $5{,}8\\,\\%$ per år.",
+      "misoppfatning": "At $b = 1{,}058$ betyr $1{,}058\\,\\%$ rente. Renta er $b - 1 = 0{,}058 = 5{,}8\\,\\%$."
+    },
+    {
+      "id": "2P/finne-tid-eller-prosent",
+      "type": "prosedyre",
+      "namn": "Finne tid eller prosent i vekstmodellen",
+      "klynge": "prosent",
+      "nivaa": 1,
+      "km": [
+        "2P/km01"
+      ],
+      "kjerneelement": [
+        "modellering",
+        "resonnering"
+      ],
+      "verbnivaa": "bruke",
+      "forkjennskap": {
+        "1P": "delvis"
+      },
+      "tekst_laerar": "Spørsmål som «når blir beløpet $75\\,000$ kr?» gir likninga $a \\cdot b^x = 75\\,000$, som blir løyst grafisk (skjering mellom grafen og ei vassrett linje) eller med CAS. Spørsmål som «kva rente trengst?» gir likninga for $b$, og då er $b - 1$ den ukjende prosenten. Utan hjelpemiddel er det vanleg å teste verdiar eller rekne ut vekstfaktoren.",
+      "tekst_elev": "Set modellen lik verdien du vil nå. Løys med skjeringspunkt i GeoGebra eller `Løs(...)` i CAS.",
+      "doeme": "$50\\,000 \\cdot 1{,}055^x = 75\\,000$ gir $x \\approx 7{,}6$ år. Skal $10\\,000$ kr bli $15\\,000$ kr på $8$ år, må $b^8 = 1{,}5$, altså $b \\approx 1{,}052$ og rente $5{,}2\\,\\%$.",
+      "misoppfatning": "At ein kan finne tida ved å dele: $75\\,000 / 50\\,000 = 1{,}5$ og dele på $1{,}055$. Tida står i eksponenten, så likninga må løysast."
+    },
+    {
+      "id": "2P/lese-program",
+      "type": "prosedyre",
+      "namn": "Lese program for vekst og sparing",
+      "klynge": "prosent",
+      "nivaa": 1,
+      "km": [
+        "2P/km01",
+        "2P/km04"
+      ],
+      "kjerneelement": [
+        "utforsking",
+        "representasjon"
+      ],
+      "verbnivaa": "bruke",
+      "forkjennskap": {
+        "1P": "delvis"
+      },
+      "tekst_laerar": "Eleven skal kunne lese eit kort Python-program med `for`- eller `while`-løkke og seie kva det skriv ut, og forklare kva det reknar ut. Oppgåva kjem ofte utan hjelpemiddel på eksamen. Eleven skal setje opp verdiane etter kvar runde i ein tabell, og tolke resultatet i samanhengen (sparing, vekst).",
+      "tekst_elev": "Gå gjennom løkka for hand. Skriv ned verdiane etter kvar runde, og sjå kva `print` viser til slutt.",
+      "doeme": "`b = 1000` og `for i in range(3): b = b * 1.05`, så `print(b)`. Etter tre rundar er $b$ lik $1050$, $1102{,}5$ og $1157{,}625$. Programmet skriv ut berre sluttverdien, `1157.625` (Python skriv punktum som desimaltegn).",
+      "misoppfatning": "At `print` inne i løkka og `print` etter løkka gir same utskrift. Den første skriv ut kvar runde, den andre berre sluttverdien."
+    },
+    {
+      "id": "2P/vekst-i-program",
+      "type": "prosedyre",
+      "namn": "Skrive program eller rekneark for vekst år for år",
+      "klynge": "prosent",
+      "nivaa": 2,
+      "km": [
+        "2P/km01"
+      ],
+      "kjerneelement": [
+        "utforsking",
+        "modellering"
+      ],
+      "verbnivaa": "bruke",
+      "forkjennskap": {
+        "1P": "nei"
+      },
+      "tekst_laerar": "Eleven skriv eit Python-program med løkke, eller set opp eit rekneark med kopiert formel, som viser verdien år for år. Ei `while`-løkke kan finne kor lang tid det tek å nå eit mål. Rekneark med fast vekstfaktor gir same svar som modellen $a \\cdot b^x$.",
+      "tekst_elev": "Set startverdien, og gjenta «gonge med vekstfaktoren» i ei løkke, eller dra formelen nedover i rekneark. Då ser du kvart år.",
+      "doeme": "`b = 50000` og `ar = 0`, deretter `while b < 75000: b = b * 1.055` og `ar = ar + 1`. Programmet gir $ar = 8$ år.",
+      "misoppfatning": "At ein gløymer å auke teljaren i løkka, slik at `while`-løkka aldri sluttar."
+    },
+    {
+      "id": "2P/modell-gyldigheit",
+      "type": "forklaring",
+      "namn": "Kor lenge gjeld modellen?",
+      "klynge": "prosent",
+      "nivaa": 2,
+      "km": [
+        "2P/km01"
+      ],
+      "kjerneelement": [
+        "modellering",
+        "resonnering"
+      ],
+      "verbnivaa": "vurdere",
+      "forkjennskap": {
+        "1P": "delvis"
+      },
+      "tekst_laerar": "Ein eksponentiell modell føreset fast vekstfaktor. I praksis endrar renter, prisar og folketal seg, og modellen gjeld berre i eit avgrensa intervall. Eleven skal vurdere kva som er rimeleg, og kva som er ei grov tilnærming. Ekstrapolering langt utanfor måledata er lite påliteleg.",
+      "tekst_elev": "Modellen er berre så god som føresetnaden om fast prosent. Spør: er det rimeleg at veksten held fram slik i mange år?",
+      "doeme": "Ein modell for folketalet i ei bygd, $f(x) = 2000 \\cdot 1{,}02^x$, gir over $14\\,000$ innbyggjarar etter $100$ år. Det er neppe realistisk.",
+      "misoppfatning": "At ein modell som passar godt til dei data ein har, også gjeld for alle tidspunkt."
+    },
+    {
+      "id": "2P/frekvens",
+      "type": "omgrep",
+      "namn": "Frekvens og relativ frekvens",
+      "klynge": "statistikk",
+      "nivaa": 1,
+      "km": [
+        "2P/km06"
+      ],
+      "kjerneelement": [
+        "representasjon"
+      ],
+      "verbnivaa": "forklare",
+      "forkjennskap": {
+        "1P": "ja"
+      },
+      "tekst_laerar": "Frekvensen til ein verdi er kor mange gonger han førekjem i datamaterialet. Relativ frekvens er frekvensen delt på det totale talet observasjonar, og blir gjerne oppgitt i prosent. Summen av alle frekvensane er talet observasjonar, og summen av dei relative frekvensane er $1$ (eller $100\\,\\%$). Relative frekvensar gjer det mogleg å samanlikne datasett av ulik storleik. Talet på observasjonar blir kalla $n$.",
+      "tekst_elev": "Frekvensen seier kor mange gonger ein verdi er med. Relativ frekvens er frekvensen delt på alle observasjonane, ofte skriven i prosent.",
+      "doeme": "I ein klasse på 20 elevar fekk 6 karakteren 3. Frekvensen er $6$, og den relative frekvensen er $\\frac{6}{20} = 0{,}30 = 30\\,\\%$. Ein annan klasse på 25 elevar har 7 med karakteren 3, så relativ frekvens er $\\frac{7}{25} = 28\\,\\%$. Fleire elevar i den siste klassen, men mindre del.",
+      "misoppfatning": "At flest i tal betyr størst del. Klassen med $7$ av $25$ har fleire med karakteren 3 enn klassen med $6$ av $20$, men mindre del ($28\\,\\%$ mot $30\\,\\%$). Når gruppene er ulike store, må ein samanlikne relative frekvensar."
+    },
+    {
+      "id": "2P/kumulativ-frekvens",
+      "type": "omgrep",
+      "namn": "Kumulativ frekvens",
+      "klynge": "statistikk",
+      "nivaa": 1,
+      "km": [
+        "2P/km06"
+      ],
+      "kjerneelement": [
+        "representasjon",
+        "abstraksjon"
+      ],
+      "verbnivaa": "forklare",
+      "forkjennskap": {
+        "1P": "delvis"
+      },
+      "tekst_laerar": "Kumulativ frekvens for ein verdi er summen av frekvensane til den verdien og alle mindre verdiar, altså kor mange observasjonar som er lik eller mindre enn verdien. Kumulativ relativ frekvens er den same summen delt på $n$. Siste kumulative frekvens er lik $n$. Omgrepet er nøkkelen til å finne medianen frå ein tabell, og det blir brukt i grupperte materiale for å finne ein tilnærma median.",
+      "tekst_elev": "Kumulativ frekvens er summen av frekvensane til og med ein verdi. Han fortel kor mange observasjonar som er lik eller under denne verdien.",
+      "doeme": "Karakterfordelinga $1$: 1, $2$: 3, $3$: 6, $4$: 5, $5$: 3, $6$: 2 gir kumulativ frekvens $1,\\ 4,\\ 10,\\ 15,\\ 18,\\ 20$. Til og med karakteren 3 er det $10$ elevar, altså $\\frac{10}{20} = 50\\,\\%$ med 3 eller lågare.",
+      "misoppfatning": "At kumulativ frekvens for ein verdi er det same som frekvensen til verdien. Karakteren 4 har frekvens $5$, men kumulativ frekvens $15$."
+    },
+    {
+      "id": "2P/frekvenstabell",
+      "type": "representasjon",
+      "namn": "Frekvenstabell",
+      "klynge": "statistikk",
+      "nivaa": 1,
+      "km": [
+        "2P/km06"
+      ],
+      "kjerneelement": [
+        "representasjon"
+      ],
+      "verbnivaa": "bruke",
+      "forkjennskap": {
+        "1P": "ja"
+      },
+      "tekst_laerar": "Ein frekvenstabell ordnar eit datamateriale etter verdi og viser frekvens, relativ frekvens og gjerne kumulativ frekvens per verdi. Teljekolonna er eit hjelpemiddel når ein tel opp rådata. På eksamen skal elevane kunne lese av og fylle ut slike tabellar utan hjelpemiddel, og bruke dei til å rekne gjennomsnitt, median og kor stor del som ligg over ei grense.",
+      "tekst_elev": "Ein frekvenstabell viser kor mange gonger kvar verdi er med. Han kan òg ha kolonner for relativ og kumulativ frekvens.",
+      "doeme": "Karakterar i ein klasse: verdi 1, 2, 3, 4, 5, 6 har frekvens 1, 3, 6, 5, 3, 2, relativ frekvens $5\\,\\%,\\ 15\\,\\%,\\ 30\\,\\%,\\ 25\\,\\%,\\ 15\\,\\%,\\ 10\\,\\%$ og kumulativ frekvens 1, 4, 10, 15, 18, 20.",
+      "misoppfatning": "At ein kan rekne gjennomsnittet ved å leggje saman dei ulike verdiane og dele på kor mange dei er. For karakterane $1$ til $6$ gir det $3{,}5$, men det riktige gjennomsnittet er $3{,}6$ fordi verdiane har ulik frekvens."
+    },
+    {
+      "id": "2P/sentralmaal",
+      "type": "omgrep",
+      "namn": "Sentralmål: typetal, gjennomsnitt og median",
+      "klynge": "statistikk",
+      "nivaa": 1,
+      "km": [
+        "2P/km06"
+      ],
+      "kjerneelement": [
+        "representasjon",
+        "abstraksjon"
+      ],
+      "verbnivaa": "forklare",
+      "forkjennskap": {
+        "1P": "ja"
+      },
+      "tekst_laerar": "Eit sentralmål er eit tal som skildrar kvar tyngdepunktet i eit datamateriale ligg. Typetalet er verdien med høgast frekvens. Gjennomsnittet er $\\bar{x} = \\frac{x_1 + x_2 + \\dots + x_n}{n}$. Medianen er midtverdien når materialet er sortert, eller gjennomsnittet av dei to midtverdiane når $n$ er partal. Elevane kjenner gjennomsnitt frå grunnskulen, så det nye er å velje mellom måla og å rekne dei frå tabell eller gruppert materiale.",
+      "tekst_elev": "Typetalet er den verdien som er med flest gonger. Gjennomsnittet får du ved å leggje saman alt og dele på talet observasjonar. Medianen er midtverdien når tala står i rekkjefølgje.",
+      "doeme": "Verdiane $2,\\ 3,\\ 3,\\ 5,\\ 7$ har typetal $3$, median $3$ og gjennomsnitt $\\frac{20}{5} = 4$. Med $2,\\ 3,\\ 3,\\ 5,\\ 7,\\ 8$ er medianen $\\frac{3 + 5}{2} = 4$.",
+      "misoppfatning": "At medianen er verdien midt i lista slik ho står. Tala må sorterast først."
+    },
+    {
+      "id": "2P/sentralmaal-fraa-tabell",
+      "type": "prosedyre",
+      "namn": "Gjennomsnitt og median frå frekvenstabell",
+      "klynge": "statistikk",
+      "nivaa": 1,
+      "km": [
+        "2P/km06"
+      ],
+      "kjerneelement": [
+        "representasjon",
+        "modellering"
+      ],
+      "verbnivaa": "bruke",
+      "forkjennskap": {
+        "1P": "delvis"
+      },
+      "tekst_laerar": "Gjennomsnittet frå ein frekvenstabell er $\\bar{x} = \\frac{\\sum x_i \\cdot f_i}{n}$, der $f_i$ er frekvensen til verdien $x_i$. Medianen finst ved å sjå kvar kumulativ frekvens passerer halvparten av $n$. Ved oddetal $n$ er medianen observasjon nummer $\\frac{n + 1}{2}$. Ved partal $n$ er han gjennomsnittet av observasjon nummer $\\frac{n}{2}$ og $\\frac{n}{2} + 1$. Typetalet er verdien med størst frekvens. Del 1 på eksamen krev at dette blir gjort for hand.",
+      "tekst_elev": "Gjennomsnitt: gonge kvar verdi med frekvensen, summer, og del på $n$. Median: bruk kumulativ frekvens og finn verdien der den passerer halvparten av $n$.",
+      "doeme": "Karakterane $1$ til $6$ med frekvens 1, 3, 6, 5, 3, 2 gir sum $1 + 6 + 18 + 20 + 15 + 12 = 72$ og $\\bar{x} = \\frac{72}{20} = 3{,}6$. Kumulativ frekvens til og med 3 er 10, og til og med 4 er 15. Observasjon 10 er $3$ og observasjon 11 er $4$, så medianen er $3{,}5$. Typetalet er $3$.",
+      "misoppfatning": "At ein finn medianen ved å ta midtverdien av dei ulike verdiane i tabellen. Med frekvens $1,\\ 2,\\ 3,\\ 6,\\ 5,\\ 3$ for karakterane $1$ til $6$ ($n = 20$) gir det $3{,}5$. Kumulativ frekvens er $1,\\ 3,\\ 6,\\ 12,\\ 17,\\ 20$, så observasjon 10 og 11 er begge $4$, og medianen er $4$. Frekvensane avgjer kvar midten ligg."
+    },
+    {
+      "id": "2P/velje-sentralmaal",
+      "type": "forklaring",
+      "namn": "Kva sentralmål passar?",
+      "klynge": "statistikk",
+      "nivaa": 1,
+      "km": [
+        "2P/km06"
+      ],
+      "kjerneelement": [
+        "resonnering",
+        "modellering"
+      ],
+      "verbnivaa": "vurdere",
+      "forkjennskap": {
+        "1P": "delvis"
+      },
+      "tekst_laerar": "Gjennomsnittet tek omsyn til alle verdiane og blir dermed påverka av uteliggjarar, medan medianen er robust mot ekstreme verdiar. Ved skeive fordelingar og uteliggjarar er medianen ofte mest representativ. Typetalet er brukeleg for kategoriske data og for å finne den vanlegaste verdien. Elevane skal grunngi valet ut frå kva ein vil seie noko om, og sjå at val av sentralmål kan fremje ulike synspunkt.",
+      "tekst_elev": "Gjennomsnittet blir dratt mot uvanleg store eller små verdiar. Medianen gjer ikkje det. Ligg det uteliggjarar i dataa, passar medianen ofte betre.",
+      "doeme": "Fem lønningar i ei lita bedrift: $480\\,000,\\ 500\\,000,\\ 520\\,000,\\ 540\\,000$ og $2\\,000\\,000$ kr. Gjennomsnittet er $808\\,000$ kr, men medianen er $520\\,000$ kr. Medianen gir best bilete av ei vanleg lønn. Styret vil kanskje bruke gjennomsnittet, og tilsette medianen.",
+      "misoppfatning": "At gjennomsnittet alltid er det beste og mest rettferdige sentralmålet. I dømet ligg fire av fem lønningar under gjennomsnittet."
+    },
+    {
+      "id": "2P/spreiingsmaal",
+      "type": "omgrep",
+      "namn": "Spreiingsmål og variasjonsbreidd",
+      "klynge": "statistikk",
+      "nivaa": 1,
+      "km": [
+        "2P/km06"
+      ],
+      "kjerneelement": [
+        "representasjon",
+        "abstraksjon"
+      ],
+      "verbnivaa": "forklare",
+      "forkjennskap": {
+        "1P": "delvis"
+      },
+      "tekst_laerar": "Eit spreiingsmål seier kor mykje observasjonane varierer rundt sentralmålet. Variasjonsbreidda er skilnaden mellom største og minste verdi, $\\text{maks} - \\text{min}$. Ho er enkel å rekne, men avhengig av berre to observasjonar og dermed svært følsam for uteliggjarar. Kvartilbreidd og standardavvik er mindre sårbare eller tek omsyn til alle observasjonar. Same gjennomsnitt kan høyre til svært ulike fordelingar, og det er grunnen til at ein treng spreiingsmål.",
+      "tekst_elev": "Spreiingsmål seier kor langt frå kvarandre tala ligg. Variasjonsbreidda er største verdi minus minste verdi.",
+      "doeme": "Målingane $3,\\ 4,\\ 6,\\ 7,\\ 9,\\ 10,\\ 12,\\ 13$ har variasjonsbreidd $13 - 3 = 10$. Karakterane i klassen går frå 1 til 6, så variasjonsbreidda er $5$.",
+      "misoppfatning": "At to datasett med same gjennomsnitt er like. $4,\\ 4,\\ 4,\\ 4$ og $0,\\ 2,\\ 6,\\ 8$ har begge gjennomsnitt $4$, men variasjonsbreidd $0$ og $8$."
+    },
+    {
+      "id": "2P/kvartilar",
+      "type": "omgrep",
+      "namn": "Kvartilar og kvartilbreidd",
+      "klynge": "statistikk",
+      "nivaa": 1,
+      "km": [
+        "2P/km06"
+      ],
+      "kjerneelement": [
+        "representasjon",
+        "abstraksjon"
+      ],
+      "verbnivaa": "forklare",
+      "forkjennskap": {
+        "1P": "nei"
+      },
+      "tekst_laerar": "Kvartilane deler eit sortert materiale i fire delar med om lag like mange observasjonar. Nedre kvartil $Q_1$ er medianen i den nedre halvdelen, $Q_2$ er medianen, og øvre kvartil $Q_3$ er medianen i den øvre halvdelen. Kvartilbreidda er $Q_3 - Q_1$ og omfattar dei midtre $50\\,\\%$ av observasjonane. Ho er lite påverka av uteliggjarar. Ved oddetal $n$ finst ulike konvensjonar for om medianen er med i halvdelane. Rekneark (`KVARTIL`) interpolerer og kan gi andre kvartilar enn metoden over òg ved partal $n$: for $3,\\ 4,\\ 6,\\ 7,\\ 9,\\ 10,\\ 12,\\ 13$ gir rekneark $5{,}5$ og $10{,}5$, medan GeoGebra og metoden for hand gir $5$ og $11$. Bruk GeoGebra eller metoden for hand, og vis kva metode ein brukar.",
+      "tekst_elev": "Kvartilane deler dataa i fire delar. $Q_1$ er medianen i nedre halvdel, $Q_3$ medianen i øvre halvdel. Kvartilbreidda er $Q_3 - Q_1$.",
+      "doeme": "For $3,\\ 4,\\ 6,\\ 7,\\ 9,\\ 10,\\ 12,\\ 13$ er medianen $\\frac{7 + 9}{2} = 8$. Nedre halvdel $3,\\ 4,\\ 6,\\ 7$ har median $Q_1 = 5$, og øvre halvdel $9,\\ 10,\\ 12,\\ 13$ har $Q_3 = 11$. Kvartilbreidda er $11 - 5 = 6$.",
+      "misoppfatning": "At kvartilbreidda er det same som variasjonsbreidda. Her er variasjonsbreidda $10$ og kvartilbreidda $6$, og kvartilbreidda endrar seg knapt om ein legg til ein uteliggjar."
+    },
+    {
+      "id": "2P/standardavvik",
+      "type": "omgrep",
+      "namn": "Standardavvik",
+      "klynge": "statistikk",
+      "nivaa": 1,
+      "km": [
+        "2P/km06"
+      ],
+      "kjerneelement": [
+        "representasjon",
+        "abstraksjon",
+        "modellering"
+      ],
+      "verbnivaa": "forklare",
+      "forkjennskap": {
+        "1P": "nei"
+      },
+      "tekst_laerar": "Standardavviket $\\sigma$ er eit spreiingsmål som seier kor langt observasjonane i gjennomsnitt ligg frå gjennomsnittet. Det er kvadratrota av gjennomsnittet av dei kvadrerte avvika, $\\sigma = \\sqrt{\\frac{\\sum (x_i - \\bar{x})^2}{n}}$ (populasjonsstandardavvik, brukt når heile materialet er med). For eit utval brukar ein ofte $s = \\sqrt{\\frac{\\sum (x_i - \\bar{x})^2}{n - 1}}$. Stort standardavvik betyr stor spreiing, lite betyr at verdiane ligg tett rundt gjennomsnittet. Elevane skal tolke standardavviket og rekne det ut digitalt; utrekning for hand er ekstra. Skilnaden mellom populasjon og utval bør ein kjenne til, men han er sjeldan avgjerande i oppgåvene.",
+      "tekst_elev": "Standardavviket seier kor langt frå gjennomsnittet tala ligg i snitt. Stort standardavvik gir stor spreiing, og lite gir tett samla tal.",
+      "doeme": "To klassar har gjennomsnittskarakter $3{,}5$. Klasse A har standardavvik $0{,}5$ og klasse B har $1{,}5$. Dei fleste i A har ein karakter nær 3 eller 4, i B finst både mange lågare og høgare karakterar.",
+      "misoppfatning": "At eit stort standardavvik betyr at gjennomsnittet er stort. Standardavviket seier berre noko om spreiinga, ikkje om storleiken på verdiane."
+    },
+    {
+      "id": "2P/statistikk-digitalt",
+      "type": "prosedyre",
+      "namn": "Rekne statistikk digitalt",
+      "klynge": "statistikk",
+      "nivaa": 1,
+      "km": [
+        "2P/km06"
+      ],
+      "kjerneelement": [
+        "representasjon",
+        "modellering"
+      ],
+      "verbnivaa": "bruke",
+      "forkjennskap": {
+        "1P": "delvis"
+      },
+      "tekst_laerar": "Med digitale verktøy legg ein verdiane i ei liste eller ei kolonne og brukar innebygde funksjonar. I GeoGebra brukar ein `Gjennomsnitt(liste)`, `Median(liste)`, `Q1(liste)`, `Q3(liste)`, `Typetall(liste)` og for standardavvik `stavvp(liste)` (populasjon) eller `stavv(liste)` (utval). Frå frekvenstabell kan ein bruke `gsnitt(verdiar, frekvensar)` og `stavvp(verdiar, frekvensar)`. I rekneark finst tilsvarande funksjonar, t.d. `=GJENNOMSNITT(A1:A20)`, `=MEDIAN(A1:A20)` og `=KVARTIL(A1:A20; 1)`. `KVARTIL` i rekneark interpolerer og kan gi andre kvartilar enn `Q1` og `Q3` i GeoGebra, òg ved partal $n$; bruk GeoGebra (eller metoden for hand) til kvartilar. På del 2 av eksamen skal ein vise kva ein har gjort, og gi svaret med rimeleg avrunding og eining.",
+      "tekst_elev": "Legg dataa i ei liste i GeoGebra eller ei kolonne i rekneark, og bruk innebygde funksjonar for gjennomsnitt, median og standardavvik. Bruk GeoGebra til kvartilar: rekneark kan gi andre svar.",
+      "doeme": "I GeoGebra gir `Gjennomsnitt({2, 4, 4, 4, 5, 5, 7, 9})` verdien $5$, og `stavvp({2, 4, 4, 4, 5, 5, 7, 9})` gir $2$. I rekneark gir `=MEDIAN(A1:A8)` medianen $4{,}5$. For $3,\\ 4,\\ 6,\\ 7,\\ 9,\\ 10,\\ 12,\\ 13$ gir `Q1` og `Q3` i GeoGebra $5$ og $11$, men `=KVARTIL(A1:A8; 1)` og `=KVARTIL(A1:A8; 3)` i rekneark gir $5{,}5$ og $10{,}5$.",
+      "misoppfatning": "At alle verktøy gir same standardavvik. `stavvp` deler på $n$, `stavv` på $n - 1$. For dataa over gir den siste $\\approx 2{,}14$."
+    },
+    {
+      "id": "2P/samanlikne-datasett",
+      "type": "forklaring",
+      "namn": "Samanlikne datasett",
+      "klynge": "statistikk",
+      "nivaa": 1,
+      "km": [
+        "2P/km06"
+      ],
+      "kjerneelement": [
+        "resonnering",
+        "representasjon"
+      ],
+      "verbnivaa": "vurdere",
+      "forkjennskap": {
+        "1P": "delvis"
+      },
+      "tekst_laerar": "Ei samanlikning av to fordelingar brukar både eit sentralmål og eit spreiingsmål, gjerne supplert med eit diagram. Ein konklusjon bør nemne begge, og seie noko om kva som er ei rimeleg tolking i samanhengen. Når gruppene er ulike store, må ein bruke relative frekvensar. Observerte skilnader beviser ikkje alltid årsak, og eit lite utval kan gi tilfeldige skilnader.",
+      "tekst_elev": "Samanlikn både sentralmål og spreiingsmål. Same gjennomsnitt kan skjule stor skilnad i spreiing.",
+      "doeme": "Klasse A og B har gjennomsnitt $3{,}5$. Standardavvik $0{,}5$ mot $1{,}5$ viser at A er jamnare, medan B har fleire som ligg langt over og langt under. Dermed treng B truleg meir variert oppfølging.",
+      "misoppfatning": "At det er nok å samanlikne gjennomsnitt. Då overser ein kva som skjer med spreiinga."
+    },
+    {
+      "id": "2P/gruppert-materiale",
+      "type": "omgrep",
+      "namn": "Gruppert datamateriale",
+      "klynge": "statistikk",
+      "nivaa": 1,
+      "km": [
+        "2P/km06"
+      ],
+      "kjerneelement": [
+        "representasjon",
+        "abstraksjon"
+      ],
+      "verbnivaa": "forklare",
+      "forkjennskap": {
+        "1P": "nei"
+      },
+      "tekst_laerar": "Når eit materiale har mange ulike verdiar, grupperer ein det i klassar, ofte halvopne intervall som $[a, b\\rangle$. Klassebreidda er $b - a$ og klassemidtpunktet er $\\frac{a + b}{2}$. Etter gruppering er dei enkelte verdiane ikkje lenger kjende, så gjennomsnitt, median og standardavvik blir berre tilnærma. Utrekningane føreset at observasjonane er jamt fordelte innan kvar klasse, eller at dei kan reknast å ligge i klassemidtpunktet.",
+      "tekst_elev": "Gruppert materiale er sortert i klassar, til dømes $[160, 170\\rangle$. Midten i klassen står som representant for alle verdiane i han.",
+      "doeme": "Høgda til 100 elevar: $[150, 160\\rangle$: 10, $[160, 170\\rangle$: 30, $[170, 180\\rangle$: 40, $[180, 190\\rangle$: 20. Klassebreidda er $10$ cm og klassemidtpunkta er $155,\\ 165,\\ 175,\\ 185$. Ein elev på akkurat $170$ cm høyrer til klassen $[170, 180\\rangle$.",
+      "misoppfatning": "At ein kan finne eksakt gjennomsnitt frå gruppert materiale. Rett nok kan ein rekne ut eit tal, men det er berre eit overslag fordi ein har gjort om alle verdiar i klassen til midtpunktet."
+    },
+    {
+      "id": "2P/histogram",
+      "type": "representasjon",
+      "namn": "Histogram",
+      "klynge": "statistikk",
+      "nivaa": 1,
+      "km": [
+        "2P/km06"
+      ],
+      "kjerneelement": [
+        "representasjon"
+      ],
+      "verbnivaa": "bruke",
+      "forkjennskap": {
+        "1P": "nei"
+      },
+      "tekst_laerar": "Eit histogram viser gruppert materiale med søyler utan mellomrom. Høgda er $\\frac{\\text{frekvens}}{\\text{klassebreidd}}$, så arealet av søyla er frekvensen. Har alle klassane same breidd, kan ein bruke frekvensen som høgd. Ved ulik klassebreidd må ein bruke histogramhøgda, elles gir diagrammet eit skeivt bilete. I GeoGebra lagar ein histogram med `Histogram(klassegrenser, høgder)`. Eit histogram skil seg frå eit søylediagram ved at x-aksen er ein talakse med klassar.",
+      "tekst_elev": "Eit histogram viser klassar som søyler utan mellomrom. Arealet av søyla viser kor mange observasjonar som er i klassen.",
+      "doeme": "Klassen $[20, 30\\rangle$ har 40 observasjonar og breidd $10$, så histogramhøgda er $4$. Klassen $[30, 50\\rangle$ har 40 observasjonar og breidd $20$, så høgda er $2$. Begge søylene har areal $40$.",
+      "misoppfatning": "At høgda alltid er frekvensen. Ved ulik klassebreidd blir den breiaste klassen elles framstilt som mykje større enn han er."
+    },
+    {
+      "id": "2P/gjennomsnitt-gruppert",
+      "type": "prosedyre",
+      "namn": "Gjennomsnitt i gruppert materiale",
+      "klynge": "statistikk",
+      "nivaa": 1,
+      "km": [
+        "2P/km06"
+      ],
+      "kjerneelement": [
+        "modellering",
+        "representasjon"
+      ],
+      "verbnivaa": "bruke",
+      "forkjennskap": {
+        "1P": "nei"
+      },
+      "tekst_laerar": "Tilnærma gjennomsnitt: gonge kvart klassemidtpunkt med frekvensen til klassen, summer, og del på $n$. Altså $\\bar{x} \\approx \\frac{\\sum m_i \\cdot f_i}{n}$. Metoden kan gjerast for hand med tabell eller i rekneark, og i GeoGebra med `gsnitt(klassemidtpunkt, frekvensar)`. Svaret er eit overslag, og dette bør kome fram i svaret.",
+      "tekst_elev": "Gonge kvart klassemidtpunkt med frekvensen, legg saman, og del på talet observasjonar.",
+      "doeme": "For høgdene $[150, 160\\rangle$: 10, $[160, 170\\rangle$: 30, $[170, 180\\rangle$: 40, $[180, 190\\rangle$: 20 blir $\\bar{x} \\approx \\frac{155 \\cdot 10 + 165 \\cdot 30 + 175 \\cdot 40 + 185 \\cdot 20}{100} = \\frac{17\\,200}{100} = 172$ cm.",
+      "misoppfatning": "At ein skal dele på talet klassar i staden for talet observasjonar. Her ville det gitt $\\frac{17\\,200}{4}$, som er meiningslaust."
+    },
+    {
+      "id": "2P/median-gruppert",
+      "type": "prosedyre",
+      "namn": "Tilnærma median i gruppert materiale",
+      "klynge": "statistikk",
+      "nivaa": 1,
+      "km": [
+        "2P/km06"
+      ],
+      "kjerneelement": [
+        "modellering",
+        "resonnering"
+      ],
+      "verbnivaa": "bruke",
+      "forkjennskap": {
+        "1P": "nei"
+      },
+      "tekst_laerar": "Medianklassen er klassen der kumulativ frekvens passerer $\\frac{n}{2}$. Ein tilnærma median får ein ved å anta jamn fordeling innan klassen og interpolere: $\\text{median} \\approx \\text{nedre grense} + \\frac{\\frac{n}{2} - \\text{kum. frekvens før klassen}}{\\text{frekvens i klassen}} \\cdot \\text{klassebreidd}$. Tilsvarande kan ein finne kor stor del som ligg over ein verdi inne i ein klasse: ein del av den klassen (same interpolasjon) pluss alle klassane over. GeoGebra har ikkje eigen kommando for median i gruppert materiale, så metoden blir rekna for hand eller i rekneark.",
+      "tekst_elev": "Finn klassen der kumulativ frekvens går forbi halvparten. Anta jamn fordeling i klassen og rekn ut kvar i klassen midten ligg.",
+      "doeme": "Høgdene gir kumulativ frekvens $10,\\ 40,\\ 80,\\ 100$. Halvparten er $50$, så medianklassen er $[170, 180\\rangle$. Median $\\approx 170 + \\frac{50 - 40}{40} \\cdot 10 = 172{,}5$ cm. Del som er høgare enn $175$ cm: $175$ ligg midt i klassen $[170, 180\\rangle$, så halvparten av klassen, $20$ elevar, er over, og $20$ elevar ligg i klassen over. Det gir $\\frac{20 + 20}{100} = 40\\,\\%$.",
+      "misoppfatning": "At medianen er midtpunktet i medianklassen. Det er berre rett når akkurat halvparten av klassen ligg under midtpunktet. Elles må ein interpolere."
+    },
+    {
+      "id": "2P/boksplott",
+      "type": "representasjon",
+      "namn": "Boksplott",
+      "klynge": "statistikk",
+      "nivaa": 2,
+      "km": [
+        "2P/km06"
+      ],
+      "kjerneelement": [
+        "representasjon"
+      ],
+      "verbnivaa": "bruke",
+      "forkjennskap": {
+        "1P": "nei"
+      },
+      "tekst_laerar": "Boksplottet viser fem tal: minste verdi, $Q_1$, median, $Q_3$ og største verdi. Boksen går frå $Q_1$ til $Q_3$ med ei strek ved medianen, og tentane går ut til minste og største verdi. Lengda på boksen er kvartilbreidda. Plottet er eigna til å samanlikne fleire fordelingar side om side, og viser skeivheit og spreiing. GeoGebra lagar boksplott med `BoksPlott(...)`.",
+      "tekst_elev": "Boksplottet viser minste verdi, $Q_1$, median, $Q_3$ og største verdi. Boksen er den midtre halvdelen av dataa.",
+      "doeme": "For $3,\\ 4,\\ 6,\\ 7,\\ 9,\\ 10,\\ 12,\\ 13$ er minste verdi $3$, $Q_1 = 5$, median $8$, $Q_3 = 11$ og største verdi $13$. Boksen går frå $5$ til $11$.",
+      "misoppfatning": "At kvar fjerdedel av plottet har like stor lengd fordi kvar del har like mange observasjonar. Lengda viser spreiinga, og delane kan vere svært ulike lange."
+    },
+    {
+      "id": "2P/standardavvik-for-hand",
+      "type": "prosedyre",
+      "namn": "Standardavvik for hand",
+      "klynge": "statistikk",
+      "nivaa": 2,
+      "km": [
+        "2P/km06"
+      ],
+      "kjerneelement": [
+        "abstraksjon",
+        "representasjon"
+      ],
+      "verbnivaa": "bruke",
+      "forkjennskap": {
+        "1P": "nei"
+      },
+      "tekst_laerar": "Prosedyre for lite materiale: finn gjennomsnittet $\\bar{x}$, rekn ut avviket $x_i - \\bar{x}$ for kvar observasjon, kvadrer avvika, summer, del på $n$ (varians) og ta kvadratrota. Prosedyren viser kva standardavviket er, men det er nok at elevane kan tolke og bruke digitale verktøy; derfor er han ekstra.",
+      "tekst_elev": "Finn gjennomsnittet. Kvadrer avviket frå gjennomsnittet for kvar verdi. Ta gjennomsnittet av dei kvadrerte avvika og trekk ut kvadratrota.",
+      "doeme": "For $2,\\ 4,\\ 4,\\ 4,\\ 5,\\ 5,\\ 7,\\ 9$ er $\\bar{x} = 5$. Kvadrerte avvik: $9,\\ 1,\\ 1,\\ 1,\\ 0,\\ 0,\\ 4,\\ 16$ med sum $32$. Variansen er $\\frac{32}{8} = 4$, og $\\sigma = \\sqrt{4} = 2$.",
+      "misoppfatning": "At ein kan summere avvika utan å kvadrere dei. Summen av avvika frå gjennomsnittet er alltid $0$."
+    },
+    {
+      "id": "2P/standardavvik-gruppert",
+      "type": "prosedyre",
+      "namn": "Standardavvik i gruppert materiale",
+      "klynge": "statistikk",
+      "nivaa": 2,
+      "km": [
+        "2P/km06"
+      ],
+      "kjerneelement": [
+        "modellering",
+        "abstraksjon"
+      ],
+      "verbnivaa": "bruke",
+      "forkjennskap": {
+        "1P": "nei"
+      },
+      "tekst_laerar": "Tilnærma standardavvik i gruppert materiale brukar klassemidtpunkta: $\\sigma \\approx \\sqrt{\\frac{\\sum f_i (m_i - \\bar{x})^2}{n}}$. I GeoGebra brukar ein `stavvp(klassemidtpunkt, frekvensar)`. Svaret er eit overslag på same måte som gjennomsnittet.",
+      "tekst_elev": "Bruk klassemidtpunkta som verdiar og vekt kvart avvik med frekvensen. Verktøy som `stavvp` gjer jobben.",
+      "doeme": "Med $\\bar{x} = 172$ er avvika frå midtpunkta $-17,\\ -7,\\ 3,\\ 13$ med kvadrat $289,\\ 49,\\ 9,\\ 169$. Vekta med frekvens: $2890 + 1470 + 360 + 3380 = 8100$. Då er $\\sigma \\approx \\sqrt{\\frac{8100}{100}} = 9$ cm.",
+      "misoppfatning": "At ein ikkje treng frekvensane og kan rekne kvart klassemidtpunkt éin gong. Klassar med mange observasjonar skal telje meir."
+    },
+    {
+      "id": "2P/ulikskap",
+      "type": "omgrep",
+      "namn": "Ulikskap og løysingsmengd",
+      "klynge": "ulikskapar",
+      "nivaa": 1,
+      "km": [
+        "2P/km03"
+      ],
+      "kjerneelement": [
+        "abstraksjon",
+        "representasjon"
+      ],
+      "verbnivaa": "forklare",
+      "forkjennskap": {
+        "1P": "delvis"
+      },
+      "tekst_laerar": "Ein ulikskap samanliknar to uttrykk med $<$, $>$, $\\le$ eller $\\ge$. Løysingsmengda er alle verdiane av den ukjende som gjer ulikskapen sann. Ho blir ofte ei heil mengd tal, skriven som ulikskap ($x > 2$), dobbel ulikskap ($1 < x < 4$) eller intervall ($x \\in \\langle 1, 4 \\rangle$ for opent og $[1, 4]$ for lukka). Ved $\\le$ og $\\ge$ er endepunkta med.",
+      "tekst_elev": "Ein ulikskap har $<$ eller $>$ i staden for $=$. Løysinga er ofte alle tala i eit område, ikkje berre eitt tal.",
+      "doeme": "$x + 4 > 9$ har løysingsmengda $x > 5$. Både $5{,}1$ og $100$ er løysingar, men $5$ er det ikkje. Med $x \\ge 5$ er $5$ òg med.",
+      "misoppfatning": "At ein ulikskap har éi løysing. $x > 5$ har uendeleg mange løysingar."
+    },
+    {
+      "id": "2P/losing-ulikskap",
+      "type": "prosedyre",
+      "namn": "Løyse lineære ulikskapar for hand",
+      "klynge": "ulikskapar",
+      "nivaa": 1,
+      "km": [
+        "2P/km03"
+      ],
+      "kjerneelement": [
+        "resonnering",
+        "abstraksjon"
+      ],
+      "verbnivaa": "bruke",
+      "forkjennskap": {
+        "1P": "delvis"
+      },
+      "tekst_laerar": "Ein lineær ulikskap blir løyst som ei lineær likning: same operasjon på begge sider, så den ukjende blir isolert. Å leggje til, trekkje frå eller gonge og dele med eit positivt tal endrar ikkje ulikskapsteiknet. Er talet negativt, må teiknet snuast. Dette er venta for hand. Løysinga blir skriven som ulikskap eller intervall og kan kontrollerast ved å teste ein verdi.",
+      "tekst_elev": "Løys som ei likning, men sjå på teiknet når du gongar eller deler med eit negativt tal. Test ein verdi til slutt.",
+      "doeme": "$2x + 3 < 4x + 9$. Trekk frå $4x$ og $3$: $-2x < 6$. Del på $-2$ og snu teiknet: $x > -3$. Test med $x = 0$: $3 < 9$ er sant.",
+      "misoppfatning": "At ein ikkje treng å snu teiknet. Frå $-2x < 6$ gir «$x < -3$» feil svar; $x = -4$ gir $8 < 6$, som er usant."
+    },
+    {
+      "id": "2P/snu-teiknet",
+      "type": "forklaring",
+      "namn": "Snu teiknet og grunngi løysinga",
+      "klynge": "ulikskapar",
+      "nivaa": 1,
+      "km": [
+        "2P/km03"
+      ],
+      "kjerneelement": [
+        "resonnering",
+        "abstraksjon"
+      ],
+      "verbnivaa": "forklare",
+      "forkjennskap": {
+        "1P": "delvis"
+      },
+      "tekst_laerar": "Å multiplisere eller dele med eit negativt tal speglar tala om null på tallinja og byter rekkjefølgje: frå $2 < 5$ får ein $-2 > -5$. Difor må teiknet snuast. Elevane skal kunne grunngi dette med eit konkret talpar, og kunne grunngi om ein ulikskap har løysing, til dømes ved å argumentere for at $x^2 + 1 < 0$ ikkje kan stemme, fordi $x^2 \\ge 0$. Det er venta både utan og med hjelpemiddel.",
+      "tekst_elev": "Gonga med eit negativt tal byter rekkjefølgja: $2 < 5$, men $-2 > -5$. Difor snur teiknet når du gongar eller deler med eit negativt tal. Grunngi òg om ulikskapen har løysing: $x^2 + 1 < 0$ har ingen, for $x^2 \\ge 0$.",
+      "doeme": "Frå $3 < 7$ gongar vi med $-1$ og får $-3$ og $-7$. Då er $-3 > -7$. Ulikskapen $x^2 + 1 < 0$ har ingen løysing, for $x^2 \\ge 0$ gir $x^2 + 1 \\ge 1$.",
+      "misoppfatning": "At teiknet snur når ein flyttar eit ledd over til andre sida. Teiknet snur berre ved multiplikasjon eller divisjon med eit negativt tal."
+    },
+    {
+      "id": "2P/grafisk-ulikskap",
+      "type": "prosedyre",
+      "namn": "Grafisk løysing av ulikskapar",
+      "klynge": "ulikskapar",
+      "nivaa": 1,
+      "km": [
+        "2P/km03"
+      ],
+      "kjerneelement": [
+        "representasjon",
+        "utforsking"
+      ],
+      "verbnivaa": "bruke",
+      "forkjennskap": {
+        "1P": "nei"
+      },
+      "tekst_laerar": "For $f(x) < g(x)$ finn ein dei $x$-verdiane der grafen til $f$ ligg under grafen til $g$: finn skjeringspunkta, og les av intervalla der vilkåret gjeld. I GeoGebra kan ein òg skrive ulikskapen rett i algebrafeltet, så blir løysingsområdet fargelagt. Metoden er kjerne og viser tydeleg kor endepunkta ligg.",
+      "tekst_elev": "Teikn begge sidene som grafar. Der den eine grafen ligg under den andre, har du løysinga. Skjeringspunkta er endepunkta.",
+      "doeme": "$2x + 3 < 4x + 9$: grafane $f(x) = 2x + 3$ og $g(x) = 4x + 9$ skjer kvarandre i $x = -3$. Til høgre for det ligg $f$ under $g$, så løysinga er $x > -3$.",
+      "misoppfatning": "At løysinga er skjeringspunktet. Skjeringspunktet er berre endepunktet; løysinga er eit heilt område av $x$-aksen."
+    },
+    {
+      "id": "2P/ulikskap-cas",
+      "type": "prosedyre",
+      "namn": "Løyse ulikskapar med CAS",
+      "klynge": "ulikskapar",
+      "nivaa": 1,
+      "km": [
+        "2P/km03"
+      ],
+      "kjerneelement": [
+        "representasjon",
+        "utforsking"
+      ],
+      "verbnivaa": "bruke",
+      "forkjennskap": {
+        "1P": "nei"
+      },
+      "tekst_laerar": "I CAS løyser ein ulikskapar med same kommando som likningar, til dømes `Løs(2x+3<4x+9)` eller `Løs(x^2<5x-4)`. Svaret kjem som ein eller fleire ulikskapar, og eleven må lese det riktig (til dømes $1 < x < 4$) og kontrollere at det er rimeleg med ein test eller ein graf.",
+      "tekst_elev": "Skriv ulikskapen i CAS med `Løs(…)`. Les svaret nøye, og sjekk det med ein test eller ein graf.",
+      "doeme": "`Løs(x^2<5x-4)` gir $1 < x < 4$. Test: $x = 2$ gir $4 < 6$, som er sant.",
+      "misoppfatning": "At CAS-svaret $x > -3$ og $x \\ge -3$ er same svar. Endepunktet er berre med ved $\\ge$."
+    },
+    {
+      "id": "2P/andregradsulikskap",
+      "type": "prosedyre",
+      "namn": "Andregradsulikskapar",
+      "klynge": "ulikskapar",
+      "nivaa": 1,
+      "km": [
+        "2P/km03"
+      ],
+      "kjerneelement": [
+        "representasjon",
+        "resonnering"
+      ],
+      "verbnivaa": "bruke",
+      "forkjennskap": {
+        "1P": "nei"
+      },
+      "tekst_laerar": "Ein andregradsulikskap, til dømes $x^2 < 5x - 4$, blir løyst ved å ordne han med $0$ på ei side, $x^2 - 5x + 4 < 0$, og finne ut når grafen til $f(x) = x^2 - 5x + 4$ ligg under (eller over) $x$-aksen. Kjerne er å gjere dette med digitale verktøy (grafisk via nullpunkta, eller CAS). Å løyse for hand med forteiknsanalyse er ekstra.",
+      "tekst_elev": "Ordne slik at det er null på ei side. Teikn grafen, finn nullpunkta, og les av kvar grafen ligg under eller over $x$-aksen.",
+      "doeme": "$x^2 - 5x + 4 < 0$ har nullpunkt $x = 1$ og $x = 4$. Parabelen opnar oppover, så han ligg under aksen mellom nullpunkta: $1 < x < 4$.",
+      "misoppfatning": "At svaret er $x < 1$ eller $x > 4$. Det er løysinga til $x^2 - 5x + 4 > 0$, ikkje til $<$."
+    },
+    {
+      "id": "2P/forteiknslinje",
+      "type": "representasjon",
+      "namn": "Forteiknslinje",
+      "klynge": "ulikskapar",
+      "nivaa": 2,
+      "km": [
+        "2P/km03"
+      ],
+      "kjerneelement": [
+        "representasjon",
+        "resonnering"
+      ],
+      "verbnivaa": "bruke",
+      "forkjennskap": {
+        "1P": "nei"
+      },
+      "tekst_laerar": "Ei forteiknslinje viser kvar eit uttrykk er positivt, negativt eller null. For ein andregradsulikskap finn ein nullpunkta, teiknar dei på ei tallinje og testar éin verdi i kvart intervall, eller ser på forteiknet til andregradsleddet (positivt gir smilande parabel, negativt sur). Grunnen er at eit polynom berre kan skifte forteikn i nullpunkta. Dette er ekstra og for hand.",
+      "tekst_elev": "Teikn nullpunkta på ei tallinje. Test ein verdi i kvart område og set på pluss eller minus. Les av løysinga.",
+      "doeme": "$x^2 - 5x + 4$ har nullpunkt $1$ og $4$. Test: $x = 0$ gir $4$ ($+$), $x = 2$ gir $-2$ ($-$), $x = 5$ gir $4$ ($+$). Så uttrykket er negativt for $1 < x < 4$.",
+      "misoppfatning": "At forteiknet alternerer mellom alle intervall. Det gjeld berre når nullpunkta er enkle; ved ei dobbel rot, som $x^2 - 4x + 4$, skiftar ikkje forteiknet."
+    }
+  ],
+  "kantar": [
+    {
+      "fra": "2P/statistisk-sporsmaal",
+      "til": "2P/km05",
+      "type": "dekkjer"
+    },
+    {
+      "fra": "2P/statistisk-undersoking",
+      "til": "2P/statistisk-sporsmaal",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/statistisk-undersoking",
+      "til": "2P/frekvenstabell",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/statistisk-undersoking",
+      "til": "2P/km05",
+      "type": "dekkjer"
+    },
+    {
+      "fra": "2P/finne-data",
+      "til": "2P/statistisk-sporsmaal",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/finne-data",
+      "til": "2P/rekneark-grunnar",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/finne-data",
+      "til": "2P/km05",
+      "type": "dekkjer"
+    },
+    {
+      "fra": "2P/velje-diagram",
+      "til": "2P/frekvenstabell",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/velje-diagram",
+      "til": "2P/km05",
+      "type": "dekkjer"
+    },
+    {
+      "fra": "2P/presentere-funn",
+      "til": "2P/velje-diagram",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/presentere-funn",
+      "til": "2P/samanlikne-datasett",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/presentere-funn",
+      "til": "2P/sentralmaal",
+      "type": "byggjer_paa",
+      "implisitt": true
+    },
+    {
+      "fra": "2P/presentere-funn",
+      "til": "2P/finne-data",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/presentere-funn",
+      "til": "2P/km05",
+      "type": "dekkjer"
+    },
+    {
+      "fra": "2P/presentere-funn",
+      "til": "2P/km06",
+      "type": "dekkjer"
+    },
+    {
+      "fra": "2P/datasett-python",
+      "til": "2P/python-grunnar",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/datasett-python",
+      "til": "2P/statistikk-digitalt",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/datasett-python",
+      "til": "2P/km05",
+      "type": "dekkjer"
+    },
+    {
+      "fra": "2P/grafar-med-python",
+      "til": "2P/python-grunnar",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/grafar-med-python",
+      "til": "2P/funksjon-og-graf",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/grafar-med-python",
+      "til": "2P/km05",
+      "type": "dekkjer"
+    },
+    {
+      "fra": "2P/sjolvstendig-arbeid",
+      "til": "2P/statistisk-undersoking",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/sjolvstendig-arbeid",
+      "til": "2P/finne-data",
+      "type": "byggjer_paa",
+      "implisitt": true
+    },
+    {
+      "fra": "2P/sjolvstendig-arbeid",
+      "til": "2P/presentere-funn",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/sjolvstendig-arbeid",
+      "til": "2P/km05",
+      "type": "dekkjer"
+    },
+    {
+      "fra": "2P/omkrets-og-areal",
+      "til": "2P/einingar",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/omkrets-og-areal",
+      "til": "2P/km07",
+      "type": "dekkjer"
+    },
+    {
+      "fra": "2P/samansette-figurar",
+      "til": "2P/omkrets-og-areal",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/samansette-figurar",
+      "til": "2P/km07",
+      "type": "dekkjer"
+    },
+    {
+      "fra": "2P/sirkel",
+      "til": "2P/omkrets-og-areal",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/sirkel",
+      "til": "2P/km07",
+      "type": "dekkjer"
+    },
+    {
+      "fra": "2P/pytagoras",
+      "til": "2P/potensar-og-rotter",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/pytagoras",
+      "til": "2P/km07",
+      "type": "dekkjer"
+    },
+    {
+      "fra": "2P/volum",
+      "til": "2P/omkrets-og-areal",
+      "type": "byggjer_paa",
+      "implisitt": true
+    },
+    {
+      "fra": "2P/volum",
+      "til": "2P/sirkel",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/volum",
+      "til": "2P/einingar",
+      "type": "byggjer_paa",
+      "implisitt": true
+    },
+    {
+      "fra": "2P/volum",
+      "til": "2P/km07",
+      "type": "dekkjer"
+    },
+    {
+      "fra": "2P/kjegle-pyramide-kule",
+      "til": "2P/volum",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/kjegle-pyramide-kule",
+      "til": "2P/sirkel",
+      "type": "byggjer_paa",
+      "implisitt": true
+    },
+    {
+      "fra": "2P/kjegle-pyramide-kule",
+      "til": "2P/km07",
+      "type": "dekkjer"
+    },
+    {
+      "fra": "2P/formlikskap",
+      "til": "2P/proporsjonalitet",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/formlikskap",
+      "til": "2P/omkrets-og-areal",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/formlikskap",
+      "til": "2P/km07",
+      "type": "dekkjer"
+    },
+    {
+      "fra": "2P/formlike-trekantar",
+      "til": "2P/formlikskap",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/formlike-trekantar",
+      "til": "2P/proporsjonalitet",
+      "type": "byggjer_paa",
+      "implisitt": true
+    },
+    {
+      "fra": "2P/formlike-trekantar",
+      "til": "2P/km07",
+      "type": "dekkjer"
+    },
+    {
+      "fra": "2P/maalestokk",
+      "til": "2P/formlikskap",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/maalestokk",
+      "til": "2P/proporsjonalitet",
+      "type": "byggjer_paa",
+      "implisitt": true
+    },
+    {
+      "fra": "2P/maalestokk",
+      "til": "2P/einingar",
+      "type": "byggjer_paa",
+      "implisitt": true
+    },
+    {
+      "fra": "2P/maalestokk",
+      "til": "2P/formlikskap",
+      "type": "doeme_paa"
+    },
+    {
+      "fra": "2P/maalestokk",
+      "til": "2P/km07",
+      "type": "dekkjer"
+    },
+    {
+      "fra": "2P/rekne-med-maalestokk",
+      "til": "2P/maalestokk",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/rekne-med-maalestokk",
+      "til": "2P/einingar",
+      "type": "byggjer_paa",
+      "implisitt": true
+    },
+    {
+      "fra": "2P/rekne-med-maalestokk",
+      "til": "2P/km07",
+      "type": "dekkjer"
+    },
+    {
+      "fra": "2P/vinklar",
+      "til": "2P/km07",
+      "type": "dekkjer"
+    },
+    {
+      "fra": "2P/mangekantar",
+      "til": "2P/vinklar",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/mangekantar",
+      "til": "2P/km07",
+      "type": "dekkjer"
+    },
+    {
+      "fra": "2P/overflate",
+      "til": "2P/omkrets-og-areal",
+      "type": "byggjer_paa",
+      "implisitt": true
+    },
+    {
+      "fra": "2P/overflate",
+      "til": "2P/sirkel",
+      "type": "byggjer_paa",
+      "implisitt": true
+    },
+    {
+      "fra": "2P/overflate",
+      "til": "2P/volum",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/overflate",
+      "til": "2P/pytagoras",
+      "type": "brukar"
+    },
+    {
+      "fra": "2P/overflate",
+      "til": "2P/km07",
+      "type": "dekkjer"
+    },
+    {
+      "fra": "2P/pytagoras-i-praksis",
+      "til": "2P/pytagoras",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/pytagoras-i-praksis",
+      "til": "2P/km07",
+      "type": "dekkjer"
+    },
+    {
+      "fra": "2P/pytagoras-bevis",
+      "til": "2P/pytagoras",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/pytagoras-bevis",
+      "til": "2P/omkrets-og-areal",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/pytagoras-bevis",
+      "til": "2P/km07",
+      "type": "dekkjer"
+    },
+    {
+      "fra": "2P/brutto-og-nettolonn",
+      "til": "2P/brok-desimal-prosent",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/brutto-og-nettolonn",
+      "til": "2P/rekneark-grunnar",
+      "type": "brukar"
+    },
+    {
+      "fra": "2P/brutto-og-nettolonn",
+      "til": "2P/km02",
+      "type": "dekkjer"
+    },
+    {
+      "fra": "2P/skatt-og-trekk",
+      "til": "2P/brutto-og-nettolonn",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/skatt-og-trekk",
+      "til": "2P/vekstfaktor",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/skatt-og-trekk",
+      "til": "2P/rekneark-grunnar",
+      "type": "brukar"
+    },
+    {
+      "fra": "2P/skatt-og-trekk",
+      "til": "2P/km02",
+      "type": "dekkjer"
+    },
+    {
+      "fra": "2P/prisindeks",
+      "til": "2P/proporsjonalitet",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/prisindeks",
+      "til": "2P/prosentvis-endring",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/prisindeks",
+      "til": "2P/prosentpoeng",
+      "type": "forvekslast_med"
+    },
+    {
+      "fra": "2P/prisindeks",
+      "til": "2P/km02",
+      "type": "dekkjer"
+    },
+    {
+      "fra": "2P/rekne-med-indeks",
+      "til": "2P/prisindeks",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/rekne-med-indeks",
+      "til": "2P/proporsjonalitet",
+      "type": "byggjer_paa",
+      "implisitt": true
+    },
+    {
+      "fra": "2P/rekne-med-indeks",
+      "til": "2P/geogebra-grunnar",
+      "type": "brukar"
+    },
+    {
+      "fra": "2P/rekne-med-indeks",
+      "til": "2P/km02",
+      "type": "dekkjer"
+    },
+    {
+      "fra": "2P/kpi",
+      "til": "2P/prisindeks",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/kpi",
+      "til": "2P/vekstfaktor",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/kpi",
+      "til": "2P/km02",
+      "type": "dekkjer"
+    },
+    {
+      "fra": "2P/kroneverdi",
+      "til": "2P/kpi",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/kroneverdi",
+      "til": "2P/km02",
+      "type": "dekkjer"
+    },
+    {
+      "fra": "2P/nominell-og-reallonn",
+      "til": "2P/kpi",
+      "type": "byggjer_paa",
+      "implisitt": true
+    },
+    {
+      "fra": "2P/nominell-og-reallonn",
+      "til": "2P/kroneverdi",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/nominell-og-reallonn",
+      "til": "2P/kroneverdi",
+      "type": "forvekslast_med"
+    },
+    {
+      "fra": "2P/nominell-og-reallonn",
+      "til": "2P/km02",
+      "type": "dekkjer"
+    },
+    {
+      "fra": "2P/rekne-reallonn",
+      "til": "2P/nominell-og-reallonn",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/rekne-reallonn",
+      "til": "2P/rekne-med-indeks",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/rekne-reallonn",
+      "til": "2P/kroneverdi",
+      "type": "brukar"
+    },
+    {
+      "fra": "2P/rekne-reallonn",
+      "til": "2P/geogebra-grunnar",
+      "type": "brukar"
+    },
+    {
+      "fra": "2P/rekne-reallonn",
+      "til": "2P/km02",
+      "type": "dekkjer"
+    },
+    {
+      "fra": "2P/timelonn-og-overtid",
+      "til": "2P/brutto-og-nettolonn",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/timelonn-og-overtid",
+      "til": "2P/vekstfaktor",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/timelonn-og-overtid",
+      "til": "2P/rekneark-grunnar",
+      "type": "brukar"
+    },
+    {
+      "fra": "2P/timelonn-og-overtid",
+      "til": "2P/km02",
+      "type": "dekkjer"
+    },
+    {
+      "fra": "2P/feriepengar",
+      "til": "2P/brutto-og-nettolonn",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/feriepengar",
+      "til": "2P/brok-desimal-prosent",
+      "type": "byggjer_paa",
+      "implisitt": true
+    },
+    {
+      "fra": "2P/feriepengar",
+      "til": "2P/km02",
+      "type": "dekkjer"
+    },
+    {
+      "fra": "2P/reallonnsvekst",
+      "til": "2P/nominell-og-reallonn",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/reallonnsvekst",
+      "til": "2P/vekstfaktor",
+      "type": "byggjer_paa",
+      "implisitt": true
+    },
+    {
+      "fra": "2P/reallonnsvekst",
+      "til": "2P/fleire-endringar",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/reallonnsvekst",
+      "til": "2P/km02",
+      "type": "dekkjer"
+    },
+    {
+      "fra": "2P/likning-og-losing",
+      "til": "2P/ulikskap",
+      "type": "forvekslast_med"
+    },
+    {
+      "fra": "2P/likning-og-losing",
+      "til": "2P/km03",
+      "type": "dekkjer"
+    },
+    {
+      "fra": "2P/losingsstrategi",
+      "til": "2P/likning-og-losing",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/losingsstrategi",
+      "til": "2P/km03",
+      "type": "dekkjer"
+    },
+    {
+      "fra": "2P/setje-opp-likning",
+      "til": "2P/losingsstrategi",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/setje-opp-likning",
+      "til": "2P/likning-og-losing",
+      "type": "brukar"
+    },
+    {
+      "fra": "2P/setje-opp-likning",
+      "til": "2P/km03",
+      "type": "dekkjer"
+    },
+    {
+      "fra": "2P/formelregning",
+      "til": "2P/losingsstrategi",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/formelregning",
+      "til": "2P/km03",
+      "type": "dekkjer"
+    },
+    {
+      "fra": "2P/likningssett",
+      "til": "2P/likning-og-losing",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/likningssett",
+      "til": "2P/grafisk-losing",
+      "type": "representerast_som"
+    },
+    {
+      "fra": "2P/likningssett",
+      "til": "2P/km03",
+      "type": "dekkjer"
+    },
+    {
+      "fra": "2P/innsetjingsmetoden",
+      "til": "2P/likningssett",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/innsetjingsmetoden",
+      "til": "2P/losingsstrategi",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/innsetjingsmetoden",
+      "til": "2P/km03",
+      "type": "dekkjer"
+    },
+    {
+      "fra": "2P/grafisk-losing",
+      "til": "2P/funksjon-og-graf",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/grafisk-losing",
+      "til": "2P/geogebra-grunnar",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/grafisk-losing",
+      "til": "2P/likning-og-losing",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/grafisk-losing",
+      "til": "2P/likningssett",
+      "type": "brukar"
+    },
+    {
+      "fra": "2P/grafisk-losing",
+      "til": "2P/km03",
+      "type": "dekkjer"
+    },
+    {
+      "fra": "2P/losing-med-cas",
+      "til": "2P/geogebra-grunnar",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/losing-med-cas",
+      "til": "2P/likning-og-losing",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/losing-med-cas",
+      "til": "2P/likningssett",
+      "type": "brukar"
+    },
+    {
+      "fra": "2P/losing-med-cas",
+      "til": "2P/formelregning",
+      "type": "brukar"
+    },
+    {
+      "fra": "2P/losing-med-cas",
+      "til": "2P/km03",
+      "type": "dekkjer"
+    },
+    {
+      "fra": "2P/andregradslikning",
+      "til": "2P/likning-og-losing",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/andregradslikning",
+      "til": "2P/funksjon-og-graf",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/andregradslikning",
+      "til": "2P/grafisk-losing",
+      "type": "representerast_som"
+    },
+    {
+      "fra": "2P/andregradslikning",
+      "til": "2P/km03",
+      "type": "dekkjer"
+    },
+    {
+      "fra": "2P/likningssett-andre-grad",
+      "til": "2P/andregradslikning",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/likningssett-andre-grad",
+      "til": "2P/likningssett",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/likningssett-andre-grad",
+      "til": "2P/grafisk-losing",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/likningssett-andre-grad",
+      "til": "2P/losing-med-cas",
+      "type": "brukar"
+    },
+    {
+      "fra": "2P/likningssett-andre-grad",
+      "til": "2P/km03",
+      "type": "dekkjer"
+    },
+    {
+      "fra": "2P/addisjonsmetoden",
+      "til": "2P/likningssett",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/addisjonsmetoden",
+      "til": "2P/losingsstrategi",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/addisjonsmetoden",
+      "til": "2P/km03",
+      "type": "dekkjer"
+    },
+    {
+      "fra": "2P/abc-formelen",
+      "til": "2P/andregradslikning",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/abc-formelen",
+      "til": "2P/km03",
+      "type": "dekkjer"
+    },
+    {
+      "fra": "2P/ufullstendig-andregradslikning",
+      "til": "2P/andregradslikning",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/ufullstendig-andregradslikning",
+      "til": "2P/losingsstrategi",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/ufullstendig-andregradslikning",
+      "til": "2P/km03",
+      "type": "dekkjer"
+    },
+    {
+      "fra": "2P/budsjett-og-rekneskap",
+      "til": "2P/rekneark-formlar",
+      "type": "brukar"
+    },
+    {
+      "fra": "2P/budsjett-og-rekneskap",
+      "til": "2P/km04",
+      "type": "dekkjer"
+    },
+    {
+      "fra": "2P/rekneark-formlar",
+      "til": "2P/rekneark-grunnar",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/rekneark-formlar",
+      "til": "2P/km04",
+      "type": "dekkjer"
+    },
+    {
+      "fra": "2P/sparing-og-rente",
+      "til": "2P/vekstfaktor",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/sparing-og-rente",
+      "til": "2P/eksponentialfunksjon-1p",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/sparing-og-rente",
+      "til": "2P/eksponentiell-modell",
+      "type": "doeme_paa"
+    },
+    {
+      "fra": "2P/sparing-og-rente",
+      "til": "2P/km04",
+      "type": "dekkjer"
+    },
+    {
+      "fra": "2P/sparing-i-rekneark",
+      "til": "2P/sparing-og-rente",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/sparing-i-rekneark",
+      "til": "2P/rekneark-formlar",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/sparing-i-rekneark",
+      "til": "2P/fleire-endringar",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/sparing-i-rekneark",
+      "til": "2P/python-grunnar",
+      "type": "brukar"
+    },
+    {
+      "fra": "2P/sparing-i-rekneark",
+      "til": "2P/km04",
+      "type": "dekkjer"
+    },
+    {
+      "fra": "2P/sparing-i-rekneark",
+      "til": "2P/km01",
+      "type": "dekkjer"
+    },
+    {
+      "fra": "2P/rente-og-lan",
+      "til": "2P/brok-desimal-prosent",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/rente-og-lan",
+      "til": "2P/km04",
+      "type": "dekkjer"
+    },
+    {
+      "fra": "2P/terminbelop",
+      "til": "2P/rente-og-lan",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/terminbelop",
+      "til": "2P/km04",
+      "type": "dekkjer"
+    },
+    {
+      "fra": "2P/serielan",
+      "til": "2P/terminbelop",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/serielan",
+      "til": "2P/rekneark-formlar",
+      "type": "brukar"
+    },
+    {
+      "fra": "2P/serielan",
+      "til": "2P/km04",
+      "type": "dekkjer"
+    },
+    {
+      "fra": "2P/annuitetslan",
+      "til": "2P/terminbelop",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/annuitetslan",
+      "til": "2P/rekneark-formlar",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/annuitetslan",
+      "til": "2P/serielan",
+      "type": "forvekslast_med"
+    },
+    {
+      "fra": "2P/annuitetslan",
+      "til": "2P/km04",
+      "type": "dekkjer"
+    },
+    {
+      "fra": "2P/serie-mot-annuitet",
+      "til": "2P/serielan",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/serie-mot-annuitet",
+      "til": "2P/annuitetslan",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/serie-mot-annuitet",
+      "til": "2P/km04",
+      "type": "dekkjer"
+    },
+    {
+      "fra": "2P/kredittkort",
+      "til": "2P/rente-og-lan",
+      "type": "byggjer_paa",
+      "implisitt": true
+    },
+    {
+      "fra": "2P/kredittkort",
+      "til": "2P/terminbelop",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/kredittkort",
+      "til": "2P/effektiv-rente",
+      "type": "brukar"
+    },
+    {
+      "fra": "2P/kredittkort",
+      "til": "2P/km04",
+      "type": "dekkjer"
+    },
+    {
+      "fra": "2P/effektiv-rente",
+      "til": "2P/rente-og-lan",
+      "type": "byggjer_paa",
+      "implisitt": true
+    },
+    {
+      "fra": "2P/effektiv-rente",
+      "til": "2P/terminbelop",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/effektiv-rente",
+      "til": "2P/rente-og-lan",
+      "type": "forvekslast_med"
+    },
+    {
+      "fra": "2P/effektiv-rente",
+      "til": "2P/km04",
+      "type": "dekkjer"
+    },
+    {
+      "fra": "2P/spareformer",
+      "til": "2P/sparing-og-rente",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/spareformer",
+      "til": "2P/km04",
+      "type": "dekkjer"
+    },
+    {
+      "fra": "2P/prosentvis-endring",
+      "til": "2P/brok-desimal-prosent",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/prosentvis-endring",
+      "til": "2P/prosentpoeng",
+      "type": "forvekslast_med"
+    },
+    {
+      "fra": "2P/prosentvis-endring",
+      "til": "2P/km01",
+      "type": "dekkjer"
+    },
+    {
+      "fra": "2P/prosentpoeng",
+      "til": "2P/brok-desimal-prosent",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/prosentpoeng",
+      "til": "2P/km01",
+      "type": "dekkjer"
+    },
+    {
+      "fra": "2P/vekstfaktor",
+      "til": "2P/brok-desimal-prosent",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/vekstfaktor",
+      "til": "2P/km01",
+      "type": "dekkjer"
+    },
+    {
+      "fra": "2P/fleire-endringar",
+      "til": "2P/vekstfaktor",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/fleire-endringar",
+      "til": "2P/prosentvis-endring",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/fleire-endringar",
+      "til": "2P/potensar-og-rotter",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/fleire-endringar",
+      "til": "2P/km01",
+      "type": "dekkjer"
+    },
+    {
+      "fra": "2P/lineaer-mot-eksponentiell",
+      "til": "2P/funksjon-og-graf",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/lineaer-mot-eksponentiell",
+      "til": "2P/vekstfaktor",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/lineaer-mot-eksponentiell",
+      "til": "2P/eksponentiell-modell",
+      "type": "forvekslast_med"
+    },
+    {
+      "fra": "2P/lineaer-mot-eksponentiell",
+      "til": "2P/km01",
+      "type": "dekkjer"
+    },
+    {
+      "fra": "2P/eksponentiell-modell",
+      "til": "2P/eksponentialfunksjon-1p",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/eksponentiell-modell",
+      "til": "2P/vekstfaktor",
+      "type": "byggjer_paa",
+      "implisitt": true
+    },
+    {
+      "fra": "2P/eksponentiell-modell",
+      "til": "2P/funksjon-og-graf",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/eksponentiell-modell",
+      "til": "2P/fleire-endringar",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/eksponentiell-modell",
+      "til": "2P/km01",
+      "type": "dekkjer"
+    },
+    {
+      "fra": "2P/eksponentiell-regresjon",
+      "til": "2P/eksponentiell-modell",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/eksponentiell-regresjon",
+      "til": "2P/geogebra-grunnar",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/eksponentiell-regresjon",
+      "til": "2P/vekstfaktor",
+      "type": "brukar"
+    },
+    {
+      "fra": "2P/eksponentiell-regresjon",
+      "til": "2P/km01",
+      "type": "dekkjer"
+    },
+    {
+      "fra": "2P/finne-tid-eller-prosent",
+      "til": "2P/eksponentiell-modell",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/finne-tid-eller-prosent",
+      "til": "2P/geogebra-grunnar",
+      "type": "byggjer_paa",
+      "implisitt": true
+    },
+    {
+      "fra": "2P/finne-tid-eller-prosent",
+      "til": "2P/grafisk-losing",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/finne-tid-eller-prosent",
+      "til": "2P/losing-med-cas",
+      "type": "brukar"
+    },
+    {
+      "fra": "2P/finne-tid-eller-prosent",
+      "til": "2P/km01",
+      "type": "dekkjer"
+    },
+    {
+      "fra": "2P/lese-program",
+      "til": "2P/python-grunnar",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/lese-program",
+      "til": "2P/fleire-endringar",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/lese-program",
+      "til": "2P/km01",
+      "type": "dekkjer"
+    },
+    {
+      "fra": "2P/lese-program",
+      "til": "2P/km04",
+      "type": "dekkjer"
+    },
+    {
+      "fra": "2P/vekst-i-program",
+      "til": "2P/lese-program",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/vekst-i-program",
+      "til": "2P/rekneark-grunnar",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/vekst-i-program",
+      "til": "2P/finne-tid-eller-prosent",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/vekst-i-program",
+      "til": "2P/km01",
+      "type": "dekkjer"
+    },
+    {
+      "fra": "2P/modell-gyldigheit",
+      "til": "2P/eksponentiell-modell",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/modell-gyldigheit",
+      "til": "2P/eksponentiell-regresjon",
+      "type": "brukar"
+    },
+    {
+      "fra": "2P/modell-gyldigheit",
+      "til": "2P/km01",
+      "type": "dekkjer"
+    },
+    {
+      "fra": "2P/frekvens",
+      "til": "2P/brok-desimal-prosent",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/frekvens",
+      "til": "2P/km06",
+      "type": "dekkjer"
+    },
+    {
+      "fra": "2P/kumulativ-frekvens",
+      "til": "2P/frekvens",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/kumulativ-frekvens",
+      "til": "2P/km06",
+      "type": "dekkjer"
+    },
+    {
+      "fra": "2P/frekvenstabell",
+      "til": "2P/frekvens",
+      "type": "byggjer_paa",
+      "implisitt": true
+    },
+    {
+      "fra": "2P/frekvenstabell",
+      "til": "2P/kumulativ-frekvens",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/frekvenstabell",
+      "til": "2P/km06",
+      "type": "dekkjer"
+    },
+    {
+      "fra": "2P/sentralmaal",
+      "til": "2P/frekvens",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/sentralmaal",
+      "til": "2P/spreiingsmaal",
+      "type": "forvekslast_med"
+    },
+    {
+      "fra": "2P/sentralmaal",
+      "til": "2P/km06",
+      "type": "dekkjer"
+    },
+    {
+      "fra": "2P/sentralmaal-fraa-tabell",
+      "til": "2P/sentralmaal",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/sentralmaal-fraa-tabell",
+      "til": "2P/frekvenstabell",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/sentralmaal-fraa-tabell",
+      "til": "2P/kumulativ-frekvens",
+      "type": "byggjer_paa",
+      "implisitt": true
+    },
+    {
+      "fra": "2P/sentralmaal-fraa-tabell",
+      "til": "2P/km06",
+      "type": "dekkjer"
+    },
+    {
+      "fra": "2P/velje-sentralmaal",
+      "til": "2P/sentralmaal",
+      "type": "byggjer_paa",
+      "implisitt": true
+    },
+    {
+      "fra": "2P/velje-sentralmaal",
+      "til": "2P/sentralmaal-fraa-tabell",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/velje-sentralmaal",
+      "til": "2P/km06",
+      "type": "dekkjer"
+    },
+    {
+      "fra": "2P/spreiingsmaal",
+      "til": "2P/sentralmaal",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/spreiingsmaal",
+      "til": "2P/km06",
+      "type": "dekkjer"
+    },
+    {
+      "fra": "2P/kvartilar",
+      "til": "2P/sentralmaal",
+      "type": "byggjer_paa",
+      "implisitt": true
+    },
+    {
+      "fra": "2P/kvartilar",
+      "til": "2P/spreiingsmaal",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/kvartilar",
+      "til": "2P/km06",
+      "type": "dekkjer"
+    },
+    {
+      "fra": "2P/standardavvik",
+      "til": "2P/sentralmaal",
+      "type": "byggjer_paa",
+      "implisitt": true
+    },
+    {
+      "fra": "2P/standardavvik",
+      "til": "2P/spreiingsmaal",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/standardavvik",
+      "til": "2P/km06",
+      "type": "dekkjer"
+    },
+    {
+      "fra": "2P/statistikk-digitalt",
+      "til": "2P/sentralmaal",
+      "type": "byggjer_paa",
+      "implisitt": true
+    },
+    {
+      "fra": "2P/statistikk-digitalt",
+      "til": "2P/kvartilar",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/statistikk-digitalt",
+      "til": "2P/standardavvik",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/statistikk-digitalt",
+      "til": "2P/geogebra-grunnar",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/statistikk-digitalt",
+      "til": "2P/rekneark-grunnar",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/statistikk-digitalt",
+      "til": "2P/km06",
+      "type": "dekkjer"
+    },
+    {
+      "fra": "2P/samanlikne-datasett",
+      "til": "2P/sentralmaal",
+      "type": "byggjer_paa",
+      "implisitt": true
+    },
+    {
+      "fra": "2P/samanlikne-datasett",
+      "til": "2P/spreiingsmaal",
+      "type": "byggjer_paa",
+      "implisitt": true
+    },
+    {
+      "fra": "2P/samanlikne-datasett",
+      "til": "2P/standardavvik",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/samanlikne-datasett",
+      "til": "2P/km06",
+      "type": "dekkjer"
+    },
+    {
+      "fra": "2P/gruppert-materiale",
+      "til": "2P/frekvenstabell",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/gruppert-materiale",
+      "til": "2P/histogram",
+      "type": "representerast_som"
+    },
+    {
+      "fra": "2P/gruppert-materiale",
+      "til": "2P/km06",
+      "type": "dekkjer"
+    },
+    {
+      "fra": "2P/histogram",
+      "til": "2P/gruppert-materiale",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/histogram",
+      "til": "2P/km06",
+      "type": "dekkjer"
+    },
+    {
+      "fra": "2P/gjennomsnitt-gruppert",
+      "til": "2P/gruppert-materiale",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/gjennomsnitt-gruppert",
+      "til": "2P/sentralmaal-fraa-tabell",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/gjennomsnitt-gruppert",
+      "til": "2P/km06",
+      "type": "dekkjer"
+    },
+    {
+      "fra": "2P/median-gruppert",
+      "til": "2P/gruppert-materiale",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/median-gruppert",
+      "til": "2P/kumulativ-frekvens",
+      "type": "byggjer_paa",
+      "implisitt": true
+    },
+    {
+      "fra": "2P/median-gruppert",
+      "til": "2P/km06",
+      "type": "dekkjer"
+    },
+    {
+      "fra": "2P/boksplott",
+      "til": "2P/kvartilar",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/boksplott",
+      "til": "2P/km06",
+      "type": "dekkjer"
+    },
+    {
+      "fra": "2P/standardavvik-for-hand",
+      "til": "2P/standardavvik",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/standardavvik-for-hand",
+      "til": "2P/sentralmaal",
+      "type": "byggjer_paa",
+      "implisitt": true
+    },
+    {
+      "fra": "2P/standardavvik-for-hand",
+      "til": "2P/km06",
+      "type": "dekkjer"
+    },
+    {
+      "fra": "2P/standardavvik-gruppert",
+      "til": "2P/standardavvik",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/standardavvik-gruppert",
+      "til": "2P/gjennomsnitt-gruppert",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/standardavvik-gruppert",
+      "til": "2P/km06",
+      "type": "dekkjer"
+    },
+    {
+      "fra": "2P/ulikskap",
+      "til": "2P/likning-og-losing",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/ulikskap",
+      "til": "2P/km03",
+      "type": "dekkjer"
+    },
+    {
+      "fra": "2P/losing-ulikskap",
+      "til": "2P/ulikskap",
+      "type": "byggjer_paa",
+      "implisitt": true
+    },
+    {
+      "fra": "2P/losing-ulikskap",
+      "til": "2P/losingsstrategi",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/losing-ulikskap",
+      "til": "2P/snu-teiknet",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/losing-ulikskap",
+      "til": "2P/km03",
+      "type": "dekkjer"
+    },
+    {
+      "fra": "2P/snu-teiknet",
+      "til": "2P/ulikskap",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/snu-teiknet",
+      "til": "2P/km03",
+      "type": "dekkjer"
+    },
+    {
+      "fra": "2P/grafisk-ulikskap",
+      "til": "2P/grafisk-losing",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/grafisk-ulikskap",
+      "til": "2P/ulikskap",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/grafisk-ulikskap",
+      "til": "2P/km03",
+      "type": "dekkjer"
+    },
+    {
+      "fra": "2P/ulikskap-cas",
+      "til": "2P/losing-med-cas",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/ulikskap-cas",
+      "til": "2P/ulikskap",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/ulikskap-cas",
+      "til": "2P/km03",
+      "type": "dekkjer"
+    },
+    {
+      "fra": "2P/andregradsulikskap",
+      "til": "2P/andregradslikning",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/andregradsulikskap",
+      "til": "2P/grafisk-ulikskap",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/andregradsulikskap",
+      "til": "2P/ulikskap-cas",
+      "type": "brukar"
+    },
+    {
+      "fra": "2P/andregradsulikskap",
+      "til": "2P/km03",
+      "type": "dekkjer"
+    },
+    {
+      "fra": "2P/forteiknslinje",
+      "til": "2P/andregradsulikskap",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/forteiknslinje",
+      "til": "2P/km03",
+      "type": "dekkjer"
+    }
+  ],
+  "loeyper": [
+    {
+      "id": "dette-maa-alle-kunne",
+      "namn": "Dette må alle kunne",
+      "skildring": "Kjernen i 2P, det som går att på eksamen, tema for tema og slik at kvart steg byggjer på det førre.",
+      "nodar": [
+        "2P/prosentvis-endring",
+        "2P/prosentpoeng",
+        "2P/vekstfaktor",
+        "2P/fleire-endringar",
+        "2P/lineaer-mot-eksponentiell",
+        "2P/eksponentiell-modell",
+        "2P/eksponentiell-regresjon",
+        "2P/lese-program",
+        "2P/likning-og-losing",
+        "2P/losingsstrategi",
+        "2P/setje-opp-likning",
+        "2P/formelregning",
+        "2P/likningssett",
+        "2P/innsetjingsmetoden",
+        "2P/grafisk-losing",
+        "2P/losing-med-cas",
+        "2P/finne-tid-eller-prosent",
+        "2P/andregradslikning",
+        "2P/likningssett-andre-grad",
+        "2P/ulikskap",
+        "2P/snu-teiknet",
+        "2P/losing-ulikskap",
+        "2P/grafisk-ulikskap",
+        "2P/ulikskap-cas",
+        "2P/andregradsulikskap",
+        "2P/brutto-og-nettolonn",
+        "2P/skatt-og-trekk",
+        "2P/prisindeks",
+        "2P/rekne-med-indeks",
+        "2P/kpi",
+        "2P/kroneverdi",
+        "2P/nominell-og-reallonn",
+        "2P/rekne-reallonn",
+        "2P/rekneark-formlar",
+        "2P/budsjett-og-rekneskap",
+        "2P/sparing-og-rente",
+        "2P/sparing-i-rekneark",
+        "2P/rente-og-lan",
+        "2P/terminbelop",
+        "2P/serielan",
+        "2P/annuitetslan",
+        "2P/serie-mot-annuitet",
+        "2P/kredittkort",
+        "2P/frekvens",
+        "2P/kumulativ-frekvens",
+        "2P/frekvenstabell",
+        "2P/sentralmaal",
+        "2P/sentralmaal-fraa-tabell",
+        "2P/velje-sentralmaal",
+        "2P/spreiingsmaal",
+        "2P/kvartilar",
+        "2P/standardavvik",
+        "2P/statistikk-digitalt",
+        "2P/samanlikne-datasett",
+        "2P/gruppert-materiale",
+        "2P/histogram",
+        "2P/gjennomsnitt-gruppert",
+        "2P/median-gruppert",
+        "2P/statistisk-sporsmaal",
+        "2P/statistisk-undersoking",
+        "2P/finne-data",
+        "2P/velje-diagram",
+        "2P/presentere-funn",
+        "2P/omkrets-og-areal",
+        "2P/samansette-figurar",
+        "2P/sirkel",
+        "2P/pytagoras",
+        "2P/volum",
+        "2P/kjegle-pyramide-kule",
+        "2P/formlikskap",
+        "2P/formlike-trekantar",
+        "2P/maalestokk",
+        "2P/rekne-med-maalestokk"
+      ]
+    }
+  ],
+  "oversiktskantar": [
+    {
+      "fra": "2P/andregradslikning",
+      "til": "2P/funksjon-og-graf",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/andregradslikning",
+      "til": "2P/likning-og-losing",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/andregradsulikskap",
+      "til": "2P/andregradslikning",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/andregradsulikskap",
+      "til": "2P/grafisk-ulikskap",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/annuitetslan",
+      "til": "2P/rekneark-formlar",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/annuitetslan",
+      "til": "2P/terminbelop",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/brutto-og-nettolonn",
+      "til": "2P/brok-desimal-prosent",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/eksponentiell-modell",
+      "til": "2P/eksponentialfunksjon-1p",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/eksponentiell-modell",
+      "til": "2P/fleire-endringar",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/eksponentiell-modell",
+      "til": "2P/funksjon-og-graf",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/eksponentiell-regresjon",
+      "til": "2P/eksponentiell-modell",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/eksponentiell-regresjon",
+      "til": "2P/geogebra-grunnar",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/finne-data",
+      "til": "2P/rekneark-grunnar",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/finne-data",
+      "til": "2P/statistisk-sporsmaal",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/finne-tid-eller-prosent",
+      "til": "2P/eksponentiell-modell",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/finne-tid-eller-prosent",
+      "til": "2P/grafisk-losing",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/fleire-endringar",
+      "til": "2P/potensar-og-rotter",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/fleire-endringar",
+      "til": "2P/prosentvis-endring",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/fleire-endringar",
+      "til": "2P/vekstfaktor",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/formelregning",
+      "til": "2P/losingsstrategi",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/formlike-trekantar",
+      "til": "2P/formlikskap",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/formlikskap",
+      "til": "2P/omkrets-og-areal",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/formlikskap",
+      "til": "2P/proporsjonalitet",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/frekvens",
+      "til": "2P/brok-desimal-prosent",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/frekvenstabell",
+      "til": "2P/kumulativ-frekvens",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/gjennomsnitt-gruppert",
+      "til": "2P/gruppert-materiale",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/gjennomsnitt-gruppert",
+      "til": "2P/sentralmaal-fraa-tabell",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/grafisk-losing",
+      "til": "2P/funksjon-og-graf",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/grafisk-losing",
+      "til": "2P/geogebra-grunnar",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/grafisk-losing",
+      "til": "2P/likning-og-losing",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/grafisk-ulikskap",
+      "til": "2P/grafisk-losing",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/grafisk-ulikskap",
+      "til": "2P/ulikskap",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/gruppert-materiale",
+      "til": "2P/frekvenstabell",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/histogram",
+      "til": "2P/gruppert-materiale",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/innsetjingsmetoden",
+      "til": "2P/likningssett",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/innsetjingsmetoden",
+      "til": "2P/losingsstrategi",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/kjegle-pyramide-kule",
+      "til": "2P/volum",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/kpi",
+      "til": "2P/prisindeks",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/kpi",
+      "til": "2P/vekstfaktor",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/kredittkort",
+      "til": "2P/terminbelop",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/kroneverdi",
+      "til": "2P/kpi",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/kumulativ-frekvens",
+      "til": "2P/frekvens",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/kvartilar",
+      "til": "2P/spreiingsmaal",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/lese-program",
+      "til": "2P/fleire-endringar",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/lese-program",
+      "til": "2P/python-grunnar",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/likningssett",
+      "til": "2P/likning-og-losing",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/likningssett-andre-grad",
+      "til": "2P/andregradslikning",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/likningssett-andre-grad",
+      "til": "2P/grafisk-losing",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/likningssett-andre-grad",
+      "til": "2P/likningssett",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/lineaer-mot-eksponentiell",
+      "til": "2P/funksjon-og-graf",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/lineaer-mot-eksponentiell",
+      "til": "2P/vekstfaktor",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/losing-med-cas",
+      "til": "2P/geogebra-grunnar",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/losing-med-cas",
+      "til": "2P/likning-og-losing",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/losing-ulikskap",
+      "til": "2P/losingsstrategi",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/losing-ulikskap",
+      "til": "2P/snu-teiknet",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/losingsstrategi",
+      "til": "2P/likning-og-losing",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/maalestokk",
+      "til": "2P/formlikskap",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/median-gruppert",
+      "til": "2P/gruppert-materiale",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/nominell-og-reallonn",
+      "til": "2P/kroneverdi",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/omkrets-og-areal",
+      "til": "2P/einingar",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/presentere-funn",
+      "til": "2P/finne-data",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/presentere-funn",
+      "til": "2P/samanlikne-datasett",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/presentere-funn",
+      "til": "2P/velje-diagram",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/prisindeks",
+      "til": "2P/proporsjonalitet",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/prisindeks",
+      "til": "2P/prosentvis-endring",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/prosentpoeng",
+      "til": "2P/brok-desimal-prosent",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/prosentvis-endring",
+      "til": "2P/brok-desimal-prosent",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/pytagoras",
+      "til": "2P/potensar-og-rotter",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/rekne-med-indeks",
+      "til": "2P/prisindeks",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/rekne-med-maalestokk",
+      "til": "2P/maalestokk",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/rekne-reallonn",
+      "til": "2P/nominell-og-reallonn",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/rekne-reallonn",
+      "til": "2P/rekne-med-indeks",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/rekneark-formlar",
+      "til": "2P/rekneark-grunnar",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/rente-og-lan",
+      "til": "2P/brok-desimal-prosent",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/samanlikne-datasett",
+      "til": "2P/standardavvik",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/samansette-figurar",
+      "til": "2P/omkrets-og-areal",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/sentralmaal",
+      "til": "2P/frekvens",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/sentralmaal-fraa-tabell",
+      "til": "2P/frekvenstabell",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/sentralmaal-fraa-tabell",
+      "til": "2P/sentralmaal",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/serie-mot-annuitet",
+      "til": "2P/annuitetslan",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/serie-mot-annuitet",
+      "til": "2P/serielan",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/serielan",
+      "til": "2P/terminbelop",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/setje-opp-likning",
+      "til": "2P/losingsstrategi",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/sirkel",
+      "til": "2P/omkrets-og-areal",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/skatt-og-trekk",
+      "til": "2P/brutto-og-nettolonn",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/skatt-og-trekk",
+      "til": "2P/vekstfaktor",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/snu-teiknet",
+      "til": "2P/ulikskap",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/sparing-i-rekneark",
+      "til": "2P/fleire-endringar",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/sparing-i-rekneark",
+      "til": "2P/rekneark-formlar",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/sparing-i-rekneark",
+      "til": "2P/sparing-og-rente",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/sparing-og-rente",
+      "til": "2P/eksponentialfunksjon-1p",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/sparing-og-rente",
+      "til": "2P/vekstfaktor",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/spreiingsmaal",
+      "til": "2P/sentralmaal",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/standardavvik",
+      "til": "2P/spreiingsmaal",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/statistikk-digitalt",
+      "til": "2P/geogebra-grunnar",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/statistikk-digitalt",
+      "til": "2P/kvartilar",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/statistikk-digitalt",
+      "til": "2P/rekneark-grunnar",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/statistikk-digitalt",
+      "til": "2P/standardavvik",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/statistisk-undersoking",
+      "til": "2P/frekvenstabell",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/statistisk-undersoking",
+      "til": "2P/statistisk-sporsmaal",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/terminbelop",
+      "til": "2P/rente-og-lan",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/ulikskap",
+      "til": "2P/likning-og-losing",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/ulikskap-cas",
+      "til": "2P/losing-med-cas",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/ulikskap-cas",
+      "til": "2P/ulikskap",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/vekstfaktor",
+      "til": "2P/brok-desimal-prosent",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/velje-diagram",
+      "til": "2P/frekvenstabell",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/velje-sentralmaal",
+      "til": "2P/sentralmaal-fraa-tabell",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/volum",
+      "til": "2P/sirkel",
+      "type": "byggjer_paa"
+    },
+    {
+      "fra": "2P/prisindeks",
+      "til": "2P/prosentpoeng",
+      "type": "forvekslast_med"
+    },
+    {
+      "fra": "2P/nominell-og-reallonn",
+      "til": "2P/kroneverdi",
+      "type": "forvekslast_med"
+    },
+    {
+      "fra": "2P/likning-og-losing",
+      "til": "2P/ulikskap",
+      "type": "forvekslast_med"
+    },
+    {
+      "fra": "2P/annuitetslan",
+      "til": "2P/serielan",
+      "type": "forvekslast_med"
+    },
+    {
+      "fra": "2P/prosentvis-endring",
+      "til": "2P/prosentpoeng",
+      "type": "forvekslast_med"
+    },
+    {
+      "fra": "2P/lineaer-mot-eksponentiell",
+      "til": "2P/eksponentiell-modell",
+      "type": "forvekslast_med"
+    },
+    {
+      "fra": "2P/sentralmaal",
+      "til": "2P/spreiingsmaal",
+      "type": "forvekslast_med"
+    }
+  ]
+}

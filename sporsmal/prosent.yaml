@@ -1,0 +1,271 @@
+# Spørsmål til kartleggaren: Prosent og vekst (klynge `prosent`)
+# Sjå sporsmal/README.md for formatet. Eigne spørsmål i stilen til Del 1, ingen eksamensoppgåver ordrett.
+tema: prosent
+namn: Prosent og vekst
+sporsmal:
+
+  - id: p01
+    node: 2P/brok-desimal-prosent
+    del: 1
+    kritisk_aspekt: 'Prosent betyr hundredelar, så $5\,\%$ er $\frac{5}{100}$.'
+    stamme: 'Kva er $5\,\%$ skrive som desimaltal?'
+    alternativ:
+      - tekst: '$0{,}05$'
+        rett: true
+      - tekst: '$0{,}5$'
+        misoppfatning: 'At $5\,\%$ er det same som $0{,}5$. Prosent er hundredelar, så $5\,\%$ er $0{,}05$.'
+      - tekst: '$5$'
+        misoppfatning: 'At prosenttalet kan brukast som det er. Du må dele på $100$.'
+      - tekst: '$0{,}005$'
+        misoppfatning: 'At ein skal dele på $1000$. Prosent er hundredelar, så ein deler på $100$.'
+    forklaring: '$5\,\% = \frac{5}{100} = 0{,}05$.'
+
+  - id: p02
+    node: 2P/brok-desimal-prosent
+    del: 1
+    kritisk_aspekt: 'Ein brøk blir prosent når du deler teljaren på nemnaren og gongar med $100$.'
+    stamme: '$\frac{3}{8}$ av elevane i ein klasse syklar til skulen. Kor mange prosent er det?'
+    alternativ:
+      - tekst: '$37{,}5\,\%$'
+        rett: true
+      - tekst: '$0{,}375\,\%$'
+        misoppfatning: 'At desimaltalet er prosenten. $0{,}375$ må gongast med $100$ for å bli prosent.'
+      - tekst: '$3{,}8\,\%$'
+        misoppfatning: 'At teljar og nemnar kan skrivast etter kvarandre som eit desimaltal. Ein må dele $3$ på $8$.'
+      - tekst: '$267\,\%$'
+        misoppfatning: 'At ein deler nemnaren på teljaren. Delen er teljaren delt på nemnaren.'
+    forklaring: '$3 : 8 = 0{,}375$, og $0{,}375 \cdot 100\,\% = 37{,}5\,\%$.'
+
+  - id: p03
+    node: 2P/prosentvis-endring
+    del: 1
+    kritisk_aspekt: 'Den prosentvise endringa blir rekna av startverdien.'
+    stamme: 'Ei jakke kostar $1200$ kr. På sal kostar ho $900$ kr. Kor mange prosent er prisen sett ned?'
+    alternativ:
+      - tekst: '$25\,\%$'
+        rett: true
+      - tekst: '$33\,\%$'
+        misoppfatning: 'At ein kan dele endringa på den nye verdien. Ein deler alltid på startverdien: $\frac{300}{1200}$.'
+      - tekst: '$30\,\%$'
+        misoppfatning: 'At endringa i kroner kan lesast som prosent. $300$ kr må setjast i forhold til startverdien.'
+      - tekst: '$75\,\%$'
+        misoppfatning: 'At den nye prisen sin del av den gamle er nedgangen. $75\,\%$ er det som er att, ikkje det som er trekt frå.'
+    forklaring: 'Endringa er $1200 - 900 = 300$ kr. $\frac{300}{1200} = 0{,}25 = 25\,\%$.'
+
+  - id: p04
+    node: 2P/prosentvis-endring
+    del: 1
+    kritisk_aspekt: 'Den prosentvise endringa blir rekna av startverdien.'
+    stamme: 'Talet på elevar ved ein skule aukar frå $400$ til $500$. Kor mange prosent er auken?'
+    alternativ:
+      - tekst: '$25\,\%$'
+        rett: true
+      - tekst: '$20\,\%$'
+        misoppfatning: 'At ein kan dele endringa på den nye verdien. Ein deler på startverdien $400$.'
+      - tekst: '$100\,\%$'
+        misoppfatning: 'At auken i tal kan lesast som prosent. $100$ elevar må setjast i forhold til $400$.'
+      - tekst: '$125\,\%$'
+        misoppfatning: 'At ny verdi delt på gammal verdi er auken. $125\,\%$ er den nye verdien i prosent av den gamle, auken er $25\,\%$.'
+    forklaring: 'Auken er $100$. $\frac{100}{400} = 0{,}25 = 25\,\%$.'
+
+  - id: p05
+    node: 2P/prosentpoeng
+    del: 1
+    kritisk_aspekt: 'Prosentpoeng er differansen mellom to prosenttal, prosent er endringa i forhold til startverdien.'
+    stamme: 'Renta på eit lån går opp frå $4\,\%$ til $5\,\%$. Kva er rett?'
+    alternativ:
+      - tekst: 'Renta har auka med $1$ prosentpoeng, som er ein auke på $25\,\%$.'
+        rett: true
+      - tekst: 'Renta har auka med $1\,\%$.'
+        misoppfatning: 'At «auke med $1$ prosent» og «auke med $1$ prosentpoeng» betyr det same.'
+      - tekst: 'Renta har auka med $25$ prosentpoeng.'
+        misoppfatning: 'At prosentpoeng er den relative endringa. Prosentpoeng er differansen $5 - 4 = 1$.'
+      - tekst: 'Renta har auka med $20\,\%$.'
+        misoppfatning: 'At ein kan dele endringa på den nye renta. Ein deler på startverdien: $\frac{1}{4} = 25\,\%$.'
+    forklaring: 'Differansen er $5 - 4 = 1$ prosentpoeng. I forhold til startverdien er det $\frac{1}{4} = 25\,\%$.'
+
+  - id: p06
+    node: 2P/prosentpoeng
+    del: 1
+    kritisk_aspekt: 'Prosentpoeng er differansen mellom to prosenttal, prosent er endringa i forhold til startverdien.'
+    stamme: 'Oppslutnaden til eit parti går ned frå $20\,\%$ til $15\,\%$. Kor mange prosent har oppslutnaden gått ned?'
+    alternativ:
+      - tekst: '$25\,\%$'
+        rett: true
+      - tekst: '$5\,\%$'
+        misoppfatning: 'At nedgangen i prosentpoeng er det same som nedgangen i prosent. $5$ prosentpoeng er $25\,\%$ av $20$.'
+      - tekst: '$33{,}3\,\%$'
+        misoppfatning: 'At ein kan dele endringa på den nye verdien. Ein deler på startverdien $20$.'
+      - tekst: '$75\,\%$'
+        misoppfatning: 'At den nye verdien sin del av den gamle er nedgangen. $75\,\%$ er det som er att.'
+    forklaring: 'Nedgangen er $5$ prosentpoeng. $\frac{5}{20} = 0{,}25 = 25\,\%$.'
+
+  - id: p07
+    node: 2P/vekstfaktor
+    del: 1
+    kritisk_aspekt: 'Vekstfaktoren er $1$ pluss eller minus endringa som desimaltal.'
+    stamme: 'Ein vare blir sett ned med $20\,\%$. Kva er vekstfaktoren?'
+    alternativ:
+      - tekst: '$0{,}80$'
+        rett: true
+      - tekst: '$0{,}20$'
+        misoppfatning: 'At vekstfaktoren ved ein nedgang på $20\,\%$ er $0{,}20$. Han er $1 - 0{,}20 = 0{,}80$.'
+      - tekst: '$1{,}20$'
+        misoppfatning: 'At vekstfaktoren alltid er over $1$. Ved nedgang trekkjer ein frå: $1 - 0{,}20$.'
+      - tekst: '$0{,}98$'
+        misoppfatning: 'At $20\,\%$ er $0{,}02$. Det er $0{,}20$, så faktoren blir $0{,}80$.'
+    forklaring: 'Det er att $100\,\% - 20\,\% = 80\,\%$ av prisen. Vekstfaktoren er $0{,}80$.'
+
+  - id: p08
+    node: 2P/vekstfaktor
+    del: 1
+    kritisk_aspekt: 'Den opphavlege verdien finn du ved å dele den nye verdien på vekstfaktoren.'
+    stamme: 'Etter $20\,\%$ avslag kostar ei jakke $400$ kr. Kva kosta jakka før avslaget?'
+    alternativ:
+      - tekst: '$500$ kr'
+        rett: true
+      - tekst: '$480$ kr'
+        misoppfatning: 'At ein finn den opphavlege prisen ved å leggje $20\,\%$ til den nye. Avslaget er rekna av den opphavlege prisen, så ein deler på $0{,}8$.'
+      - tekst: '$320$ kr'
+        misoppfatning: 'At ein skal trekkje frå avslaget ein gong til. $400$ kr er alt prisen etter avslaget.'
+      - tekst: '$2000$ kr'
+        misoppfatning: 'At ein deler på prosentsatsen $0{,}2$. Ein deler på vekstfaktoren $0{,}8$.'
+    forklaring: 'Vekstfaktoren er $0{,}8$, så den opphavlege prisen er $\frac{400}{0{,}8} = 500$ kr.'
+
+  - id: p09
+    node: 2P/fleire-endringar
+    del: 1
+    kritisk_aspekt: 'Fleire prosentvise endringar gongar ein saman som vekstfaktorar, ein legg ikkje saman prosentane.'
+    stamme: 'Ein pris aukar først med $10\,\%$ og så med $20\,\%$. Kor mange prosent har prisen auka til saman?'
+    alternativ:
+      - tekst: '$32\,\%$'
+        rett: true
+      - tekst: '$30\,\%$'
+        misoppfatning: 'At ein kan leggje saman prosentane. Den andre auken blir rekna av ein høgare pris, så faktoren er $1{,}1 \cdot 1{,}2 = 1{,}32$.'
+      - tekst: '$15\,\%$'
+        misoppfatning: 'At samla endring er gjennomsnittet av endringane. Ein gongar vekstfaktorane.'
+      - tekst: '$2\,\%$'
+        misoppfatning: 'At ein gongar prosentane, $0{,}1 \cdot 0{,}2$. Ein gongar vekstfaktorane $1{,}1$ og $1{,}2$.'
+    forklaring: '$1{,}1 \cdot 1{,}2 = 1{,}32$, så prisen har auka med $32\,\%$.'
+
+  - id: p10
+    node: 2P/fleire-endringar
+    del: 1
+    kritisk_aspekt: 'Same endring $n$ gonger gir vekstfaktoren opphøgd i $n$.'
+    stamme: 'Ein bil kostar $300\,000$ kr no og fell i verdi med $15\,\%$ per år. Kva uttrykk gir verdien om $4$ år?'
+    alternativ:
+      - tekst: '$300\,000 \cdot 0{,}85^4$'
+        rett: true
+      - tekst: '$300\,000 \cdot (1 - 4 \cdot 0{,}15)$'
+        misoppfatning: 'At ein kan leggje saman prosentane, $4 \cdot 15\,\% = 60\,\%$. Kvart år blir rekna av ein lågare verdi.'
+      - tekst: '$300\,000 \cdot 0{,}15^4$'
+        misoppfatning: 'At prosentsatsen er vekstfaktoren. Ved $15\,\%$ nedgang er faktoren $0{,}85$.'
+      - tekst: '$300\,000 \cdot 0{,}85 \cdot 4$'
+        misoppfatning: 'At $b^n$ er det same som $b \cdot n$. Fire år gir $0{,}85 \cdot 0{,}85 \cdot 0{,}85 \cdot 0{,}85$.'
+    forklaring: 'Vekstfaktoren er $0{,}85$ per år. Etter $4$ år: $300\,000 \cdot 0{,}85^4$.'
+
+  - id: p11
+    node: 2P/lineaer-mot-eksponentiell
+    del: 1
+    kritisk_aspekt: 'Lineær vekst har fast differanse, eksponentiell vekst har fast forhold mellom verdiane.'
+    stamme: 'Kva tabell viser eksponentiell vekst?'
+    tabell:
+      hovud: ['$x$', '$0$', '$1$', '$2$', '$3$']
+      rader:
+        - ['A', '$100$', '$120$', '$140$', '$160$']
+        - ['B', '$100$', '$120$', '$144$', '$172{,}8$']
+    alternativ:
+      - tekst: 'B, fordi kvar verdi er $1{,}2$ gonger den førre.'
+        rett: true
+      - tekst: 'A, fordi verdiane aukar like mykje kvar gong.'
+        misoppfatning: 'At fast tillegg er eksponentiell vekst. Fast tillegg er lineær vekst, eksponentiell vekst er fast prosent.'
+      - tekst: 'Begge, fordi verdiane aukar.'
+        misoppfatning: 'At all vekst er eksponentiell. Ein må sjekke om forholdet mellom verdiane er fast.'
+      - tekst: 'Ingen av dei, eksponentiell vekst aukar mykje raskare.'
+        misoppfatning: 'At eksponentiell vekst alltid er dramatisk. Med vekstfaktor $1{,}2$ aukar det roleg i starten.'
+    forklaring: 'I A er differansen $20$ kvar gong (lineær). I B er forholdet $\frac{120}{100} = \frac{144}{120} = 1{,}2$ kvar gong (eksponentiell).'
+
+  - id: p12
+    node: 2P/eksponentiell-modell
+    del: 1
+    kritisk_aspekt: 'I $a \cdot b^x$ er $a$ startverdien og $b$ vekstfaktoren.'
+    stamme: 'Du set inn $50\,000$ kr i banken med $5{,}5\,\%$ rente per år. Kva modell gir saldoen $B(x)$ etter $x$ år?'
+    alternativ:
+      - tekst: '$B(x) = 50\,000 \cdot 1{,}055^x$'
+        rett: true
+      - tekst: '$B(x) = 50\,000 \cdot 5{,}5^x$'
+        misoppfatning: 'At prosenttalet kan brukast som vekstfaktor. Vekstfaktoren er $1 + 0{,}055 = 1{,}055$.'
+      - tekst: '$B(x) = 50\,000 \cdot 0{,}055^x$'
+        misoppfatning: 'At renta som desimaltal er vekstfaktoren. Ein må leggje til $1$: $1{,}055$.'
+      - tekst: '$B(x) = 50\,000 \cdot 1{,}055 \cdot x$'
+        misoppfatning: 'At $b^x$ er det same som $b \cdot x$. Kvart år blir saldoen gonga med $1{,}055$ ein gong til.'
+    forklaring: 'Startverdien er $50\,000$ og vekstfaktoren $1{,}055$, så $B(x) = 50\,000 \cdot 1{,}055^x$.'
+
+  - id: p13
+    node: 2P/eksponentiell-modell
+    del: 1
+    kritisk_aspekt: 'Vekstfaktoren under $1$ fortel kor mange prosent som forsvinn kvar periode.'
+    stamme: 'Modellen $f(x) = 2400 \cdot 0{,}92^x$ viser kor mange hjortar det er i eit område $x$ år etter 2025. Kva fortel modellen?'
+    alternativ:
+      - tekst: 'Det var $2400$ hjortar i 2025, og talet minkar med $8\,\%$ per år.'
+        rett: true
+      - tekst: 'Det var $2400$ hjortar i 2025, og talet minkar med $92\,\%$ per år.'
+        misoppfatning: 'At vekstfaktoren er nedgangen. $0{,}92$ betyr at $92\,\%$ er att, så nedgangen er $8\,\%$.'
+      - tekst: 'Det var $2400$ hjortar i 2025, og talet minkar med $8$ dyr per år.'
+        misoppfatning: 'At ein eksponentiell modell minkar med eit fast tal. Han minkar med ein fast prosent.'
+      - tekst: 'Det var $2400 \cdot 0{,}92$ hjortar i 2025.'
+        misoppfatning: 'At startverdien er $a \cdot b$. Når $x = 0$, er $0{,}92^0 = 1$, så startverdien er $a = 2400$.'
+    forklaring: '$a = 2400$ er talet når $x = 0$. $b = 0{,}92 = 1 - 0{,}08$, altså $8\,\%$ nedgang per år.'
+
+  - id: p14
+    node: 2P/eksponentiell-regresjon
+    del: 2
+    kritisk_aspekt: 'Prosentvis vekst les du av $b$ som $(b - 1) \cdot 100\,\%$.'
+    stamme: 'Eksponentiell regresjon i GeoGebra gir modellen $f(x) = 812 \cdot 1{,}058^x$ for prisen på ei vare $x$ år etter 2020. Kor mange prosent aukar prisen per år ifølgje modellen?'
+    alternativ:
+      - tekst: '$5{,}8\,\%$'
+        rett: true
+      - tekst: '$1{,}058\,\%$'
+        misoppfatning: 'At $b = 1{,}058$ betyr $1{,}058\,\%$. Veksten er $b - 1 = 0{,}058 = 5{,}8\,\%$.'
+      - tekst: '$105{,}8\,\%$'
+        misoppfatning: 'At $b$ gonga med $100$ er veksten. $105{,}8\,\%$ er den nye prisen i prosent av den gamle.'
+      - tekst: '$0{,}058\,\%$'
+        misoppfatning: 'At desimaltalet er prosenten. $0{,}058$ må gongast med $100$.'
+    forklaring: '$b - 1 = 1{,}058 - 1 = 0{,}058 = 5{,}8\,\%$ per år.'
+
+  - id: p15
+    node: 2P/finne-tid-eller-prosent
+    del: 2
+    kritisk_aspekt: 'Når tida er ukjend, står ho i eksponenten, og ein må løyse ei likning.'
+    stamme: 'Du set inn $50\,000$ kr med $5{,}5\,\%$ rente per år. Du vil vite kor mange år det tek før du har $75\,000$ kr. Kva likning skal du løyse, til dømes i CAS?'
+    alternativ:
+      - tekst: '$50\,000 \cdot 1{,}055^x = 75\,000$'
+        rett: true
+      - tekst: '$50\,000 \cdot 1{,}055 \cdot x = 75\,000$'
+        misoppfatning: 'At tida står som ein faktor. Tida står i eksponenten, fordi saldoen blir gonga med $1{,}055$ kvart år.'
+      - tekst: '$x = \dfrac{75\,000}{50\,000 \cdot 1{,}055}$'
+        misoppfatning: 'At ein kan finne tida ved å dele. Tida står i eksponenten, så likninga må løysast.'
+      - tekst: '$x = 50\,000 \cdot 1{,}055^{75\,000}$'
+        misoppfatning: 'At sluttverdien skal stå i eksponenten. Eksponenten er talet på år.'
+    forklaring: 'Saldoen etter $x$ år er $50\,000 \cdot 1{,}055^x$. Set han lik $75\,000$ og løys med `Løs(...)` i CAS eller skjering mellom grafar.'
+
+  - id: p16
+    node: 2P/lese-program
+    del: 1
+    kritisk_aspekt: 'Gå gjennom løkka runde for runde, og sjå kvar `print` står.'
+    stamme: 'Kva skriv programmet ut?'
+    kode: |
+      saldo = 10000
+      for aar in range(3):
+          saldo = saldo * 1.1
+      print(saldo)
+    alternativ:
+      - tekst: 'Om lag $13\,310$'
+        rett: true
+      - tekst: '$13\,000$'
+        misoppfatning: 'At saldoen aukar med like mykje kvar runde. Kvar runde blir saldoen gonga med $1{,}1$, så auken blir større og større.'
+      - tekst: '$11\,000$, $12\,100$ og $13\,310$ på kvar si linje'
+        misoppfatning: 'At `print` etter løkka skriv ut kvar runde. Han står utanfor løkka og skriv berre sluttverdien.'
+      - tekst: 'Om lag $14\,641$'
+        misoppfatning: 'At `range(3)` gir fire rundar. Han gir rundane $0$, $1$ og $2$, altså tre.'
+    forklaring: 'Tre rundar: $10\,000 \cdot 1{,}1^3 = 13\,310$. `print` står etter løkka, så berre sluttverdien blir skriven ut.'

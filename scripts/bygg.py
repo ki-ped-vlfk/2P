@@ -1,0 +1,177 @@
+#!/usr/bin/env python3
+"""Build site/data/kartleggar.json from data/2P.json and sporsmal/*.yaml.
+
+Validates every question against the map: the node must exist, exactly one
+alternative is correct, every wrong alternative names a misconception, and
+dollar signs are balanced. Exits with code 1 on any error.
+"""
+from __future__ import annotations
+
+import json
+import re
+import sys
+from pathlib import Path
+
+import yaml
+
+ROOT = Path(__file__).resolve().parent.parent
+KART = ROOT / "data" / "2P.json"
+SPORSMAL = ROOT / "sporsmal"
+UT = ROOT / "site" / "data" / "kartleggar.json"
+
+LOEYPE = "dette-maa-alle-kunne"
+FORKUNNSKAP = "forkunnskap"
+
+
+def dollars_balanced(text: str) -> bool:
+    # Ignore escaped dollars and dollars inside `code`.
+    stripped = re.sub(r"`[^`]*`", "", text).replace(r"\$", "")
+    return stripped.count("$") % 2 == 0
+
+
+def check_text(errors: list[str], where: str, text) -> None:
+    if not isinstance(text, str) or not text.strip():
+        errors.append(f"{where}: manglar tekst")
+    elif not dollars_balanced(text):
+        errors.append(f"{where}: ujamt tal på $ i «{text}»")
+
+
+def load_tema_files(folder: Path) -> list[dict]:
+    return [yaml.safe_load(p.read_text(encoding="utf-8")) | {"_fil": p.name}
+            for p in sorted(folder.glob("*.yaml"))]
+
+
+def build(kart: dict, tema_filer: list[dict]) -> tuple[dict, list[str], list[str]]:
+    errors: list[str] = []
+    warnings: list[str] = []
+
+    nodar = {n["id"]: n for n in kart["nodar"]}
+    klyngjer = {k["id"]: k for k in kart["klyngjer"]}
+    pre: dict[str, list[str]] = {}
+    for k in kart["kantar"]:
+        if k["type"] == "byggjer_paa":
+            pre.setdefault(k["fra"], []).append(k["til"])
+    loeype = next(l for l in kart["loeyper"] if l["id"] == LOEYPE)["nodar"]
+
+    sporsmal: list[dict] = []
+    tema_ut: list[dict] = []
+    seen_ids: set[str] = set()
+
+    for fil in tema_filer:
+        namn = fil["_fil"]
+        tema = fil.get("tema")
+        if tema not in klyngjer or tema == FORKUNNSKAP:
+            errors.append(f"{namn}: «{tema}» er ikkje ei klynge i kartet")
+            continue
+        tema_nodar = [n for n in loeype if nodar[n].get("klynge") == tema]
+        tema_ut.append({"id": tema, "namn": fil.get("namn") or klyngjer[tema]["namn"], "nodar": tema_nodar})
+
+        for i, q in enumerate(fil.get("sporsmal") or []):
+            qid = q.get("id") or f"#{i + 1}"
+            where = f"{namn} {qid}"
+            if qid in seen_ids:
+                errors.append(f"{where}: ID-en er brukt før")
+            seen_ids.add(qid)
+
+            node = q.get("node")
+            if node not in nodar:
+                errors.append(f"{where}: noden «{node}» finst ikkje i kartet")
+                continue
+            if nodar[node].get("utgaatt"):
+                errors.append(f"{where}: noden «{node}» er utgått")
+            if nodar[node].get("klynge") not in (tema, FORKUNNSKAP):
+                errors.append(f"{where}: noden «{node}» høyrer ikkje til klynga «{tema}» eller forkunnskapar")
+            if q.get("del") not in (1, 2):
+                errors.append(f"{where}: del må vere 1 eller 2")
+
+            check_text(errors, f"{where} stamme", q.get("stamme"))
+            check_text(errors, f"{where} kritisk_aspekt", q.get("kritisk_aspekt"))
+            check_text(errors, f"{where} forklaring", q.get("forklaring"))
+
+            alt = q.get("alternativ") or []
+            if not 2 <= len(alt) <= 5:
+                errors.append(f"{where}: treng 2 til 5 alternativ")
+            if sum(1 for a in alt if a.get("rett")) != 1:
+                errors.append(f"{where}: nøyaktig eitt alternativ skal vere rett")
+            for j, a in enumerate(alt):
+                check_text(errors, f"{where} alternativ {j + 1}", a.get("tekst"))
+                if not a.get("rett"):
+                    check_text(errors, f"{where} alternativ {j + 1} misoppfatning", a.get("misoppfatning"))
+
+            tabell = q.get("tabell")
+            if tabell:
+                for celle in [*tabell.get("hovud", []), *(c for r in tabell.get("rader", []) for c in r)]:
+                    check_text(errors, f"{where} tabell", str(celle))
+
+            sporsmal.append({
+                "id": qid,
+                "tema": tema,
+                "node": node,
+                "del": q.get("del"),
+                "kritisk_aspekt": q.get("kritisk_aspekt"),
+                "stamme": q.get("stamme"),
+                **({"tabell": tabell} if tabell else {}),
+                **({"kode": q["kode"].rstrip("\n")} if q.get("kode") else {}),
+                "alternativ": [
+                    {"tekst": a["tekst"], **({"rett": True} if a.get("rett") else {"misoppfatning": a.get("misoppfatning")})}
+                    for a in alt
+                ],
+                "forklaring": q.get("forklaring"),
+            })
+
+        utan = [n for n in tema_nodar if not any(s["node"] == n for s in sporsmal)]
+        if utan:
+            warnings.append(f"{namn}: nodar i kjerneløypa utan spørsmål: {', '.join(utan)}")
+
+    # Every node that is a question target, a tema node, or an ancestor of one.
+    trengst: set[str] = set()
+    stack = [s["node"] for s in sporsmal] + [n for t in tema_ut for n in t["nodar"]]
+    while stack:
+        n = stack.pop()
+        if n in trengst or n not in nodar:
+            continue
+        trengst.add(n)
+        stack.extend(pre.get(n, []))
+
+    forkunnskap = [n for n in sorted(trengst)
+                   if nodar[n].get("klynge") == FORKUNNSKAP and any(s["node"] == n for s in sporsmal)]
+
+    bank = {
+        "format": "kartleggar/1",
+        "kart": {"kode": kart["kode"], "versjon": kart["versjon"], "namn": kart["namn"]},
+        "tema": tema_ut,
+        "forkunnskap": forkunnskap,
+        "nodar": {
+            n: {
+                "namn": nodar[n]["namn"],
+                "klynge": nodar[n].get("klynge"),
+                "nivaa": nodar[n].get("nivaa"),
+                "tekst_elev": nodar[n].get("tekst_elev"),
+                "doeme": nodar[n].get("doeme"),
+                "misoppfatning": nodar[n].get("misoppfatning"),
+                "pre": [p for p in pre.get(n, []) if p in nodar],
+            }
+            for n in sorted(trengst)
+        },
+        "sporsmal": sporsmal,
+    }
+    return bank, errors, warnings
+
+
+def main() -> int:
+    kart = json.loads(KART.read_text(encoding="utf-8"))
+    bank, errors, warnings = build(kart, load_tema_files(SPORSMAL))
+    for w in warnings:
+        print(f"Merk: {w}")
+    if errors:
+        for e in errors:
+            print(f"Feil: {e}", file=sys.stderr)
+        return 1
+    UT.parent.mkdir(parents=True, exist_ok=True)
+    UT.write_text(json.dumps(bank, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    print(f"Skreiv {UT.relative_to(ROOT)}: {len(bank['sporsmal'])} spørsmål, {len(bank['tema'])} tema.")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
