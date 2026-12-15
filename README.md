@@ -1,6 +1,6 @@
-# 2P: kompetansekartleggar
+# 2P: forenkla fagkart og kartleggar
 
-Ein enkel, adaptiv kartleggar for matematikk 2P. Eleven svarar på eitt fleirvalsspørsmål om gongen.
+Eit forenkla fagkart for matematikk 2P, med ein adaptiv kartleggar inni. Kartet viser det alle må kunne, tema for tema. Eleven svarar på eitt fleirvalsspørsmål om gongen.
 Kartleggaren startar høgt i kvart tema og går nedover i føresetnadene når eleven svarer feil, til han
 finn kvar det stoppar. Kvart feilsvar er knytt til ei misoppfatning. Resultatet kan lastast ned som
 eigenvurdering i overleggsformatet til fagkartet.
@@ -30,10 +30,15 @@ node --test                       # den adaptive motoren
 | `data/` | Kopi av fagkartet `2P.json` |
 | `sporsmal/` | Spørsmålsbanken, éi fil per tema (sjå `sporsmal/README.md`) |
 | `scripts/bygg.py` | Validerer spørsmåla og byggjer `site/data/kartleggar.json` |
-| `site/` | Nettsida: `engine.js` (adaptiv logikk), `app.js` (visning), `style.css` (Lektorodd Fjord) |
+| `site/` | Nettsida: `engine.js` (adaptiv logikk), `app.js` (visning), `style.css` (tema-variablar øvst) |
 | `tests/` | Testar |
 
 ## Personvern
 
 Ingen elevdata blir lagra i repoet eller sendt nokon stad. Siste resultat ligg i nettlesaren
 (`localStorage`) på eininga eleven brukte. Den nedlasta fila har ikkje namn i seg.
+
+## Publisering
+
+`.github/workflows/pages.yml` byggjer sida og pushar `site/` til greina `gh-pages` ved kvar push til `main`.
+Slå på GitHub Pages under Settings, Pages: «Deploy from a branch», greina `gh-pages`, mappa `/`.

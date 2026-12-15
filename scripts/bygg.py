@@ -123,9 +123,21 @@ def build(kart: dict, tema_filer: list[dict]) -> tuple[dict, list[str], list[str
         if utan:
             warnings.append(f"{namn}: nodar i kjerneløypa utan spørsmål: {', '.join(utan)}")
 
-    # Every node that is a question target, a tema node, or an ancestor of one.
+    # The simplified map: every topic group and cluster of the core path, in path order.
+    kart_ut = []
+    for g in kart["temagrupper"]:
+        klyngjer_ut = []
+        for k in g["klyngjer"]:
+            k_nodar = [n for n in loeype if nodar[n].get("klynge") == k]
+            if k_nodar:
+                klyngjer_ut.append({"id": k, "namn": klyngjer[k]["namn"], "nodar": k_nodar,
+                                    "kartlegg": any(t["id"] == k for t in tema_ut)})
+        if klyngjer_ut:
+            kart_ut.append({"id": g["id"], "namn": g["namn"], "farge": g.get("farge"), "klyngjer": klyngjer_ut})
+
+    # Every node on the path, every question target, and their ancestors.
     trengst: set[str] = set()
-    stack = [s["node"] for s in sporsmal] + [n for t in tema_ut for n in t["nodar"]]
+    stack = [s["node"] for s in sporsmal] + list(loeype)
     while stack:
         n = stack.pop()
         if n in trengst or n not in nodar:
@@ -140,6 +152,7 @@ def build(kart: dict, tema_filer: list[dict]) -> tuple[dict, list[str], list[str
         "format": "kartleggar/1",
         "kart": {"kode": kart["kode"], "versjon": kart["versjon"], "namn": kart["namn"]},
         "tema": tema_ut,
+        "kart": kart_ut,
         "forkunnskap": forkunnskap,
         "nodar": {
             n: {

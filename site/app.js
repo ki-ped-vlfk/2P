@@ -1,12 +1,13 @@
-import { createSession, next, answer, result, overlegg, currentTema } from "./engine.js";
+import { createSession, next, answer, result, overlegg, currentTema, scope } from "./engine.js";
 
-const VERSJON = "0.1.0";
-const LAGRING = "kartleggar-2P-siste";
+const VERSJON = "0.2.0";
+const LAGRING = "kartleggar-2P-status";
 const app = document.getElementById("app");
 
 let bank;
-let session;
-let valt = null; // chosen alternative (original index) or "veit-ikkje"
+let session = null;
+let lagra = { status: {}, svar: [] }; // merged results from all mappings on this device
+let nyttResultat = false;
 
 // ---------- helpers ----------
 
@@ -20,74 +21,186 @@ function tekst(s) {
 }
 
 function renderMath(el) {
-  if (window.renderMathInElement) {
-    window.renderMathInElement(el, {
-      delimiters: [
-        { left: "$$", right: "$$", display: true },
-        { left: "$", right: "$", display: false },
-      ],
-      throwOnError: false,
-    });
-  }
+  window.renderMathInElement?.(el, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "$", right: "$", display: false },
+    ],
+    throwOnError: false,
+  });
 }
 
-function show(html) {
+function show(html, focus = true) {
   app.innerHTML = html;
   renderMath(app);
   const h = app.querySelector("h1, h2");
-  if (h) {
+  if (h && focus) {
     h.setAttribute("tabindex", "-1");
     h.focus({ preventScroll: true });
   }
   window.scrollTo({ top: 0 });
 }
 
-function temaNamn(id) {
-  return bank.tema.find((t) => t.id === id)?.namn ?? id;
+const ETIKETT = { heilt: "Kan", delvis: "Delvis", ikkje: "Øv på", ukjend: "Ikkje kartlagt" };
+const temaNamn = (id) => bank.tema.find((t) => t.id === id)?.namn ?? id;
+
+// A session-like object over the merged results, so engine summaries work on it.
+function samla() {
+  const s = createSession(bank, bank.tema.map((t) => t.id));
+  s.status = lagra.status;
+  s.svar = lagra.svar;
+  return s;
 }
 
-function nodeNamn(id) {
-  return bank.nodar[id]?.namn ?? id;
-}
+// ---------- map (home) ----------
 
-// ---------- start ----------
+function kartSkjerm() {
+  const r = result(samla());
+  const stopp = r.stopp.slice(0, 3).map((x) => x.node);
+  const harResultat = Object.keys(lagra.status).length > 0;
 
-function startSkjerm() {
-  const lagra = lesLagra();
-  show(`
-    <section class="kort start">
-      <h1>Kva kan du i 2P?</h1>
-      <p class="ingress">Svar på nokre korte spørsmål. Kartleggaren vel neste spørsmål ut frå svara dine og finn kva du meistrar, og kvar det stoppar opp.</p>
-      <fieldset class="temaval">
-        <legend>Vel tema</legend>
-        ${bank.tema
-          .map(
-            (t) => `<label class="temaknapp"><input type="checkbox" name="tema" value="${esc(t.id)}" checked>
-              <span><strong>${esc(t.namn)}</strong><small>${t.nodar.length} ting å kunne, om lag 5 min</small></span></label>`,
-          )
-          .join("")}
-      </fieldset>
-      <div class="knapperad">
-        <button class="primar" id="start">Start kartlegginga</button>
-        ${lagra ? `<button class="sekundar" id="siste">Sjå siste resultat</button>` : ""}
-      </div>
-      <p class="merknad-liten">Svara dine blir verande på denne eininga. Ingenting blir sendt nokon stad.</p>
-    </section>`);
-  document.getElementById("start").onclick = () => {
-    const ids = [...app.querySelectorAll('input[name="tema"]:checked')].map((i) => i.value);
-    if (!ids.length) return;
-    session = createSession(bank, ids);
-    sporsmalSkjerm();
+  const nodeKnapp = (id) => {
+    const st = lagra.status[id]?.verdi ?? "ukjend";
+    const her = stopp.includes(id) ? " start-her" : "";
+    return `<li><button class="node node-${st}${her}" data-node="${esc(id)}">
+      <span class="prikk prikk-${st}" aria-hidden="true"></span>${esc(bank.nodar[id].namn)}<span class="sr">, ${ETIKETT[st]}</span></button></li>`;
   };
-  const siste = document.getElementById("siste");
-  if (siste) {
-    siste.onclick = () => {
-      session = createSession(bank, lagra.tema);
-      session.status = lagra.status;
-      session.svar = lagra.svar;
-      resultatSkjerm();
+
+  const grupper = bank.kart
+    .map(
+      (g) => `<section class="gruppe">
+      <h2>${esc(g.namn)}</h2>
+      ${g.klyngjer
+        .map((k) => {
+          const kan = k.nodar.filter((n) => lagra.status[n]?.verdi === "heilt").length;
+          const kartlagt = k.nodar.some((n) => lagra.status[n]);
+          return `<div class="klynge">
+            <div class="klynge-topp">
+              <h3>${esc(k.namn)}</h3>
+              ${kartlagt ? `<span class="meta">${kan} av ${k.nodar.length}</span>` : ""}
+              ${
+                k.kartlegg
+                  ? `<button class="sekundar liten" data-kartlegg="${esc(k.id)}">${kartlagt ? "Kartlegg på nytt" : "Kartlegg"}</button>`
+                  : `<span class="meta snart">Kartlegging kjem</span>`
+              }
+            </div>
+            <ol class="nodar">${k.nodar.map(nodeKnapp).join("")}</ol>
+          </div>`;
+        })
+        .join("")}
+    </section>`,
+    )
+    .join("");
+
+  const startHer = stopp.length
+    ? `<div class="start-her-band">
+        <h2>${nyttResultat ? "Ferdig. Start her" : "Start her"}</h2>
+        <ol class="nodar">${stopp.map(nodeKnapp).join("")}</ol>
+      </div>`
+    : nyttResultat
+      ? `<div class="start-her-band"><h2>Ferdig. Du stoppa ikkje nokon stad</h2></div>`
+      : "";
+
+  show(
+    `
+    <div class="kart-topp">
+      <h1>Matematikk 2P</h1>
+      <p class="ingress">Det alle må kunne. Trykk på ein ting for å sjå kva det er.</p>
+      <div class="knapperad">
+        <button class="primar" data-kartlegg="alle">Kartlegg meg</button>
+        ${harResultat ? `<button class="sekundar" id="eksport">Til fagkartet</button>` : ""}
+      </div>
+      <ul class="forklaring-fargar">${["heilt", "delvis", "ikkje", "ukjend"]
+        .map((k) => `<li><span class="prikk prikk-${k}"></span>${ETIKETT[k]}</li>`)
+        .join("")}</ul>
+    </div>
+    ${startHer}
+    ${grupper}
+    <dialog id="detalj"></dialog>`,
+    nyttResultat,
+  );
+  nyttResultat = false;
+
+  app.querySelectorAll("[data-node]").forEach((b) => (b.onclick = () => visNode(b.dataset.node)));
+  app.querySelectorAll("[data-kartlegg]").forEach((b) => {
+    b.onclick = () => {
+      const id = b.dataset.kartlegg;
+      session = createSession(bank, id === "alle" ? bank.tema.map((t) => t.id) : [id]);
+      sporsmalSkjerm();
     };
-  }
+  });
+  document.getElementById("eksport")?.addEventListener("click", eksportDialog);
+}
+
+function lukkbar(d) {
+  d.querySelector(".lukk").onclick = () => d.close();
+  d.onclick = (e) => {
+    if (e.target === d) d.close();
+  };
+}
+
+function visNode(id) {
+  const n = bank.nodar[id];
+  const st = lagra.status[id];
+  const verdi = st?.verdi ?? "ukjend";
+  const svar = lagra.svar.filter((x) => x.node === id);
+  const d = document.getElementById("detalj");
+  d.innerHTML = `
+    <div class="dialog-topp">
+      <h2>${esc(n.namn)}</h2>
+      <button class="lukk" aria-label="Lukk">×</button>
+    </div>
+    <p class="status-merke"><span class="prikk prikk-${verdi}"></span>${ETIKETT[verdi]}${st?.kjelde === "utleidd" ? ", ut frå andre svar" : ""}</p>
+    <p>${tekst(n.tekst_elev)}</p>
+    ${st?.misoppfatning ? `<div class="merknad"><strong>Svaret ditt tyda på:</strong> ${tekst(st.misoppfatning)}</div>` : ""}
+    ${n.doeme ? `<details><summary>Døme</summary><p>${tekst(n.doeme)}</p></details>` : ""}
+    ${
+      svar.length
+        ? `<details><summary>Svara dine (${svar.length})</summary>${svar
+            .map((x) => {
+              const q = bank.sporsmal.find((s) => s.id === x.id);
+              return `<div class="svar ${x.rett ? "rett" : "gale"}"><p>${tekst(q.stamme)}</p>
+                <p><strong>${x.rett ? "✓ Rett" : "Rett svar"}:</strong> ${tekst(q.alternativ.find((a) => a.rett).tekst)}</p>
+                <p class="forklaring">${tekst(q.forklaring)}</p></div>`;
+            })
+            .join("")}</details>`
+        : ""
+    }`;
+  renderMath(d);
+  lukkbar(d);
+  d.showModal();
+}
+
+function eksportDialog() {
+  const data = JSON.stringify(overlegg(samla(), new Date(), VERSJON), null, 2);
+  const d = document.getElementById("detalj");
+  d.innerHTML = `
+    <div class="dialog-topp"><h2>Til fagkartet</h2><button class="lukk" aria-label="Lukk">×</button></div>
+    <p>Opne fila i fagkartet for 2P under «Eigenvurdering». Namnet ditt er ikkje med.</p>
+    <div class="knapperad">
+      <button class="primar" id="last-ned">Last ned fil</button>
+      <button class="sekundar" id="kopier">Kopier</button>
+    </div>`;
+  lukkbar(d);
+  d.querySelector("#last-ned").onclick = () => {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([data], { type: "application/json" }));
+    a.download = `2P-eigenvurdering-${new Date().toISOString().slice(0, 10)}.json`;
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  };
+  d.querySelector("#kopier").onclick = async (e) => {
+    const b = e.currentTarget;
+    try {
+      await navigator.clipboard.writeText(data);
+      b.textContent = "Kopiert";
+    } catch {
+      b.textContent = "Kunne ikkje kopiere";
+    }
+  };
+  d.showModal();
 }
 
 // ---------- question ----------
@@ -95,13 +208,10 @@ function startSkjerm() {
 function sporsmalSkjerm() {
   const cur = next(session);
   if (!cur) {
-    lagre();
-    resultatSkjerm();
+    ferdig();
     return;
   }
-  valt = null;
   const { q, order } = cur;
-  const tal = session.svar.length + 1;
   const bokstav = "ABCDE";
   const tabell = q.tabell
     ? `<div class="tabellramme"><table><thead><tr>${q.tabell.hovud.map((c) => `<th>${tekst(c)}</th>`).join("")}</tr></thead>
@@ -111,8 +221,8 @@ function sporsmalSkjerm() {
   show(`
     <section class="kort sporsmal">
       <div class="status meta">
-        <span>${esc(temaNamn(currentTema(session)))}</span>
-        <span>Spørsmål ${tal}</span>
+        <span>${esc(temaNamn(currentTema(session)))}, spørsmål ${session.svar.length + 1}</span>
+        <button class="lenkje" id="avbryt">Avbryt</button>
       </div>
       <h2 class="stamme">${tekst(q.stamme)}</h2>
       ${tabell}${kode}
@@ -120,37 +230,34 @@ function sporsmalSkjerm() {
         ${order
           .map(
             (i, k) => `<button class="alt" role="radio" aria-checked="false" data-i="${i}">
-              <span class="bokstav">${bokstav[k]}</span><span class="alt-tekst">${tekst(q.alternativ[i].tekst)}</span></button>`,
+              <span class="bokstav">${bokstav[k]}</span><span>${tekst(q.alternativ[i].tekst)}</span></button>`,
           )
           .join("")}
-        <button class="alt veit-ikkje" role="radio" aria-checked="false" data-i="veit-ikkje"><span class="alt-tekst">Eg veit ikkje</span></button>
+        <button class="alt veit-ikkje" role="radio" aria-checked="false" data-i="veit-ikkje"><span>Veit ikkje</span></button>
       </div>
       <div class="sikkerheit" hidden>
-        <p>Kor sikker er du?</p>
-        <div class="knapperad">
-          <button class="primar" data-sikker="1">Eg er sikker</button>
-          <button class="sekundar" data-sikker="0">Eg gjetta</button>
-        </div>
+        <button class="primar" data-sikker="1">Sikker</button>
+        <button class="sekundar" data-sikker="0">Gjetta</button>
       </div>
     </section>`);
 
+  let valt = null;
   const sikkerheit = app.querySelector(".sikkerheit");
   app.querySelectorAll(".alt").forEach((b) => {
     b.onclick = () => {
       app.querySelectorAll(".alt").forEach((x) => x.setAttribute("aria-checked", "false"));
       b.setAttribute("aria-checked", "true");
       valt = b.dataset.i;
-      if (valt === "veit-ikkje") {
-        svar(null, false);
-      } else {
-        sikkerheit.hidden = false;
-        sikkerheit.scrollIntoView({ block: "nearest", behavior: "smooth" });
-      }
+      if (valt === "veit-ikkje") return svar(null, false);
+      sikkerheit.hidden = false;
+      sikkerheit.scrollIntoView({ block: "nearest", behavior: "smooth" });
     };
   });
-  app.querySelectorAll("[data-sikker]").forEach((b) => {
-    b.onclick = () => svar(Number(valt), b.dataset.sikker === "1");
-  });
+  app.querySelectorAll("[data-sikker]").forEach((b) => (b.onclick = () => svar(Number(valt), b.dataset.sikker === "1")));
+  document.getElementById("avbryt").onclick = () => {
+    session = null;
+    kartSkjerm();
+  };
 }
 
 function svar(altIndex, sikker) {
@@ -158,135 +265,36 @@ function svar(altIndex, sikker) {
   sporsmalSkjerm();
 }
 
-// ---------- result ----------
-
-const ETIKETT = { heilt: "Kan", delvis: "Delvis", ikkje: "Ikkje enno", ukjend: "Ikkje testa" };
-
-function resultatSkjerm() {
-  const r = result(session);
-  const bar = (tal) => {
-    const sum = tal.heilt + tal.delvis + tal.ikkje + tal.ukjend || 1;
-    return ["heilt", "delvis", "ikkje", "ukjend"]
-      .filter((k) => tal[k])
-      .map((k) => `<span class="seg seg-${k}" style="flex:${tal[k] / sum}" title="${ETIKETT[k]}: ${tal[k]}"></span>`)
-      .join("");
-  };
-  const temaRader = r.tema
-    .map(
-      (t) => `<li class="temarad">
-        <div class="temarad-topp"><strong>${esc(t.namn)}</strong>
-          <span class="meta">${t.tal.heilt} av ${t.nodar.length} kan du</span></div>
-        <div class="bar" role="img" aria-label="${["heilt", "delvis", "ikkje", "ukjend"].map((k) => `${ETIKETT[k]}: ${t.tal[k]}`).join(", ")}">${bar(t.tal)}</div>
-        <details><summary>Sjå alle (${t.nodar.length})</summary>
-          <ul class="nodeliste">${t.nodar
-            .map((n) => `<li><span class="prikk prikk-${n.verdi ?? "ukjend"}"></span>${esc(nodeNamn(n.id))}<span class="etikett">${n.kjelde === "utleidd" ? "Kan (ut frå andre svar)" : ETIKETT[n.verdi ?? "ukjend"]}</span></li>`)
-            .join("")}</ul></details>
-      </li>`,
-    )
-    .join("");
-
-  const stopp = r.stopp.slice(0, 3);
-  const stoppKort = stopp.length
-    ? stopp
-        .map((s) => {
-          const n = bank.nodar[s.node];
-          return `<article class="stopp stopp-${s.verdi}">
-            <h3>${esc(n.namn)}</h3>
-            <p class="meta">${s.verdi === "ikkje" ? "Her stoppar det" : "Nesten der"}</p>
-            ${s.misoppfatning ? `<p><strong>Svaret ditt tyder på at du tenkjer:</strong> ${tekst(s.misoppfatning)}</p>` : ""}
-            <p><strong>Slik heng det saman:</strong> ${tekst(n.tekst_elev)}</p>
-            ${n.doeme ? `<p class="doeme"><strong>Døme:</strong> ${tekst(n.doeme)}</p>` : ""}
-          </article>`;
-        })
-        .join("")
-    : `<p>Du stoppa ikkje opp nokon stad i desse tema. Bra jobba!</p>`;
-
-  const kan = r.kan.filter((k) => bank.nodar[k.node]?.klynge !== "forkunnskap");
-  const svarliste = r.svar
-    .map((s) => {
-      const q = bank.sporsmal.find((x) => x.id === s.id);
-      const dittSvar = s.altIndex == null ? "Eg veit ikkje" : q.alternativ[s.altIndex].tekst;
-      return `<li class="${s.rett ? "rett" : "gale"}">
-        <p class="svar-stamme">${tekst(q.stamme)}</p>
-        <p><strong>${s.rett ? "Rett" : "Ikkje rett"}:</strong> ${tekst(dittSvar)}${s.rett ? "" : `. Rett svar: ${tekst(q.alternativ.find((a) => a.rett).tekst)}`}</p>
-        <p class="forklaring">${tekst(q.forklaring)}</p>
-      </li>`;
-    })
-    .join("");
-
-  show(`
-    <section class="kort resultat">
-      <h1>Resultatet ditt</h1>
-      <p class="ingress">Du svarte på ${r.svar.length} spørsmål.</p>
-      <ul class="temaliste">${temaRader}</ul>
-      <ul class="forklaring-fargar">${["heilt", "delvis", "ikkje", "ukjend"].map((k) => `<li><span class="prikk prikk-${k}"></span>${ETIKETT[k]}</li>`).join("")}</ul>
-    </section>
-    <section class="kort">
-      <h2>Gjer dette no</h2>
-      ${stoppKort}
-    </section>
-    ${
-      kan.length
-        ? `<section class="kort"><h2>Dette kan du</h2><ul class="piller">${kan
-            .map((k) => `<li>${esc(nodeNamn(k.node))}</li>`)
-            .join("")}</ul></section>`
-        : ""
-    }
-    <section class="kort">
-      <details><summary><h2 class="inline">Sjå svara dine</h2></summary><ol class="svarliste">${svarliste}</ol></details>
-    </section>
-    <section class="kort">
-      <h2>Ta med resultatet vidare</h2>
-      <p>Last ned fila og opne ho i fagkartet for 2P under «Eigenvurdering». Om nedlastinga ikkje verkar, kopier innhaldet og lagra det som ei .json-fil. Fila har ikkje namnet ditt i seg.</p>
-      <div class="knapperad">
-        <button class="primar" id="last-ned">Last ned til fagkartet</button>
-        <button class="sekundar" id="kopier">Kopier fila</button>
-        <button class="sekundar" id="pa-nytt">Ta kartlegginga på nytt</button>
-      </div>
-    </section>`);
-
-  document.getElementById("last-ned").onclick = lastNed;
-  document.getElementById("kopier").onclick = async (e) => {
-    const b = e.currentTarget;
-    try {
-      await navigator.clipboard.writeText(JSON.stringify(overlegg(session, new Date(), VERSJON), null, 2));
-      b.textContent = "Kopiert";
-    } catch {
-      b.textContent = "Kunne ikkje kopiere";
-    }
-  };
-  document.getElementById("pa-nytt").onclick = startSkjerm;
-}
-
-function lastNed() {
-  const data = overlegg(session, new Date(), VERSJON);
-  const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = `2P-eigenvurdering-${new Date().toISOString().slice(0, 10)}.json`;
-  document.body.append(a);
-  a.click();
-  a.remove();
-  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+// Merge this mapping into the saved results: the topics it covered are replaced.
+function ferdig() {
+  const dekte = new Set(session.temaQueue.flatMap((t) => [...scope(session, t), ...bank.tema.find((x) => x.id === t).nodar]));
+  for (const n of dekte) delete lagra.status[n];
+  for (const [n, st] of Object.entries(session.status)) lagra.status[n] = st;
+  lagra.svar = [...lagra.svar.filter((x) => !dekte.has(x.node)), ...session.svar];
+  lagre();
+  session = null;
+  nyttResultat = true;
+  kartSkjerm();
 }
 
 // ---------- storage (this device only) ----------
 
 function lagre() {
   try {
-    localStorage.setItem(LAGRING, JSON.stringify({ tema: session.temaQueue, status: session.status, svar: session.svar, tid: Date.now() }));
+    localStorage.setItem(LAGRING, JSON.stringify({ ...lagra, tid: Date.now() }));
   } catch {
-    /* private mode or storage full: the result is still shown */
+    /* private mode or full storage: results still show this visit */
   }
 }
 
-function lesLagra() {
+function les() {
   try {
     const d = JSON.parse(localStorage.getItem(LAGRING) ?? "null");
-    return d && Array.isArray(d.tema) && d.status ? d : null;
+    if (d && typeof d.status === "object" && d.status && Array.isArray(d.svar)) return { status: d.status, svar: d.svar };
   } catch {
-    return null;
+    /* ignore */
   }
+  return { status: {}, svar: [] };
 }
 
 // ---------- boot ----------
@@ -295,8 +303,9 @@ fetch("data/kartleggar.json")
   .then((r) => r.json())
   .then((b) => {
     bank = b;
-    startSkjerm();
+    lagra = les();
+    kartSkjerm();
   })
   .catch(() => {
-    app.innerHTML = `<section class="kort"><h1>Noko gjekk gale</h1><p>Fann ikkje spørsmåla. Prøv å laste sida på nytt.</p></section>`;
+    app.innerHTML = `<section class="kort"><h1>Noko gjekk gale</h1><p>Fann ikkje innhaldet. Last sida på nytt.</p></section>`;
   });
