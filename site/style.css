@@ -200,3 +200,11 @@ dialog details p { margin: .4rem 0; }
 .botn { max-width: 58rem; margin: 0 auto; padding: 0 1.25rem 2rem; font-size: .875rem; }
 .botn a { display: inline-flex; align-items: center; min-height: 44px; }
 @media print { .botn { display: none; } }
+
+/* Figures in tasks (site/figur.js). Profile colours are fills; lines and labels use the text colour. */
+.figur { display: block; width: 100%; max-width: 22rem; height: auto; margin: .25rem 0; }
+.figur .f-flate { fill: var(--t-aksent-mjuk); stroke: var(--t-tekst-sterk); stroke-width: 2; stroke-linejoin: round; }
+.figur .f-strek { fill: none; stroke: var(--t-tekst-sterk); stroke-width: 1.5; }
+.figur .f-hjelp { fill: none; stroke: var(--t-dempa); stroke-width: 1.5; stroke-dasharray: 5 4; }
+.figur .f-punkt { fill: var(--t-tekst-sterk); }
+.figur text { fill: var(--t-tekst-sterk); font: 500 13px var(--t-font-mono); }

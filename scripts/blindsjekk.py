@@ -78,7 +78,7 @@ def collect(root=ROOT, tema=None):
                 oppgave = {"key": key, "stamme": stamme}
                 if item["context"]:
                     oppgave["tekst"] = item["context"]
-                for field in ("leietekst", "tabell", "kode"):
+                for field in ("leietekst", "tabell", "figur", "kode"):
                     if node.get(field):
                         oppgave[field] = node[field]
                 oppgave["alternativ"] = {BOKSTAVAR[i]: a["tekst"] for i, a in enumerate(alts)}

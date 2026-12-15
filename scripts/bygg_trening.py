@@ -14,6 +14,7 @@ import json
 import sys
 from pathlib import Path
 
+from figur import check_figur
 from bygg import FORKUNNSKAP, KART, LOEYPE, ROOT, check_longest, check_shortest_share, check_text, load_tema_files
 
 TRENING = ROOT / "trening"
@@ -85,10 +86,12 @@ class Checker:
         if tabell:
             for celle in [*tabell.get("hovud", []), *(c for r in tabell.get("rader", []) for c in r)]:
                 check_text(self.errors, f"{where} tabell", str(celle))
+        figur = check_figur(self.errors, where, q.get("figur"))
         return {
             "id": qid, "node": node, "del": del_,
             "stamme": q.get("stamme"),
             **({"tabell": tabell} if tabell else {}),
+            **({"figur": figur} if figur else {}),
             **({"kode": q["kode"].rstrip("\n")} if q.get("kode") else {}),
             "alternativ": self.alternativ(where, q.get("alternativ")),
             "forklaring": q.get("forklaring"),
@@ -191,9 +194,11 @@ def build_tema(nodar: dict, loeype: list[str], tema: str, filer: list[dict]) -> 
                 grep_ut[key] = c.alternativ(f"{where} grep {key}", (grep.get(key) or {}).get("alternativ"), "hint")
             svar = st.get("svar") or {}
             check_text(c.errors, f"{where} forklaring", svar.get("forklaring"))
+            figur = check_figur(c.errors, where, st.get("figur"))
             store_ut.append({
                 "id": sid, "del": st.get("del"), "nodar": st_nodar,
                 "tekst": [{"t": seg.get("t"), **({"rolle": seg["rolle"]} if seg.get("rolle") else {})} for seg in tekst],
+                **({"figur": figur} if figur else {}),
                 "grep": grep_ut,
                 "svar": {"alternativ": c.alternativ(f"{where} svar", svar.get("alternativ")),
                          "forklaring": svar.get("forklaring")},

@@ -2,6 +2,7 @@ import { createSession, next, answer, result, overlegg, scope, ledige } from "./
 import { IKON, IKONSTREK } from "./ikon.js";
 import { teiknKart } from "./kart.js";
 import { lagKode } from "./kode.js";
+import { figurSvg } from "./figur.js";
 import { nodeFerdig, synleg } from "./trening.js";
 
 const VERSJON = "0.4.0";
@@ -469,7 +470,7 @@ function sporsmalSkjerm(cur = next(session)) {
       </div>
       <h1 class="sr">Kartlegging</h1>
       <h2 class="stamme">${tekst(q.stamme)}</h2>
-      ${tabell}${kode}
+      ${tabell}${figurSvg(q.figur)}${kode}
       <div class="alternativ">
         ${order
           .map(
