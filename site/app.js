@@ -56,14 +56,14 @@ function startSkjerm() {
   const lagra = lesLagra();
   show(`
     <section class="kort start">
-      <h1>Kva kan du i <span class="mark">2P</span>?</h1>
+      <h1>Kva kan du i 2P?</h1>
       <p class="ingress">Svar på nokre korte spørsmål. Kartleggaren vel neste spørsmål ut frå svara dine og finn kva du meistrar, og kvar det stoppar opp.</p>
       <fieldset class="temaval">
         <legend>Vel tema</legend>
         ${bank.tema
           .map(
             (t) => `<label class="temaknapp"><input type="checkbox" name="tema" value="${esc(t.id)}" checked>
-              <span><strong>${esc(t.namn)}</strong><small>${t.nodar.length} ting å kunne, om lag 5 minutt</small></span></label>`,
+              <span><strong>${esc(t.namn)}</strong><small>${t.nodar.length} ting å kunne, om lag 5 min</small></span></label>`,
           )
           .join("")}
       </fieldset>
@@ -110,9 +110,9 @@ function sporsmalSkjerm() {
   const kode = q.kode ? `<pre class="kode"><code>${esc(q.kode)}</code></pre>` : "";
   show(`
     <section class="kort sporsmal">
-      <div class="status">
+      <div class="status meta">
         <span>${esc(temaNamn(currentTema(session)))}</span>
-        <span class="mono">Spørsmål ${tal}</span>
+        <span>Spørsmål ${tal}</span>
       </div>
       <h2 class="stamme">${tekst(q.stamme)}</h2>
       ${tabell}${kode}
@@ -175,7 +175,7 @@ function resultatSkjerm() {
     .map(
       (t) => `<li class="temarad">
         <div class="temarad-topp"><strong>${esc(t.namn)}</strong>
-          <span class="mono">${t.tal.heilt} av ${t.nodar.length} kan du</span></div>
+          <span class="meta">${t.tal.heilt} av ${t.nodar.length} kan du</span></div>
         <div class="bar" role="img" aria-label="${["heilt", "delvis", "ikkje", "ukjend"].map((k) => `${ETIKETT[k]}: ${t.tal[k]}`).join(", ")}">${bar(t.tal)}</div>
         <details><summary>Sjå alle (${t.nodar.length})</summary>
           <ul class="nodeliste">${t.nodar
@@ -192,7 +192,7 @@ function resultatSkjerm() {
           const n = bank.nodar[s.node];
           return `<article class="stopp stopp-${s.verdi}">
             <h3>${esc(n.namn)}</h3>
-            <p class="etikettlinje">${s.verdi === "ikkje" ? "Her stoppar det" : "Nesten der"}</p>
+            <p class="meta">${s.verdi === "ikkje" ? "Her stoppar det" : "Nesten der"}</p>
             ${s.misoppfatning ? `<p><strong>Svaret ditt tyder på at du tenkjer:</strong> ${tekst(s.misoppfatning)}</p>` : ""}
             <p><strong>Slik heng det saman:</strong> ${tekst(n.tekst_elev)}</p>
             ${n.doeme ? `<p class="doeme"><strong>Døme:</strong> ${tekst(n.doeme)}</p>` : ""}
@@ -217,8 +217,9 @@ function resultatSkjerm() {
   show(`
     <section class="kort resultat">
       <h1>Resultatet ditt</h1>
-      <p class="ingress">Du svarte på ${r.svar.length} spørsmål. Grøn er det du kan, gul er delvis, raud er der det stoppar, og grå er ikkje testa.</p>
+      <p class="ingress">Du svarte på ${r.svar.length} spørsmål.</p>
       <ul class="temaliste">${temaRader}</ul>
+      <ul class="forklaring-fargar">${["heilt", "delvis", "ikkje", "ukjend"].map((k) => `<li><span class="prikk prikk-${k}"></span>${ETIKETT[k]}</li>`).join("")}</ul>
     </section>
     <section class="kort">
       <h2>Gjer dette no</h2>

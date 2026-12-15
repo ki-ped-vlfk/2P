@@ -30,7 +30,7 @@ node --test                       # den adaptive motoren
 | `data/` | Kopi av fagkartet `2P.json` |
 | `sporsmal/` | Spørsmålsbanken, éi fil per tema (sjå `sporsmal/README.md`) |
 | `scripts/bygg.py` | Validerer spørsmåla og byggjer `site/data/kartleggar.json` |
-| `site/` | Nettsida: `engine.js` (adaptiv logikk), `app.js` (visning), `style.css` (Lektorodd-stilen) |
+| `site/` | Nettsida: `engine.js` (adaptiv logikk), `app.js` (visning), `style.css` (Lektorodd Fjord) |
 | `tests/` | Testar |
 
 ## Personvern

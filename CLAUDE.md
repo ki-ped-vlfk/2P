@@ -9,7 +9,7 @@ Adaptiv kompetansekartleggar (og seinare eksamenstrening) for matematikk 2P, byg
 - **All matematikk i LaTeX** (`$…$`).
 - **Eigne spørsmål** i stilen til eksamen. Udir-oppgåver ordrett berre etter rettssjekk.
 - `data/2P.json` blir ikkje redigert her, berre kopiert inn frå fagkart-dev.
-- Lektorodd-stilen (`--lo-*`-tokenane i `site/style.css`). Ingen nye fargar.
+- Lektorodd Fjord (designsystemet «Lektorodd Fjord»; `--lo-*`-tokenane i `site/style.css`). Appflate: kvit botn, petrol, ingen toppband eller rutepapir. Ikkje den gamle krem- og mint-stilen. Ingen nye fargar.
 
 ## Kommandoar
 | Kommando | Kva |
