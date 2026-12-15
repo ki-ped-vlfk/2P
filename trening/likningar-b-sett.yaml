@@ -1,0 +1,519 @@
+# Trening: likningssett, innsetjingsmetoden, grafisk løysing og CAS. Sjå trening/README.md for formatet.
+tema: likningar
+sett:
+  - aspekt: lsett-begge
+    kontrast:
+      leietekst: 'Same likningar, to ulike par. Kva er ulikt?'
+      par:
+        - id: lsett-begge-k1
+          stamme: 'Likningane er $x + y = 8$ og $x - y = 2$. Paret er $x = 5$ og $y = 3$. Kva stemmer?'
+          alternativ:
+            - tekst: 'Paret er ei løysing'
+              rett: true
+            - tekst: 'Paret passar berre i den første likninga'
+              misoppfatning: 'At ein stoppar etter den første likninga. Den andre stemmer òg: $5 - 3 = 2$.'
+            - tekst: 'Paret passar berre i den andre likninga'
+              misoppfatning: 'At ein stoppar etter den andre likninga. Den første stemmer òg: $5 + 3 = 8$.'
+          forklaring: '$5 + 3 = 8$ og $5 - 3 = 2$. Paret passar i begge likningane.'
+        - id: lsett-begge-k2
+          stamme: 'Likningane er $x + y = 8$ og $x - y = 2$. Paret er $x = 7$ og $y = 5$. Kva stemmer?'
+          alternativ:
+            - tekst: 'Paret passar berre i den andre likninga'
+              rett: true
+            - tekst: 'Paret er ei løysing'
+              misoppfatning: 'At det held at paret passar i éi likning. Her stemmer berre $7 - 5 = 2$.'
+              aspekt: lsett-begge
+            - tekst: 'Paret passar berre i den første likninga'
+              misoppfatning: 'At ein reknar $7 + 5$ som $8$. Summen er $12$.'
+          forklaring: '$7 - 5 = 2$ stemmer, men $7 + 5 = 12$ er ikkje $8$. Paret er ikkje ei løysing.'
+      kvifor:
+        stamme: 'Eitt par passar i begge likningane, det andre berre i éi. Kvifor er berre det første ei løysing?'
+        alternativ:
+          - tekst: 'Ei løysing må passe i begge.'
+            rett: true
+          - tekst: 'Ei løysing må passe i den første likninga, og den andre kan ein sjå bort frå.'
+            hint: 'Begge likningane gjeld på same tid.'
+          - tekst: 'Paret må ha ein sum som er like stor som differansen.'
+            hint: 'Sjå på kva likningane krev av paret.'
+    generalisering:
+      leietekst: 'Tre ulike situasjonar. Kva par passar i begge likningane?'
+      oppgaver:
+        - id: lsett-begge-g1
+          stamme: 'Eit likningssett frå ein kioskkasse er $x + y = 10$ og $x - y = 4$. Kva par er løysinga?'
+          alternativ:
+            - tekst: '$x = 7$ og $y = 3$'
+              rett: true
+            - tekst: '$x = 6$ og $y = 4$'
+              misoppfatning: 'At det held at paret passar i den første likninga. Her er $6 - 4 = 2$, ikkje $4$.'
+            - tekst: '$x = 9$ og $y = 5$'
+              misoppfatning: 'At det held at paret passar i den andre likninga. Her er $9 + 5 = 14$, ikkje $10$.'
+          forklaring: '$7 + 3 = 10$ og $7 - 3 = 4$. Berre dette paret passar i begge likningane.'
+        - id: lsett-begge-g2
+          stamme: 'Likningane er $2x + y = 13$ og $x + y = 8$. Tabellen viser tre par. Kva par er løysinga?'
+          tabell:
+            hovud: ['Par', '$x$', '$y$']
+            rader: [['A', '$5$', '$3$'], ['B', '$6$', '$1$'], ['C', '$4$', '$4$']]
+          alternativ:
+            - tekst: 'Par A'
+              rett: true
+            - tekst: 'Par B'
+              misoppfatning: 'At det held at paret passar i den første likninga. $2 \cdot 6 + 1 = 13$, men $6 + 1 = 7$, ikkje $8$.'
+            - tekst: 'Par C'
+              misoppfatning: 'At det held at paret passar i den andre likninga. $4 + 4 = 8$, men $2 \cdot 4 + 4 = 12$, ikkje $13$.'
+          forklaring: 'Par A: $2 \cdot 5 + 3 = 13$ og $5 + 3 = 8$. Berre A passar i begge.'
+        - id: lsett-begge-g3
+          stamme: 'Settet er $x + 2y = 11$ og $x - y = 5$. Paret er $x = 8$ og $y = 3$. Kva stemmer?'
+          alternativ:
+            - tekst: 'Paret passar berre i den andre likninga'
+              rett: true
+            - tekst: 'Paret er ei løysing'
+              misoppfatning: 'At det held at paret passar i éi likning. Her stemmer berre $8 - 3 = 5$.'
+            - tekst: 'Paret passar berre i den første likninga'
+              misoppfatning: 'At ein gløymer faktoren $2$ og reknar $8 + 3 = 11$. Rett er $8 + 2 \cdot 3 = 14$.'
+          forklaring: '$8 - 3 = 5$ stemmer, men $8 + 2 \cdot 3 = 14$ er ikkje $11$. Paret er ikkje ei løysing.'
+
+  - aspekt: lsett-setje-opp
+    kontrast:
+      leietekst: 'Same første opplysning. Kva er ulikt i den andre?'
+      par:
+        - id: lsett-setje-opp-k1
+          stamme: 'Ei brus kostar $x$ kr og ei bolle $y$ kr. Tre brus og to bollar kostar $70$ kr. Ei brus og ei bolle kostar $25$ kr saman. Kva likningssett passar?'
+          alternativ:
+            - tekst: '$3x + 2y = 70$ og $x + y = 25$'
+              rett: true
+            - tekst: '$3x + 2y = 70$ og $x - y = 25$'
+              misoppfatning: 'At «saman» blir ein differanse. Saman gir ein sum.'
+            - tekst: '$3x + 2y = 70$ og $x + y = 70$'
+              misoppfatning: 'At ein bruker totalen $70$ kr i begge likningane og gløymer opplysninga om $25$ kr.'
+          forklaring: 'Éi likning for kvar opplysning: $3x + 2y = 70$ og $x + y = 25$. Då er $x = 20$ og $y = 5$.'
+        - id: lsett-setje-opp-k2
+          stamme: 'Ei brus kostar $x$ kr og ei bolle $y$ kr. Tre brus og to bollar kostar $70$ kr. Ei brus kostar $5$ kr meir enn ei bolle. Kva likningssett passar?'
+          alternativ:
+            - tekst: '$3x + 2y = 70$ og $x = y + 5$'
+              rett: true
+            - tekst: '$3x + 2y = 70$ og $y = x + 5$'
+              misoppfatning: 'At «brusen kostar meir» blir snudd, så bollen blir den dyre.'
+            - tekst: '$3x + 2y = 70$ og $x + y = 5$'
+              misoppfatning: 'At «$5$ kr meir» blir ein sum. Det er ein differanse.'
+          forklaring: 'Éi likning for kvar opplysning: $3x + 2y = 70$ og $x = y + 5$. Då er $x = 16$ og $y = 11$.'
+      kvifor:
+        stamme: 'Første opplysning er lik begge gonger. Kvifor blir likningssetta ulike?'
+        alternativ:
+          - tekst: 'Den andre opplysninga er ulik.'
+            rett: true
+          - tekst: 'Den første opplysninga er ulik, så begge likningane blir nye.'
+            hint: 'Første opplysning er lik i begge oppgåvene.'
+          - tekst: 'Berre ei opplysning gir likning, og den andre er berre støy.'
+            hint: 'Kvar opplysning gir si eiga likning.'
+    generalisering:
+      leietekst: 'Tre ulike situasjonar. Kva likningssett passar?'
+      oppgaver:
+        - id: lsett-setje-opp-g1
+          stamme: 'Eit treningssenter tek $x$ kr per time for medlemmer og $y$ kr per time for andre. Tre timar som medlem og ein time som annan kostar $190$ kr. Ein time av kvar kostar $110$ kr.'
+          alternativ:
+            - tekst: '$3x + y = 190$ og $x + y = 110$'
+              rett: true
+            - tekst: '$x + 3y = 190$ og $x + y = 110$'
+              misoppfatning: 'At talet $3$ blir knytt til feil ukjend. Tre medlemstimar er $3x$.'
+            - tekst: '$3x + y = 110$ og $x + y = 190$'
+              misoppfatning: 'At summane er bytte mellom opplysningane.'
+          forklaring: 'Tre medlemstimar og ein annan time: $3x + y = 190$. Ein av kvar: $x + y = 110$. Då er $x = 40$ og $y = 70$.'
+        - id: lsett-setje-opp-g2
+          stamme: 'Ein billett kostar $x$ kr (ordinær) eller $y$ kr (student). Tabellen viser to kjøp. Kva likningssett passar?'
+          tabell:
+            hovud: ['Kjøp', 'Ordinære', 'Student', 'Betalt']
+            rader: [['1', '$2$', '$3$', '$440$ kr'], ['2', '$1$', '$2$', '$250$ kr']]
+          alternativ:
+            - tekst: '$2x + 3y = 440$ og $x + 2y = 250$'
+              rett: true
+            - tekst: '$3x + 2y = 440$ og $2x + y = 250$'
+              misoppfatning: 'At kolonnane er bytte. Ordinære billettar høyrer til $x$.'
+            - tekst: '$2x + 3y = 250$ og $x + 2y = 440$'
+              misoppfatning: 'At totalane er bytte mellom kjøpa.'
+          forklaring: 'Kjøp 1 gir $2x + 3y = 440$, og kjøp 2 gir $x + 2y = 250$. Då er $x = 130$ og $y = 60$.'
+        - id: lsett-setje-opp-g3
+          stamme: 'Ei klasse på $28$ elevar delar seg i to lag. Lag A har $x$ elevar og lag B har $y$ elevar. Lag A har $4$ fleire elevar enn lag B. Kva likningssett passar?'
+          alternativ:
+            - tekst: '$x + y = 28$ og $x = y + 4$'
+              rett: true
+            - tekst: '$x + y = 28$ og $y = x + 4$'
+              misoppfatning: 'At «fleire enn» blir snudd, så lag B får flest.'
+            - tekst: '$x + y = 4$ og $x - y = 28$'
+              misoppfatning: 'At $28$ og $4$ er bytte mellom sum og differanse.'
+          forklaring: 'Til saman $28$ gir $x + y = 28$. Fire fleire gir $x = y + 4$. Då er $x = 16$ og $y = 12$.'
+
+  - aspekt: im-andre
+    kontrast:
+      leietekst: 'Same innsetjing. Kva er ulikt i likning (2)?'
+      par:
+        - id: im-andre-k1
+          stamme: 'Likning (1) er $y = 2x - 1$. Likning (2) er $3x + y = 14$. Du set uttrykket for $y$ inn i likning (2). Kva likning får du etter at parentesen er rekna ut?'
+          alternativ:
+            - tekst: '$5x - 1 = 14$'
+              rett: true
+            - tekst: '$5x + 1 = 14$'
+              misoppfatning: 'At pluss framfor parentesen snur forteiknet på $-1$. Berre minus snur det.'
+            - tekst: '$2x - 1 = 14$'
+              misoppfatning: 'At uttrykket tek plassen til heile venstresida, så $3x$ blir borte. Berre $y$ skal byttast ut.'
+          forklaring: '$3x + (2x - 1) = 14$ gir $5x - 1 = 14$.'
+        - id: im-andre-k2
+          stamme: 'Likning (1) er $y = 2x - 1$. Likning (2) er $3x - y = 6$. Du set uttrykket for $y$ inn i likning (2). Kva likning får du etter at parentesen er rekna ut?'
+          alternativ:
+            - tekst: '$x + 1 = 6$'
+              rett: true
+            - tekst: '$x - 1 = 6$'
+              misoppfatning: 'At minus framfor parentesen berre gjeld $2x$. Det snur òg $-1$ til $+1$.'
+            - tekst: '$5x - 1 = 6$'
+              misoppfatning: 'At ein gløymer minusteiknet framfor $y$ og set inn som om det stod pluss.'
+          forklaring: '$3x - (2x - 1) = 6$ gir $3x - 2x + 1 = 6$, altså $x + 1 = 6$.'
+      kvifor:
+        stamme: 'Uttrykket $2x - 1$ blir sett inn begge gonger. Kvifor blir svaret ulikt?'
+        alternativ:
+          - tekst: 'Minus snur begge ledda i parentesen.'
+            rett: true
+          - tekst: 'Pluss og minus gir same svar når uttrykket blir sett inn i parentes.'
+            hint: 'Sjå på teiknet framfor $y$ i likning (2).'
+          - tekst: 'Uttrykket blir sett inn i den første likninga i den eine oppgåva.'
+            hint: 'Begge gonger blir uttrykket sett inn i likning (2).'
+    generalisering:
+      leietekst: 'Tre ulike situasjonar. Kva likning får du etter innsetjinga?'
+      oppgaver:
+        - id: im-andre-g1
+          stamme: 'Likning (1) er $x = y + 4$ og likning (2) er $2x + 3y = 23$. Du set uttrykket for $x$ inn i likning (2). Kva likning får du etter at parentesen er rekna ut?'
+          alternativ:
+            - tekst: '$5y + 8 = 23$'
+              rett: true
+            - tekst: '$5y + 4 = 23$'
+              misoppfatning: 'At $2$ berre blir gonga med $y$ og ikkje med $4$.'
+            - tekst: '$y + 4 = y + 4$'
+              misoppfatning: 'At ein set uttrykket inn i likning (1), der det kom frå. Då blir begge sidene like.'
+          forklaring: '$2(y + 4) + 3y = 23$ gir $2y + 8 + 3y = 23$, altså $5y + 8 = 23$.'
+        - id: im-andre-g2
+          stamme: 'Tabellen viser to likningar. Du set uttrykket for $y$ inn i likning (2). Kva likning får du etter at parentesen er rekna ut?'
+          tabell:
+            hovud: ['Likning', 'Uttrykk']
+            rader: [['(1)', '$y = 5 - x$'], ['(2)', '$3x + 2y = 11$']]
+          alternativ:
+            - tekst: '$x + 10 = 11$'
+              rett: true
+            - tekst: '$5x + 10 = 11$'
+              misoppfatning: 'At minusteiknet i $5 - x$ blir borte når ein gonger med $2$.'
+            - tekst: '$5 - x = 5 - x$'
+              misoppfatning: 'At ein set uttrykket inn i likning (1), der det kom frå. Då blir begge sidene like.'
+          forklaring: '$3x + 2(5 - x) = 11$ gir $3x + 10 - 2x = 11$, altså $x + 10 = 11$.'
+        - id: im-andre-g3
+          stamme: 'Ein kiosk selde $x$ is og $y$ brus. Likning (1) er $x = 3y - 2$ og likning (2) er $4y - x = 6$. Du set uttrykket for $x$ inn i likning (2). Kva likning får du etter at parentesen er rekna ut?'
+          alternativ:
+            - tekst: '$y + 2 = 6$'
+              rett: true
+            - tekst: '$y - 2 = 6$'
+              misoppfatning: 'At minus framfor parentesen berre gjeld $3y$ og ikkje $-2$.'
+            - tekst: '$3y - 2 = 3y - 2$'
+              misoppfatning: 'At ein set uttrykket inn i likning (1), der det kom frå. Då blir begge sidene like.'
+          forklaring: '$4y - (3y - 2) = 6$ gir $4y - 3y + 2 = 6$, altså $y + 2 = 6$.'
+
+  - aspekt: gl-x-koordinat
+    kontrast:
+      leietekst: 'Same skjeringspunkt. Kva spør dei etter?'
+      par:
+        - id: gl-x-koordinat-k1
+          stamme: 'Grafane til $f$ og $g$ skjer kvarandre i punktet $(4, 11)$. Kva er $x$ når $f(x) = g(x)$?'
+          alternativ:
+            - tekst: '$x = 4$'
+              rett: true
+            - tekst: '$x = 11$'
+              misoppfatning: 'At $y$-koordinaten er løysinga. Løysinga er $x$-koordinaten.'
+            - tekst: '$(4, 11)$'
+              misoppfatning: 'At heile punktet er løysinga. Likninga har berre ein ukjend, $x$.'
+          forklaring: 'Løysinga på $f(x) = g(x)$ er $x$-koordinaten til skjeringspunktet, altså $x = 4$.'
+        - id: gl-x-koordinat-k2
+          stamme: 'Grafane til $f$ og $g$ skjer kvarandre i punktet $(4, 11)$. Kva er $f(x)$ når $f(x) = g(x)$?'
+          alternativ:
+            - tekst: '$11$'
+              rett: true
+            - tekst: '$4$'
+              misoppfatning: 'At $x$-koordinaten er funksjonsverdien. Verdien er $y$-koordinaten.'
+            - tekst: '$(4, 11)$'
+              misoppfatning: 'At verdien er heile punktet. Ein funksjonsverdi er eitt tal.'
+          forklaring: 'Verdien til begge funksjonane i skjeringspunktet er $y$-koordinaten, altså $11$.'
+      kvifor:
+        stamme: 'Same skjeringspunkt begge gonger. Kvifor er svaret ulikt?'
+        alternativ:
+          - tekst: 'Løysinga er $x$, verdien er $y$.'
+            rett: true
+          - tekst: 'Løysinga er alltid det største av dei to tala i punktet.'
+            hint: 'Sjå på kva for ei koordinat som svarar på kva spørsmål.'
+          - tekst: 'Skjeringspunktet er løysinga, og begge koordinatane må alltid vere med.'
+            hint: 'Likninga $f(x) = g(x)$ spør berre etter ein $x$-verdi.'
+    generalisering:
+      leietekst: 'Tre ulike situasjonar. Kva er løysinga?'
+      oppgaver:
+        - id: gl-x-koordinat-g1
+          stamme: 'Tabellen viser verdiar for $f$ og $g$. Kva er løysinga på $f(x) = g(x)$?'
+          tabell:
+            hovud: ['$x$', '$f(x)$', '$g(x)$']
+            rader: [['$1$', '$2$', '$6$'], ['$2$', '$5$', '$7$'], ['$3$', '$8$', '$8$'], ['$4$', '$11$', '$9$']]
+          alternativ:
+            - tekst: '$x = 3$'
+              rett: true
+            - tekst: '$x = 8$'
+              misoppfatning: 'At $y$-koordinaten er løysinga. Verdien $8$ er funksjonsverdien.'
+            - tekst: '$x = 4$'
+              misoppfatning: 'At ein les av første rad etter at $f$ har passert $g$. I rada $x = 3$ er verdiane like.'
+          forklaring: 'Verdiane er like i rada $x = 3$, så løysinga er $x = 3$.'
+        - id: gl-x-koordinat-g2
+          stamme: 'Grafane for to leigeavtalar viser prisen etter $x$ timar. Dei skjer kvarandre i $(5, 60)$. Etter kor mange timar kostar avtalane likt?'
+          alternativ:
+            - tekst: '$5$ timar'
+              rett: true
+            - tekst: '$60$ timar'
+              misoppfatning: 'At ein les prisen i staden for tida. $60$ er prisen i kroner.'
+            - tekst: '$65$ timar'
+              misoppfatning: 'At ein legg saman koordinatane i skjeringspunktet.'
+          forklaring: 'Svaret er $x$-koordinaten til skjeringspunktet: $5$ timar.'
+        - id: gl-x-koordinat-g3
+          stamme: 'Tabellen viser temperaturen ute og inne, i grader, $x$ timar etter midnatt. Når er temperaturen lik?'
+          tabell:
+            hovud: ['$x$', 'Ute', 'Inne']
+            rader: [['$0$', '$20$', '$8$'], ['$1$', '$18$', '$10$'], ['$2$', '$16$', '$12$'], ['$3$', '$14$', '$14$'], ['$4$', '$12$', '$16$']]
+          alternativ:
+            - tekst: '$3$ timar'
+              rett: true
+            - tekst: '$14$ timar'
+              misoppfatning: 'At $y$-verdien i skjeringspunktet svarar på «når». $14$ er temperaturen.'
+            - tekst: '$14$ grader'
+              misoppfatning: 'At ein svarar med temperaturen i staden for tida. Spørsmålet er «når».'
+          forklaring: 'Temperaturane er like i rada $x = 3$. Det er $3$ timar etter midnatt, og då er det $14$ grader.'
+
+  - aspekt: cas-tolk
+    kontrast:
+      leietekst: 'Same CAS-linje. Kva er ulikt i svaret?'
+      par:
+        - id: cas-tolk-k1
+          stamme: 'Ein leigebil kostar $300 + 150x$ kr for $x$ dagar. Du har $1200$ kr. CAS-linja `Løs(300 + 150x = 1200)` gir `x = 6`. Kor mange heile dagar kan du leige?'
+          alternativ:
+            - tekst: '$6$ dagar'
+              rett: true
+            - tekst: '$6$ kr'
+              misoppfatning: 'At eininga manglar. $x$ er talet på dagar, ikkje kroner.'
+            - tekst: '$5$ dagar'
+              misoppfatning: 'At ein trekkjer frå ein dag for startgebyret. Gebyret er alt med i likninga.'
+          forklaring: 'CAS-svaret $x = 6$ er eit heilt tal og passar. Prøve: $300 + 150 \cdot 6 = 1200$. Det blir $6$ dagar.'
+        - id: cas-tolk-k2
+          stamme: 'Ein leigebil kostar $300 + 150x$ kr for $x$ dagar. Du har $1000$ kr. CAS-linja `Løs(300 + 150x = 1000)` gir `x = 14/3`. Kor mange heile dagar kan du leige?'
+          alternativ:
+            - tekst: '$4$ dagar'
+              rett: true
+            - tekst: '$5$ dagar'
+              misoppfatning: 'At ein rundar opp som vanleg. $5$ dagar kostar $1050$ kr, meir enn du har.'
+            - tekst: '$4{,}67$ dagar'
+              misoppfatning: 'At ein skriv CAS-svaret utan å tenkje på at ein berre kan leige heile dagar.'
+            - tekst: '$14$ dagar'
+              misoppfatning: 'At teljaren i $\frac{14}{3}$ er svaret.'
+          forklaring: '$\frac{14}{3} \approx 4{,}67$. Berre heile dagar kan leigast, så ein rundar ned: $4$ dagar kostar $900$ kr, og $5$ dagar kostar $1050$ kr.'
+      kvifor:
+        stamme: 'CAS gav $6$ i den eine oppgåva og $\frac{14}{3}$ i den andre. Kva må du gjere i den andre?'
+        alternativ:
+          - tekst: 'Tolke svaret: berre heile dagar kan leigast.'
+            rett: true
+          - tekst: 'Bruke svaret som det står, for CAS reknar alltid rett i samanhengen.'
+            hint: 'CAS løyser likninga, men veit ikkje at berre heile dagar kan leigast.'
+          - tekst: 'Runde opp, så du får nok dagar til å bruke heile budsjettet.'
+            hint: 'Å runde opp gir ein pris over budsjettet.'
+    generalisering:
+      leietekst: 'Tre ferdige CAS-linjer. Kva tyder svaret?'
+      oppgaver:
+        - id: cas-tolk-g1
+          stamme: 'Ei straumavtale har fast pris $60$ kr og $2$ kr per kWh. Du betalar $300$ kr. CAS-linja `Løs(60 + 2x = 300)` gir `x = 120`. Kva tyder svaret?'
+          alternativ:
+            - tekst: 'Forbruket var $120$ kWh'
+              rett: true
+            - tekst: 'Prisen per kWh var $120$ kr'
+              misoppfatning: 'At $x$ er ein pris. $x$ står for talet på kWh.'
+            - tekst: 'Den faste prisen var $120$ kr'
+              misoppfatning: 'At $x$ er den faste prisen. Den faste prisen er $60$ kr.'
+          forklaring: '$x$ er talet på kWh. Prøve: $60 + 2 \cdot 120 = 300$. Forbruket var $120$ kWh.'
+        - id: cas-tolk-g2
+          stamme: 'Ein sparekonto har $600$ kr og aukar med $150$ kr per veke. Her er $x$ veker frå i dag. CAS-linja `Løs(600 + 150x = 300)` gir `x = -2`. Når var saldoen $300$ kr?'
+          alternativ:
+            - tekst: 'For $2$ veker sidan'
+              rett: true
+            - tekst: 'Om $2$ veker, når saldoen har minka'
+              misoppfatning: 'At ein droppar minusteiknet. Saldoen aukar, så $300$ kr er alt passert.'
+            - tekst: 'Aldri, for CAS fann inga løysing'
+              misoppfatning: 'At eit negativt svar tyder at likninga ikkje har løysing. $x = -2$ er ei løysing og peiker tilbake i tid.'
+          forklaring: '$x = -2$ tyder $2$ veker før i dag. Prøve: $600 + 150 \cdot (-2) = 300$.'
+        - id: cas-tolk-g3
+          stamme: 'Tabellen viser to abonnement. $x$ er talet på GB. CAS-linja `Løs(100 + 20x = 40 + 30x)` gir `x = 6`. Kva tyder svaret?'
+          tabell:
+            hovud: ['Abonnement', 'Fast pris', 'Pris per GB']
+            rader: [['A', '$100$ kr', '$20$ kr'], ['B', '$40$ kr', '$30$ kr']]
+          alternativ:
+            - tekst: 'Lik pris ved $6$ GB'
+              rett: true
+            - tekst: 'Abonnement A er $6$ kr dyrare enn B'
+              misoppfatning: 'At $x$ er skilnaden i pris. $x$ er talet på GB.'
+            - tekst: 'Begge abonnementa kostar $6$ kr'
+              misoppfatning: 'At $x$ er prisen. Prisen er $100 + 20 \cdot 6 = 220$ kr.'
+          forklaring: '$x$ er talet på GB. Ved $6$ GB kostar begge $220$ kr.'
+
+fusjon:
+  - id: f-lsett-1
+    node: 2P/likningssett
+    del: 1
+    aspekt: [lsett-setje-opp, lsett-begge]
+    stamme: 'På ein kiosk kostar ei pølse $x$ kr og ei brus $y$ kr. To pølser og ei brus kostar $70$ kr. Ei pølse og to brus kostar $65$ kr. Kva kostar ei pølse?'
+    alternativ:
+      - tekst: '$25$ kr'
+        rett: true
+      - tekst: '$30$ kr'
+        misoppfatning: 'At paret $x = 30$ og $y = 10$ passar i den første likninga. I den andre blir $30 + 2 \cdot 10 = 50$, ikkje $65$.'
+        aspekt: lsett-begge
+      - tekst: '$15$ kr'
+        misoppfatning: 'At paret $x = 15$ og $y = 25$ passar i den andre likninga. I den første blir $2 \cdot 15 + 25 = 55$, ikkje $70$.'
+        aspekt: lsett-begge
+      - tekst: '$20$ kr'
+        misoppfatning: 'At ein svarar med prisen på brusen. Spørsmålet gjeld pølsa, $x$.'
+        aspekt: lsett-setje-opp
+    forklaring: '$2x + y = 70$ og $x + 2y = 65$. Summen gir $3x + 3y = 135$, så $x + y = 45$. Då er $x = 70 - 45 = 25$ og $y = 20$.'
+  - id: f-lsett-2
+    node: 2P/likningssett
+    del: 2
+    aspekt: [lsett-setje-opp, lsett-begge]
+    stamme: 'Ei klasse kjøper $12$ ordinære og $8$ studentbillettar for $1760$ kr. Ei anna klasse kjøper $9$ ordinære og $15$ studentbillettar for $1815$ kr. Kva kostar ein studentbillett?'
+    alternativ:
+      - tekst: '$55$ kr'
+        rett: true
+      - tekst: '$110$ kr'
+        misoppfatning: 'At ein svarar med prisen på ein ordinær billett. Spørsmålet gjeld studentbillettar, $y$.'
+        aspekt: lsett-setje-opp
+      - tekst: '$40$ kr'
+        misoppfatning: 'At paret $x = 120$ og $y = 40$ passar i den første likninga. I den andre blir $9 \cdot 120 + 15 \cdot 40 = 1680$, ikkje $1815$.'
+        aspekt: lsett-begge
+      - tekst: '$165$ kr'
+        misoppfatning: 'At differansen mellom $3x + 5y = 605$ og $3x + 2y = 440$ er prisen. Differansen er $3y$.'
+    forklaring: 'Med $x$ for ordinær og $y$ for student: $12x + 8y = 1760$ og $9x + 15y = 1815$, altså $3x + 2y = 440$ og $3x + 5y = 605$. Differansen gir $3y = 165$, så $y = 55$. Då er $x = 110$. Prøve i begge likningane.'
+    sjekkliste:
+      - 'Kva $x$ og $y$ står for'
+      - 'Begge likningane og prøve med paret'
+      - 'Svar med eining og svarsetning'
+  - id: f-im-1
+    node: 2P/innsetjingsmetoden
+    del: 1
+    aspekt: [im-andre, ls-parentes]
+    stamme: 'Likningane er $y = x + 2$ og $3x - 2y = 1$. Du set uttrykket for $y$ inn i den andre likninga. Kva er $x$?'
+    alternativ:
+      - tekst: '$x = 5$'
+        rett: true
+      - tekst: '$x = -1$'
+        misoppfatning: 'At ein gonger berre første ledd i parentesen og let $+2$ stå uendra: $3x - 2x + 2 = 1$.'
+        aspekt: ls-parentes
+      - tekst: '$x = -3$'
+        misoppfatning: 'At minusteiknet berre gjeld $-2x$, så $2 \cdot 2$ blir $+4$ i staden for $-4$.'
+        aspekt: ls-parentes
+      - tekst: '$x = 7$'
+        misoppfatning: 'At ein svarar med $y$ i staden for $x$. Spørsmålet gjeld $x$.'
+    forklaring: '$3x - 2(x + 2) = 1$ gir $3x - 2x - 4 = 1$, så $x - 4 = 1$ og $x = 5$. Då er $y = 7$.'
+  - id: f-im-2
+    node: 2P/innsetjingsmetoden
+    del: 2
+    aspekt: [im-andre, lsett-begge]
+    stamme: 'Ei turgruppe har $x$ born og $y$ vaksne. Det er $3$ born færre enn dobbelt så mange som vaksne, så $x = 2y - 3$. Born betaler $50$ kr og vaksne $120$ kr, til saman $1390$ kr. Kor mange born er det?'
+    alternativ:
+      - tekst: '$11$ born'
+        rett: true
+      - tekst: '$7$ born'
+        misoppfatning: 'At ein svarar med talet på vaksne. $7$ er $y$.'
+      - tekst: '$13$ born'
+        misoppfatning: 'At paret $x = 13$ og $y = 8$ passar i $x = 2y - 3$, men ikkje i prisen: $50 \cdot 13 + 120 \cdot 8 = 1610$.'
+        aspekt: lsett-begge
+      - tekst: '$23$ born'
+        misoppfatning: 'At paret $x = 23$ og $y = 2$ gir rett pris, men passar ikkje i $x = 2y - 3$.'
+        aspekt: lsett-begge
+    forklaring: '$50(2y - 3) + 120y = 1390$ gir $220y - 150 = 1390$, så $y = 7$. Då er $x = 2 \cdot 7 - 3 = 11$. Prøve: $50 \cdot 11 + 120 \cdot 7 = 1390$.'
+    sjekkliste:
+      - 'Uttrykket for $x$ sett inn i den andre likninga, med parentes'
+      - 'Både $x$ og $y$ funne og prøvd i begge likningane'
+      - 'Svar med eining og svarsetning'
+  - id: f-gl-1
+    node: 2P/grafisk-losing
+    del: 1
+    aspekt: [gl-x-koordinat, sol-tolk]
+    stamme: 'Tabellen viser prisen i kr for to leigeavtalar etter $x$ dagar. Etter kor mange dagar kostar dei likt?'
+    tabell:
+      hovud: ['$x$', 'Avtale A', 'Avtale B']
+      rader: [['$0$', '$100$', '$40$'], ['$1$', '$150$', '$120$'], ['$2$', '$200$', '$200$'], ['$3$', '$250$', '$280$'], ['$4$', '$300$', '$360$']]
+    alternativ:
+      - tekst: '$2$ dagar'
+        rett: true
+      - tekst: '$200$ dagar'
+        misoppfatning: 'At $y$-verdien i skjeringspunktet er løysinga. $200$ er prisen.'
+        aspekt: gl-x-koordinat
+      - tekst: '$200$ kr'
+        misoppfatning: 'At ein svarar med prisen. Spørsmålet gjeld kor mange dagar.'
+        aspekt: sol-tolk
+      - tekst: '$3$ dagar'
+        misoppfatning: 'At ein les av første rad der avtale B er dyrast. Prisane er like i rada $x = 2$.'
+    forklaring: 'Prisane er like i rada $x = 2$. Løysinga er $x = 2$, altså $2$ dagar. Då kostar begge $200$ kr.'
+  - id: f-gl-2
+    node: 2P/grafisk-losing
+    del: 2
+    aspekt: [gl-x-koordinat, ll-prove]
+    stamme: 'Tabellen viser $f(x) = 2{,}5x + 3$ og $g(x) = 0{,}5x + 8$. Kva er løysinga på $f(x) = g(x)$?'
+    tabell:
+      hovud: ['$x$', '$f(x)$', '$g(x)$']
+      rader: [['$0$', '$3$', '$8$'], ['$1$', '$5{,}5$', '$8{,}5$'], ['$2$', '$8$', '$9$'], ['$3$', '$10{,}5$', '$9{,}5$'], ['$4$', '$13$', '$10$']]
+    alternativ:
+      - tekst: '$x = 2{,}5$'
+        rett: true
+      - tekst: '$x = 9{,}25$'
+        misoppfatning: 'At $y$-koordinaten er løysinga. Verdien $9{,}25$ er funksjonsverdien.'
+        aspekt: gl-x-koordinat
+      - tekst: '$x = 3$'
+        misoppfatning: 'At eit heiltal i tabellen må vere løysinga. Prøve: $f(3) = 10{,}5$, men $g(3) = 9{,}5$.'
+        aspekt: ll-prove
+      - tekst: '$x = 2$'
+        misoppfatning: 'At det nærmaste heiltalet held. Prøve: $f(2) = 8$, men $g(2) = 9$.'
+        aspekt: ll-prove
+    forklaring: 'Tabellen viser at $f$ går forbi $g$ mellom $x = 2$ og $x = 3$. $2{,}5x + 3 = 0{,}5x + 8$ gir $2x = 5$, så $x = 2{,}5$. Prøve: $f(2{,}5) = 9{,}25 = g(2{,}5)$.'
+    sjekkliste:
+      - 'Likninga $2{,}5x + 3 = 0{,}5x + 8$ på papiret'
+      - 'Prøve med $x$ sett inn i begge sider'
+      - 'Svaret skrive som $x = \ldots$'
+  - id: f-cas-1
+    node: 2P/losing-med-cas
+    del: 1
+    aspekt: [cas-tolk, sol-fast-per]
+    stamme: 'Du har $60$ kr og sparar $30$ kr per veke. Ein elev vil finne kor mange veker det tek til du har $210$ kr, og skriv `Løs(60x + 30 = 210)`. CAS gir `x = 3`. Kva er rett?'
+    alternativ:
+      - tekst: 'Rett likning gir $5$ veker'
+        rett: true
+      - tekst: 'Svaret er $3$ veker, for CAS har rekna rett'
+        misoppfatning: 'At CAS-svaret alltid passar til situasjonen. CAS løyser likninga som er tasta inn, og her er likninga feil.'
+        aspekt: cas-tolk
+      - tekst: 'Rett likning gir $7$ veker'
+        misoppfatning: 'At den faste summen blir gløymd: $210 : 30 = 7$.'
+        aspekt: sol-fast-per
+      - tekst: 'Rett likning gir $2{,}5$ veker'
+        misoppfatning: 'At ein deler $150$ på $60$. $60$ er det ein har frå før, ikkje beløpet per veke.'
+        aspekt: sol-fast-per
+    forklaring: 'Rett likning er $60 + 30x = 210$, der $60$ er det ein har frå før og $30$ er sparinga per veke. Då er $30x = 150$ og $x = 5$.'
+  - id: f-cas-2
+    node: 2P/losing-med-cas
+    del: 2
+    aspekt: [cas-tolk, lsett-setje-opp]
+    stamme: 'Ein kafé selde $x$ kaffi til $30$ kr og $y$ kakestykke til $45$ kr. Det var $60$ varer for $2100$ kr. CAS-linja `Løs({x + y = 60, 30x + 45y = 2100})` gir `x = 40` og `y = 20`. Kva tyder svaret?'
+    alternativ:
+      - tekst: 'Selde $40$ kaffi og $20$ kakestykke'
+        rett: true
+      - tekst: 'Kaffien kosta $40$ kr og kakestykka $20$ kr'
+        misoppfatning: 'At $x$ og $y$ er prisar. Dei står for talet på varer.'
+        aspekt: cas-tolk
+      - tekst: 'Selde $20$ kaffi og $40$ kakestykke'
+        misoppfatning: 'At ein byter om kva $x$ og $y$ står for. $x$ er kaffi.'
+        aspekt: lsett-setje-opp
+    forklaring: '$x$ er talet på kaffi og $y$ talet på kakestykke. Prøve: $40 + 20 = 60$ og $30 \cdot 40 + 45 \cdot 20 = 1200 + 900 = 2100$.'
+    sjekkliste:
+      - 'Kva $x$ og $y$ står for'
+      - 'Prøve i begge likningane'
+      - 'Svarsetning med eining'

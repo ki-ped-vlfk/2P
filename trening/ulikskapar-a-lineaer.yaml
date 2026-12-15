@@ -1,0 +1,472 @@
+# Trening: ulikskapar (lineære). Sjå trening/README.md for formatet.
+tema: ulikskapar
+sett:
+  - aspekt: ul-mengd
+    kontrast:
+      leietekst: 'Same tal, ulikt teikn. Kva er ulikt i svaret?'
+      par:
+        - id: ul-mengd-k1
+          stamme: 'Løys $x + 4 > 9$.'
+          alternativ:
+            - tekst: '$x > 5$'
+              rett: true
+            - tekst: '$x = 5$'
+              misoppfatning: 'At ein ulikskap har eitt svar, slik som ei likning. Både $6$ og $100$ er løysingar.'
+            - tekst: '$x > 13$'
+              misoppfatning: 'At ein legg til $4$ i staden for å trekke frå $4$.'
+          forklaring: 'Trekk frå $4$ på båe sidene: $x > 5$. Alle tal over $5$ er løysingar.'
+        - id: ul-mengd-k2
+          stamme: 'Løys $x + 4 = 9$.'
+          alternativ:
+            - tekst: '$x = 5$'
+              rett: true
+            - tekst: '$x > 5$'
+              misoppfatning: 'At ei likning har eit heilt område av løysingar. Berre ulikskapar har det.'
+            - tekst: '$x = 13$'
+              misoppfatning: 'At ein legg til $4$ i staden for å trekke frå $4$.'
+          forklaring: 'Trekk frå $4$ på båe sidene: $x = 5$. Berre eitt tal passar.'
+      kvifor:
+        stamme: 'Båe har $5$ som grense. Kvifor er svara ulike?'
+        alternativ:
+          - tekst: 'Ulikskapen gir eit område, likninga eitt tal.'
+            rett: true
+          - tekst: 'Ulikskapen må ha eit tal over $9$ for at svaret skal passe.'
+            hint: 'Prøv $x = 6$ i ulikskapen.'
+          - tekst: 'Likninga har fleire løysingar fordi ho har eit likskapsteikn.'
+            hint: 'Prøv $x = 6$ i likninga.'
+    generalisering:
+      leietekst: 'Tre ulike situasjonar. Kva er løysinga?'
+      oppgaver:
+        - id: ul-mengd-g1
+          stamme: 'Kor mange av tala $4,\ 5,\ 6,\ 7$ er løysingar av $x + 2 > 7$?'
+          alternativ:
+            - tekst: '$2$'
+              rett: true
+            - tekst: '$1$'
+              misoppfatning: 'At ein ulikskap har éi løysing, slik som ei likning. Både $6$ og $7$ passar.'
+            - tekst: '$3$'
+              misoppfatning: 'At grensa $5$ er med. $5 + 2 = 7$, og $7 > 7$ er usant.'
+          forklaring: '$x + 2 > 7$ gir $x > 5$. Berre $6$ og $7$ passar.'
+        - id: ul-mengd-g2
+          stamme: 'Tabellen viser verdiar av $2x$. Kva verdiar av $x$ er løysingar av $2x < 10$?'
+          tabell:
+            hovud: ['$x$', '$2x$']
+            rader: [['$3$', '$6$'], ['$4$', '$8$'], ['$5$', '$10$'], ['$6$', '$12$']]
+          alternativ:
+            - tekst: '$x = 3$ og $x = 4$'
+              rett: true
+            - tekst: '$x = 5$'
+              misoppfatning: 'At løysinga er grensetalet. Det er likninga $2x = 10$ som gir $x = 5$.'
+            - tekst: '$x = 3,\ x = 4$ og $x = 5$'
+              misoppfatning: 'At grensa er med. $2 \cdot 5 = 10$, og $10 < 10$ er usant.'
+          forklaring: 'Radene med $2x < 10$ er $6$ og $8$. Då er $x = 3$ og $x = 4$ løysingar.'
+        - id: ul-mengd-g3
+          stamme: 'Du vil ha under $3$ timar skjermtid i dag og har brukt $1$ time. Kva er løysinga for tida $t$ (timar) du kan bruke til, når $1 + t < 3$?'
+          alternativ:
+            - tekst: '$t < 2$'
+              rett: true
+            - tekst: '$t = 2$'
+              misoppfatning: 'At løysinga er eitt tal. Alle tider under $2$ timar passar.'
+            - tekst: '$t < 3$'
+              misoppfatning: 'At ein gløymer å trekke frå den ein timen som er brukt.'
+          forklaring: 'Trekk frå $1$: $t < 2$. Alle tider under $2$ timar passar.'
+  - aspekt: ul-endepunkt
+    kontrast:
+      leietekst: 'Same tal, ulikt teikn. Kva skjer med grensa?'
+      par:
+        - id: ul-endepunkt-k1
+          stamme: 'Løys $x + 3 \ge 8$.'
+          alternativ:
+            - tekst: '$x \ge 5$'
+              rett: true
+            - tekst: '$x > 5$'
+              misoppfatning: 'At grensa aldri er med. Ved $\ge$ er $5$ med, for $5 + 3 \ge 8$ er sant.'
+            - tekst: '$x \ge 11$'
+              misoppfatning: 'At ein legg til $3$ i staden for å trekke frå $3$.'
+          forklaring: 'Trekk frå $3$: $x \ge 5$. Grensa $5$ er med.'
+        - id: ul-endepunkt-k2
+          stamme: 'Løys $x + 3 > 8$.'
+          alternativ:
+            - tekst: '$x > 5$'
+              rett: true
+            - tekst: '$x \ge 5$'
+              misoppfatning: 'At grensa alltid er med. Ved $>$ er $5$ ikkje med, for $8 > 8$ er usant.'
+            - tekst: '$x > 11$'
+              misoppfatning: 'At ein legg til $3$ i staden for å trekke frå $3$.'
+          forklaring: 'Trekk frå $3$: $x > 5$. Grensa $5$ er ikkje med.'
+      kvifor:
+        stamme: 'Kvifor er $x = 5$ med i den eine løysinga, men ikkje i den andre?'
+        alternativ:
+          - tekst: 'Ved $\ge$ er grensa med, ved $>$ er ho ikkje med.'
+            rett: true
+          - tekst: 'Ved $>$ må ein trekke frå $3$ ein gong til, så grensa flyttar seg.'
+            hint: 'Same utrekning i begge. Sjå på teiknet.'
+          - tekst: 'Tala $8$ og $5$ er ulike i dei to oppgåvene, så grensa er ulik.'
+            hint: 'Tala er like. Sjå på teiknet.'
+    generalisering:
+      leietekst: 'Tre ulike situasjonar. Kva gjer grensa?'
+      oppgaver:
+        - id: ul-endepunkt-g1
+          stamme: 'Ein fornøyelsesbane krev at høgda $h$ er minst $140$ cm. Kva ulikskap passar?'
+          alternativ:
+            - tekst: '$h \ge 140$'
+              rett: true
+            - tekst: '$h > 140$'
+              misoppfatning: 'At «minst» ikkje tek med grensa. Ein som er nøyaktig $140$ cm er med.'
+            - tekst: '$h \le 140$'
+              misoppfatning: 'At «minst» tyder opp til $140$. Minst $140$ er $140$ eller meir.'
+          forklaring: '«Minst $140$» tyder $140$ eller meir: $h \ge 140$.'
+        - id: ul-endepunkt-g2
+          stamme: 'Ein prøve er bestått ved $p \ge 24$ poeng. Tabellen viser fire resultat. Kor mange har bestått?'
+          tabell:
+            hovud: ['Rad', 'Poeng']
+            rader: [['A', '$22$'], ['B', '$24$'], ['C', '$25$'], ['D', '$28$']]
+          alternativ:
+            - tekst: '$3$'
+              rett: true
+            - tekst: '$2$'
+              misoppfatning: 'At $24$ ikkje er med. Ved $\ge$ er grensa med, så B har bestått.'
+            - tekst: '$1$'
+              misoppfatning: 'At løysinga er berre grensetalet $24$. Alle med $24$ eller meir har bestått.'
+          forklaring: 'B, C og D har $24$ poeng eller meir. Det er $3$ resultat.'
+        - id: ul-endepunkt-g3
+          stamme: 'Temperaturen $T$ i eit kjølerom oppfyller $-1 \le T < 3$ grader. Kor mange heile gradtal passar?'
+          alternativ:
+            - tekst: '$4$'
+              rett: true
+            - tekst: '$3$'
+              misoppfatning: 'At $-1$ ikkje er med. Ved $\le$ er $-1$ med.'
+            - tekst: '$5$'
+              misoppfatning: 'At $3$ er med. Ved $<$ er $3$ ikkje med.'
+          forklaring: 'Tala er $-1,\ 0,\ 1,\ 2$. Det er $4$ tal.'
+  - aspekt: st-negativ
+    kontrast:
+      leietekst: 'Same tal, ulikt forteikn. Kva skjer med teiknet?'
+      par:
+        - id: st-negativ-k1
+          stamme: 'Løys $2x < 6$.'
+          alternativ:
+            - tekst: '$x < 3$'
+              rett: true
+            - tekst: '$x > 3$'
+              misoppfatning: 'At teiknet snur ved all deling. Det snur berre ved deling med eit negativt tal.'
+            - tekst: '$x < 12$'
+              misoppfatning: 'At ein gongar med $2$ i staden for å dele på $2$.'
+          forklaring: 'Del på $2$: $x < 3$. Talet er positivt, så teiknet står i ro.'
+        - id: st-negativ-k2
+          stamme: 'Løys $-2x < 6$.'
+          alternativ:
+            - tekst: '$x > -3$'
+              rett: true
+            - tekst: '$x < -3$'
+              misoppfatning: 'At teiknet ikkje snur. Ved deling med $-2$ snur det.'
+            - tekst: '$x > 3$'
+              misoppfatning: 'At ein snur teiknet, men gløymer minusteiknet: $6 : (-2) = -3$.'
+          forklaring: 'Del på $-2$ og snu teiknet: $x > -3$.'
+      kvifor:
+        stamme: 'Kvifor snur teiknet berre i den eine oppgåva?'
+        alternativ:
+          - tekst: 'Ein deler med eit negativt tal, $-2$.'
+            rett: true
+          - tekst: 'Teiknet snur når talet på høgre side er positivt.'
+            hint: 'Høgre side er $6$ i begge. Kva deler du med?'
+          - tekst: 'Teiknet snur alltid når det står eit tal framfor $x$.'
+            hint: 'Begge har eit tal framfor $x$. Kva er ulikt?'
+    generalisering:
+      leietekst: 'Tre ulike situasjonar. Kva er løysinga?'
+      oppgaver:
+        - id: st-negativ-g1
+          stamme: 'Løys $-3x \ge 12$.'
+          alternativ:
+            - tekst: '$x \le -4$'
+              rett: true
+            - tekst: '$x \ge -4$'
+              misoppfatning: 'At teiknet ikkje snur. Ved deling med $-3$ snur det.'
+            - tekst: '$x \le 4$'
+              misoppfatning: 'At ein snur teiknet, men gløymer minusteiknet: $12 : (-3) = -4$.'
+          forklaring: 'Del på $-3$ og snu teiknet: $x \le -4$.'
+        - id: st-negativ-g2
+          stamme: 'Tabellen viser verdiar av $-5x$. Kva er løysinga av $-5x < 10$?'
+          tabell:
+            hovud: ['$x$', '$-5x$']
+            rader: [['$-3$', '$15$'], ['$-2$', '$10$'], ['$-1$', '$5$'], ['$0$', '$0$'], ['$1$', '$-5$']]
+          alternativ:
+            - tekst: '$x > -2$'
+              rett: true
+            - tekst: '$x < -2$'
+              misoppfatning: 'At teiknet ikkje snur når ein deler med $-5$. Tabellen viser at $x = 0$ passar.'
+            - tekst: '$x > 2$'
+              misoppfatning: 'At ein snur teiknet, men gløymer minusteiknet: $10 : (-5) = -2$.'
+          forklaring: 'Del på $-5$ og snu teiknet: $x > -2$. Tabellen stemmer: $x = -1,\ 0,\ 1$ gir under $10$.'
+        - id: st-negativ-g3
+          stamme: 'Saldoen på eit kort er $200 - 4d$ kr etter $d$ dagar. Han skal vere minst $40$ kr: $200 - 4d \ge 40$. Kva er løysinga?'
+          alternativ:
+            - tekst: '$d \le 40$'
+              rett: true
+            - tekst: '$d \ge 40$'
+              misoppfatning: 'At teiknet ikkje snur. $-4d \ge -160$ gir $d \le 40$ ved deling med $-4$.'
+            - tekst: '$d \le -40$'
+              misoppfatning: 'At ein snur teiknet, men deler $-160$ på $4$ i staden for $-4$.'
+          forklaring: 'Trekk frå $200$: $-4d \ge -160$. Del på $-4$ og snu teiknet: $d \le 40$.'
+  - aspekt: st-test
+    kontrast:
+      leietekst: 'Same ulikskap, ulikt svar frå eleven. Kva viser testen?'
+      par:
+        - id: st-test-k1
+          stamme: 'Ein elev løyste $2 - x < 5$ og fekk $x < -3$. Testen $x = 0$ gir $2 < 5$, som er sant. Kva viser testen?'
+          alternativ:
+            - tekst: 'Svaret er feil: $0$ er ei løysing, men ikkje med i svaret.'
+              rett: true
+            - tekst: 'Svaret kan stemme: $0$ er både ei løysing og med i svaret.'
+              misoppfatning: 'At det held at $0$ er ei løysing. Ein må òg sjå om $0$ er med i svaret $x < -3$.'
+            - tekst: 'Testen seier ingenting om svaret, for $0$ er ikkje lik grensa $-3$.'
+              misoppfatning: 'At testtalet må vere grensa. Eit tal i eller utanfor området viser om svaret kan stemme.'
+          forklaring: 'Ulikskapen gir $-x < 3$, altså $x > -3$. $0$ er ei løysing, men $0 < -3$ er usant. Svaret er feil.'
+        - id: st-test-k2
+          stamme: 'Ein elev løyste $2 - x < 5$ og fekk $x > -3$. Testen $x = 0$ gir $2 < 5$, som er sant. Kva viser testen?'
+          alternativ:
+            - tekst: 'Svaret kan stemme: $0$ er både ei løysing og med i svaret.'
+              rett: true
+            - tekst: 'Svaret er feil: $0$ er ei løysing, men ikkje med i svaret.'
+              misoppfatning: 'At ein test som passar i ulikskapen viser at svaret er feil. $0 > -3$ er sant.'
+            - tekst: 'Testen seier ingenting om svaret, for $0$ er ikkje lik grensa $-3$.'
+              misoppfatning: 'At testtalet må vere grensa. Eit tal i eller utanfor området viser om svaret kan stemme.'
+          forklaring: 'Ulikskapen gir $-x < 3$, altså $x > -3$. $0$ er ei løysing og er med i $x > -3$. Svaret kan stemme.'
+      kvifor:
+        stamme: 'Same ulikskap og same test. Kvifor viser testen ulikt?'
+        alternativ:
+          - tekst: '$0$ er med i $x > -3$, men ikkje i $x < -3$.'
+            rett: true
+          - tekst: 'Testen gjeld berre svaret, og ulikskapen kan vere kva som helst.'
+            hint: 'Testen set $0$ inn i ulikskapen og i svaret.'
+          - tekst: 'Eit anna testtal ville gitt same resultat i begge oppgåvene.'
+            hint: 'Prøv $x = -5$. Kva gjeld då?'
+    generalisering:
+      leietekst: 'Tre ulike situasjonar. Bruk ein test med eitt tal.'
+      oppgaver:
+        - id: st-test-g1
+          stamme: 'Ulikskapen $-3x < 6$ har svaret $x > -2$ eller $x < -2$. Test med $x = 0$. Kva svar er rett?'
+          alternativ:
+            - tekst: '$x > -2$'
+              rett: true
+            - tekst: '$x < -2$'
+              misoppfatning: 'At teiknet ikkje snur. $x = 0$ gir $0 < 6$, men $0 < -2$ er usant.'
+            - tekst: '$x = -2$'
+              misoppfatning: 'At svaret er grensetalet. Testen viser at fleire tal passar, for $0$ gir $0 < 6$.'
+          forklaring: '$x = 0$ gir $-3 \cdot 0 = 0 < 6$, så $0$ må vere med. Då er $x > -2$ rett.'
+        - id: st-test-g2
+          stamme: 'Tabellen viser verdiar av $x^2 + 4$. Har ulikskapen $x^2 + 4 < 0$ løysing?'
+          tabell:
+            hovud: ['$x$', '$x^2 + 4$']
+            rader: [['$-2$', '$8$'], ['$0$', '$4$'], ['$1$', '$5$'], ['$3$', '$13$']]
+          alternativ:
+            - tekst: 'Nei, ingen verdi gir eit tal under $0$.'
+              rett: true
+            - tekst: 'Ja, $x = 0$ er løysinga, for han gir det minste talet.'
+              misoppfatning: 'At det minste talet i tabellen er løysinga. $4$ er ikkje under $0$.'
+            - tekst: 'Ja, negative verdiar av $x$ gjer at ulikskapen stemmer.'
+              misoppfatning: 'At negative $x$ gir negative svar. $x^2$ er alltid $0$ eller meir.'
+          forklaring: '$x^2 \ge 0$, så $x^2 + 4 \ge 4$. Ingen $x$ gir eit tal under $0$.'
+        - id: st-test-g3
+          stamme: 'Ein elev løyste $5 - 2x \le 1$ og fekk $x \le 2$. Kva viser testen $x = 0$?'
+          alternativ:
+            - tekst: 'Svaret er feil.'
+              rett: true
+            - tekst: 'Svaret er rett, for $0 \le 2$ er sant, og $2$ er grensa.'
+              misoppfatning: 'At ein berre testar svaret. Ein må setje $0$ inn i ulikskapen: $5 \le 1$ er usant.'
+            - tekst: 'Testen seier ingenting, for $x = 0$ er ikkje lik grensa $2$.'
+              misoppfatning: 'At testtalet må vere grensa. $0$ passar i svaret, men ikkje i ulikskapen.'
+          forklaring: '$x = 0$ gir $5 - 0 \le 1$, som er usant. Men $0 \le 2$ er sant. Svaret er feil. Rett svar er $x \ge 2$.'
+  - aspekt: lu-som-likning
+    kontrast:
+      leietekst: 'Same tal, ulikt forteikn på $x$. Kva skjer med teiknet?'
+      par:
+        - id: lu-som-likning-k1
+          stamme: 'Løys $3x + 6 < 18$.'
+          alternativ:
+            - tekst: '$x < 4$'
+              rett: true
+            - tekst: '$x > 4$'
+              misoppfatning: 'At teiknet snur når ein flyttar $6$ over. Det snur berre ved deling med eit negativt tal.'
+            - tekst: '$x < 8$'
+              misoppfatning: 'At ein flyttar $6$ over utan å byte forteikn: $3x < 24$.'
+            - tekst: '$x < 12$'
+              misoppfatning: 'At ein gløymer å dele på $3$.'
+          forklaring: 'Trekk frå $6$: $3x < 12$. Del på $3$: $x < 4$. Teiknet står i ro.'
+        - id: lu-som-likning-k2
+          stamme: 'Løys $-3x + 6 < 18$.'
+          alternativ:
+            - tekst: '$x > -4$'
+              rett: true
+            - tekst: '$x < -4$'
+              misoppfatning: 'At teiknet ikkje snur. Ved deling med $-3$ snur det.'
+            - tekst: '$x > 4$'
+              misoppfatning: 'At ein snur teiknet, men gløymer minusteiknet: $12 : (-3) = -4$.'
+            - tekst: '$x > -8$'
+              misoppfatning: 'At ein flyttar $6$ over utan å byte forteikn: $-3x < 24$.'
+          forklaring: 'Trekk frå $6$: $-3x < 12$. Del på $-3$ og snu teiknet: $x > -4$.'
+      kvifor:
+        stamme: 'Kvifor snur teiknet berre i den eine oppgåva?'
+        alternativ:
+          - tekst: 'Berre ved $-3x$ deler ein med eit negativt tal.'
+            rett: true
+          - tekst: 'Teiknet snur når ein flyttar $6$ over til høgre side.'
+            hint: 'Same $6$ i begge. Kva deler du med til slutt?'
+          - tekst: 'Teiknet snur når svaret på $x$ blir eit negativt tal.'
+            hint: 'Det er ikkje svaret som avgjer. Kva deler du med?'
+    generalisering:
+      leietekst: 'Tre ulike situasjonar. Løys som ei likning.'
+      oppgaver:
+        - id: lu-som-likning-g1
+          stamme: 'Løys $2x - 5 \ge 7$.'
+          alternativ:
+            - tekst: '$x \ge 6$'
+              rett: true
+            - tekst: '$x \le 6$'
+              misoppfatning: 'At teiknet snur når ein flyttar $5$ over. Det snur berre ved deling med eit negativt tal.'
+            - tekst: '$x \ge 1$'
+              misoppfatning: 'At ein flyttar $5$ over utan å byte forteikn: $2x \ge 2$.'
+            - tekst: '$x \ge 12$'
+              misoppfatning: 'At ein gløymer å dele på $2$.'
+          forklaring: 'Legg til $5$: $2x \ge 12$. Del på $2$: $x \ge 6$.'
+        - id: lu-som-likning-g2
+          stamme: 'Tabellen viser to mobilabonnement. A er billegast når $80 + 10x < 20 + 25x$, med $x$ GB. Kva er løysinga?'
+          tabell:
+            hovud: ['Abonnement', 'Fast pris (kr)', 'Pris per GB (kr)']
+            rader: [['A', '$80$', '$10$'], ['B', '$20$', '$25$']]
+          alternativ:
+            - tekst: '$x > 4$'
+              rett: true
+            - tekst: '$x < 4$'
+              misoppfatning: 'At teiknet snur når ein flyttar ledd over. Her er det ingen deling med eit negativt tal.'
+            - tekst: '$x > 60$'
+              misoppfatning: 'At ein gløymer å dele $60$ på $15$.'
+          forklaring: 'Trekk frå $20$ og $10x$: $60 < 15x$. Del på $15$: $x > 4$. Ved $x = 5$ er A $130$ kr og B $145$ kr.'
+        - id: lu-som-likning-g3
+          stamme: 'Eit treningssenter tek $300$ kr i startavgift og $50$ kr per time. Du har $900$ kr: $300 + 50x \le 900$. Kva er løysinga for talet på timar $x$?'
+          alternativ:
+            - tekst: '$x \le 12$'
+              rett: true
+            - tekst: '$x \ge 12$'
+              misoppfatning: 'At teiknet snur når ein flyttar $300$ over. Det snur berre ved deling med eit negativt tal.'
+            - tekst: '$x \le 24$'
+              misoppfatning: 'At ein flyttar $300$ over utan å byte forteikn: $50x \le 1200$.'
+            - tekst: '$x \le 18$'
+              misoppfatning: 'At ein gløymer startavgifta og berre deler $900$ på $50$.'
+          forklaring: 'Trekk frå $300$: $50x \le 600$. Del på $50$: $x \le 12$.'
+fusjon:
+  - id: f-ul-1
+    node: 2P/ulikskap
+    del: 1
+    aspekt: [ul-mengd, ul-endepunkt]
+    stamme: 'Ein fornøyelsesbane krev at høgda $h$ (cm) er minst $120$ og under $190$. Kva ulikskap passar?'
+    alternativ:
+      - tekst: '$120 \le h < 190$'
+        rett: true
+      - tekst: '$120 < h \le 190$'
+        misoppfatning: 'At «minst» ikkje tek med $120$, og at «under» tek med $190$. Det er omvendt.'
+        aspekt: ul-endepunkt
+      - tekst: '$120 \le h \le 190$'
+        misoppfatning: 'At «under $190$» tek med $190$. Ved $<$ er grensa ikkje med.'
+        aspekt: ul-endepunkt
+      - tekst: '$h = 120$ eller $h = 190$'
+        misoppfatning: 'At løysinga er berre grensetala. Alle høgder i området passar.'
+        aspekt: ul-mengd
+    forklaring: '«Minst $120$» gir $h \ge 120$. «Under $190$» gir $h < 190$. Saman: $120 \le h < 190$.'
+  - id: f-ul-2
+    node: 2P/ulikskap
+    del: 2
+    aspekt: [ul-mengd, ul-endepunkt]
+    stamme: 'Ein sommarjobb gir $162$ kr per time. Du vil tene minst $3564$ kr. Kva er løysinga for talet på timar $x$?'
+    alternativ:
+      - tekst: '$x \ge 22$'
+        rett: true
+      - tekst: '$x > 22$'
+        misoppfatning: 'At «minst» ikkje tek med grensa. $22$ timar gir akkurat $3564$ kr, og det held.'
+        aspekt: ul-endepunkt
+      - tekst: '$x = 22$'
+        misoppfatning: 'At løysinga er eitt tal. Fleire enn $22$ timar gir òg minst $3564$ kr.'
+        aspekt: ul-mengd
+      - tekst: '$x \ge 577\,368$'
+        misoppfatning: 'At ein gongar $162$ med $3564$ i staden for å dele.'
+    forklaring: '$162x \ge 3564$ gir $x \ge \frac{3564}{162} = 22$. Grensa er med, for $22 \cdot 162 = 3564$.'
+    sjekkliste:
+      - 'Ulikskapen $162x \ge 3564$ står på papiret'
+      - 'Du har delt på $162$'
+      - 'Svaret har rett teikn, $\ge$'
+  - id: f-snu-1
+    node: 2P/snu-teiknet
+    del: 1
+    aspekt: [st-negativ, st-test]
+    stamme: 'Løys $-4x + 3 > 11$. Test svaret med $x = 0$.'
+    alternativ:
+      - tekst: '$x < -2$'
+        rett: true
+      - tekst: '$x > -2$'
+        misoppfatning: 'At teiknet ikkje snur ved deling med $-4$. Testen viser feil: $x = 0$ gir $3 > 11$, som er usant.'
+        aspekt: st-negativ
+      - tekst: '$x < 2$'
+        misoppfatning: 'At ein snur teiknet, men gløymer minusteiknet. Testen viser feil: $0 < 2$, men $3 > 11$ er usant.'
+        aspekt: st-test
+    forklaring: 'Trekk frå $3$: $-4x > 8$. Del på $-4$ og snu teiknet: $x < -2$. Test: $x = 0$ gir $3 > 11$, usant, og $0 < -2$ er usant. Det stemmer.'
+  - id: f-snu-2
+    node: 2P/snu-teiknet
+    del: 2
+    aspekt: [st-negativ, st-test]
+    stamme: 'Du har $2640$ kr på konto og tek ut $165$ kr per veke. Det skal vere minst $495$ kr att etter $x$ veker. Kva er løysinga for talet på veker $x$?'
+    alternativ:
+      - tekst: '$x \le 13$'
+        rett: true
+      - tekst: '$x \ge 13$'
+        misoppfatning: 'At teiknet ikkje snur ved deling med $-165$. Testen $x = 0$ viser feil: $2640 \ge 495$ er sant.'
+        aspekt: st-negativ
+      - tekst: '$x \le 16$'
+        misoppfatning: 'At ein gløymer at $495$ kr skal vere att, og deler berre $2640$ på $165$.'
+        aspekt: st-test
+      - tekst: '$x \le 19$'
+        misoppfatning: 'At ein legg til $495$ i staden for å trekke frå: $\frac{2640 + 495}{165} = 19$.'
+    forklaring: '$2640 - 165x \ge 495$ gir $-165x \ge -2145$. Del på $-165$ og snu teiknet: $x \le 13$. Test: $x = 0$ gir $2640 \ge 495$, sant, og $0 \le 13$ er sant.'
+    sjekkliste:
+      - 'Ulikskapen $2640 - 165x \ge 495$ står på papiret'
+      - 'Du har snudd teiknet ved deling med $-165$'
+      - 'Du har testa svaret med eitt tal'
+  - id: f-lu-1
+    node: 2P/losing-ulikskap
+    del: 1
+    aspekt: [lu-som-likning, ul-endepunkt]
+    stamme: 'Løys $5x - 7 \le 3x + 5$.'
+    alternativ:
+      - tekst: '$x \le 6$'
+        rett: true
+      - tekst: '$x < 6$'
+        misoppfatning: 'At grensa ikkje er med. Ved $\le$ er $6$ med: $5 \cdot 6 - 7 = 23 \le 23$.'
+        aspekt: ul-endepunkt
+      - tekst: '$x \ge 6$'
+        misoppfatning: 'At teiknet snur når ein flyttar ledd over. Det snur berre ved deling med eit negativt tal.'
+        aspekt: lu-som-likning
+      - tekst: '$x \le -1$'
+        misoppfatning: 'At ein reknar $5 - 7$ i staden for å leggje til $7$ til $5$ på høgre side.'
+        aspekt: lu-som-likning
+    forklaring: 'Trekk frå $3x$ og legg til $7$: $2x \le 12$. Del på $2$: $x \le 6$.'
+  - id: f-lu-2
+    node: 2P/losing-ulikskap
+    del: 2
+    aspekt: [lu-som-likning, st-negativ]
+    stamme: 'Saldoen på eit treningskort er $1000 - 85x$ kr etter $x$ timar. Det skal vere minst $200$ kr att. Kor mange heile timar kan du ta?'
+    alternativ:
+      - tekst: '$9$ timar'
+        rett: true
+      - tekst: '$10$ timar'
+        misoppfatning: 'At teiknet ikkje snur ved deling med $-85$. Då får ein $x \ge 9{,}4$ og minst $10$ timar.'
+        aspekt: st-negativ
+      - tekst: '$11$ timar'
+        misoppfatning: 'At ein gløymer at $200$ kr skal vere att, og rundar ned $\frac{1000}{85} \approx 11{,}8$.'
+        aspekt: lu-som-likning
+      - tekst: '$14$ timar'
+        misoppfatning: 'At ein flyttar $200$ over utan å byte forteikn: $\frac{1000 + 200}{85} \approx 14{,}1$.'
+        aspekt: lu-som-likning
+    forklaring: '$1000 - 85x \ge 200$ gir $-85x \ge -800$. Del på $-85$ og snu teiknet: $x \le 9{,}4$. Heile timar: $9$. Då er det $1000 - 765 = 235$ kr att.'
+    sjekkliste:
+      - 'Ulikskapen $1000 - 85x \ge 200$ står på papiret'
+      - 'Du har snudd teiknet ved deling med $-85$'
+      - 'Svaret er avrunda til heile timar, og rett veg'

@@ -1,0 +1,48 @@
+# Kritiske aspekt for Likningar. Dei same aspekta står som `kritisk_aspekt` i sporsmal/likningar.yaml.
+tema: likningar
+aspekt:
+  - id: ll-prove
+    node: 2P/likning-og-losing
+    tekst: 'Løysinga er talet som gjer dei to sidene like. Prøve avgjer.'
+  - id: ls-same-begge
+    node: 2P/losingsstrategi
+    tekst: 'Gjer det same på begge sider, med motsett rekneart.'
+  - id: ls-parentes
+    node: 2P/losingsstrategi
+    tekst: 'Parentes og brøk blir ordna først, og alle ledd blir gonga.'
+  - id: sol-fast-per
+    node: 2P/setje-opp-likning
+    tekst: 'Skil fast beløp frå beløp per eining, og sei kva $x$ står for.'
+  - id: sol-tolk
+    node: 2P/setje-opp-likning
+    tekst: 'Løysinga blir tolka attende i teksten, med eining.'
+  - id: fr-set-inn
+    node: 2P/formelregning
+    tekst: 'Set inn dei kjende tala, og løys for den ukjende.'
+  - id: fr-snu
+    node: 2P/formelregning
+    tekst: 'Snu formelen med motsette operasjonar i rett rekkjefølgje.'
+  - id: lsett-begge
+    node: 2P/likningssett
+    tekst: 'Løysinga er eit par som passar i begge likningane.'
+  - id: lsett-setje-opp
+    node: 2P/likningssett
+    tekst: 'Éi likning for kvar opplysning i teksten.'
+  - id: im-andre
+    node: 2P/innsetjingsmetoden
+    tekst: 'Uttrykket blir sett inn i den andre likninga, med parentes.'
+  - id: gl-x-koordinat
+    node: 2P/grafisk-losing
+    tekst: 'Løysinga er $x$-koordinaten til skjeringspunktet.'
+  - id: cas-tolk
+    node: 2P/losing-med-cas
+    tekst: 'CAS-svaret må tolkast i samanhengen, med eining og rimelegheit.'
+  - id: ag-tal-loysingar
+    node: 2P/andregradslikning
+    tekst: 'Ei andregradslikning kan ha to, éi eller ingen løysingar.'
+  - id: ag-nullpunkt
+    node: 2P/andregradslikning
+    tekst: 'Løysingane er nullpunkta til grafen, og kan sjekkast ved innsetjing.'
+  - id: l2-to-par
+    node: 2P/likningssett-andre-grad
+    tekst: 'Linje og parabel kan ha to skjeringspunkt, og begge para skal med.'

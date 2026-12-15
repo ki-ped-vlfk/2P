@@ -48,8 +48,9 @@ test("starts in the middle of the chain, not at the top or bottom", () => {
 
 test("inference stays inside the topic and skips recall questions", () => {
   const s = run(["prosent", "statistikk"], (q) => [rett(q), true]);
-  assert.equal(s.status["2P/likning-og-losing"], undefined);
-  assert.equal(s.status["2P/grafisk-losing"], undefined);
+  // Nodes outside the chosen topics and their prerequisites are never touched.
+  assert.equal(s.status["2P/ulikskap"], undefined);
+  assert.equal(s.status["2P/andregradsulikskap"], undefined);
   const s13 = s.svar.find((x) => x.id === "s13");
   if (s13) assert.equal(s.status["2P/kvartilar"]?.kjelde ?? "testa", "testa");
 });

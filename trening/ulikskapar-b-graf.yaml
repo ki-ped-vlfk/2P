@@ -1,0 +1,357 @@
+# Trening: grafisk ulikskap, ulikskap med CAS og andregradsulikskap. Sjå trening/README.md for formatet.
+tema: ulikskapar
+sett:
+  - aspekt: gu-omrade
+    kontrast:
+      leietekst: 'Same tabell, same grafar. Kva er ulikt?'
+      par:
+        - id: gu-omrade-k1
+          stamme: 'Tabellen viser to rette linjer $f$ og $g$. For kva $x$ er $f(x) < g(x)$?'
+          tabell:
+            hovud: ['$x$', '$f(x)$', '$g(x)$']
+            rader: [['$0$', '$1$', '$4$'], ['$3$', '$7$', '$7$'], ['$6$', '$13$', '$10$']]
+          alternativ:
+            - tekst: '$x < 3$'
+              rett: true
+            - tekst: '$x > 3$'
+              misoppfatning: 'At ein les av feil graf. For $x > 3$ ligg $f$ over $g$, ikkje under.'
+            - tekst: '$x = 3$'
+              misoppfatning: 'At skjeringspunktet er løysinga. Der er $f(x) = g(x)$, og det er berre grensa.'
+            - tekst: '$x < 7$'
+              misoppfatning: 'At $y$-verdien i skjeringspunktet er grensa. Grensa er $x$-verdien, $x = 3$.'
+          forklaring: 'Linjene skjer kvarandre i $x = 3$. Til venstre for det er $f(x) < g(x)$, for eksempel $1 < 4$ ved $x = 0$.'
+        - id: gu-omrade-k2
+          stamme: 'Tabellen viser to rette linjer $f$ og $g$. For kva $x$ er $f(x) > g(x)$?'
+          tabell:
+            hovud: ['$x$', '$f(x)$', '$g(x)$']
+            rader: [['$0$', '$1$', '$4$'], ['$3$', '$7$', '$7$'], ['$6$', '$13$', '$10$']]
+          alternativ:
+            - tekst: '$x > 3$'
+              rett: true
+            - tekst: '$x < 3$'
+              misoppfatning: 'At ein les av feil graf. For $x < 3$ ligg $f$ under $g$, ikkje over.'
+            - tekst: '$x = 3$'
+              misoppfatning: 'At skjeringspunktet er løysinga. Der er $f(x) = g(x)$, og det er berre grensa.'
+            - tekst: '$x > 7$'
+              misoppfatning: 'At $y$-verdien i skjeringspunktet er grensa. Grensa er $x$-verdien, $x = 3$.'
+          forklaring: 'Linjene skjer kvarandre i $x = 3$. Til høgre for det er $f(x) > g(x)$, for eksempel $13 > 10$ ved $x = 6$.'
+      kvifor:
+        stamme: 'Same tabell begge gonger. Kvifor er svaret ulikt?'
+        alternativ:
+          - tekst: 'Ulik graf skal ligge øvst, så sida av $x = 3$ byter.'
+            rett: true
+          - tekst: 'Skjeringspunktet er løysinga i den eine oppgåva, men ikkje i den andre.'
+            hint: 'Skjeringspunktet er berre grensa i begge.'
+          - tekst: 'Tabellen endrar seg når ein byter teikn, så grafane flyttar seg òg.'
+            hint: 'Tabellen er den same i begge oppgåvene.'
+    generalisering:
+      leietekst: 'Tre ulike situasjonar. Kva $x$ passar?'
+      oppgaver:
+        - id: gu-omrade-g1
+          stamme: 'Grafane til $f$ og $g$ skjer kvarandre i $x = 5$. For $x > 5$ ligg $f$ over $g$. For kva $x$ er $f(x) < g(x)$?'
+          alternativ:
+            - tekst: '$x < 5$'
+              rett: true
+            - tekst: '$x > 5$'
+              misoppfatning: 'At ein les av feil graf. For $x > 5$ ligg $f$ over $g$.'
+            - tekst: '$x = 5$'
+              misoppfatning: 'At skjeringspunktet er løysinga. Det er berre grensa.'
+          forklaring: 'For $x > 5$ ligg $f$ over $g$, så for $x < 5$ ligg $f$ under $g$. Løysinga er $x < 5$.'
+        - id: gu-omrade-g2
+          stamme: 'Tabellen viser prisen i kroner for to abonnement etter $x$ månader. Prisane veks jamt. For kva $x$ er A billegare enn B?'
+          tabell:
+            hovud: ['$x$', 'A', 'B']
+            rader: [['$0$', '$100$', '$40$'], ['$2$', '$140$', '$100$'], ['$6$', '$220$', '$220$']]
+          alternativ:
+            - tekst: '$x > 6$'
+              rett: true
+            - tekst: '$x < 6$'
+              misoppfatning: 'At ein les av feil graf. A startar høgare og veks saktare, så A ligg først under B etter $x = 6$.'
+            - tekst: '$x = 6$'
+              misoppfatning: 'At skjeringspunktet er løysinga. Der er prisane like, og det er berre grensa.'
+            - tekst: '$x > 220$'
+              misoppfatning: 'At prisen i skjeringspunktet er grensa. Grensa er talet på månader, $x = 6$.'
+          forklaring: 'Prisane er like ved $x = 6$. Før det er A dyrast ($100 > 40$), og B veks raskast, så A er billegast for $x > 6$.'
+        - id: gu-omrade-g3
+          stamme: 'Temperaturen inne stig, og temperaturen ute søkk. Grafane skjer kvarandre $4$ timar etter kl. 12. For kva $x$ timar etter kl. 12 er det kaldare inne enn ute?'
+          alternativ:
+            - tekst: '$x < 4$'
+              rett: true
+            - tekst: '$x > 4$'
+              misoppfatning: 'At ein les av feil graf. Etter $x = 4$ er det varmare inne enn ute.'
+            - tekst: '$x = 4$'
+              misoppfatning: 'At skjeringspunktet er løysinga. Då er temperaturen lik, og det er berre grensa.'
+          forklaring: 'Inne stig og ute søkk, så inne er kaldast før skjeringspunktet. Løysinga er $x < 4$.'
+  - aspekt: uc-tolk
+    kontrast:
+      leietekst: 'Same medlemskap, same CAS-linje. Kva er ulikt?'
+      par:
+        - id: uc-tolk-k1
+          stamme: 'Eit medlemskap kostar $100$ kr fast og $20$ kr per økt. CAS: `Løs(100 + 20x < 300)` gir `x < 10`. Kor mange økter kan ein ta og betale mindre enn $300$ kr?'
+          alternativ:
+            - tekst: 'Høgst $9$ økter'
+              rett: true
+            - tekst: 'Høgst $10$ økter'
+              misoppfatning: 'At endepunktet er med. Ved $x = 10$ blir prisen akkurat $300$ kr, ikkje mindre.'
+              aspekt: ul-endepunkt
+            - tekst: 'Minst $10$ økter'
+              misoppfatning: 'At ein les teiknet feil veg. `x < 10` gir færre enn $10$ økter.'
+          forklaring: '`x < 10` betyr færre enn $10$ økter. Økter er heile tal, så høgst $9$. Test: $100 + 20 \cdot 9 = 280 < 300$.'
+        - id: uc-tolk-k2
+          stamme: 'Eit medlemskap kostar $100$ kr fast og $20$ kr per økt. CAS: `Løs(100 + 20x <= 300)` gir `x <= 10`. Kor mange økter kan ein ta og betale høgst $300$ kr?'
+          alternativ:
+            - tekst: 'Høgst $10$ økter'
+              rett: true
+            - tekst: 'Høgst $9$ økter'
+              misoppfatning: 'At endepunktet ikkje er med. Ved $\le$ er $x = 10$ med, og prisen er akkurat $300$ kr.'
+              aspekt: ul-endepunkt
+            - tekst: 'Minst $10$ økter'
+              misoppfatning: 'At ein les teiknet feil veg. `x <= 10` gir høgst $10$ økter.'
+          forklaring: '`x <= 10` betyr høgst $10$ økter. Test: $100 + 20 \cdot 10 = 300 \le 300$.'
+      kvifor:
+        stamme: 'Same medlemskap, same grense. Kvifor er svaret ulikt?'
+        alternativ:
+          - tekst: 'Berre ved $\le$ er $x = 10$ med.'
+            rett: true
+          - tekst: 'CAS rundar av svaret ulikt etter kva teikn ein skriv inn.'
+            hint: 'CAS rundar ikkje av her. Sjå på teiknet.'
+          - tekst: 'Prisen per økt er ulik i dei to oppgåvene, så grensa flyttar seg.'
+            hint: 'Prisane og grensa er like i begge.'
+    generalisering:
+      leietekst: 'Tre CAS-svar. Kva tyder dei i samanhengen?'
+      oppgaver:
+        - id: uc-tolk-g1
+          stamme: 'Ei jente har $2000$ kr og brukar $150$ kr per veke. CAS: `Løs(2000 - 150x > 500)` gir `x < 10`. Kor lenge har ho meir enn $500$ kr att?'
+          alternativ:
+            - tekst: 'Færre enn $10$ veker'
+              rett: true
+            - tekst: 'Opp til og med $10$ veker'
+              misoppfatning: 'At endepunktet er med. Ved $x = 10$ er det akkurat $500$ kr att, ikkje meir enn.'
+              aspekt: ul-endepunkt
+            - tekst: 'Fleire enn $10$ veker'
+              misoppfatning: 'At ein les teiknet feil veg. `x < 10` gir færre enn $10$ veker.'
+            - tekst: 'Akkurat $10$ veker'
+              misoppfatning: 'At svaret er eitt tal. Løysinga er alle $x$ under $10$.'
+              aspekt: ul-mengd
+          forklaring: '`x < 10` betyr færre enn $10$ veker. Test: $x = 5$ gir $2000 - 750 = 1250 > 500$.'
+        - id: uc-tolk-g2
+          stamme: 'Ei jente har $1000$ kr og tener $400$ kr per dag. Ho vil ha meir enn $9000$ kr. Kor mange dagar må ho jobbe?'
+          tabell:
+            hovud: ['Inntasting', 'CAS-svar']
+            rader: [['`Løs(1000 + 400x > 9000)`', '`x > 20`']]
+          alternativ:
+            - tekst: 'Over $20$ dagar'
+              rett: true
+            - tekst: 'Minst $20$ dagar'
+              misoppfatning: 'At endepunktet er med. Etter $20$ dagar har ho akkurat $9000$ kr, ikkje meir.'
+              aspekt: ul-endepunkt
+            - tekst: 'Færre enn $20$ dagar'
+              misoppfatning: 'At ein les teiknet feil veg. `x > 20` gir fleire enn $20$ dagar.'
+          forklaring: '`x > 20` betyr over $20$ dagar. Test: $x = 20$ gir $9000$, og det er ikkje meir enn $9000$.'
+        - id: uc-tolk-g3
+          stamme: 'Ein konto har $500$ kr og får $20$ kr per dag, der $x \ge 0$. Ho vil ha meir enn $440$ kr. CAS: `Løs(500 + 20x > 440)` gir `x > -3`. Kva tyder det?'
+          alternativ:
+            - tekst: 'Det stemmer for alle dagar'
+              rett: true
+            - tekst: 'Ho må vente i meir enn $3$ dagar først'
+              misoppfatning: 'At ein les $-3$ som $3$. Negative dagar finst ikkje, så alle $x \ge 0$ passar.'
+            - tekst: 'Ulikskapen har inga løysing, for tid kan ikkje vere negativ'
+              misoppfatning: 'At eit negativt tal i svaret gir inga løysing. Alle $x \ge 0$ er større enn $-3$.'
+          forklaring: 'Alle $x \ge 0$ er større enn $-3$. Test: $x = 0$ gir $500 > 440$, sant frå første dag.'
+  - aspekt: au-mellom-utanfor
+    kontrast:
+      leietekst: 'Same parabel, same nullpunkt. Kva er ulikt?'
+      par:
+        - id: au-mellom-utanfor-k1
+          stamme: 'Ein parabel opnar oppover og har nullpunkt i $x = 1$ og $x = 5$. For kva $x$ er $f(x) < 0$?'
+          alternativ:
+            - tekst: '$1 < x < 5$'
+              rett: true
+            - tekst: '$x < 1$ eller $x > 5$'
+              misoppfatning: 'At ein vel utanfor nullpunkta. Parabelen er under aksen mellom nullpunkta når han opnar oppover.'
+            - tekst: '$1 \le x \le 5$'
+              misoppfatning: 'At nullpunkta er med. Der er $f(x) = 0$, og det er ikkje mindre enn $0$.'
+              aspekt: ul-endepunkt
+          forklaring: 'Parabelen opnar oppover, så han er under aksen mellom nullpunkta. Test: $x = 3$ gir ein negativ verdi.'
+        - id: au-mellom-utanfor-k2
+          stamme: 'Ein parabel opnar oppover og har nullpunkt i $x = 1$ og $x = 5$. For kva $x$ er $f(x) > 0$?'
+          alternativ:
+            - tekst: '$x < 1$ eller $x > 5$'
+              rett: true
+            - tekst: '$1 < x < 5$'
+              misoppfatning: 'At ein vel mellom nullpunkta. Parabelen er over aksen utanfor nullpunkta når han opnar oppover.'
+            - tekst: '$x \le 1$ eller $x \ge 5$'
+              misoppfatning: 'At nullpunkta er med. Der er $f(x) = 0$, og det er ikkje større enn $0$.'
+              aspekt: ul-endepunkt
+          forklaring: 'Parabelen opnar oppover, så han er over aksen utanfor nullpunkta. Test: $x = 0$ gir ein positiv verdi.'
+      kvifor:
+        stamme: 'Same parabel, same nullpunkt. Kvifor er svaret ulikt?'
+        alternativ:
+          - tekst: 'Under aksen er mellom nullpunkta, over er utanfor.'
+            rett: true
+          - tekst: 'Nullpunkta flyttar seg når ein byter teikn, så svaret flyttar seg òg.'
+            hint: 'Nullpunkta er dei same i begge oppgåvene.'
+          - tekst: 'Parabelen opnar oppover i den eine oppgåva og nedover i den andre.'
+            hint: 'Parabelen er den same i begge oppgåvene.'
+    generalisering:
+      leietekst: 'Tre situasjonar. Kva $x$ passar?'
+      oppgaver:
+        - id: au-mellom-utanfor-g1
+          stamme: 'Høgda $h(x)$ meter til ein ball er ein parabel som opnar nedover og har nullpunkt i $x = 0$ og $x = 4$ sekund. Når er $h(x) > 0$?'
+          alternativ:
+            - tekst: '$0 < x < 4$'
+              rett: true
+            - tekst: '$x < 0$ eller $x > 4$'
+              misoppfatning: 'At ein vel utanfor fordi teiknet er $>$. Parabelen opnar nedover, så han er over aksen mellom nullpunkta.'
+            - tekst: '$x > 4$'
+              misoppfatning: 'At berre eitt område utanfor nullpunkta passar. Ballen er over bakken mellom nullpunkta.'
+          forklaring: 'Parabelen opnar nedover, så han er over aksen mellom nullpunkta. Løysinga er $0 < x < 4$.'
+        - id: au-mellom-utanfor-g2
+          stamme: 'Tabellen viser ein parabel $f$ som opnar oppover. For kva $x$ er $f(x) > 0$?'
+          tabell:
+            hovud: ['$x$', '$f(x)$']
+            rader: [['$0$', '$3$'], ['$1$', '$0$'], ['$2$', '$-1$'], ['$3$', '$0$'], ['$4$', '$3$']]
+          alternativ:
+            - tekst: '$x < 1$ eller $x > 3$'
+              rett: true
+            - tekst: '$1 < x < 3$'
+              misoppfatning: 'At ein les av der verdiane er under null. Der er $f(x) < 0$, ikkje større enn $0$.'
+            - tekst: '$x \le 1$ eller $x \ge 3$'
+              misoppfatning: 'At nullpunkta er med. Der er $f(x) = 0$, og det er ikkje større enn $0$.'
+              aspekt: ul-endepunkt
+          forklaring: 'Nullpunkta er $x = 1$ og $x = 3$. Verdien er positiv utanfor dei, for eksempel $f(0) = 3$ og $f(4) = 3$.'
+        - id: au-mellom-utanfor-g3
+          stamme: 'Fortenesta $F(x)$ kroner ved $x$ selde billettar er ein parabel som opnar nedover. Nullpunkta er $x = 20$ og $x = 80$. For kva $x$ er det tap, altså $F(x) < 0$?'
+          alternativ:
+            - tekst: '$x < 20$ eller $x > 80$'
+              rett: true
+            - tekst: '$20 < x < 80$'
+              misoppfatning: 'At ein vel mellom nullpunkta fordi teiknet er $<$. Når parabelen opnar nedover, er han over aksen der.'
+            - tekst: '$x \le 20$ eller $x \ge 80$'
+              misoppfatning: 'At nullpunkta er med. Der er $F(x) = 0$, ikkje tap.'
+              aspekt: ul-endepunkt
+          forklaring: 'Parabelen opnar nedover, så han er under aksen utanfor nullpunkta. Løysinga er $x < 20$ eller $x > 80$.'
+fusjon:
+  - id: f-gu-1
+    node: 2P/grafisk-ulikskap
+    del: 1
+    aspekt: [gu-omrade, ul-endepunkt]
+    stamme: 'Tabellen viser to rette linjer $f$ og $g$. Kva er løysinga av $f(x) \le g(x)$?'
+    tabell:
+      hovud: ['$x$', '$f(x)$', '$g(x)$']
+      rader: [['$1$', '$3$', '$-1$'], ['$2$', '$4$', '$2$'], ['$3$', '$5$', '$5$'], ['$4$', '$6$', '$8$'], ['$5$', '$7$', '$11$']]
+    alternativ:
+      - tekst: '$x \ge 3$'
+        rett: true
+      - tekst: '$x > 3$'
+        misoppfatning: 'At endepunktet ikkje er med. Ved $\le$ er skjeringspunktet $x = 3$ med.'
+        aspekt: ul-endepunkt
+      - tekst: '$x \le 3$'
+        misoppfatning: 'At ein les av feil graf. For $x < 3$ ligg $f$ over $g$.'
+        aspekt: gu-omrade
+      - tekst: '$x = 3$'
+        misoppfatning: 'At skjeringspunktet er heile løysinga. Det er berre eitt endepunkt.'
+        aspekt: gu-omrade
+    forklaring: 'Linjene skjer kvarandre i $x = 3$. For $x > 3$ er $f(x) < g(x)$, og ved $x = 3$ er dei like. Løysinga er $x \ge 3$.'
+  - id: f-gu-2
+    node: 2P/grafisk-ulikskap
+    del: 2
+    aspekt: [gu-omrade, lu-som-likning]
+    stamme: 'Tabellen viser vassmengda i liter i to tankar etter $x$ minutt. Mengdene veks jamt. Kor lenge er det meir vatn i A enn i B?'
+    tabell:
+      hovud: ['$x$', 'A', 'B']
+      rader: [['$0$', '$312$', '$96$'], ['$4$', '$424$', '$316$']]
+    alternativ:
+      - tekst: '$x < 8$'
+        rett: true
+      - tekst: '$x > 8$'
+        misoppfatning: 'At ein les av feil graf. A startar høgast, men B veks raskare og tek att etter $x = 8$.'
+        aspekt: gu-omrade
+      - tekst: '$x = 8$'
+        misoppfatning: 'At skjeringspunktet er løysinga. Då er mengdene like, og det er berre grensa.'
+        aspekt: gu-omrade
+      - tekst: '$x < 2{,}6$'
+        misoppfatning: 'At ein legg saman stigningstala i staden for å trekkje dei frå kvarandre: $\frac{216}{28 + 55} \approx 2{,}6$.'
+        aspekt: lu-som-likning
+    forklaring: 'A aukar med $\frac{424 - 312}{4} = 28$ L per minutt og B med $\frac{316 - 96}{4} = 55$ L per minutt. Like ved $312 + 28x = 96 + 55x$, altså $216 = 27x$ og $x = 8$. A har mest vatn før $x = 8$.'
+    sjekkliste:
+      - 'Stigningstala til A og B er rekna ut'
+      - 'Likninga for kvar mengdene er like er løyst'
+      - 'Svaret har ei ulikskap og ei svarsetning'
+  - id: f-uc-1
+    node: 2P/ulikskap-cas
+    del: 1
+    aspekt: [uc-tolk, ul-endepunkt]
+    stamme: 'Ei jente har $60$ kr og kjøper kaffi til $20$ kr koppen. CAS: `Løs(60 - 20x >= 0)` gir `x <= 3`. Kor mange koppar kan ho kjøpe?'
+    alternativ:
+      - tekst: 'Høgst $3$ koppar'
+        rett: true
+      - tekst: 'Færre enn $3$ koppar'
+        misoppfatning: 'At endepunktet ikkje er med. Ved $\le$ er $x = 3$ med, og då brukar ho akkurat $60$ kr.'
+        aspekt: ul-endepunkt
+      - tekst: 'Minst $3$ koppar'
+        misoppfatning: 'At ein les teiknet feil veg. `x <= 3` gir høgst $3$ koppar.'
+        aspekt: uc-tolk
+    forklaring: '`x <= 3` betyr høgst $3$ koppar. Test: $3 \cdot 20 = 60$ kr er akkurat nok.'
+  - id: f-uc-2
+    node: 2P/ulikskap-cas
+    del: 2
+    aspekt: [uc-tolk, au-mellom-utanfor]
+    stamme: 'Overskotet er $O(x) = -2x^2 + 60x - 400$ tusen kr ved $x$ produserte einingar. CAS: `Løs(-2x^2 + 60x - 400 > 0)` gir `10 < x < 20`. Kva er det største heile talet $x$ som gir overskot?'
+    alternativ:
+      - tekst: '$19$'
+        rett: true
+      - tekst: '$20$'
+        misoppfatning: 'At endepunktet er med. Ved $x = 20$ er overskotet $0$, ikkje positivt.'
+        aspekt: ul-endepunkt
+      - tekst: '$15$'
+        misoppfatning: 'At det største overskotet gir den største $x$. $x = 15$ er toppunktet, midt mellom nullpunkta.'
+        aspekt: uc-tolk
+    forklaring: '`10 < x < 20` gir overskot mellom $10$ og $20$ utan endepunkta. Største heile tal er $19$. Test: $O(19) = -722 + 1140 - 400 = 18 > 0$.'
+    sjekkliste:
+      - 'CAS-svaret er lese som eit område utan endepunkt'
+      - 'Du har testa svaret ditt med ein verdi'
+      - 'Svaret har svarsetning'
+  - id: f-au-1
+    node: 2P/andregradsulikskap
+    del: 1
+    aspekt: [au-mellom-utanfor, ul-endepunkt]
+    stamme: 'Ein parabel opnar oppover og har nullpunkt i $x = -2$ og $x = 3$. Kva er løysinga av $f(x) \le 0$?'
+    alternativ:
+      - tekst: '$-2 \le x \le 3$'
+        rett: true
+      - tekst: '$x \le -2$ eller $x \ge 3$'
+        misoppfatning: 'At ein vel utanfor nullpunkta. Parabelen er under aksen mellom nullpunkta når han opnar oppover.'
+        aspekt: au-mellom-utanfor
+      - tekst: '$-2 < x < 3$'
+        misoppfatning: 'At nullpunkta ikkje er med. Ved $\le$ er $f(x) = 0$ med.'
+        aspekt: ul-endepunkt
+      - tekst: '$x < -2$ eller $x > 3$'
+        misoppfatning: 'At ein vel utanfor, og at nullpunkta ikkje er med. Begge delar er feil.'
+        aspekt: au-mellom-utanfor
+    forklaring: 'Parabelen opnar oppover, så han er under aksen mellom nullpunkta. Ved $\le$ er nullpunkta med: $-2 \le x \le 3$.'
+  - id: f-au-2
+    node: 2P/andregradsulikskap
+    del: 2
+    aspekt: [au-mellom-utanfor, ul-endepunkt]
+    stamme: 'Fortenesta $F(x)$ tusen kr er ein parabel som opnar nedover, og $x$ er talet på selde einingar. Tabellen viser verdiar. Kor mange heile verdiar av $x$ gir overskot, altså $F(x) > 0$?'
+    tabell:
+      hovud: ['$x$', '$F(x)$']
+      rader: [['$0$', '$-150$'], ['$10$', '$0$'], ['$20$', '$50$'], ['$30$', '$0$'], ['$40$', '$-150$']]
+    alternativ:
+      - tekst: '$19$'
+        rett: true
+      - tekst: '$21$'
+        misoppfatning: 'At nullpunkta er med. Ved $x = 10$ og $x = 30$ er $F(x) = 0$, ikkje overskot.'
+        aspekt: ul-endepunkt
+      - tekst: '$20$'
+        misoppfatning: 'At ein tel $30 - 10$. Utan endepunkta er det $30 - 10 - 1 = 19$ heile tal.'
+        aspekt: ul-endepunkt
+      - tekst: '$22$'
+        misoppfatning: 'At ein tel dei heile tala utanfor nullpunkta, frå $0$ til $10$ og frå $30$ til $40$. Der er $F(x) \le 0$.'
+        aspekt: au-mellom-utanfor
+    forklaring: 'Nullpunkta er $x = 10$ og $x = 30$. Parabelen opnar nedover og er over aksen mellom dei: $10 < x < 30$. Heile tal frå $11$ til $29$ er $19$ stykke.'
+    sjekkliste:
+      - 'Nullpunkta er lesne av frå tabellen'
+      - 'Ulikskapen er sett opp med riktig teikn'
+      - 'Svaret har svarsetning'

@@ -1,0 +1,27 @@
+# Kritiske aspekt for Ulikskapar. Dei same aspekta står som `kritisk_aspekt` i sporsmal/ulikskapar.yaml.
+tema: ulikskapar
+aspekt:
+  - id: ul-mengd
+    node: 2P/ulikskap
+    tekst: 'Løysinga er alle tala i eit område, ikkje eitt tal.'
+  - id: ul-endepunkt
+    node: 2P/ulikskap
+    tekst: 'Endepunktet er berre med ved $\ge$ og $\le$.'
+  - id: st-negativ
+    node: 2P/snu-teiknet
+    tekst: 'Teiknet snur berre når ein gongar eller deler med eit negativt tal.'
+  - id: st-test
+    node: 2P/snu-teiknet
+    tekst: 'Ein test med eitt tal viser om svaret kan stemme, og om ulikskapen har løysing.'
+  - id: lu-som-likning
+    node: 2P/losing-ulikskap
+    tekst: 'Ulikskapen blir løyst som ei likning, og teiknet står i ro ved pluss, minus og positive tal.'
+  - id: gu-omrade
+    node: 2P/grafisk-ulikskap
+    tekst: 'Løysinga er området der den eine grafen ligg under den andre. Skjeringspunktet er berre grensa.'
+  - id: uc-tolk
+    node: 2P/ulikskap-cas
+    tekst: 'CAS-svaret blir lese nøye: retning, endepunkt og kva det tyder i samanhengen.'
+  - id: au-mellom-utanfor
+    node: 2P/andregradsulikskap
+    tekst: 'Løysinga ligg mellom nullpunkta eller utanfor dei, alt etter teiknet.'
