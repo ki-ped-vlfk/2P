@@ -1,0 +1,131 @@
+# Trening: store oppgåver i datasett og presentasjon. Sjå trening/README.md for formatet.
+tema: datasett
+store:
+  - id: s-dat-1
+    del: 1
+    nodar: [2P/statistisk-undersoking]
+    tekst:
+      - {t: 'Ein skule med '}
+      - {t: '$400$ elevar', rolle: fakta}
+      - {t: ' vil vite kor mange som tek buss til skulen. Ein måndag morgon spør rektor '}
+      - {t: '$50$ elevar som står på busshaldeplassen', rolle: fakta}
+      - {t: ', og '}
+      - {t: '$40$ av dei seier at dei tek buss', rolle: fakta}
+      - {t: '. '}
+      - {t: 'Undersøkinga tok $10$ minutt. ', rolle: stoy}
+      - {t: 'Skulen har $12$ bussruter inn til tettstaden. ', rolle: stoy}
+      - {t: 'Kva kan ein konkludere om bussbruken blant elevane?', rolle: sporsmal}
+    grep:
+      sporsmal:
+        alternativ:
+          - {tekst: 'Kva utvalet viser om elevane', rett: true}
+          - {tekst: 'Kor lang tid undersøkinga tok', hint: 'Spørsmålet gjeld kva ein kan konkludere, ikkje tida.'}
+          - {tekst: 'Kor mange bussruter skulen har', hint: 'Spørsmålet gjeld bussbruken til elevane.'}
+      greia:
+        alternativ:
+          - {tekst: 'Utval i ei undersøking', rett: true}
+          - {tekst: 'Val av diagramtype', hint: 'Oppgåva nemner ikkje noko diagram.'}
+          - {tekst: 'Prosentpoeng mellom to år', hint: 'Det er berre éi undersøking.'}
+      plan:
+        alternativ:
+          - {tekst: 'Rekne delen, sjå kven som er spurde', rett: true}
+          - {tekst: 'Rekne delen og gonge han med $400$ for å få svaret for alle', hint: 'Kven som er spurde, avgjer om ein kan overføre delen.'}
+          - {tekst: 'Rekne kor mange som ikkje tek buss', hint: 'Spørsmålet gjeld dei som tek buss.'}
+    svar:
+      alternativ:
+        - tekst: '$80\,\%$ av dei spurde tek buss, men utvalet er skeivt'
+          rett: true
+        - tekst: '$320$ av dei $400$ elevane tek buss, fordi $80\,\%$ av $400$ er $320$'
+          misoppfatning: 'At delen i utvalet gjeld alle elevane. Dei som står på busshaldeplassen, tek oftare buss enn andre.'
+          aspekt: su-utval
+        - tekst: '$20\,\%$ av dei spurde tek buss'
+          misoppfatning: 'At ein finn delen som ikkje tek buss. Det er $\frac{10}{50} = 20\,\%$, men spørsmålet gjeld dei som tek buss.'
+        - tekst: '$40\,\%$ av dei spurde tek buss, fordi $40$ svarte ja'
+          misoppfatning: 'At talet på elevar er prosenten. Delen er $\frac{40}{50}$.'
+      forklaring: 'Delen i utvalet er $\frac{40}{50} = 0{,}8 = 80\,\%$. Utvalet er elevar på busshaldeplassen, og dei tek oftare buss enn andre. Ein kan difor ikkje overføre delen til alle $400$ elevane.'
+
+  - id: s-dat-2
+    del: 2
+    nodar: [2P/velje-diagram]
+    tekst:
+      - {t: 'Ei lokalavis viser eit søylediagram over gjennomsnittleg månadsleige for ein einroms i ein kommune. Søyla for 2020 viser '}
+      - {t: '$9200$ kr', rolle: fakta}
+      - {t: ', og søyla for 2025 viser '}
+      - {t: '$9750$ kr', rolle: fakta}
+      - {t: '. Den loddrette aksen startar på '}
+      - {t: '$9000$ kr', rolle: fakta}
+      - {t: '. '}
+      - {t: 'Kommunen har $12\,400$ innbyggjarar. ', rolle: stoy}
+      - {t: 'I nabokommunen var leiga $10\,100$ kr i 2025. ', rolle: stoy}
+      - {t: 'Kor mange prosent har leiga i røynda auka frå 2020 til 2025?', rolle: sporsmal}
+    grep:
+      sporsmal:
+        alternativ:
+          - {tekst: 'Den verkelege prosentvise auken i leiga', rett: true}
+          - {tekst: 'Kor mange gonger høgare 2025-søyla ser ut', hint: 'Spørsmålet gjeld den verkelege auken, ikkje korleis søylene ser ut.'}
+          - {tekst: 'Kor mykje dyrare leiga er enn i nabokommunen', hint: 'Spørsmålet gjeld utviklinga i same kommune.'}
+      greia:
+        alternativ:
+          - {tekst: 'Avkorta akse', rett: true}
+          - {tekst: 'Val av diagramtype', hint: 'Diagrammet er alt valt. Spørsmålet gjeld kva det viser.'}
+          - {tekst: 'Prosentpoeng', hint: 'Her er ikkje to prosenttal å samanlikne.'}
+      plan:
+        alternativ:
+          - {tekst: 'Auken i kroner delt på $9200$', rett: true}
+          - {tekst: 'Høgdene frå aksestarten $9000$, delte på kvarandre', hint: 'Då får du kor høg søyla ser ut, ikkje den verkelege auken.'}
+          - {tekst: 'Auken i kroner delt på $9750$', hint: 'Startverdien er leiga i 2020.'}
+    svar:
+      alternativ:
+        - tekst: '$6{,}0\,\%$'
+          rett: true
+        - tekst: '$275\,\%$'
+          misoppfatning: 'At auken er den søylene viser. Høgdene frå aksestarten er $200$ og $750$, og $\frac{750}{200} = 3{,}75$ gir $275\,\%$ i høgda, ikkje i leiga.'
+          aspekt: vd-akse
+        - tekst: '$5{,}6\,\%$'
+          misoppfatning: 'At ein kan dele endringa på den nye leiga. Ein deler på leiga i 2020.'
+        - tekst: '$550\,\%$'
+          misoppfatning: 'At auken i kroner er prosenten. $550$ kr må setjast i forhold til $9200$ kr.'
+      forklaring: 'Auken er $9750 - 9200 = 550$ kr. $\frac{550}{9200} \approx 0{,}060 = 6{,}0\,\%$. Aksen startar på $9000$, så søyla for 2025 ser $3{,}75$ gonger så høg ut som søyla for 2020.'
+
+  - id: s-dat-3
+    del: 2
+    nodar: [2P/presentere-funn]
+    tekst:
+      - {t: 'Ein kommune tel kor mange som reiser med buss i løpet av eit år. I '}
+      - {t: '2022 var det $184\,000$ reiser', rolle: fakta}
+      - {t: ', og i '}
+      - {t: '2024 var det $201\,000$ reiser', rolle: fakta}
+      - {t: '. Kommunen gjorde bussen gratis for ungdom i '}
+      - {t: '2023', rolle: fakta}
+      - {t: '. '}
+      - {t: 'Ein enkeltbillett kosta $42$ kr i 2022. ', rolle: stoy}
+      - {t: 'Det var $15$ bussruter båe åra. ', rolle: stoy}
+      - {t: 'Kor mange prosent auka talet på reiser frå 2022 til 2024, og kva kan ein konkludere?', rolle: sporsmal}
+    grep:
+      sporsmal:
+        alternativ:
+          - {tekst: 'Prosentauken og kva tala viser', rett: true}
+          - {tekst: 'Kor mange som reiser gratis i 2024', hint: 'Spørsmålet gjeld heile talet på reiser.'}
+          - {tekst: 'Kor mykje billettane kostar i 2024', hint: 'Spørsmålet gjeld talet på reiser, ikkje prisen.'}
+      greia:
+        alternativ:
+          - {tekst: 'Presentere funn frå to år', rett: true}
+          - {tekst: 'Skeivt utval i ei spørjeundersøking', hint: 'Kommunen har talt alle reiser, ikkje spurt eit utval.'}
+          - {tekst: 'Val mellom søyle og sektor', hint: 'Oppgåva spør ikkje etter noko diagram.'}
+      plan:
+        alternativ:
+          - {tekst: 'Auken delt på talet for 2022', rett: true}
+          - {tekst: 'Auken delt på talet for 2024, som er det nyaste', hint: 'Startverdien er talet for 2022.'}
+          - {tekst: 'Dele $201\,000$ på $184\,000$ og svare med det', hint: 'Då får du forholdet, ikkje auken i prosent.'}
+    svar:
+      alternativ:
+        - tekst: '$9{,}2\,\%$ auke; årsaka går ikkje fram av tala'
+          rett: true
+        - tekst: '$9{,}2\,\%$ auke, og gratis buss for ungdom er årsaka til auken'
+          misoppfatning: 'At det som skjedde før auken, er årsaka. Tala viser ikkje kvifor reisene auka.'
+          aspekt: pf-konklusjon
+        - tekst: '$8{,}5\,\%$ auke; årsaka går ikkje fram av tala'
+          misoppfatning: 'At ein kan dele auken på talet for 2024. Ein deler på talet for 2022.'
+        - tekst: '$109{,}2\,\%$ auke; årsaka går ikkje fram av tala'
+          misoppfatning: 'At forholdet $\frac{201}{184}$ er auken. Det er $109{,}2\,\%$ av talet for 2022, og auken er $9{,}2\,\%$.'
+      forklaring: 'Auken er $201\,000 - 184\,000 = 17\,000$. $\frac{17\,000}{184\,000} \approx 0{,}092 = 9{,}2\,\%$. Tala viser at reisene auka, men ikkje kvifor. Gratisbilletten kan ha hjelpt, men det kan òg vere andre årsaker.'

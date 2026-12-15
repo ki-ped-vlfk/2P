@@ -1,0 +1,136 @@
+# Spørsmål til kartleggaren: Datasett og presentasjon (klynge `datasett`)
+# Sjå sporsmal/README.md for formatet. Eigne spørsmål i stilen til Del 1, ingen eksamensoppgåver ordrett.
+tema: datasett
+namn: Datasett og presentasjon
+sporsmal:
+
+  - id: d01
+    node: 2P/statistisk-sporsmaal
+    del: 1
+    kritisk_aspekt: 'Spørsmålet seier kven og kva som blir målt, og svaret varierer.'
+    stamme: 'Kva for eit av desse er eit statistisk spørsmål?'
+    alternativ:
+      - tekst: 'Kor mange timar søv elevane på skulen vår per natt?'
+        rett: true
+      - tekst: 'Kor gamal er rektoren på skulen vår, målt i heile år i dag?'
+        misoppfatning: 'At alle spørsmål om tal er statistiske. Her finst berre eitt svar, og det varierer ikkje.'
+      - tekst: 'Er det lurt at elevane på skulen vår søv lenge før ein prøve?'
+        misoppfatning: 'At eit spørsmål om meining er statistisk. Det måler ingenting, og ein kan ikkje svare med tal.'
+      - tekst: 'Kva er det beste ein kan gjere for å sove godt kvar einaste natt?'
+        misoppfatning: 'At eit spørsmål utan kven og kva som blir målt er statistisk. Ein må seie kven og kva ein måler.'
+    forklaring: 'Eit statistisk spørsmål seier kven (elevane på skulen) og kva som blir målt (timar søvn), og svaret varierer frå elev til elev.'
+
+  - id: d02
+    node: 2P/statistisk-undersoking
+    del: 1
+    kritisk_aspekt: 'Utvalet må likne på dei ein vil seie noko om.'
+    stamme: 'Ein vil finne ut kor mykje skjermtid elevane på ein skule har. Kva utval er best?'
+    alternativ:
+      - tekst: '$30$ elevar trekte tilfeldig frå elevlista'
+        rett: true
+      - tekst: 'Alle $200$ elevane som er med på spelkurset ved skulen i valfaget'
+        misoppfatning: 'At eit stort utval alltid er godt. Utvalet må likne på alle elevane, og spelkurset gjer det ikkje.'
+      - tekst: 'Dei elevane som svarer på ei lenkje som blir lagd ut på skulen si nettside'
+        misoppfatning: 'At frivillig svar gir eit godt utval. Dei som vel å svare, liknar ofte ikkje på dei andre.'
+      - tekst: 'Dei $30$ første elevane som kjem inn i kantina etter at siste time er slutt'
+        misoppfatning: 'At det er nok å velje dei som er lette å nå. Då kan utvalet bli skeivt, og alle får ikkje same sjanse.'
+    forklaring: 'Eit tilfeldig utval gir alle elevane same sjanse til å kome med, så utvalet likner på heile skulen. Eit stort eller lettvint utval kan vere skeivt.'
+
+  - id: d03
+    node: 2P/statistisk-undersoking
+    del: 1
+    kritisk_aspekt: 'Rekkjefølgja er planleggje, samle inn, ordne og presentere.'
+    stamme: 'Ein klasse skal gjere ei undersøking om skuleveg. Kva er rett rekkjefølgje?'
+    alternativ:
+      - tekst: 'Planleggje, samle inn, ordne, presentere'
+        rett: true
+      - tekst: 'Samle inn, planleggje, ordne og så presentere'
+        misoppfatning: 'At ein kan byrje med å samle inn. Utan plan veit ein ikkje kven ein skal spørje eller kva ein skal måle.'
+      - tekst: 'Planleggje, samle inn, presentere og så ordne'
+        misoppfatning: 'At ein presenterer før dataa er ordna. Først må tala sorterast, så kan ein lage tabell og diagram.'
+      - tekst: 'Ordne, planleggje, samle inn og så presentere'
+        misoppfatning: 'At ein kan ordne før ein har samla inn. Ein kan ikkje ordne data ein ikkje har.'
+    forklaring: 'Først planlegg ein spørsmål og utval. Så samlar ein inn, ordnar tala, og til slutt presenterer ein resultatet.'
+
+  - id: d04
+    node: 2P/finne-data
+    del: 1
+    kritisk_aspekt: 'Ei kjelde er påliteleg når ho seier kven som samla inn tala, når og korleis.'
+    stamme: 'Du skal bruke tal om bruk av kollektivtransport. Kva kjelde er mest påliteleg?'
+    alternativ:
+      - tekst: 'Ein rapport som oppgir kven som samla inn, når og korleis'
+        rett: true
+      - tekst: 'Ei nettside som har fått mange delingar og likar, men som ikkje oppgir kven som står bak tala'
+        misoppfatning: 'At mange delingar gjer tala sikre. Popularitet seier ikkje kven som samla inn, når eller korleis.'
+      - tekst: 'Ein tabell med mange tal og pene diagram, men utan namn på kjelda eller årstal for tala'
+        misoppfatning: 'At pen framstilling og mange tal er nok. Utan kjelde og årstal kan ein ikkje sjekke tala.'
+      - tekst: 'Eit innlegg der skribenten skriv at han er heilt sikker på at tala stemmer, men utan å seie kvar dei kjem frå'
+        misoppfatning: 'At det held at nokon er sikker. Ei kjelde må seie kven, når og korleis, ikkje berre at ho har rett.'
+    forklaring: 'Ei påliteleg kjelde seier kven som samla inn tala, når dei vart samla inn, og korleis. Då kan ein vurdere dei.'
+
+  - id: d05
+    node: 2P/finne-data
+    del: 1
+    kritisk_aspekt: 'Tal kan berre samanliknast når dei måler det same på same måte.'
+    stamme: 'Tabellen viser kor mange elevar som tek buss til skulen. Kva skule har størst del som tek buss?'
+    tabell:
+      hovud: ['Skule', 'Elevar i alt', 'Tek buss']
+      rader:
+        - ['A', '$200$', '$40$']
+        - ['B', '$400$', '$60$']
+    alternativ:
+      - tekst: 'Skule A'
+        rett: true
+      - tekst: 'Skule B, fordi $60$ elevar er fleire enn $40$ elevar'
+        misoppfatning: 'At ein kan samanlikne talet på elevar direkte. Skulane har ulikt tal på elevar, så ein må samanlikne delen.'
+      - tekst: 'Begge har like stor del, fordi skilnaden mellom skulane er lik i begge tala'
+        misoppfatning: 'At ein kan samanlikne ved å sjå på skilnaden mellom dei to tala. Del er $40$ av $200$ og $60$ av $400$.'
+    forklaring: 'Skule A: $\frac{40}{200} = 20\,\%$. Skule B: $\frac{60}{400} = 15\,\%$. Delen er størst på skule A.'
+
+  - id: d06
+    node: 2P/velje-diagram
+    del: 1
+    kritisk_aspekt: 'Søyle samanliknar, sektor viser delar av ein heilskap, linje viser utvikling over tid.'
+    stamme: 'Du vil vise korleis skjermtida til ein elev har endra seg kvar veke gjennom eit halvt år. Kva diagram passar best?'
+    alternativ:
+      - tekst: 'Linjediagram'
+        rett: true
+      - tekst: 'Sektordiagram med ein sektor for kvar veke i halvåret'
+        misoppfatning: 'At sektordiagram kan vise utvikling. Det viser delar av ein heilskap, ikkje korleis noko endrar seg over tid.'
+      - tekst: 'Søylediagram med berre éi søyle for gjennomsnittet i heile halvåret'
+        misoppfatning: 'At ei samla søyle viser endring. Éi søyle skjuler alle vekeverdiane og viser ingen utvikling.'
+      - tekst: 'Ingen diagram passar, for tal frå mange veker kan ikkje teiknast'
+        misoppfatning: 'At tal over tid ikkje kan teiknast. Linjediagram er laga for å vise utvikling over tid.'
+    forklaring: 'Utvikling over tid blir vist med eit linjediagram. Sektor viser delar av ein heilskap, og søyle samanliknar kategoriar.'
+
+  - id: d07
+    node: 2P/velje-diagram
+    del: 1
+    kritisk_aspekt: 'Ein avkorta akse gjer små skilnader store.'
+    stamme: 'Eit søylediagram viser straumforbruk i to månader: $8\,000$ og $8\,200$ kWh. Den loddrette aksen startar på $7\,900$. Søyla for $8\,200$ ser mange gonger høgare ut. Kva er rett?'
+    alternativ:
+      - tekst: 'Skilnaden ser større ut enn han er'
+        rett: true
+      - tekst: 'Søyla for $8\,200$ er mange gonger høgare enn søyla for $8\,000$ i røynda'
+        misoppfatning: 'At høgda på søylene viser forholdet mellom tala. Ein avkorta akse gjer at forholdet ser mykje større ut enn det er.'
+      - tekst: 'Skilnaden er like stor som han ser ut, for søylene viser tala nøyaktig'
+        misoppfatning: 'At eit diagram alltid viser skilnader nøyaktig. Når aksen ikkje startar på $0$, blir skilnaden overdriven.'
+      - tekst: 'Tala i diagrammet må vere feil, for søylene har veldig ulik høgd i diagrammet'
+        misoppfatning: 'At ulik høgd tyder at tala er feil. Tala kan stemme, men aksen er avkorta og gir eit skeivt inntrykk.'
+    forklaring: 'Skilnaden er berre $200$ kWh av $8\,000$, altså $2{,}5\,\%$. Aksen startar på $7\,900$, så skilnaden ser stor ut.'
+
+  - id: d08
+    node: 2P/presentere-funn
+    del: 1
+    kritisk_aspekt: 'Konklusjonen seier berre det tala viser, ikkje kvifor.'
+    stamme: 'I ei undersøking av $100$ elevar på ein skule har dei som søv mest, høgast karakterar. Kva konklusjon følgjer av tala?'
+    alternativ:
+      - tekst: 'Søvn og karakterar heng saman i utvalet'
+        rett: true
+      - tekst: 'Meir søvn gir betre karakterar for alle elevar i heile landet'
+        misoppfatning: 'At ein kan overføre funnet til alle. Undersøkinga gjeld berre dei $100$ elevane.'
+      - tekst: 'Dårlege karakterar gjer at elevane på skulen søv mindre kvar natt'
+        misoppfatning: 'At ein kan seie kva som er årsaka. Tala viser ein samanheng, ikkje kva som gjer kva.'
+      - tekst: 'Elevane bør sove lenger, for då blir karakterane automatisk betre'
+        misoppfatning: 'At samanheng betyr at meir søvn gir betre karakterar. Tala viser ikkje kvifor.'
+    forklaring: 'Tala viser at søvn og karakterar følgjest ad i utvalet. Dei viser ikkje årsak, og dei gjeld ikkje alle elevar.'
