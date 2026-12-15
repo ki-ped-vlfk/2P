@@ -71,3 +71,26 @@
   .stegknapp { padding: .5rem .55rem; }
   .stegknapp b { font-size: .875rem; overflow-wrap: anywhere; }
 }
+
+/* Start page: a few suggestions, then one card per topic */
+.leie { color: var(--t-dempa); margin: 0 0 1.25rem; }
+.neste { display: flex; align-items: center; gap: .9rem; min-height: 64px; padding: .8rem 1.1rem; text-decoration: none; color: var(--t-tekst);
+  background: var(--t-flate); border: 1px solid var(--t-kant-sterk); border-radius: var(--t-r-lg); }
+.neste:hover { background: var(--t-roleg); }
+.neste.hovud { border: 2px solid var(--t-aksent); }
+.neste-tekst { display: flex; flex-direction: column; gap: .15rem; margin-right: auto; }
+.neste-tekst b { color: var(--t-tekst-sterk); font-size: 1.05rem; }
+.neste-tekst small { color: var(--t-dempa); font-size: .875rem; }
+.neste-go { padding: .45rem 1rem; border-radius: var(--t-r-pill); font-weight: 600; border: 1px solid var(--t-kant-sterk); color: var(--t-tekst-sterk); white-space: nowrap; }
+.neste-go.primar { border-color: var(--t-aksent); color: var(--t-paa-aksent); }
+.temarutenett { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: .75rem; list-style: none; padding: 0; margin: 0; }
+.temakort { display: flex; flex-direction: column; gap: .6rem; height: 100%; padding: .9rem 1.1rem; text-decoration: none; color: var(--t-tekst);
+  background: var(--t-flate); border: 1px solid var(--t-kant-sterk); border-radius: var(--t-r-lg); }
+.temakort:hover { background: var(--t-roleg); }
+.temakort b { color: var(--t-tekst-sterk); }
+.temastrek { display: flex; gap: 3px; }
+.temastrek i { flex: 1; height: .5rem; border-radius: var(--t-r-pill); background: var(--t-kant); }
+.temastrek .s-ferdig, .temastrek .s-heilt { background: var(--t-kan); }
+.temastrek .s-delvis { background: var(--t-delvis); }
+.temastrek .s-ikkje { background: var(--t-ov); }
+.temarutenett, .liste + h2 { margin-top: 0; } .liste + h2 { margin-top: 2rem; }

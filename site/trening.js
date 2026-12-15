@@ -39,3 +39,31 @@ export function faktaVurdering(tekst, valde) {
   });
   return { manglar, stoy, ferdig: manglar === 0 && stoy === 0 };
 }
+
+// A node is done in the trainer when every fusion task for it is solved.
+export function nodeFerdig(tema, node, framgang) {
+  const fus = tema.fusjon.filter((f) => f.node === node);
+  return fus.length > 0 && fus.every((f) => framgang.fusjon?.[f.id]);
+}
+
+const RANG = { ikkje: 0, delvis: 1, ukjend: 2, truleg: 3, heilt: 4 };
+
+// The few next things to show on the start page, so the pupil never has to pick from the whole subject.
+// Sub-skills: the one in progress first, then by mapping status (practise, partly, unmapped, known);
+// ties keep the bank order, which follows the prerequisites. One slot goes to a large task if any is unsolved.
+export function forslag(bank, status, framgang, maks = 3) {
+  const nodar = [];
+  bank.tema.forEach((tema) => {
+    for (const node of tema.nodar) {
+      if (!stegFor(tema, node).length || nodeFerdig(tema, node, framgang)) continue;
+      const verdi = status(node);
+      nodar.push({ slag: "node", tema: tema.id, node, verdi, rang: node === framgang.sist ? -1 : (RANG[verdi] ?? 2), i: nodar.length });
+    }
+  });
+  nodar.sort((a, b) => a.rang - b.rang || a.i - b.i);
+  const stor = bank.tema.flatMap((t) => t.store.map((s) => ({ slag: "stor", tema: t.id, id: s.id, del: s.del }))).find((s) => !framgang.stor?.[s.id]);
+  const plass = stor ? maks - 1 : maks;
+  const ut = nodar.slice(0, plass).map(({ slag, tema, node, verdi }) => ({ slag, tema, node, verdi }));
+  if (stor) ut.push(stor);
+  return ut;
+}
