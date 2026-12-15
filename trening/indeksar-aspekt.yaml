@@ -1,0 +1,40 @@
+# Kritiske aspekt for Lønn, indeksar og reallønn. Dei same aspekta står som `kritisk_aspekt` i
+# sporsmal/indeksar.yaml.
+tema: indeksar
+aspekt:
+  - id: bn-utbetalt
+    node: 2P/brutto-og-nettolonn
+    tekst: 'Nettolønn er bruttolønna minus skatt og andre trekk.'
+  - id: bn-periode
+    node: 2P/brutto-og-nettolonn
+    tekst: 'Årslønn, månadslønn og timelønn er same lønn delt på ulik tid.'
+  - id: sk-grunnlag
+    node: 2P/skatt-og-trekk
+    tekst: 'Trekk som fagforeiningskontingent går ut før skatten blir rekna.'
+  - id: sk-baklengs
+    node: 2P/skatt-og-trekk
+    tekst: 'Frå netto til brutto deler du på $1$ minus skatteprosenten som desimaltal.'
+  - id: pi-basis
+    node: 2P/prisindeks
+    tekst: 'Indeksen er $100$ i basisåret, og indeks $125$ betyr $25\,\%$ dyrare enn då.'
+  - id: pi-poeng-prosent
+    node: 2P/prisindeks
+    tekst: 'Endring i indekspoeng er berre lik endring i prosent når ein startar på $100$.'
+  - id: ri-forhold
+    node: 2P/rekne-med-indeks
+    tekst: 'Forholdet mellom to indeksar er lik forholdet mellom dei to prisane.'
+  - id: kpi-snitt
+    node: 2P/kpi
+    tekst: 'KPI er eit vekta gjennomsnitt. Enkeltvarer kan stige meir eller mindre enn KPI.'
+  - id: kr-omvendt
+    node: 2P/kroneverdi
+    tekst: 'Kroneverdien er $100$ delt på KPI. Når KPI stig, går kroneverdien ned.'
+  - id: nr-samanlikn
+    node: 2P/nominell-og-reallonn
+    tekst: 'Reallønna stig berre når lønna stig meir enn prisane.'
+  - id: rr-del-kpi
+    node: 2P/rekne-reallonn
+    tekst: 'Reallønna er nominell lønn gonga med $100$ og delt på KPI.'
+  - id: rr-baklengs
+    node: 2P/rekne-reallonn
+    tekst: 'Frå reallønn til nominell lønn gongar du med KPI og deler på $100$.'

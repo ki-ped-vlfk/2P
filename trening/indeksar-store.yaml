@@ -1,0 +1,220 @@
+tema: indeksar
+store:
+  - id: s-ind-1
+    del: 1
+    nodar: [2P/skatt-og-trekk, 2P/brutto-og-nettolonn]
+    tekst:
+      - {t: 'Ei kvinne har '}
+      - {t: '$36\,000$ kr i bruttolønn per månad', rolle: fakta}
+      - {t: '. Ho betaler '}
+      - {t: '$1000$ kr i fagforeiningskontingent', rolle: fakta}
+      - {t: ', og skatteprosenten er '}
+      - {t: '$20\,\%$', rolle: fakta}
+      - {t: '. '}
+      - {t: 'Husleiga hennar er $9000$ kr. ', rolle: stoy}
+      - {t: 'Ho har jobba i $3$ år. ', rolle: stoy}
+      - {t: 'Kor mykje får ho utbetalt per månad?', rolle: sporsmal}
+    grep:
+      sporsmal:
+        alternativ:
+          - {tekst: 'Nettolønna per månad', rett: true}
+          - {tekst: 'Kor mykje ho betaler i skatt', hint: 'Spørsmålet gjeld det som blir utbetalt.'}
+          - {tekst: 'Kor mykje som er att etter husleiga', hint: 'Spørsmålet gjeld utbetalinga, ikkje kva ho brukar pengane til.'}
+      greia:
+        alternativ:
+          - {tekst: 'Nettolønn', rett: true}
+          - {tekst: 'Frå netto til brutto', hint: 'Her er bruttolønna kjend.'}
+          - {tekst: 'Reallønn', hint: 'Ingen KPI er med i oppgåva.'}
+      plan:
+        alternativ:
+          - {tekst: '$36\,000 - 1000$, og så trekkje frå $20\,\%$ av resultatet', rett: true}
+          - {tekst: 'Trekk $20\,\%$ av $36\,000$, og så $1000$', hint: 'Skatten blir rekna av lønna etter kontingenten.'}
+          - {tekst: 'Trekk berre $20\,\%$ av $36\,000$', hint: 'Kontingenten er òg eit trekk.'}
+    svar:
+      alternativ:
+        - tekst: '$28\,000$ kr'
+          rett: true
+        - tekst: '$27\,800$ kr'
+          misoppfatning: 'At skatten blir rekna av heile bruttolønna. Kontingenten går ut før skatten, så skatten er $20\,\%$ av $35\,000$.'
+          aspekt: sk-grunnlag
+        - tekst: '$28\,800$ kr'
+          misoppfatning: 'At ein gløymer kontingenten. Han er eit trekk som skal frå før utbetalinga.'
+          aspekt: bn-utbetalt
+        - tekst: '$35\,000$ kr'
+          misoppfatning: 'At ein berre trekkjer kontingenten og gløymer skatten. Nettolønna er det som er att etter både skatt og kontingent.'
+          aspekt: bn-utbetalt
+      forklaring: 'Etter kontingent: $36\,000 - 1000 = 35\,000$. Skatt: $0{,}20 \cdot 35\,000 = 7000$. Nettolønn: $35\,000 - 7000 = 28\,000$ kr.'
+
+  - id: s-ind-2
+    del: 1
+    nodar: [2P/rekne-med-indeks]
+    tekst:
+      - {t: 'Prisen på ei matvare følgjer ein prisindeks. '}
+      - {t: 'I 2018 var indeksen $125$ og prisen $250$ kr', rolle: fakta}
+      - {t: '. '}
+      - {t: 'I 2024 er indeksen $150$', rolle: fakta}
+      - {t: '. '}
+      - {t: 'Indeksen var $140$ i 2021. ', rolle: stoy}
+      - {t: 'Ei anna vare kostar $90$ kr. ', rolle: stoy}
+      - {t: 'Kva kostar matvara i 2024?', rolle: sporsmal}
+    grep:
+      sporsmal:
+        alternativ:
+          - {tekst: 'Prisen på matvara i 2024', rett: true}
+          - {tekst: 'Prisen på matvara i 2021', hint: 'Sjekk kva for eit år spørsmålet gjeld.'}
+          - {tekst: 'Kor mange prosent prisen har auka', hint: 'Spørsmålet ber om ein pris i kroner.'}
+      greia:
+        alternativ:
+          - {tekst: 'Rekne med indeks', rett: true}
+          - {tekst: 'Kroneverdi', hint: 'Spørsmålet gjeld prisen på ei vare, ikkje kva ei krone er verdt.'}
+          - {tekst: 'Nettolønn', hint: 'Her er det ingen lønn eller skatt.'}
+      plan:
+        alternativ:
+          - {tekst: '$250 : 125 \cdot 150$', rett: true}
+          - {tekst: '$250 + (150 - 125)$', hint: 'Det er forholdet mellom indeksane som er fast, ikkje differansen.'}
+          - {tekst: '$250 : 125 \cdot 140$', hint: 'Sjekk kva for eit år spørsmålet gjeld.'}
+    svar:
+      alternativ:
+        - tekst: '$300$ kr'
+          rett: true
+        - tekst: '$275$ kr'
+          misoppfatning: 'At ein legg indekspoenga til prisen i kroner, $250 + 25$. Det er forholdet mellom indeksane som er fast.'
+          aspekt: ri-forhold
+        - tekst: '$375$ kr'
+          misoppfatning: 'At indeks $150$ betyr $50\,\%$ dyrare enn i 2018. Indeksen er $100$ i basisåret, ikkje i 2018.'
+          aspekt: pi-basis
+        - tekst: '$280$ kr'
+          misoppfatning: 'At indeksen for 2021 kan brukast. Spørsmålet gjeld 2024.'
+      forklaring: 'Prisen deler ein på indeksen: $250 : 125 = 2$ kr per indekspoeng. I 2024: $2 \cdot 150 = 300$ kr.'
+
+  - id: s-ind-3
+    del: 1
+    nodar: [2P/kroneverdi, 2P/kpi]
+    tekst:
+      - {t: 'Konsumprisindeksen (KPI) var '}
+      - {t: '$125$ i 2018', rolle: fakta}
+      - {t: ' og '}
+      - {t: '$160$ i 2024', rolle: fakta}
+      - {t: '. Basisåret har KPI lik $100$. '}
+      - {t: 'Ein brus kosta $25$ kr i 2018. ', rolle: stoy}
+      - {t: 'Lønna til ein tilsett auka med $10\,\%$ i same tidsrom. ', rolle: stoy}
+      - {t: 'Kva er kroneverdien i 2024?', rolle: sporsmal}
+    grep:
+      sporsmal:
+        alternativ:
+          - {tekst: 'Kva ei krone er verdt i 2024 samanlikna med basisåret', rett: true}
+          - {tekst: 'Kva ei krone var verdt i 2018', hint: 'Sjekk kva for eit år spørsmålet gjeld.'}
+          - {tekst: 'Kor mykje prisane har auka frå 2018 til 2024', hint: 'Spørsmålet gjeld verdien av ei krone.'}
+      greia:
+        alternativ:
+          - {tekst: 'Kroneverdi', rett: true}
+          - {tekst: 'Reallønn', hint: 'Her er det ikkje spørsmål om lønn.'}
+          - {tekst: 'Rekne med indeks', hint: 'Spørsmålet gjeld ikkje prisen på ei bestemt vare.'}
+      plan:
+        alternativ:
+          - {tekst: '$100 : 160$', rett: true}
+          - {tekst: '$160 : 100$', hint: 'Når KPI stig, skal kroneverdien gå ned.'}
+          - {tekst: '$100 : 125$', hint: 'Sjekk kva for eit år spørsmålet gjeld.'}
+    svar:
+      alternativ:
+        - tekst: '$0{,}625$ kr'
+          rett: true
+        - tekst: '$1{,}60$ kr'
+          misoppfatning: 'At kroneverdien er KPI delt på $100$. Han er $100$ delt på KPI, og går ned når prisane stig.'
+          aspekt: kr-omvendt
+        - tekst: '$0{,}80$ kr'
+          misoppfatning: 'At ein brukar KPI for 2018 i staden for 2024. Kroneverdien i 2018 var $100 : 125 = 0{,}80$.'
+        - tekst: '$0{,}375$ kr'
+          misoppfatning: 'At kroneverdien er $1$ minus $0{,}625$. Det er tapet av verdi, ikkje verdien.'
+          aspekt: kr-omvendt
+      forklaring: 'Kroneverdi $= \frac{100}{\text{KPI}} = \frac{100}{160} = 0{,}625$. Ei krone er verdt $0{,}625$ kr samanlikna med basisåret.'
+
+  - id: s-ind-4
+    del: 2
+    nodar: [2P/rekne-reallonn, 2P/nominell-og-reallonn]
+    tekst:
+      - {t: 'I 2019 var lønna til ei kvinne '}
+      - {t: '$480\,000$ kr', rolle: fakta}
+      - {t: ' og KPI '}
+      - {t: '$100{,}0$', rolle: fakta}
+      - {t: '. I 2024 var lønna '}
+      - {t: '$540\,000$ kr', rolle: fakta}
+      - {t: ' og KPI '}
+      - {t: '$116{,}4$', rolle: fakta}
+      - {t: '. '}
+      - {t: 'KPI var $108{,}7$ i 2021. ', rolle: stoy}
+      - {t: 'Ho jobba heil stilling begge åra. ', rolle: stoy}
+      - {t: 'I kva år var reallønna størst?', rolle: sporsmal}
+    grep:
+      sporsmal:
+        alternativ:
+          - {tekst: 'Kva år lønna kunne kjøpe mest', rett: true}
+          - {tekst: 'Kva år lønna i kroner var høgast', hint: 'Spørsmålet gjeld reallønn, ikkje nominell lønn.'}
+          - {tekst: 'Kva år KPI var lågast', hint: 'Spørsmålet gjeld lønna, ikkje berre prisane.'}
+      greia:
+        alternativ:
+          - {tekst: 'Reallønn', rett: true}
+          - {tekst: 'Nettolønn', hint: 'Teksten nemner ikkje skatt.'}
+          - {tekst: 'Kroneverdi', hint: 'Spørsmålet gjeld lønna, ikkje kva ei krone er verdt.'}
+      plan:
+        alternativ:
+          - {tekst: 'Rekn $\frac{\text{lønn} \cdot 100}{\text{KPI}}$ for båe åra, og samanlikn', rett: true}
+          - {tekst: 'Samanlikn lønnene i kroner', hint: 'Då ser ein bort frå prisane.'}
+          - {tekst: 'Rekn $\text{lønn} \cdot \text{KPI} : 100$ for båe åra', hint: 'Ein skal dele på KPI, ikkje gonge.'}
+    svar:
+      alternativ:
+        - tekst: '2019, fordi reallønna var $480\,000$ kr mot $463\,918$ kr i 2024'
+          rett: true
+        - tekst: '2024, fordi lønna var høgast, $540\,000$ kr'
+          misoppfatning: 'At høgare lønn alltid gir betre råd. Prisane steig meir enn lønna, så reallønna fall.'
+          aspekt: nr-samanlikn
+        - tekst: '2024, fordi reallønna var $628\,560$ kr mot $480\,000$ kr i 2019'
+          misoppfatning: 'At ein gongar lønna med KPI. Reallønna er lønna gonga med $100$ og delt på KPI.'
+          aspekt: rr-del-kpi
+        - tekst: 'Like stor båe åra, fordi lønna og prisane har auka'
+          misoppfatning: 'At auke i både lønn og prisar gir lik reallønn. Lønna steig $12{,}5\,\%$ og KPI $16{,}4\,\%$, så reallønna fall.'
+          aspekt: nr-samanlikn
+      forklaring: 'Reallønn $= \frac{\text{lønn} \cdot 100}{\text{KPI}}$. 2019: $\frac{480\,000 \cdot 100}{100{,}0} = 480\,000$ kr. 2024: $\frac{540\,000 \cdot 100}{116{,}4} \approx 463\,918$ kr. Reallønna var størst i 2019.'
+
+  - id: s-ind-5
+    del: 2
+    nodar: [2P/skatt-og-trekk]
+    tekst:
+      - {t: 'Ein tilsett får utbetalt '}
+      - {t: '$27\,740$ kr per månad', rolle: fakta}
+      - {t: '. Skatteprosenten er '}
+      - {t: '$27\,\%$', rolle: fakta}
+      - {t: ', og det er berre skatt som blir trekt. '}
+      - {t: 'Husleiga er $8500$ kr. ', rolle: stoy}
+      - {t: 'Ho vil spare $10\,\%$ av nettolønna. ', rolle: stoy}
+      - {t: 'Kor stor er bruttolønna per månad?', rolle: sporsmal}
+    grep:
+      sporsmal:
+        alternativ:
+          - {tekst: 'Lønna før skatten blir trekt', rett: true}
+          - {tekst: 'Kor mykje ho betaler i skatt', hint: 'Spørsmålet gjeld heile lønna før skatt.'}
+          - {tekst: 'Kor mykje ho kan spare per månad', hint: 'Spørsmålet gjeld bruttolønna.'}
+      greia:
+        alternativ:
+          - {tekst: 'Frå netto til brutto', rett: true}
+          - {tekst: 'Nettolønn', hint: 'Her er nettolønna kjend, og ein skal finne bruttolønna.'}
+          - {tekst: 'Reallønn', hint: 'Ingen KPI er med i oppgåva.'}
+      plan:
+        alternativ:
+          - {tekst: '$27\,740 : 0{,}73$', rett: true}
+          - {tekst: '$27\,740 \cdot 1{,}27$', hint: 'Skatten er $27\,\%$ av brutto, ikkje av netto.'}
+          - {tekst: '$27\,740 : 0{,}27$', hint: 'Nettolønna er $73\,\%$ av bruttolønna.'}
+    svar:
+      alternativ:
+        - tekst: '$38\,000$ kr'
+          rett: true
+        - tekst: '$35\,230$ kr'
+          misoppfatning: 'At ein legg $27\,\%$ til nettolønna. Skatten er $27\,\%$ av bruttolønna, så ein må dele på $0{,}73$.'
+          aspekt: sk-baklengs
+        - tekst: '$102\,741$ kr'
+          misoppfatning: 'At nettolønna er $27\,\%$ av bruttolønna. Skatten er $27\,\%$, og nettolønna er $73\,\%$.'
+          aspekt: sk-baklengs
+        - tekst: '$20\,250$ kr'
+          misoppfatning: 'At ein gongar med $0{,}73$ for å gå frå netto til brutto. Då går ein feil veg og får eit tal som er mindre enn nettolønna.'
+          aspekt: sk-baklengs
+      forklaring: 'Nettolønna er $100\,\% - 27\,\% = 73\,\%$ av brutto. Brutto: $27\,740 : 0{,}73 = 38\,000$ kr.'

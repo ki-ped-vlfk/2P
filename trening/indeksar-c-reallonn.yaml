@@ -1,0 +1,290 @@
+# Trening: nominell lønn og reallønn, rekning med KPI. Sjå trening/README.md for formatet.
+tema: indeksar
+sett:
+  - aspekt: nr-samanlikn
+    kontrast:
+      leietekst: 'Same lønnsauke. Kva er ulikt?'
+      par:
+        - id: nr-samanlikn-k1
+          stamme: 'Lønna stig $4\,\%$, og prisane (KPI) stig $2\,\%$. Kva skjedde med reallønna?'
+          alternativ:
+            - tekst: 'Ho gjekk opp.'
+              rett: true
+            - tekst: 'Ho gjekk ned.'
+              misoppfatning: 'At prisauke alltid gir lågare reallønn. Lønna stig meir enn prisane, så kjøpekrafta aukar.'
+            - tekst: 'Ho var uendra.'
+              misoppfatning: 'At lønnsauke og prisauke tek ut kvarandre. Dei gjer det berre når dei er like store.'
+          forklaring: 'Lønna stig $4\,\%$ og prisane berre $2\,\%$. Lønna stig meir enn prisane, så reallønna går opp.'
+        - id: nr-samanlikn-k2
+          stamme: 'Lønna stig $4\,\%$, og prisane (KPI) stig $6\,\%$. Kva skjedde med reallønna?'
+          alternativ:
+            - tekst: 'Ho gjekk ned.'
+              rett: true
+            - tekst: 'Ho gjekk opp.'
+              misoppfatning: 'At høgare lønn alltid gir betre råd. Prisane steig meir enn lønna.'
+            - tekst: 'Ho var uendra.'
+              misoppfatning: 'At lønnsauke og prisauke tek ut kvarandre. Dei gjer det berre når dei er like store.'
+          forklaring: 'Lønna stig $4\,\%$ og prisane $6\,\%$. Prisane stig meir enn lønna, så reallønna går ned.'
+      kvifor:
+        stamme: 'Lønna stig $4\,\%$ begge gonger. Kvifor er svaret ulikt?'
+        alternativ:
+          - tekst: 'Prisauken er ulik, og reallønna stig berre når lønna stig meir enn prisane.'
+            rett: true
+          - tekst: 'Lønnsauken på $4\,\%$ gir alltid høgare reallønn.'
+            hint: 'Sjå på kva prisane gjorde.'
+          - tekst: 'Det eine svaret må vere feil.'
+            hint: 'Begge er rette. Samanlikn lønnsauken med prisauken.'
+    generalisering:
+      leietekst: 'Tre situasjonar. Kva skjedde med reallønna?'
+      oppgaver:
+        - id: nr-samanlikn-g1
+          stamme: 'Lønna til ein butikkmedarbeidar stig $5\,\%$, og prisane stig $5\,\%$. Kva skjedde med reallønna?'
+          alternativ:
+            - tekst: 'Ho var uendra.'
+              rett: true
+            - tekst: 'Ho gjekk opp.'
+              misoppfatning: 'At høgare lønn alltid gir betre råd. Prisane steig like mykje.'
+            - tekst: 'Ho gjekk ned.'
+              misoppfatning: 'At prisauke alltid gir lågare reallønn. Lønna steig like mykje som prisane.'
+          forklaring: 'Lønna og prisane stig like mykje, så kjøpekrafta er den same.'
+        - id: nr-samanlikn-g2
+          stamme: 'Tabellen viser auken frå eitt år til neste. Kva skjedde med reallønna?'
+          tabell:
+            hovud: ['Storleik', 'Auke']
+            rader: [['Nominell lønn', '$3\,\%$'], ['KPI', '$1\,\%$']]
+          alternativ:
+            - tekst: 'Ho gjekk opp.'
+              rett: true
+            - tekst: 'Ho gjekk ned.'
+              misoppfatning: 'At prisauke alltid gir lågare reallønn. Lønna steig meir enn KPI.'
+            - tekst: 'Ho var uendra.'
+              misoppfatning: 'At lønnsauke og prisauke tek ut kvarandre. Dei gjer det berre når dei er like store.'
+          forklaring: 'Lønna steig $3\,\%$ og KPI $1\,\%$. Lønna steig meir enn prisane, så reallønna gjekk opp.'
+        - id: nr-samanlikn-g3
+          stamme: 'Ei lønn går frå $400\,000$ kr til $404\,000$ kr, og KPI går frå $100$ til $104$. Kva skjedde med reallønna?'
+          alternativ:
+            - tekst: 'Ho gjekk ned.'
+              rett: true
+            - tekst: 'Ho gjekk opp.'
+              misoppfatning: 'At ei høgare lønn i kroner alltid gir betre råd. Lønna steig $1\,\%$ og prisane $4\,\%$.'
+            - tekst: 'Ho var uendra.'
+              misoppfatning: 'At ein kan samanlikne $4000$ kr med $4$ indekspoeng. Samanlikn prosentane: $1\,\%$ mot $4\,\%$.'
+          forklaring: 'Lønna steig $\frac{4000}{400\,000} = 1\,\%$ og prisane $4\,\%$. Prisane steig meir, så reallønna gjekk ned.'
+  - aspekt: rr-del-kpi
+    kontrast:
+      leietekst: 'Same lønn. Kva er ulikt?'
+      par:
+        - id: rr-del-kpi-k1
+          stamme: 'Nominell lønn er $500\,000$ kr, og KPI er $80$. Kva er reallønna?'
+          alternativ:
+            - tekst: '$625\,000$ kr'
+              rett: true
+            - tekst: '$400\,000$ kr'
+              misoppfatning: 'At ein gongar med $\frac{\text{KPI}}{100}$ i staden for $\frac{100}{\text{KPI}}$. Reallønna er $\frac{500\,000 \cdot 100}{80}$.'
+            - tekst: '$600\,000$ kr'
+              misoppfatning: 'At KPI $80$ betyr at ein berre kan leggje til $20\,\%$ av lønna. Ein deler på KPI og gongar med $100$.'
+          forklaring: '$\frac{500\,000 \cdot 100}{80} = 625\,000$ kr.'
+        - id: rr-del-kpi-k2
+          stamme: 'Nominell lønn er $500\,000$ kr, og KPI er $125$. Kva er reallønna?'
+          alternativ:
+            - tekst: '$400\,000$ kr'
+              rett: true
+            - tekst: '$625\,000$ kr'
+              misoppfatning: 'At ein gongar med $\frac{\text{KPI}}{100}$ i staden for $\frac{100}{\text{KPI}}$. Reallønna er $\frac{500\,000 \cdot 100}{125}$.'
+            - tekst: '$375\,000$ kr'
+              misoppfatning: 'At KPI $125$ betyr at ein berre kan trekkje frå $25\,\%$ av lønna. Ein deler på KPI og gongar med $100$.'
+          forklaring: '$\frac{500\,000 \cdot 100}{125} = 400\,000$ kr.'
+      kvifor:
+        stamme: 'Nominell lønn er $500\,000$ kr begge gonger. Kvifor er reallønna ulik?'
+        alternativ:
+          - tekst: 'KPI er ulik. Ved låg KPI er kjøpekrafta større, og ved høg KPI er ho mindre.'
+            rett: true
+          - tekst: 'Reallønna er alltid lik nominell lønn.'
+            hint: 'Sjå på kva KPI er i dei to oppgåvene.'
+          - tekst: 'Høg KPI gir alltid høgare reallønn.'
+            hint: 'Høg KPI betyr dyre varer. Kva gjer det med kjøpekrafta?'
+    generalisering:
+      leietekst: 'Tre situasjonar. Kva er reallønna?'
+      oppgaver:
+        - id: rr-del-kpi-g1
+          stamme: 'Nominell lønn er $360\,000$ kr, og KPI er $120$. Kva er reallønna?'
+          alternativ:
+            - tekst: '$300\,000$ kr'
+              rett: true
+            - tekst: '$432\,000$ kr'
+              misoppfatning: 'At ein gongar med $\frac{\text{KPI}}{100}$ i staden for $\frac{100}{\text{KPI}}$. Ein deler på KPI.'
+            - tekst: '$288\,000$ kr'
+              misoppfatning: 'At KPI $120$ betyr at ein berre kan trekkje frå $20\,\%$ av lønna. Ein deler på KPI og gongar med $100$.'
+          forklaring: '$\frac{360\,000 \cdot 100}{120} = 300\,000$ kr.'
+        - id: rr-del-kpi-g2
+          stamme: 'Tabellen viser lønna og KPI i eit år. Kva er reallønna?'
+          tabell:
+            hovud: ['Nominell lønn', 'KPI']
+            rader: [['$450\,000$ kr', '$150$']]
+          alternativ:
+            - tekst: '$300\,000$ kr'
+              rett: true
+            - tekst: '$675\,000$ kr'
+              misoppfatning: 'At ein gongar med $\frac{\text{KPI}}{100}$ i staden for $\frac{100}{\text{KPI}}$. Ein deler på KPI.'
+            - tekst: '$225\,000$ kr'
+              misoppfatning: 'At KPI $150$ betyr at ein berre kan trekkje frå $50\,\%$ av lønna. Ein deler på KPI og gongar med $100$.'
+          forklaring: '$\frac{450\,000 \cdot 100}{150} = 300\,000$ kr.'
+        - id: rr-del-kpi-g3
+          stamme: 'Ei månadslønn er $40\,000$ kr, og KPI er $160$. Kva er reallønna per månad?'
+          alternativ:
+            - tekst: '$25\,000$ kr'
+              rett: true
+            - tekst: '$64\,000$ kr'
+              misoppfatning: 'At ein gongar med $\frac{\text{KPI}}{100}$ i staden for $\frac{100}{\text{KPI}}$. Ein deler på KPI.'
+            - tekst: '$16\,000$ kr'
+              misoppfatning: 'At KPI $160$ betyr at ein berre kan trekkje frå $60\,\%$ av lønna. Ein deler på KPI og gongar med $100$.'
+          forklaring: '$\frac{40\,000 \cdot 100}{160} = 25\,000$ kr.'
+  - aspekt: rr-baklengs
+    kontrast:
+      leietekst: 'Same tal og same KPI. Kva er ulikt?'
+      par:
+        - id: rr-baklengs-k1
+          stamme: 'Nominell lønn er $480\,000$ kr, og KPI er $120$. Kva er reallønna?'
+          alternativ:
+            - tekst: '$400\,000$ kr'
+              rett: true
+            - tekst: '$576\,000$ kr'
+              misoppfatning: 'At ein gongar med $\frac{\text{KPI}}{100}$. Det er vegen frå reallønn til nominell lønn.'
+            - tekst: '$384\,000$ kr'
+              misoppfatning: 'At KPI $120$ betyr at ein berre kan trekkje frå $20\,\%$ av lønna. Ein deler på KPI og gongar med $100$.'
+          forklaring: '$\frac{480\,000 \cdot 100}{120} = 400\,000$ kr.'
+        - id: rr-baklengs-k2
+          stamme: 'Reallønna er $480\,000$ kr, og KPI er $120$. Kva er nominell lønn?'
+          alternativ:
+            - tekst: '$576\,000$ kr'
+              rett: true
+            - tekst: '$400\,000$ kr'
+              misoppfatning: 'At ein deler på $\frac{\text{KPI}}{100}$. Det er vegen frå nominell lønn til reallønn.'
+            - tekst: '$384\,000$ kr'
+              misoppfatning: 'At ein trekkjer $20\,\%$ frå reallønna. Nominell lønn er høgare enn reallønna når KPI er over $100$.'
+          forklaring: '$\frac{480\,000 \cdot 120}{100} = 576\,000$ kr.'
+      kvifor:
+        stamme: 'Same tal og same KPI. Kvifor er svaret ulikt?'
+        alternativ:
+          - tekst: 'Ein startar med ulike storleikar, så ein går motsett veg: del på KPI mot gonge med KPI.'
+            rett: true
+          - tekst: 'KPI er ulik i dei to oppgåvene.'
+            hint: 'Les begge stammene. Kva er likt?'
+          - tekst: 'Begge oppgåvene gir same svar.'
+            hint: 'Reknestykka er ikkje like. Sjå kva du er gitt i kvar oppgåve.'
+    generalisering:
+      leietekst: 'Tre situasjonar. Kva er nominell lønn?'
+      oppgaver:
+        - id: rr-baklengs-g1
+          stamme: 'Reallønna er $300\,000$ kr, og KPI er $150$. Kva er nominell lønn?'
+          alternativ:
+            - tekst: '$450\,000$ kr'
+              rett: true
+            - tekst: '$200\,000$ kr'
+              misoppfatning: 'At ein deler på $\frac{\text{KPI}}{100}$. Frå reallønn til nominell lønn gongar ein.'
+            - tekst: '$150\,000$ kr'
+              misoppfatning: 'At ein trekkjer $50\,\%$ frå reallønna. Nominell lønn er høgare enn reallønna når KPI er over $100$.'
+          forklaring: '$\frac{300\,000 \cdot 150}{100} = 450\,000$ kr.'
+        - id: rr-baklengs-g2
+          stamme: 'Tabellen viser reallønna og KPI i eit år. Kva er nominell lønn?'
+          tabell:
+            hovud: ['Reallønn', 'KPI']
+            rader: [['$250\,000$ kr', '$80$']]
+          alternativ:
+            - tekst: '$200\,000$ kr'
+              rett: true
+            - tekst: '$312\,500$ kr'
+              misoppfatning: 'At ein deler på $\frac{\text{KPI}}{100}$. Frå reallønn til nominell lønn gongar ein.'
+            - tekst: '$300\,000$ kr'
+              misoppfatning: 'At KPI $80$ betyr at ein berre kan leggje til $20\,\%$ til reallønna. Ein gongar med KPI og deler på $100$.'
+          forklaring: '$\frac{250\,000 \cdot 80}{100} = 200\,000$ kr.'
+        - id: rr-baklengs-g3
+          stamme: 'Reallønna er $32\,000$ kr per månad, og KPI er $125$. Kva er nominell månadslønn?'
+          alternativ:
+            - tekst: '$40\,000$ kr'
+              rett: true
+            - tekst: '$25\,600$ kr'
+              misoppfatning: 'At ein deler på $\frac{\text{KPI}}{100}$. Frå reallønn til nominell lønn gongar ein.'
+            - tekst: '$24\,000$ kr'
+              misoppfatning: 'At ein trekkjer $25\,\%$ frå reallønna. Nominell lønn er høgare enn reallønna når KPI er over $100$.'
+          forklaring: '$\frac{32\,000 \cdot 125}{100} = 40\,000$ kr.'
+fusjon:
+  - id: f-nr-1
+    node: 2P/nominell-og-reallonn
+    del: 1
+    aspekt: [nr-samanlikn, pi-poeng-prosent]
+    stamme: 'Tabellen viser lønn og KPI. I kva år var kjøpekrafta (reallønna) størst?'
+    tabell:
+      hovud: ['År', 'Nominell lønn', 'KPI']
+      rader: [['$2015$', '$400\,000$ kr', '$120$'], ['$2020$', '$480\,000$ kr', '$150$']]
+    alternativ:
+      - tekst: '$2015$'
+        rett: true
+      - tekst: '$2020$'
+        misoppfatning: 'At høgare lønn gir betre råd. Lønna steig $20\,\%$, men prisane steig $25\,\%$.'
+        aspekt: nr-samanlikn
+      - tekst: 'Like stor begge år'
+        misoppfatning: 'At KPI-auken på $30$ poeng er liten. Frå $120$ er han $25\,\%$, meir enn lønnsauken på $20\,\%$.'
+        aspekt: pi-poeng-prosent
+    forklaring: 'Lønna steig $\frac{80\,000}{400\,000} = 20\,\%$. KPI steig $\frac{30}{120} = 25\,\%$. Prisane steig meir, så reallønna var størst i $2015$.'
+  - id: f-nr-2
+    node: 2P/nominell-og-reallonn
+    del: 2
+    aspekt: [nr-samanlikn, pi-poeng-prosent]
+    stamme: 'Ei lønn går frå $548\,000$ kr til $573\,000$ kr, og KPI går frå $104{,}8$ til $111{,}2$. Kva skjedde med reallønna?'
+    alternativ:
+      - tekst: 'Ho gjekk ned.'
+        rett: true
+      - tekst: 'Ho gjekk opp.'
+        misoppfatning: 'At høgare lønn alltid gir betre råd. Lønna steig $4{,}6\,\%$, men KPI steig $6{,}1\,\%$.'
+        aspekt: nr-samanlikn
+      - tekst: 'Ho var om lag uendra.'
+        misoppfatning: 'At to auke som ser like ut, er like. Rekn prosenten av startverdien: $4{,}6\,\%$ mot $6{,}1\,\%$.'
+    forklaring: 'Lønna steig $\frac{25\,000}{548\,000} \approx 4{,}6\,\%$. KPI steig $\frac{6{,}4}{104{,}8} \approx 6{,}1\,\%$. Prisane steig meir, så reallønna gjekk ned.'
+    sjekkliste:
+      - 'Prosentvis auke i lønn og i KPI'
+      - 'Samanlikning av dei to prosentane'
+      - 'Svar med setning'
+  - id: f-rr-1
+    node: 2P/rekne-reallonn
+    del: 1
+    aspekt: [rr-del-kpi, rr-baklengs]
+    stamme: 'I $2010$ var lønna $360\,000$ kr og KPI $90$. Kva må lønna vere i $2020$, med KPI $120$, for at reallønna skal vere den same?'
+    alternativ:
+      - tekst: '$480\,000$ kr'
+        rett: true
+      - tekst: '$400\,000$ kr'
+        misoppfatning: 'At ein stoppar etter fyrste steg. $400\,000$ kr er reallønna i $2010$, ikkje lønna i $2020$.'
+        aspekt: rr-baklengs
+      - tekst: '$432\,000$ kr'
+        misoppfatning: 'At ein gongar $360\,000$ kr med $\frac{120}{100}$ og ser bort frå KPI $90$ i $2010$.'
+        aspekt: rr-del-kpi
+      - tekst: '$270\,000$ kr'
+        misoppfatning: 'At forholdet mellom KPI-ane er snudd. Lønna må stige når KPI stig.'
+        aspekt: rr-baklengs
+    forklaring: 'Reallønna i $2010$ er $\frac{360\,000 \cdot 100}{90} = 400\,000$ kr. Nominell lønn i $2020$ er $\frac{400\,000 \cdot 120}{100} = 480\,000$ kr.'
+  - id: f-rr-2
+    node: 2P/rekne-reallonn
+    del: 2
+    aspekt: [rr-del-kpi, nr-samanlikn]
+    stamme: 'Tabellen viser lønn og KPI. I kva år var kjøpekrafta størst, og kva var reallønna då?'
+    tabell:
+      hovud: ['År', 'Nominell lønn', 'KPI']
+      rader: [['$2016$', '$512\,400$ kr', '$97{,}1$'], ['$2023$', '$618\,000$ kr', '$112{,}4$']]
+    alternativ:
+      - tekst: '$2023$, om lag $549\,800$ kr'
+        rett: true
+      - tekst: '$2016$, om lag $527\,700$ kr'
+        misoppfatning: 'At lågast KPI gir størst kjøpekraft. Samanlikn reallønna i begge år.'
+        aspekt: nr-samanlikn
+      - tekst: '$2023$, om lag $694\,600$ kr'
+        misoppfatning: 'At ein gongar med $\frac{\text{KPI}}{100}$ i staden for $\frac{100}{\text{KPI}}$. Ein deler på KPI.'
+        aspekt: rr-del-kpi
+      - tekst: '$2023$, $618\,000$ kr'
+        misoppfatning: 'At nominell lønn er reallønna. Ein må rekne om med KPI.'
+        aspekt: rr-del-kpi
+    forklaring: '$2016$: $\frac{512\,400 \cdot 100}{97{,}1} \approx 527\,700$ kr. $2023$: $\frac{618\,000 \cdot 100}{112{,}4} \approx 549\,800$ kr. Reallønna var størst i $2023$.'
+    sjekkliste:
+      - 'Reallønn rekna ut for begge år'
+      - 'Samanlikning av dei to reallønnene'
+      - 'Svar med år og setning'
