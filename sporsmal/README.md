@@ -64,3 +64,44 @@ Eit spørsmål kan ha ein enkel figur. Du skildrar han, og sida teiknar han i pr
 - `topp` (0 til 1) flyttar toppunktet i trekanten sidelengs (standard `0.35`).
 - `delelinje: true` teiknar den stipla linja som deler L-forma i to rektangel.
 - Byggjeskriptet stoppar på ukjend type, ukjend etikett og manglande `alt`.
+
+### Grafar og diagram
+
+Tre figurtypar blir teikna i målestokk frå tal, ikkje som skisse. Dei har `alt`, men ikkje `maal`.
+
+```yaml
+    figur:
+      type: graf                      # koordinatsystem
+      alt: Grafane til f og g. f er ei rett linje gjennom (0, 1) og (2, 5). g er ein parabel med botnpunkt (1, -4).
+      x: [-2, 6, 1]                   # min, maks, steg (høgst 20 steg)
+      y: [-4, 10, 2]
+      xnamn: x                        # valfri, rein tekst
+      ynamn: y
+      kurver:                         # høgst tre: heil, stipla, prikka
+        - {namn: f, linje: [2, 1]}          # y = 2x + 1
+        - {namn: g, parabel: [1, -2, -3]}   # y = x^2 - 2x - 3
+        - {namn: h, eksp: [100, 0.8]}       # y = 100 * 0,8^x
+        - {namn: K, punkt: [[0, 0], [10, 4], [20, 12]]}  # knekt linje gjennom punkta
+      punkt: [[-1, -1, A], [4, 9, B]]       # valfrie markerte punkt, [x, y] eller [x, y, namn]
+
+    figur:
+      type: soyle                     # søylediagram
+      alt: Søylediagram over omsetnaden 2022 til 2025. Aksen startar på 8.
+      kategoriar: ['2022', '2023', '2024', '2025']   # 1 til 8, maks 10 teikn
+      verdiar: [8.2, 8.6, 9.1, 9.3]   # éin serie, eller `serier` for stabla søyler:
+      # serier: [{namn: Avdrag, verdiar: […]}, {namn: Renter, verdiar: […]}]
+      y: [8, 9.5, 0.5]                # ein akse som ikkje startar på 0, får eit brotmerke
+      ynamn: mill. kr
+
+    figur:
+      type: histogram
+      alt: Histogram over høgda til 40 elevar i fire klasser.
+      klasser: [[150, 160], [160, 170], [170, 190], [190, 200]]   # kant i kant
+      hogder: [0.8, 2.1, 1.2, 0.4]    # frekvenstettleik
+      y: [0, 2.5, 0.5]
+      xnamn: cm
+      ynamn: frekvenstettleik
+```
+
+- Tala i figuren skal stemme med oppgåva. Alt-teksten seier det eleven treng for å løyse oppgåva utan å sjå figuren.
+- Kurver blir skilde med strekmønster, ikkje berre farge. Søyleseriar har kvar sin profilfarge og forklaring.

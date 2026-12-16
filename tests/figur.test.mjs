@@ -39,3 +39,25 @@ test("the page and the build script agree on figure types and labels", () => {
     assert.ok(py.includes(linje), linje);
   }
 });
+
+test("data figures draw to scale, with the curves, bars and the cut axis visible", () => {
+  const graf = figurSvg({ type: "graf", alt: "Graf.", x: [-2, 6, 1], y: [-4, 10, 2], kurver: [{ namn: "f", linje: [2, 1] }, { namn: "g", parabel: [1, -2, -3] }], punkt: [[1, 3, "A"]] });
+  assert.match(graf, /viewBox="0 0 320 240"/);
+  assert.equal((graf.match(/class="f-kurve"/g) ?? []).length, 2);
+  assert.ok(graf.includes(">f</text>") && graf.includes(">A</text>") && graf.includes("−4"));
+  assert.ok(!graf.includes("NaN"));
+  const soyle = figurSvg({ type: "soyle", alt: "Søyle.", kategoriar: ["2022", "2023"], verdiar: [8, 10], y: [7, 10, 1] });
+  assert.equal((soyle.match(/class="f-soyle f-s1"/g) ?? []).length, 2);
+  assert.ok(soyle.includes("M41,201"), "break mark on an axis that does not start at zero");
+  const hist = figurSvg({ type: "histogram", alt: "Histogram.", klasser: [[0, 10], [10, 30]], hogder: [1, 2], y: [0, 3, 1] });
+  assert.equal((hist.match(/<rect/g) ?? []).length, 2);
+  assert.ok(!hist.includes("NaN"));
+});
+
+test("numbers on the axes use decimal comma and a minus sign", async () => {
+  const { talTekst } = await import("../site/figur.js");
+  assert.equal(talTekst(0.5), "0,5");
+  assert.equal(talTekst(-3), "−3");
+  assert.equal(talTekst(25000), "25 000");
+  assert.equal(talTekst(1000), "1000");
+});

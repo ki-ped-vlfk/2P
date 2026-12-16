@@ -10,7 +10,10 @@ Several files may share a `tema`; they are merged. Exits with code 1 on any erro
 """
 from __future__ import annotations
 
+import hashlib
 import json
+import random
+import re
 import sys
 from pathlib import Path
 
@@ -21,6 +24,75 @@ TRENING = ROOT / "trening"
 UT = ROOT / "site" / "data" / "trening.json"
 NODAR_UT = ROOT / "site" / "data" / "trening-nodar.json"
 ROLLER = (None, "fakta", "stoy", "sporsmal")
+
+
+# A number as written in the bank: thin-space thousands ("10\,000"), decimal comma ("2{,}5").
+TAL = r"-?\d+(?:(?:\\,|\\ )\d{3})*(?:\{,\}\d+)?"
+# Unit tokens allowed inside the math after the number.
+EINING_MATTE = re.compile(r"(\\pi|\\%|\\text\{[^{}$]*\}|\^[23]|\\,|\\ |\s)*")
+SVAR = re.compile(r"\$(?P<fore>[a-zA-Z]\s*=\s*)?(?P<tal>" + TAL + r")(?P<matte>[^$]*)\$(?P<etter>[^$\d]*)")
+
+
+def tal_verdi(s: str) -> tuple[float, int]:
+    """The value of a bank number and its count of decimals."""
+    s = s.replace("\\,", "").replace("\\ ", "").replace("{,}", ".")
+    return float(s), len(s.split(".")[1]) if "." in s else 0
+
+
+def les_talsvar(tekst: str):
+    """Split an alternative like '$2{,}7$ timar' or '$x = 4$' into (fore, value, decimals, etter), else None."""
+    tekst = str(tekst).strip()
+    if re.fullmatch(r"\d+", tekst):
+        return ("", float(tekst), 0, "")
+    m = SVAR.fullmatch(tekst)
+    if not m or EINING_MATTE.fullmatch(m["matte"]) is None:
+        return None
+    verdi, desimalar = tal_verdi(m["tal"])
+    matte = re.sub(r"^(\\,|\\ |\s)+", "", m["matte"]).strip()
+    etter = " ".join(x for x in (f"${matte}$" if matte else "", m["etter"].strip()) if x)
+    fore = f"${m['fore'].strip()}$" if m["fore"] else ""
+    return (fore, verdi, desimalar, etter)
+
+
+def talsvar(alternativ: list[dict]):
+    """A number answer for a task whose alternatives are all numbers with the same unit.
+
+    Returns {felt: [{fore, etter, verdi, desimalar}], feil: [{verdiar, alt}]} or None. The pupil types the
+    number; a typed value equal to a wrong alternative gets that alternative's misconception.
+    """
+    lesne = [les_talsvar(a.get("tekst", "")) for a in alternativ]
+    if any(x is None for x in lesne):
+        return None
+    if len({(x[0], x[3]) for x in lesne}) != 1 or len({x[1] for x in lesne}) != len(lesne):
+        return None
+    rett = next(x for x, a in zip(lesne, alternativ) if a.get("rett"))
+    return {
+        "felt": [{"fore": rett[0], "etter": rett[3], "verdi": rett[1], "desimalar": rett[2]}],
+        "feil": [{"verdiar": [x[1]], "alt": i} for i, (x, a) in enumerate(zip(lesne, alternativ)) if not a.get("rett")],
+    }
+
+
+def tal_i_tekst(tekst: str) -> list[float]:
+    """Every bank number inside the math or code of a text, in order (exponents of units left out)."""
+    segment = re.findall(r"\$([^$]*)\$|`([^`]*)`", str(tekst))
+    return [tal_verdi(m)[0] for seg in segment for m in re.findall(TAL, re.sub(r"\^\d", "", "".join(seg)))]
+
+
+def feil_fleire(felt: list[dict], alternativ: list[dict]) -> list[dict]:
+    """Map wrong alternatives to typed values for a task with given number fields.
+
+    Works when the correct alternative states exactly the field values, in field order; each wrong
+    alternative with as many numbers then counts as a known wrong answer.
+    """
+    rett = next((a for a in alternativ if a.get("rett")), None)
+    if rett is None or tal_i_tekst(rett.get("tekst", "")) != [f["verdi"] for f in felt]:
+        return []
+    ut = []
+    for i, a in enumerate(alternativ):
+        verdiar = tal_i_tekst(a.get("tekst", ""))
+        if not a.get("rett") and len(verdiar) == len(felt):
+            ut.append({"verdiar": verdiar, "alt": i})
+    return ut
 
 
 class Checker:
@@ -75,7 +147,40 @@ class Checker:
                     self.err(f"{where} alternativ {j + 1}", f"aspektet «{a['aspekt']}» finst ikkje")
                 o["aspekt"] = a["aspekt"]
             ut.append(o)
+        # The files list the correct alternative first. Shuffle here, with a seed from the task,
+        # so the order is stable between builds and the position never gives the answer away.
+        seed = int(hashlib.sha256(where.encode("utf-8")).hexdigest()[:8], 16)
+        random.Random(seed).shuffle(ut)
         return ut
+
+    def talsvar(self, where: str, q: dict, o: dict):
+        """Number answer for a Del 1 task: given as `talsvar` in the bank, or read from the alternatives.
+
+        `talsvar: false` keeps the task as multiple choice. A list gives one field per number:
+        [{etikett, verdi, eining}], for tasks that ask for more than one number.
+        """
+        gitt = q.get("talsvar")
+        if gitt is False:
+            return None
+        if gitt is None:
+            return talsvar(o["alternativ"])
+        if not isinstance(gitt, list) or not gitt:
+            self.err(where, "talsvar må vere ei liste med felt, eller false")
+            return None
+        felt = []
+        for j, f in enumerate(gitt):
+            if not isinstance(f, dict) or not isinstance(f.get("verdi"), (int, float)):
+                self.err(where, f"talsvar {j + 1} treng eit tal i verdi")
+                continue
+            for k in ("etikett", "eining"):
+                if f.get(k) is not None:
+                    check_text(self.errors, f"{where} talsvar {j + 1} {k}", f[k])
+            tekst = repr(float(f["verdi"])).rstrip("0").rstrip(".")
+            felt.append({"etikett": f.get("etikett", ""), "fore": "", "etter": f.get("eining", ""),
+                         "verdi": float(f["verdi"]), "desimalar": len(tekst.split(".")[1]) if "." in tekst else 0})
+        if len(felt) > 1 and any(not f["etikett"] for f in felt):
+            self.err(where, "talsvar med fleire felt treng etikett på kvart felt")
+        return {"felt": felt, "feil": feil_fleire(felt, o["alternativ"])}
 
     def oppgave(self, where: str, q: dict, node: str, del_: int) -> dict:
         qid = self.new_id(where, q)
@@ -161,6 +266,10 @@ def build_tema(nodar: dict, loeype: list[str], tema: str, filer: list[dict]) -> 
                 c.err(f"{where} {q.get('id')}", "aspekt må vere ei liste med kjende aspekt-ID-ar")
             o = c.oppgave(where, q, q["node"], q.get("del"))
             o["aspekt"] = asp
+            if q.get("del") == 1:
+                tal = c.talsvar(f"{where} {o['id']}", q, o)
+                if tal:
+                    o["tal"] = tal
             if q.get("del") == 2:
                 sjekk = q.get("sjekkliste") or []
                 if len(sjekk) < 2:

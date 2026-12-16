@@ -1,5 +1,5 @@
 import { figurSvg } from "./figur.js";
-import { startsteg, stegFor, finnSteg, nodeForAspekt, faktaVurdering, nodeFerdig, forslag, synleg, ovingsmerke } from "./trening.js";
+import { startsteg, stegFor, finnSteg, nodeForAspekt, faktaVurdering, nodeFerdig, forslag, synleg, ovingsmerke, del1sett, del1resultat, sjekkTal } from "./trening.js";
 
 const KARTLEGGING = "kartleggar-2P-status"; // written by the mapper, read-only here
 const FRAMGANG = "trening-2P-framgang";
@@ -7,7 +7,8 @@ const app = document.getElementById("app");
 
 let bank;
 // node: practice marks the map reads, node -> { v: "paveg" | "ovd", tid }
-let framgang = { fusjon: {}, stor: {}, node: {}, sist: null };
+// del1: a whole Del 1, { aktiv: { ids, svar, i, start } | null, sett: [ids met before], sist: { rette, total } | null }
+let framgang = { fusjon: {}, stor: {}, node: {}, sist: null, del1: { aktiv: null, sett: [], sist: null } };
 let vis = null; // state of the open view
 
 // ---------- helpers ----------
@@ -77,7 +78,8 @@ function les() {
   try {
     const d = JSON.parse(localStorage.getItem(FRAMGANG) ?? "null");
     if (d && typeof d.fusjon === "object" && typeof d.stor === "object")
-      framgang = { fusjon: d.fusjon, stor: d.stor, node: d.node && typeof d.node === "object" ? d.node : {}, sist: typeof d.sist === "string" ? d.sist : null };
+      framgang = { fusjon: d.fusjon, stor: d.stor, node: d.node && typeof d.node === "object" ? d.node : {}, sist: typeof d.sist === "string" ? d.sist : null,
+        del1: { aktiv: d.del1?.aktiv?.ids?.length ? d.del1.aktiv : null, sett: Array.isArray(d.del1?.sett) ? d.del1.sett : [], sist: d.del1?.sist ?? null } };
   } catch {
     /* ignore */
   }
@@ -94,26 +96,44 @@ function faner(tema, aktiv) {
 }
 
 // One multiple-choice task. `svar` maps task id to the chosen alternative index.
-function oppgaveHtml(q, svar, { kolonne = false, brei = false } = {}) {
+function oppgaveHtml(q, svar, { kolonne = false, brei = false, tal = null } = {}) {
   const valt = svar[q.id];
   const a = valt == null ? null : q.alternativ[valt];
   let melding = "";
   if (a?.rett) melding = `<p class="melding rett">${tekst(q.forklaring)}</p>`;
   else if (a) melding = `<p class="melding feil"><b>Vanleg felle:</b> ${tekst(a.misoppfatning)} Prøv ein gong til.</p>`;
+  else if (tal?.melding) melding = `<p class="melding feil">${tal.melding}</p>`;
+  if (tal?.feil >= 2 && !a?.rett) melding += `<p><button class="sekundar" data-h="visalt:${q.id}">Vis alternativa</button></p>`;
   return `<div class="kort${brei ? " brei" : ""}">
     <p>${tekst(q.stamme)}</p>
     ${q.tabell ? tabellHtml(q.tabell) : ""}
     ${figurSvg(q.figur)}
     ${q.kode ? `<pre class="kode"><code>${esc(q.kode)}</code></pre>` : ""}
-    ${valHtml(q.alternativ, valt, `svar:${q.id}`, kolonne)}
+    ${tal ? talHtml(q, tal.verdiar, { laast: a?.rett === true, sjekk: true }) : valHtml(q.alternativ, valt, `svar:${q.id}`, kolonne)}
     <div aria-live="polite">${melding}</div>
   </div>`;
 }
 
-function valHtml(alternativ, valt, handling, kolonne) {
+// Plain text of a unit like "$\\text{m}^2$" for a screen reader label.
+const reintekst = (s) => String(s ?? "").replace(/\\text\{([^}]*)\}/g, "$1").replace(/\\pi/g, "pi").replace(/\\%/g, "%").replace(/[$\\{}^]/g, "").replace(/\s+/g, " ").trim();
+
+// Fields for a number answer. With `sjekk` the form has its own button; else Enter moves on (a whole Del 1).
+function talHtml(q, verdiar = [], { laast = false, sjekk = false } = {}) {
+  const felt = q.tal.felt
+    .map((f, i) => {
+      const namn = [f.etikett, reintekst(f.fore)].filter(Boolean).join(" ") || "Svaret ditt";
+      return `<label class="talfelt">${f.etikett ? `<span class="tal-etikett">${tekst(f.etikett)}</span>` : ""}${f.fore ? `<span>${tekst(f.fore)}</span>` : ""}
+        <input class="talinn" name="t${i}" inputmode="decimal" autocomplete="off" spellcheck="false" value="${esc(verdiar[i] ?? "")}"
+          aria-label="${esc(namn)}${f.etter ? ` i ${esc(reintekst(f.etter))}` : ""}"${laast ? " disabled" : ""}>${f.etter ? `<span>${tekst(f.etter)}</span>` : ""}</label>`;
+    })
+    .join("");
+  return `<form class="talsvar" data-tal="${q.id}" novalidate>${felt}${sjekk && !laast ? `<button class="primar" type="submit">Sjekk</button>` : ""}</form>`;
+}
+
+function valHtml(alternativ, valt, handling, kolonne, noytral = false) {
   return `<div class="val${kolonne ? " kolonne" : ""}">${alternativ
     .map((a, i) => {
-      const kl = valt === i ? (a.rett ? " rett" : " feil") : "";
+      const kl = valt !== i ? "" : noytral ? " valt" : a.rett ? " rett" : " feil";
       return `<button class="valknapp${kl}" data-h="${handling}:${i}" aria-pressed="${valt === i}">${tekst(a.tekst)}</button>`;
     })
     .join("")}</div>`;
@@ -161,6 +181,9 @@ function visStart() {
     `<h1>Tren til eksamen</h1>
     <p class="leie">${harKart ? "Eitt steg om gongen. Start med det øvste." : `Vil du ha forslag som passar deg? <a href="./">Sjekk kvar du står</a> (5 min).`}</p>
     ${kort ? `<h2 class="sr">Neste for deg</h2><ul class="liste">${kort}</ul>` : `<p class="melding rett">Du har gjort alt som ligg her no.</p>`}
+    <h2>Heil Del 1</h2>
+    <ul class="liste"><li><a class="neste" href="#del1"><span class="neste-tekst"><b>Prøv ein heil Del 1</b>
+      <small>${framgang.del1.aktiv ? "Du er i gang. Hald fram." : "12 oppgåver utan hjelpemiddel"}</small></span><span class="neste-go">${framgang.del1.aktiv ? "Hald fram" : "Opne"}</span></a></li></ul>
     <h2>Alle tema</h2><ul class="temarutenett">${temakort}</ul>`,
     true,
   );
@@ -283,7 +306,10 @@ function fusjonHtml() {
   const alle = vis.tema.fusjon.filter((f) => f.node === vis.node);
   const delar = [1, 2].filter((d) => alle.some((f) => f.del === d));
   if (!delar.includes(vis.del)) vis.del = delar[0];
-  const q = alle.find((f) => f.del === vis.del);
+  // Several tasks per part: show the one picked, else the first the pupil has not solved yet.
+  const iDel = alle.filter((f) => f.del === vis.del);
+  const q = iDel.find((f) => f.id === vis.fusjonId) ?? iDel.find((f) => !framgang.fusjon[f.id]) ?? iDel[0];
+  vis.fusjonId = q.id;
   const valt = vis.svar[q.id];
   const a = valt == null ? null : q.alternativ[valt];
   const delval = delar
@@ -301,7 +327,7 @@ function fusjonHtml() {
       ? `<span class="melding rett">${emo("ferdig")} ${esc(nodenamn(vis.node))}: frå ${ETIKETT[vis.fraa]} til <span class="prikk p-ovd" aria-hidden="true">✓</span> Øvd</span>`
       : `<span class="melding rett">Rett. Dette er eksamensnivå.</span>`;
     const vidare = att
-      ? `<button class="primar" data-h="del:${att.del}">Prøv Del ${att.del}</button>`
+      ? `<button class="primar" data-h="fusjon:${att.id}">${att.del === q.del ? "Ei til" : `Prøv Del ${att.del}`}</button>`
       : `<span class="panel-knappar"><a class="knapp sekundar" href="./">Sjå kartet</a><a class="knapp primar" href="#">Vidare</a></span>`;
     etter = `<div class="panel"><div class="panel-rad">${ros}${vidare}</div></div>`;
   }
@@ -310,8 +336,9 @@ function fusjonHtml() {
         .map((p) => `<li><label><input type="checkbox"><span>${tekst(p)}</span></label></li>`)
         .join("")}</ul></div>`
     : "";
+  const tal = q.tal && !vis.visAlt?.[q.id] ? { verdiar: vis.talverdi?.[q.id], melding: vis.talmelding?.[q.id], feil: vis.talfeil?.[q.id] ?? 0 } : null;
   return `<div class="delval">${delval}<span class="meta">${hjelp}</span></div>
-    ${oppgaveHtml(q, vis.svar, { brei: true })}${a?.rett ? sjekk : ""}${etter}`;
+    ${oppgaveHtml(q, vis.svar, { brei: true, tal })}${a?.rett ? sjekk : ""}${etter}`;
 }
 
 // ---------- track 2: breaking down a large task ----------
@@ -385,6 +412,140 @@ function teiknStor(tilTopp = false) {
   );
 }
 
+// ---------- a whole Del 1 ----------
+
+const fusjonFor = (id) => bank.tema.flatMap((t) => t.fusjon).find((f) => f.id === id);
+
+function opneDel1() {
+  const a = framgang.del1.aktiv;
+  if (a && a.ids.every(fusjonFor)) {
+    vis = { slag: "del1", fase: "prov", spor: false };
+    return teiknDel1(true);
+  }
+  framgang.del1.aktiv = null;
+  vis = { slag: "del1", fase: "intro" };
+  teiknDel1(true);
+}
+
+function minutt(start) {
+  return Math.max(0, Math.round((Date.now() - start) / 60000));
+}
+
+function teiknDel1(tilTopp = false) {
+  const topp = `<a class="tilbake" href="#">← Oversikt</a>`;
+  if (vis.fase === "intro") {
+    const sist = framgang.del1.sist;
+    return teikn(
+      `<div class="stor">${topp}<h1>Heil Del 1</h1>
+      <p class="leie">Utan hjelpemiddel. Du får svara til slutt.</p>
+      <div class="panel-knappar"><button class="primar" data-h="start:12">Start: 12 oppgåver</button>
+        <button class="sekundar" data-h="start:6">Kort: 6 oppgåver</button></div>
+      ${sist ? `<p class="meta del1-sist">Sist: ${sist.rette} av ${sist.total} rette</p>` : ""}</div>`,
+      tilTopp,
+    );
+  }
+  const a = framgang.del1.aktiv;
+  if (vis.fase === "prov") {
+    const q = fusjonFor(a.ids[a.i]);
+    const utan = a.ids.filter((id) => a.svar[id] == null).length;
+    const prikkar = a.ids
+      .map((id, i) => `<button class="nr${a.svar[id] != null ? " svart" : ""}" data-h="ga:${i}"${i === a.i ? ' aria-current="step"' : ""}><span class="sr">Oppgåve </span>${i + 1}<span class="sr">${a.svar[id] != null ? ", svart" : ""}</span></button>`)
+      .join("");
+    const siste = a.i === a.ids.length - 1;
+    const lever = vis.spor
+      ? `<div class="panel" aria-live="polite"><div class="panel-rad"><span>${utan} utan svar. Vil du levere likevel?</span>
+          <span class="panel-knappar"><button class="sekundar" data-h="angre">Nei, hald fram</button><button class="primar" data-h="lever:ja">Lever</button></span></div></div>`
+      : "";
+    return teikn(
+      `<div class="stor">${topp}
+      <div class="tren-topp"><h1>Oppgåve ${a.i + 1} av ${a.ids.length}</h1>
+        <button class="sekundar del1-tid" data-h="tid" aria-pressed="${vis.tid === true}">${vis.tid ? `${emo("tid")} ${minutt(a.start)} min` : "Vis tid"}</button></div>
+      <nav class="nr-rad" aria-label="Oppgåver">${prikkar}</nav>
+      <div class="kort">
+        <p>${tekst(q.stamme)}</p>
+        ${q.tabell ? tabellHtml(q.tabell) : ""}
+        ${figurSvg(q.figur)}
+        ${q.kode ? `<pre class="kode"><code>${esc(q.kode)}</code></pre>` : ""}
+        ${q.tal ? talHtml(q, a.tal?.[q.id]) : valHtml(q.alternativ, a.svar[q.id], `vel:${q.id}`, false, true)}
+      </div>
+      <div class="panel-rad del1-nav"><button class="sekundar" data-h="ga:${a.i - 1}"${a.i === 0 ? " disabled" : ""}>Førre</button>
+        ${siste ? `<button class="primar" data-h="lever">Lever</button>` : `<span class="panel-knappar"><button class="sekundar" data-h="lever">Lever</button><button class="primar" data-h="ga:${a.i + 1}">Neste</button></span>`}</div>
+      ${lever}</div>`,
+      tilTopp,
+    );
+  }
+  // result
+  const r = vis.resultat;
+  const rader = r.perTema
+    .map((t) => `<li class="rad"><span class="rad-namn">${esc(t.namn)}</span><span class="merkelapp${t.rette === t.total ? " ok" : ""}">${t.rette}/${t.total}</span></li>`)
+    .join("");
+  const feil = r.feil
+    .map((q) => {
+      const valt = vis.svar[q.id];
+      const alt = valt == null ? null : q.alternativ[valt];
+      const rett = q.alternativ.find((x) => x.rett);
+      const skrive = vis.tal?.[q.id];
+      const svarte = alt
+        ? `<b>Du svarte:</b> ${tekst(alt.tekst)}<br><b>Vanleg felle:</b> ${tekst(alt.misoppfatning)}`
+        : skrive?.some((x) => String(x ?? "").trim())
+          ? `<b>Du svarte:</b> ${q.tal.felt.map((f, i) => `${f.etikett ? `${tekst(f.etikett)} ` : ""}${tekst(f.fore)} ${esc(skrive[i] ?? "")} ${tekst(f.etter)}`).join(", ")}`
+          : "Du svarte ikkje.";
+      const ovLenkje = `#node/${encodeURIComponent(q.node)}/kontrast${alt?.aspekt ? `/${alt.aspekt}` : ""}`;
+      return `<li><details class="kort"><summary>${esc(nodenamn(q.node))}</summary>
+        <p>${tekst(q.stamme)}</p>${q.tabell ? tabellHtml(q.tabell) : ""}${figurSvg(q.figur)}
+        ${q.kode ? `<pre class="kode"><code>${esc(q.kode)}</code></pre>` : ""}
+        <p class="melding feil">${svarte}</p>
+        <p class="melding rett"><b>Rett svar:</b> ${tekst(rett.tekst)}<br>${tekst(q.forklaring)}</p>
+        <p><a class="knapp sekundar" href="${ovLenkje}">Tren på dette</a></p></details></li>`;
+    })
+    .join("");
+  teikn(
+    `<div class="stor">${topp}<h1>${r.rette} av ${r.total} rette ${r.rette === r.total ? emo("ferdig") : ""}</h1>
+    <ul class="liste del1-nav">${rader}</ul>
+    ${feil ? `<h2>Sjå på desse</h2><ul class="liste">${feil}</ul>` : `<p class="melding rett">Alt rett. Dette er eksamensnivå.</p>`}
+    <div class="panel-knappar del1-nav"><button class="primar" data-h="nytt">Nytt sett</button><a class="knapp sekundar" href="#">Til oversikta</a></div></div>`,
+    tilTopp,
+  );
+}
+
+function del1Klikk(h, a, b) {
+  const d = framgang.del1;
+  if (h === "start") {
+    const ids = del1sett(bank, framgang, Number(a));
+    d.aktiv = { ids, svar: {}, i: 0, start: Date.now() };
+    vis = { slag: "del1", fase: "prov", spor: false };
+  } else if (h === "nytt") {
+    vis = { slag: "del1", fase: "intro" };
+  } else if (vis.fase === "prov") {
+    const akt = d.aktiv;
+    if (h === "vel") akt.svar[a] = akt.svar[a] === Number(b) ? null : Number(b);
+    else if (h === "ga") akt.i = Math.min(Math.max(Number(a), 0), akt.ids.length - 1);
+    else if (h === "tid") vis.tid = !vis.tid;
+    else if (h === "angre") vis.spor = false;
+    else if (h === "lever") {
+      const utan = akt.ids.some((id) => akt.svar[id] == null);
+      if (utan && a !== "ja") vis.spor = true;
+      else {
+        const r = del1resultat(bank, akt.ids, akt.svar);
+        // A task solved here counts as solved in the trainer too.
+        for (const tema of bank.tema)
+          for (const q of tema.fusjon.filter((f) => akt.ids.includes(f.id) && !r.feil.includes(f))) {
+            framgang.fusjon[q.id] = true;
+            const ny = ovingsmerke(tema, q.node, framgang, false);
+            if (ny && framgang.node[q.node]?.v !== ny) framgang.node[q.node] = { v: ny, tid: Date.now() };
+          }
+        d.sett = [...new Set([...d.sett, ...akt.ids])];
+        d.sist = { rette: r.rette, total: r.total };
+        d.aktiv = null;
+        vis = { slag: "del1", fase: "resultat", resultat: r, svar: akt.svar, tal: akt.tal ?? {} };
+      }
+    }
+    if (h !== "lever") vis.spor = false;
+  }
+  lagre();
+  teiknDel1(h === "start" || h === "nytt" || h === "ga" || vis.fase === "resultat");
+}
+
 // ---------- events and routing ----------
 
 app.addEventListener("click", (e) => {
@@ -399,6 +560,7 @@ app.addEventListener("click", (e) => {
     else location.hash = hash;
     return;
   }
+  if (vis.slag === "del1") return del1Klikk(h, a, b);
   if (vis.slag === "node") {
     if (h === "svar") {
       vis.svar[a] = Number(b);
@@ -415,7 +577,15 @@ app.addEventListener("click", (e) => {
       // Through contrast and generalization: the node is on its way.
       if (vis.steg[vis.i].type === "fusjon" && merkOving(true)) lagre();
     }
-    else if (h === "del") vis.del = Number(a);
+    else if (h === "del") {
+      vis.del = Number(a);
+      vis.fusjonId = null;
+    } else if (h === "fusjon") {
+      const f = vis.tema.fusjon.find((x) => x.id === a);
+      vis.del = f.del;
+      vis.fusjonId = a;
+    }
+    else if (h === "visalt") (vis.visAlt ??= {})[a] = true;
     teiknNode(h === "type" || h === "neste");
   } else {
     if (h === "grep") {
@@ -433,13 +603,61 @@ app.addEventListener("click", (e) => {
   }
 });
 
+// Number answers. In training a form is checked on submit; in a whole Del 1 every keystroke is kept
+// and Enter moves on.
+app.addEventListener("submit", (e) => {
+  const form = e.target.closest("form[data-tal]");
+  if (!form || !vis) return;
+  e.preventDefault();
+  const id = form.dataset.tal;
+  if (vis.slag === "del1") return del1Klikk("ga", String(framgang.del1.aktiv.i + 1));
+  const q = vis.tema.fusjon.find((f) => f.id === id);
+  const verdiar = [...form.querySelectorAll("input")].map((i) => i.value);
+  (vis.talverdi ??= {})[id] = verdiar;
+  vis.talmelding ??= {};
+  vis.talfeil ??= {};
+  const r = sjekkTal(q.tal, verdiar);
+  delete vis.svar[id];
+  vis.talmelding[id] = "";
+  if (r.tom) vis.talmelding[id] = q.tal.felt.length > 1 ? "Skriv eit tal i kvart felt." : "Skriv eit tal.";
+  else if (r.rett) {
+    vis.svar[id] = q.alternativ.findIndex((x) => x.rett);
+    framgang.fusjon[id] = true;
+    merkOving();
+    lagre();
+  } else {
+    vis.talfeil[id] = (vis.talfeil[id] ?? 0) + 1;
+    if (r.alt != null) vis.svar[id] = r.alt;
+    else vis.talmelding[id] = "Ikkje rett. Rekn ein gong til.";
+  }
+  teiknNode();
+  if (!r.rett) app.querySelector(`form[data-tal="${CSS.escape(id)}"] input`)?.focus();
+});
+
+app.addEventListener("input", (e) => {
+  const form = e.target.closest("form[data-tal]");
+  if (!form || vis?.slag !== "del1" || vis.fase !== "prov") return;
+  const akt = framgang.del1.aktiv;
+  const id = form.dataset.tal;
+  const q = fusjonFor(id);
+  const verdiar = [...form.querySelectorAll("input")].map((i) => i.value);
+  (akt.tal ??= {})[id] = verdiar;
+  const r = sjekkTal(q.tal, verdiar);
+  if (verdiar.every((v) => !v.trim())) delete akt.svar[id];
+  else akt.svar[id] = r.rett ? q.alternativ.findIndex((x) => x.rett) : (r.alt ?? -1);
+  lagre();
+  const nr = app.querySelectorAll(".nr")[akt.i];
+  nr?.classList.toggle("svart", akt.svar[id] != null);
+});
+
 // Node ids contain a slash ("2P/prosentpoeng") and are URL-encoded: #node/<id>[/type[/aspekt]].
-// Other routes: #tema/<id>[/store], #stor/<id>; anything else is the start page.
+// Other routes: #tema/<id>[/store], #stor/<id>, #del1; anything else is the start page.
 function route() {
   const [slag, id, type, aspekt] = location.hash.slice(1).split("/").map((d) => (d ? decodeURIComponent(d) : undefined));
   if (slag === "node" && id) opneNode(id, type, aspekt);
   else if (slag === "stor" && id) opneStor(id);
   else if (slag === "tema" && id) visTema(id, type);
+  else if (slag === "del1") opneDel1();
   else visStart();
 }
 

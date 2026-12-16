@@ -89,3 +89,78 @@ export function ovingsmerke(tema, node, framgang, naaddFusjon) {
   if (gammal) return gammal;
   return naaddFusjon ? "paveg" : null;
 }
+
+// ---------- a whole Del 1 ----------
+
+// Topics that fill most of Del 1 on the exam get two tasks in a full set.
+const DEL1_TUNGE = ["prosent", "statistikk", "personleg-okonomi", "geometri"];
+
+function stokka(liste, rnd) {
+  const ut = [...liste];
+  for (let i = ut.length - 1; i > 0; i--) {
+    const j = Math.floor(rnd() * (i + 1));
+    [ut[i], ut[j]] = [ut[j], ut[i]];
+  }
+  return ut;
+}
+
+// Pick the tasks for one Del 1 set: ids of Del 1 fusion tasks, in bank order.
+// Every topic gets one slot and the heavy topics a second one; a short set takes the first `n` slots,
+// so it holds the heavy topics and a random pick of the rest. Inside a topic, tasks the pupil has not
+// solved or met in an earlier set come first.
+export function del1sett(bank, framgang, n = 12, rnd = Math.random) {
+  const medDel1 = bank.tema.filter((t) => t.fusjon.some((f) => f.del === 1));
+  const tunge = medDel1.filter((t) => DEL1_TUNGE.includes(t.id));
+  const lette = medDel1.filter((t) => !DEL1_TUNGE.includes(t.id));
+  const plassar = [...stokka(tunge, rnd), ...stokka(lette, rnd), ...stokka(tunge, rnd)].slice(0, n);
+  const sett = new Set(framgang.del1?.sett ?? []);
+  const valde = new Set();
+  for (const tema of plassar) {
+    const rang = (f) => (framgang.fusjon?.[f.id] ? 2 : sett.has(f.id) ? 1 : 0);
+    const kandidatar = stokka(tema.fusjon.filter((f) => f.del === 1 && !valde.has(f.id)), rnd).sort((a, b) => rang(a) - rang(b));
+    if (kandidatar.length) valde.add(kandidatar[0].id);
+  }
+  return bank.tema.flatMap((t) => t.fusjon.filter((f) => valde.has(f.id)).map((f) => f.id));
+}
+
+// The result of a set: the score, the score per topic and the tasks that were wrong or left open.
+export function del1resultat(bank, ids, svar) {
+  const perTema = [];
+  const feil = [];
+  let rette = 0;
+  for (const tema of bank.tema) {
+    const oppg = tema.fusjon.filter((f) => ids.includes(f.id));
+    if (!oppg.length) continue;
+    const ok = oppg.filter((q) => q.alternativ[svar[q.id]]?.rett === true);
+    rette += ok.length;
+    perTema.push({ id: tema.id, namn: tema.namn, rette: ok.length, total: oppg.length });
+    feil.push(...oppg.filter((q) => !ok.includes(q)));
+  }
+  return { rette, total: ids.length, perTema, feil };
+}
+
+// ---------- number answers ----------
+
+// Read what the pupil typed: decimal comma or point, spaces as thousands separators, a typographic minus.
+export function lesTal(tekst) {
+  const s = String(tekst ?? "").trim().replace(/[\s  ]/g, "").replace("−", "-").replace(",", ".");
+  if (!/^-?(\d+\.?\d*|\.\d+)$/.test(s)) return null;
+  return Number(s);
+}
+
+// A typed value is right when it equals the answer at the number of decimals the answer is given with.
+function likt(verdi, felt) {
+  const slakk = felt.desimalar > 0 ? 0.5 * 10 ** -felt.desimalar : 0;
+  return Math.abs(verdi - felt.verdi) <= slakk + 1e-9;
+}
+
+// Check typed values against a number answer {felt, feil}. `alt` is the alternative a wrong answer matches
+// (its misconception is the feedback), else null. `tom` is true while a field is empty or not a number.
+export function sjekkTal(tal, svar) {
+  const verdiar = tal.felt.map((_, i) => lesTal(svar?.[i]));
+  if (verdiar.some((v) => v === null)) return { tom: true, rett: false, alt: null, felt: verdiar.map(() => false) };
+  const felt = verdiar.map((v, i) => likt(v, tal.felt[i]));
+  const rett = felt.every(Boolean);
+  const treff = rett ? null : tal.feil.find((f) => f.verdiar.every((v, i) => likt(verdiar[i], { ...tal.felt[i], verdi: v })));
+  return { tom: false, rett, alt: treff ? treff.alt : null, felt };
+}

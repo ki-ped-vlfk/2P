@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { startsteg, stegFor, finnSteg, nodeForAspekt, faktaVurdering, nodeFerdig, forslag, synleg, ovingsmerke } from "../site/trening.js";
+import { startsteg, stegFor, finnSteg, nodeForAspekt, faktaVurdering, nodeFerdig, forslag, synleg, ovingsmerke, del1sett, del1resultat, lesTal, sjekkTal } from "../site/trening.js";
 
 const bank = JSON.parse(readFileSync(new URL("../site/data/trening.json", import.meta.url)));
 const tema = bank.tema[0];
@@ -93,4 +93,95 @@ test("the practice mark goes from nothing to 'paveg' to 'ovd' and never back", (
   assert.equal(ovingsmerke(tema, node, fg, false), fus.length === 1 ? "ovd" : "paveg");
   for (const f of fus) fg.fusjon[f.id] = true;
   assert.equal(ovingsmerke(tema, node, fg, false), "ovd");
+});
+
+// A small deterministic generator, so the picks are the same in every run.
+function lcg(seed) {
+  let x = seed;
+  return () => (x = (x * 1664525 + 1013904223) % 4294967296) / 4294967296;
+}
+const del1 = bank.tema.flatMap((t) => t.fusjon.filter((f) => f.del === 1).map((f) => ({ ...f, tema: t.id })));
+
+test("a whole Del 1 has twelve Del 1 tasks from every topic, two from the heavy ones", () => {
+  const ids = del1sett(bank, {}, 12, lcg(1));
+  assert.equal(ids.length, 12);
+  assert.equal(new Set(ids).size, 12);
+  const perTema = {};
+  for (const id of ids) {
+    const q = del1.find((f) => f.id === id);
+    assert.ok(q, `${id} is a Del 1 task`);
+    perTema[q.tema] = (perTema[q.tema] ?? 0) + 1;
+  }
+  assert.equal(Object.keys(perTema).length, bank.tema.length);
+  for (const t of ["prosent", "statistikk", "personleg-okonomi", "geometri"]) assert.equal(perTema[t], 2);
+});
+
+test("a short set holds the heavy topics and two of the others", () => {
+  const ids = del1sett(bank, {}, 6, lcg(2));
+  assert.equal(ids.length, 6);
+  const tema = new Set(ids.map((id) => del1.find((f) => f.id === id).tema));
+  assert.equal(tema.size, 6);
+  for (const t of ["prosent", "statistikk", "personleg-okonomi", "geometri"]) assert.ok(tema.has(t));
+});
+
+test("a new set prefers tasks the pupil has not solved or met", () => {
+  const datasett = del1.filter((f) => f.tema === "datasett").map((f) => f.id);
+  const [ny, ...resten] = datasett;
+  const framgang = { fusjon: { [resten[0]]: true }, del1: { sett: resten } };
+  for (let seed = 1; seed < 20; seed++) assert.ok(del1sett(bank, framgang, 12, lcg(seed)).includes(ny));
+});
+
+test("the result counts per topic and lists wrong and open tasks", () => {
+  const ids = del1sett(bank, {}, 12, lcg(3));
+  const svar = {};
+  ids.forEach((id, i) => {
+    const q = del1.find((f) => f.id === id);
+    const rett = q.alternativ.findIndex((a) => a.rett);
+    if (i === 0) return; // left open
+    svar[id] = i === 1 ? (rett + 1) % q.alternativ.length : rett;
+  });
+  const r = del1resultat(bank, ids, svar);
+  assert.equal(r.total, 12);
+  assert.equal(r.rette, 10);
+  assert.deepEqual(r.feil.map((q) => q.id), [ids[0], ids[1]]);
+  assert.equal(r.perTema.reduce((s, t) => s + t.total, 0), 12);
+});
+
+test("the build does not leave the correct alternative in a fixed position", () => {
+  const plass = new Set(del1.map((q) => q.alternativ.findIndex((a) => a.rett)));
+  assert.ok(plass.size > 1);
+});
+
+test("typed numbers accept comma, point and spaces", () => {
+  assert.equal(lesTal("2,5"), 2.5);
+  assert.equal(lesTal(" 36 300 "), 36300);
+  assert.equal(lesTal("−3"), -3);
+  assert.equal(lesTal("1.000,5"), null);
+  assert.equal(lesTal("tolv"), null);
+  assert.equal(lesTal(""), null);
+});
+
+test("a number answer is right at its precision, and a wrong one finds its misconception", () => {
+  const tal = { felt: [{ verdi: 2.7, desimalar: 1 }], feil: [{ verdiar: [160], alt: 2 }] };
+  assert.equal(sjekkTal(tal, ["2,7"]).rett, true);
+  assert.equal(sjekkTal(tal, ["2,67"]).rett, true);
+  assert.equal(sjekkTal(tal, ["2,8"]).rett, false);
+  assert.equal(sjekkTal(tal, ["160"]).alt, 2);
+  assert.equal(sjekkTal(tal, ["7"]).alt, null);
+  assert.equal(sjekkTal(tal, [""]).tom, true);
+  const heil = { felt: [{ verdi: 12, desimalar: 0 }], feil: [] };
+  assert.equal(sjekkTal(heil, ["12,4"]).rett, false);
+});
+
+test("Del 1 tasks with numeric alternatives get a number answer that matches the key", () => {
+  const med = bank.tema.flatMap((t) => t.fusjon).filter((f) => f.tal);
+  assert.ok(med.length > 30);
+  for (const q of med) {
+    assert.equal(q.del, 1);
+    const feil = q.tal.feil.map((f) => q.alternativ[f.alt]);
+    assert.ok(feil.every((a) => a && !a.rett), q.id);
+    if (q.tal.felt.length === 1) assert.equal(feil.length, q.alternativ.length - 1, q.id);
+    else assert.ok(feil.length <= q.alternativ.length - 1, q.id);
+    for (const f of q.tal.feil) assert.equal(f.verdiar.length, q.tal.felt.length, q.id);
+  }
 });

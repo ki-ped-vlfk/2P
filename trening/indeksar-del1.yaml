@@ -1,0 +1,166 @@
+# Del 1-oppgåver i stilen til eksamen 2021–2026: Lønn, indeksar og reallønn
+tema: indeksar
+fusjon:
+  - id: f-bn-3
+    node: 2P/brutto-og-nettolonn
+    del: 1
+    aspekt: [bn-utbetalt, bn-periode]
+    stamme: 'Tabellen viser ein lønnsslipp for ein månad. Kor mykje blir utbetalt?'
+    tabell:
+      hovud: ['Post', 'Verdi']
+      rader: [['Timelønn', '$240$ kr'], ['Timar denne månaden', '$160$'], ['Stillingsprosent', '$100\,\%$'], ['Skattetrekk', '$11\,400$ kr'], ['Fagforeining', '$400$ kr']]
+    alternativ:
+      - tekst: '$26\,600$ kr'
+        rett: true
+      - tekst: '$38\,400$ kr'
+        misoppfatning: 'At bruttolønna blir utbetalt. Skatt og fagforeining går ut før utbetalinga.'
+        aspekt: bn-utbetalt
+      - tekst: '$27\,000$ kr'
+        misoppfatning: 'At berre skatten blir trekt. Fagforeininga på $400$ kr går òg ut.'
+        aspekt: bn-utbetalt
+    forklaring: 'Bruttolønn: $240 \cdot 160 = 38\,400$ kr. Utbetalt: $38\,400 - 11\,400 - 400 = 26\,600$ kr.'
+  - id: f-sk-3
+    node: 2P/skatt-og-trekk
+    del: 1
+    aspekt: [sk-baklengs, sk-grunnlag]
+    stamme: 'Fagforeiningskontingenten på $500$ kr blir trekt frå lønna før skatten blir rekna ut. Skatteprosenten er $30\,\%$, og det blir utbetalt $28\,000$ kr. Kva er bruttolønna?'
+    alternativ:
+      - tekst: '$40\,500$ kr'
+        rett: true
+      - tekst: '$40\,000$ kr'
+        misoppfatning: 'At $40\,000$ kr er bruttolønna. Det er grunnlaget etter kontingenten, så ein må leggje til $500$ kr.'
+        aspekt: sk-grunnlag
+      - tekst: '$36\,900$ kr'
+        misoppfatning: 'At ein legg $30\,\%$ til nettolønna. Skatten er $30\,\%$ av grunnlaget, så ein deler på $0{,}7$.'
+        aspekt: sk-baklengs
+      - tekst: '$39\,500$ kr'
+        misoppfatning: 'At kontingenten skal trekkjast frå. Han er teken ut av bruttolønna, så ein legg han til.'
+        aspekt: sk-grunnlag
+    forklaring: 'Grunnlaget: $\frac{28\,000}{0{,}7} = 40\,000$ kr. Bruttolønn: $40\,000 + 500 = 40\,500$ kr.'
+  - id: f-pi-3
+    node: 2P/prisindeks
+    del: 1
+    aspekt: [pi-basis, pi-poeng-prosent]
+    stamme: 'Tabellen viser ein prisindeks. Kor mange prosent steig prisane frå 2015 til 2020, og frå 2020 til 2024?'
+    tabell:
+      hovud: ['År', 'Indeks']
+      rader: [['2015', '$100$'], ['2020', '$110$'], ['2024', '$132$']]
+    talsvar:
+      - {etikett: '2015 til 2020', verdi: 10, eining: '$\%$'}
+      - {etikett: '2020 til 2024', verdi: 20, eining: '$\%$'}
+    alternativ:
+      - tekst: '$10\,\%$ og $20\,\%$'
+        rett: true
+      - tekst: '$10\,\%$ og $22\,\%$'
+        misoppfatning: 'At $22$ indekspoeng er $22\,\%$. Det gjeld berre frå $100$. Frå $110$ er auken $\frac{22}{110} = 20\,\%$.'
+        aspekt: pi-poeng-prosent
+      - tekst: '$10\,\%$ og $32\,\%$'
+        misoppfatning: 'At ein reknar frå basisåret. Frå 2020 er startverdien $110$.'
+        aspekt: pi-basis
+    forklaring: 'Frå 2015: $110 - 100 = 10$ poeng frå $100$, altså $10\,\%$. Frå 2020: $\frac{132 - 110}{110} = \frac{22}{110} = 20\,\%$.'
+  - id: f-ri-3
+    node: 2P/rekne-med-indeks
+    del: 1
+    aspekt: [ri-forhold, pi-basis]
+    stamme: 'Diagrammet viser KPI. Ei vare kosta $450$ kr i 2016, og prisen har følgt KPI. Kva kostar vara i 2024?'
+    figur:
+      type: soyle
+      alt: Søylediagram over KPI. 2016 har 90, 2020 har 100 og 2024 har 120.
+      kategoriar: ['2016', '2020', '2024']
+      verdiar: [90, 100, 120]
+      y: [0, 140, 20]
+      ynamn: KPI
+    alternativ:
+      - tekst: '$600$ kr'
+        rett: true
+      - tekst: '$480$ kr'
+        misoppfatning: 'At KPI-auken på $30$ poeng er ein auke på $30$ kr. Det er forholdet $\frac{120}{90}$ som er fast.'
+        aspekt: ri-forhold
+      - tekst: '$540$ kr'
+        misoppfatning: 'At ein gongar med $\frac{120}{100}$. Indeksen i 2016 var $90$, ikkje $100$.'
+        aspekt: pi-basis
+      - tekst: '$337{,}5$ kr'
+        misoppfatning: 'At forholdet er snudd. Prisen stig når KPI stig, så ein gongar med $\frac{120}{90}$.'
+        aspekt: ri-forhold
+    forklaring: '$\frac{x}{450} = \frac{120}{90}$, så $x = 450 \cdot \frac{4}{3} = 600$ kr.'
+  - id: f-kpi-3
+    node: 2P/kpi
+    del: 1
+    aspekt: [kpi-snitt, pi-basis]
+    stamme: 'Tabellen viser KPI for nokre år. Kva betyr det at KPI er $112$ i 2022?'
+    tabell:
+      hovud: ['År', 'KPI']
+      rader: [['2015', '$100$'], ['2018', '$106$'], ['2022', '$112$']]
+    alternativ:
+      - tekst: 'Ei vanleg handlekorg kosta $12\,\%$ meir enn i 2015.'
+        rett: true
+      - tekst: 'Alle varer kosta $12\,\%$ meir enn dei gjorde i 2015.'
+        misoppfatning: 'At alle prisar har stige like mykje. KPI er eit snitt, og nokre varer stig meir enn andre.'
+        aspekt: kpi-snitt
+      - tekst: 'Ei vanleg handlekorg kosta $112\,\%$ meir enn i 2015.'
+        misoppfatning: 'At indeksen er auken. Basisåret 2015 har $100$, så auken er $112 - 100 = 12\,\%$.'
+        aspekt: pi-basis
+      - tekst: 'Ei vanleg handlekorg kosta $112$ kroner i 2022.'
+        misoppfatning: 'At KPI er ein pris i kroner. KPI viser prisnivået samanlikna med basisåret.'
+        aspekt: pi-basis
+    forklaring: 'KPI er $100$ i basisåret 2015. $112$ betyr at eit vanleg kjøp kosta $12\,\%$ meir. Det er eit snitt, så enkeltvarer kan ha stige meir eller mindre.'
+  - id: f-kr-3
+    node: 2P/kroneverdi
+    del: 1
+    aspekt: [kr-omvendt, pi-poeng-prosent]
+    stamme: 'KPI var $80$ i 2010, $100$ i 2015 og $125$ i 2024. Kva var kroneverdien i 2010 og i 2024 med 2015 som basisår?'
+    talsvar:
+      - {etikett: '2010', verdi: 1.25}
+      - {etikett: '2024', verdi: 0.8}
+    alternativ:
+      - tekst: '2010: $1{,}25$ og 2024: $0{,}8$'
+        rett: true
+      - tekst: '2010: $0{,}8$ og 2024: $1{,}25$'
+        misoppfatning: 'At kroneverdien er KPI delt på $100$. Han er $100$ delt på KPI, så han går ned når KPI stig.'
+        aspekt: kr-omvendt
+      - tekst: '2010: $1{,}2$ og 2024: $0{,}75$'
+        misoppfatning: 'At $20$ og $25$ indekspoeng gir $20\,\%$ og $25\,\%$ endring i kroneverdien. Rekn $\frac{100}{80}$ og $\frac{100}{125}$.'
+        aspekt: pi-poeng-prosent
+    forklaring: 'Kroneverdi $= \frac{100}{\text{KPI}}$. 2010: $\frac{100}{80} = 1{,}25$. 2024: $\frac{100}{125} = 0{,}8$.'
+  - id: f-nr-3
+    node: 2P/nominell-og-reallonn
+    del: 1
+    aspekt: [nr-samanlikn, pi-poeng-prosent]
+    stamme: 'Ei lønn steig frå $500\,000$ kr til $520\,000$ kr. Same år steig KPI frå $100$ til $105$. Ein elev seier at lønnsmottakaren fekk betre råd. Har eleven rett?'
+    alternativ:
+      - tekst: 'Nei. Lønna steig $4\,\%$, men prisane steig $5\,\%$.'
+        rett: true
+      - tekst: 'Ja. Lønna steig $20\,000$ kr, så ho kan kjøpe meir enn før.'
+        misoppfatning: 'At høgare lønn alltid gir betre råd. Prisane steig meir enn lønna.'
+        aspekt: nr-samanlikn
+      - tekst: 'Ja. Lønna steig meir i kroner enn KPI steig i poeng.'
+        misoppfatning: 'At ein kan samanlikne kroner og indekspoeng. Samanlikn prosentvis auke.'
+        aspekt: nr-samanlikn
+      - tekst: 'Nei. Reallønna gjekk ned $5\,\%$, like mykje som KPI steig.'
+        misoppfatning: 'At reallønna fell like mykje som KPI stig. Lønna steig òg, så reallønna fall berre om lag $1\,\%$.'
+        aspekt: nr-samanlikn
+    forklaring: 'Lønna steig $\frac{20\,000}{500\,000} = 4\,\%$. KPI steig $\frac{5}{100} = 5\,\%$. Prisane steig meir enn lønna, så reallønna gjekk ned.'
+  - id: f-rr-3
+    node: 2P/rekne-reallonn
+    del: 1
+    aspekt: [rr-del-kpi, rr-baklengs]
+    stamme: 'Tabellen viser KPI. Lønna var $440\,000$ kr i 2020. Kva var reallønna i 2015-kroner, og kva må lønna vere i 2024 for same kjøpekraft?'
+    tabell:
+      hovud: ['År', 'KPI']
+      rader: [['2015', '$100$'], ['2020', '$110$'], ['2024', '$125$']]
+    talsvar:
+      - {etikett: 'Reallønn', verdi: 400000, eining: 'kr'}
+      - {etikett: 'Lønn i 2024', verdi: 500000, eining: 'kr'}
+    alternativ:
+      - tekst: 'Reallønn $400\,000$ kr, lønn i 2024 $500\,000$ kr'
+        rett: true
+      - tekst: 'Reallønn $484\,000$ kr, lønn i 2024 $605\,000$ kr'
+        misoppfatning: 'At ein gongar med $\frac{110}{100}$ for å finne reallønna. Ein gongar med $\frac{100}{110}$.'
+        aspekt: rr-del-kpi
+      - tekst: 'Reallønn $400\,000$ kr, lønn i 2024 $320\,000$ kr'
+        misoppfatning: 'At ein deler på KPI òg på vegen tilbake. Frå reallønn til nominell lønn gongar ein med $\frac{125}{100}$.'
+        aspekt: rr-baklengs
+      - tekst: 'Reallønn $400\,000$ kr, lønn i 2024 $506\,000$ kr'
+        misoppfatning: 'At $15$ KPI-poeng frå $110$ er $15\,\%$. Rekn heller via reallønna: $400\,000 \cdot 1{,}25$.'
+        aspekt: pi-poeng-prosent
+    forklaring: 'Reallønn: $\frac{440\,000 \cdot 100}{110} = 400\,000$ kr. Lønn i 2024: $\frac{400\,000 \cdot 125}{100} = 500\,000$ kr.'

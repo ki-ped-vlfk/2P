@@ -62,3 +62,29 @@ class FigurTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+GRAF = {"type": "graf", "alt": "Grafane til f og g i same koordinatsystem.", "x": [-2, 6, 1], "y": [-4, 10, 2],
+        "kurver": [{"namn": "f", "linje": [2, 1]}, {"namn": "g", "parabel": [1, -2, -3]}], "punkt": [[1, 3, "A"]]}
+
+
+class DataFigurTest(unittest.TestCase):
+    def test_valid_data_figures(self):
+        for figur in (
+            GRAF,
+            {"type": "soyle", "alt": "Søylediagram med tre år.", "kategoriar": ["2022", "2023", "2024"], "verdiar": [8, 9, 10], "y": [7, 10, 1]},
+            {"type": "soyle", "alt": "Avdrag og renter for fire terminar.", "kategoriar": ["1", "2", "3", "4"],
+             "serier": [{"namn": "Avdrag", "verdiar": [5, 5, 5, 5]}, {"namn": "Renter", "verdiar": [2, 1.5, 1, 0.5]}], "y": [0, 8, 2]},
+            {"type": "histogram", "alt": "Histogram over høgder i tre klasser.", "klasser": [[150, 160], [160, 180], [180, 190]],
+             "hogder": [1, 2.5, 0.5], "y": [0, 3, 0.5], "xnamn": "cm"},
+        ):
+            self.assertEqual(feil(figur), [], figur["type"])
+
+    def test_bad_data_figures(self):
+        self.assertTrue(feil({**GRAF, "x": [6, -2, 1]}))
+        self.assertTrue(feil({**GRAF, "y": [0, 100, 1]}))
+        self.assertTrue(feil({**GRAF, "kurver": [{"linje": [1, 2], "parabel": [1, 2, 3]}]}))
+        self.assertTrue(feil({**GRAF, "kurver": [{"namn": "$f$", "linje": [1, 2]}]}))
+        self.assertTrue(feil({**GRAF, "maal": {}}))
+        self.assertTrue(feil({"type": "histogram", "alt": "Histogram med hol mellom klassene.", "klasser": [[0, 10], [20, 30]], "hogder": [1, 2], "y": [0, 3, 1]}))
+        self.assertTrue(feil({"type": "soyle", "alt": "Søylediagram utan verdiar.", "kategoriar": ["A"], "y": [0, 3, 1]}))

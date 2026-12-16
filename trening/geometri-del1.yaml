@@ -1,0 +1,227 @@
+# Del 1-oppgåver i stilen til eksamen 2021–2026: geometri
+tema: geometri
+fusjon:
+  - id: f-oa-3
+    node: 2P/omkrets-og-areal
+    del: 1
+    aspekt: [oa-hogd, oa-lengd-flate]
+    stamme: 'Trekanten $T$ og parallellogrammet $P$ er teikna i koordinatsystemet. Einingane på aksane er centimeter. Finn arealet av kvar figur.'
+    figur:
+      type: graf
+      alt: 'Koordinatsystem. Trekanten T har hjørne i (1, 1), (7, 1) og (4, 5). Parallellogrammet P har hjørne i (8, 1), (14, 1), (17, 5) og (11, 5).'
+      x: [0, 18, 1]
+      y: [0, 6, 1]
+      kurver:
+        - {namn: T, punkt: [[1, 1], [7, 1], [4, 5], [1, 1]]}
+        - {namn: P, punkt: [[8, 1], [14, 1], [17, 5], [11, 5], [8, 1]]}
+    talsvar:
+      - {etikett: 'Trekant', verdi: 12, eining: '$\text{cm}^2$'}
+      - {etikett: 'Parallellogram', verdi: 24, eining: '$\text{cm}^2$'}
+    alternativ:
+      - tekst: 'Trekant $12\ \text{cm}^2$, parallellogram $24\ \text{cm}^2$'
+        rett: true
+      - tekst: 'Trekant $15\ \text{cm}^2$, parallellogram $30\ \text{cm}^2$'
+        misoppfatning: 'At den skrå sida på $5$ cm er høgda. Høgda står normalt på grunnlinja og er $4$ cm.'
+        aspekt: oa-hogd
+      - tekst: 'Trekant $24\ \text{cm}^2$, parallellogram $24\ \text{cm}^2$'
+        misoppfatning: 'At trekanten har areal $g \cdot h$. Ein trekant er halvparten av eit parallellogram, så ein deler på $2$.'
+      - tekst: 'Trekant $16\ \text{cm}^2$, parallellogram $22\ \text{cm}^2$'
+        misoppfatning: 'At ein legg saman sidene. Det gir omkrets, men areal er flata inni.'
+        aspekt: oa-lengd-flate
+    forklaring: 'Trekanten: $g = 6$ og $h = 4$, så $A = \frac{6 \cdot 4}{2} = 12\ \text{cm}^2$. Parallellogrammet: $g = 6$ og $h = 4$, så $A = 6 \cdot 4 = 24\ \text{cm}^2$.'
+  - id: f-sf-3
+    node: 2P/samansette-figurar
+    del: 1
+    aspekt: [sf-del-opp, sf-ytterkant]
+    stamme: 'Eit golv har form som figuren. Kva er arealet og omkretsen av golvet?'
+    figur:
+      type: lform
+      alt: 'L-forma golv. Botnen er 9 m, venstre side 6 m, toppen 4 m og høgre side 2 m.'
+      maal: {botn: '9 m', venstre: '6 m', topp: '4 m', hogre: '2 m'}
+    talsvar:
+      - {etikett: 'Areal', verdi: 34, eining: '$\text{m}^2$'}
+      - {etikett: 'Omkrets', verdi: 30, eining: 'm'}
+    alternativ:
+      - tekst: 'Areal $34\ \text{m}^2$, omkrets $30$ m'
+        rett: true
+      - tekst: 'Areal $42\ \text{m}^2$, omkrets $30$ m'
+        misoppfatning: 'At ein reknar $4 \cdot 6 + 9 \cdot 2$. Då blir hjørnet på $4 \cdot 2$ teke med to gonger.'
+        aspekt: sf-del-opp
+      - tekst: 'Areal $54\ \text{m}^2$, omkrets $30$ m'
+        misoppfatning: 'At ein reknar heile rektanglet $9 \cdot 6$ og gløymer å trekkje frå hjørnet på $5 \cdot 4$.'
+        aspekt: sf-del-opp
+      - tekst: 'Areal $34\ \text{m}^2$, omkrets $21$ m'
+        misoppfatning: 'At ein berre legg saman dei fire måla som står. Dei to kantane på $5$ m og $4$ m skal òg med.'
+        aspekt: sf-ytterkant
+    forklaring: 'Areal: $9 \cdot 6 - 5 \cdot 4 = 54 - 20 = 34\ \text{m}^2$. Omkrets: $9 + 6 + 4 + 4 + 5 + 2 = 30$ m.'
+  - id: f-sir-3
+    node: 2P/sirkel
+    del: 1
+    aspekt: [sir-radius, py-retning]
+    stamme: 'Hypotenusen i trekanten er diameteren i ein sirkel. Ein elev seier at arealet av sirkelen er større enn $100\ \text{cm}^2$. Har eleven rett? Bruk $\pi \approx 3$.'
+    figur:
+      type: rettvinkla
+      alt: 'Rettvinkla trekant med katetar 8 cm og 6 cm. Hypotenusen d er diameteren i sirkelen.'
+      maal: {vassrett: '8 cm', loddrett: '6 cm', hypotenus: 'd'}
+    alternativ:
+      - tekst: 'Nei, $r = 5$ cm, så $A \approx 3 \cdot 25 = 75\ \text{cm}^2$.'
+        rett: true
+      - tekst: 'Ja, $r = 10$ cm, så $A \approx 3 \cdot 100 = 300\ \text{cm}^2$.'
+        misoppfatning: 'At ein brukar diameteren som radius. Radius er halve diameteren, $5$ cm.'
+        aspekt: sir-radius
+      - tekst: 'Ja, $r = 7$ cm, så $A \approx 3 \cdot 49 = 147\ \text{cm}^2$.'
+        misoppfatning: 'At hypotenusen er $6 + 8 = 14$ cm. Ein legg saman kvadrata: $\sqrt{36 + 64} = 10$ cm.'
+        aspekt: py-retning
+      - tekst: 'Ja, $r = 5$ cm, så $A \approx (3 \cdot 5)^2 = 225\ \text{cm}^2$.'
+        misoppfatning: 'At ein kvadrerer $\pi r$. Berre $r$ skal i andre.'
+    forklaring: '$d = \sqrt{6^2 + 8^2} = \sqrt{100} = 10$ cm, så $r = 5$ cm. $A = \pi r^2 \approx 3 \cdot 25 = 75\ \text{cm}^2$, som er mindre enn $100\ \text{cm}^2$.'
+  - id: f-py-3
+    node: 2P/pytagoras
+    del: 1
+    aspekt: [py-retning, oa-hogd]
+    stamme: 'Gavlen på eit hus er ein likebeina trekant. Grunnlinja er $10$ m, og dei to skrå sidene er $13$ m. Kva er arealet av gavlen?'
+    figur:
+      type: trekant
+      alt: 'Likebeina trekant med grunnlinje 10 m og to sider på 13 m. Høgda h er ukjend.'
+      maal: {grunnlinje: '10 m', hogd: 'h', venstre: '13 m', hogre: '13 m'}
+      topp: 0.5
+    alternativ:
+      - tekst: '$60\ \text{m}^2$'
+        rett: true
+      - tekst: '$65\ \text{m}^2$'
+        misoppfatning: 'At den skrå sida på $13$ m er høgda. Høgda står normalt på grunnlinja.'
+        aspekt: oa-hogd
+      - tekst: '$40\ \text{m}^2$'
+        misoppfatning: 'At ein trekkjer frå sidene i staden for kvadrata. Då blir høgda $13 - 5 = 8$ m.'
+        aspekt: py-retning
+      - tekst: '$120\ \text{m}^2$'
+        misoppfatning: 'At ein gløymer å dele på $2$. Arealet av ein trekant er $\frac{g \cdot h}{2}$.'
+    forklaring: 'Høgda deler grunnlinja i to: $h = \sqrt{13^2 - 5^2} = \sqrt{169 - 25} = \sqrt{144} = 12$ m. $A = \frac{10 \cdot 12}{2} = 60\ \text{m}^2$.'
+  - id: f-vo-3
+    node: 2P/volum
+    del: 1
+    aspekt: [vo-grunnflate, vo-liter]
+    stamme: 'Eit akvarium er $60$ cm langt, $30$ cm breitt og $40$ cm høgt. Vatnet står $5$ cm under kanten. Kor mange liter vatn er det i akvariet?'
+    figur:
+      type: prisme
+      alt: 'Akvarium med lengd 60 cm, breidd 30 cm og høgd 40 cm.'
+      maal: {lengd: '60 cm', breidd: '30 cm', hogd: '40 cm'}
+    alternativ:
+      - tekst: '$63$ liter'
+        rett: true
+      - tekst: '$72$ liter'
+        misoppfatning: 'At ein brukar heile høgda på $40$ cm. Vatnet er berre $35$ cm djupt.'
+        aspekt: vo-grunnflate
+      - tekst: '$630$ liter'
+        misoppfatning: 'At $1$ liter er $100\ \text{cm}^3$. $1$ liter er $1\ \text{dm}^3 = 1000\ \text{cm}^3$.'
+        aspekt: vo-liter
+      - tekst: '$63\,000$ liter'
+        misoppfatning: 'At $1\ \text{cm}^3$ er $1$ liter. Ein må dele på $1000$.'
+        aspekt: vo-liter
+    forklaring: '$V = 60 \cdot 30 \cdot 35 = 63\,000\ \text{cm}^3$. Då er det $63\,000 : 1000 = 63$ liter.'
+  - id: f-kpk-3
+    node: 2P/kjegle-pyramide-kule
+    del: 1
+    aspekt: [kpk-tredel, kpk-hogd]
+    stamme: 'Eit telt er ein pyramide med kvadratisk grunnflate med side $6$ m. Høgda er $4$ m. Kvar sideflate er ein trekant med høgd $5$ m. Kva er volumet av teltet?'
+    figur:
+      type: pyramide
+      alt: 'Pyramide med kvadratisk grunnflate med side 6 m og høgd 4 m.'
+      maal: {grunnside: '6 m', hogd: '4 m'}
+    alternativ:
+      - tekst: '$48\ \text{m}^3$'
+        rett: true
+      - tekst: '$144\ \text{m}^3$'
+        misoppfatning: 'At ein ikkje deler på $3$. Ein pyramide har ein tredjedel av volumet til prismet.'
+        aspekt: kpk-tredel
+      - tekst: '$60\ \text{m}^3$'
+        misoppfatning: 'At ein brukar høgda $5$ m i sideflata. Volumet brukar høgda rett opp, $4$ m.'
+        aspekt: kpk-hogd
+      - tekst: '$32\ \text{m}^3$'
+        misoppfatning: 'At grunnflata er $4 \cdot 6 = 24$. Det er omkretsen, grunnflata er $6 \cdot 6 = 36\ \text{m}^2$.'
+        aspekt: vo-grunnflate
+    forklaring: '$G = 6 \cdot 6 = 36\ \text{m}^2$. $V = \frac{G \cdot h}{3} = \frac{36 \cdot 4}{3} = 48\ \text{m}^3$.'
+  - id: f-fo-3
+    node: 2P/formlikskap
+    del: 1
+    aspekt: [fo-forhold, fo-areal]
+    stamme: 'Eit bilete er $6$ cm breitt og $4$ cm høgt. Det skal forstørrast mest mogleg på eit ark som er $18$ cm breitt og $20$ cm høgt, utan å snu det. Finn den nye breidda og høgda, og kor mange gonger så stort arealet blir.'
+    figur:
+      type: rektangel
+      alt: 'Rektangel med breidd 6 cm og høgd 4 cm.'
+      maal: {breidd: '6 cm', hogd: '4 cm'}
+    talsvar:
+      - {etikett: 'Breidd', verdi: 18, eining: 'cm'}
+      - {etikett: 'Høgd', verdi: 12, eining: 'cm'}
+      - {etikett: 'Arealet gonger', verdi: 9}
+    alternativ:
+      - tekst: '$18$ cm og $12$ cm, arealet $9$ gonger så stort'
+        rett: true
+      - tekst: '$18$ cm og $12$ cm, arealet $3$ gonger så stort'
+        misoppfatning: 'At arealet blir gonga med $k = 3$. Arealet blir gonga med $k^2 = 9$.'
+        aspekt: fo-areal
+      - tekst: '$18$ cm og $16$ cm, arealet $12$ gonger så stort'
+        misoppfatning: 'At ein legg $12$ cm til begge sidene. Begge sidene skal gongast med same tal.'
+        aspekt: fo-forhold
+      - tekst: '$18$ cm og $20$ cm, arealet $15$ gonger så stort'
+        misoppfatning: 'At biletet skal fylle heile arket. Då får det ei anna form og er ikkje formlikt.'
+        aspekt: fo-forhold
+    forklaring: 'Breidda kan gongast med $18 : 6 = 3$, høgda med $20 : 4 = 5$. Den minste, $k = 3$, avgjer. Nye mål: $18$ cm og $12$ cm. Arealet blir gonga med $3^2 = 9$.'
+  - id: f-ftr-3
+    node: 2P/formlike-trekantar
+    del: 1
+    aspekt: [ftr-samsvar, fo-areal]
+    stamme: 'Ein rettvinkla trekant har katetar $6$ cm og $8$ cm. Ein formlik trekant har areal $96\ \text{cm}^2$. Kor lange er katetane i den formlike trekanten?'
+    figur:
+      type: rettvinkla
+      alt: 'Rettvinkla trekant med katetar 8 cm og 6 cm.'
+      maal: {vassrett: '8 cm', loddrett: '6 cm'}
+    talsvar:
+      - {etikett: 'Kort katet', verdi: 12, eining: 'cm'}
+      - {etikett: 'Lang katet', verdi: 16, eining: 'cm'}
+    alternativ:
+      - tekst: '$12$ cm og $16$ cm'
+        rett: true
+      - tekst: '$24$ cm og $32$ cm'
+        misoppfatning: 'At sidene blir gonga med $4$ når arealet blir gonga med $4$. Sidene blir gonga med $\sqrt{4} = 2$.'
+        aspekt: fo-areal
+      - tekst: '$6$ cm og $32$ cm'
+        misoppfatning: 'At det held at arealet blir $96$. Begge katetane må gongast med same tal for at trekanten skal vere formlik.'
+        aspekt: ftr-samsvar
+    forklaring: 'Arealet av den vesle er $\frac{6 \cdot 8}{2} = 24\ \text{cm}^2$. $96 : 24 = 4 = k^2$, så $k = 2$. Katetane blir $12$ cm og $16$ cm.'
+  - id: f-ma-3
+    node: 2P/maalestokk
+    del: 1
+    aspekt: [ma-lengder, rm-veg]
+    stamme: 'Eit insekt er $4$ mm langt. På ei teikning er det $6$ cm langt. Kva er målestokken på teikninga?'
+    alternativ:
+      - tekst: '$15 : 1$'
+        rett: true
+      - tekst: '$1 : 15$'
+        misoppfatning: 'At målestokken alltid er $1 : n$. Teikninga er større enn røynda, så det blir $15 : 1$.'
+        aspekt: rm-veg
+      - tekst: '$3 : 2$'
+        misoppfatning: 'At ein deler $6$ på $4$ utan å gjere om til same eining. $6$ cm er $60$ mm.'
+        aspekt: ma-lengder
+      - tekst: '$150 : 1$'
+        misoppfatning: 'At $1$ cm er $100$ mm. $1$ cm er $10$ mm.'
+        aspekt: ma-lengder
+    forklaring: '$6$ cm $= 60$ mm. $60 : 4 = 15$, så teikninga er $15$ gonger større. Målestokken er $15 : 1$.'
+  - id: f-rm-3
+    node: 2P/rekne-med-maalestokk
+    del: 1
+    aspekt: [rm-veg, ma-lengder]
+    stamme: 'Ei rektangulær tomt er teikna i målestokk $1 : 500$. På teikninga er tomta $8$ cm lang og $6$ cm brei. Kva er det verkelege arealet av tomta?'
+    alternativ:
+      - tekst: '$1\,200\ \text{m}^2$'
+        rett: true
+      - tekst: '$2{,}4\ \text{m}^2$'
+        misoppfatning: 'At arealet $48\ \text{cm}^2$ blir gonga med $500$. Målestokken gjeld lengder, så arealet blir gonga med $500^2$.'
+        aspekt: ma-lengder
+      - tekst: '$12\ \text{m}^2$'
+        misoppfatning: 'At ein deler på $1000$ for å gjere om frå cm til m. Ein deler på $100$.'
+        aspekt: ma-lengder
+      - tekst: '$120\,000\ \text{m}^2$'
+        misoppfatning: 'At ein deler på $10$ for å gjere om frå cm til m. Ein deler på $100$.'
+        aspekt: ma-lengder
+    forklaring: 'Lengd: $8 \cdot 500 = 4\,000$ cm $= 40$ m. Breidd: $6 \cdot 500 = 3\,000$ cm $= 30$ m. Areal: $40 \cdot 30 = 1\,200\ \text{m}^2$.'

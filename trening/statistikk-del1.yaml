@@ -1,0 +1,332 @@
+# Del 1-oppgåver i stilen til eksamen 2021–2026: statistikk
+tema: statistikk
+fusjon:
+  - id: f-fr-3
+    node: 2P/frekvens
+    del: 1
+    aspekt: [fr-relativ, tab-summer]
+    stamme: 'Tabellen viser kor mange syklar det er i nokre familiar. Kor stor del av familiane har nøyaktig $2$ syklar?'
+    tabell:
+      hovud: ['Syklar', 'Frekvens']
+      rader: [['$0$', '$6$'], ['$1$', '$12$'], ['$2$', '$14$'], ['$3$', '$8$']]
+    alternativ:
+      - tekst: '$35\,\%$'
+        rett: true
+      - tekst: '$14\,\%$'
+        misoppfatning: 'At frekvensen er prosenten. Ein må dele $14$ på alle familiane, $40$.'
+        aspekt: fr-relativ
+      - tekst: '$80\,\%$'
+        misoppfatning: 'At ein skal ta med alle til og med $2$ syklar. Det er kumulativ frekvens, ikkje delen med nøyaktig $2$.'
+        aspekt: kf-til-og-med
+      - tekst: '$25\,\%$'
+        misoppfatning: 'At kvar av dei fire verdiane har like stor del. Delen avheng av frekvensen.'
+        aspekt: fr-relativ
+    forklaring: 'Talet på familiar er $6 + 12 + 14 + 8 = 40$. Relativ frekvens: $\frac{14}{40} = 0{,}35 = 35\,\%$. Om lag éin av tre familiar har altså nøyaktig to syklar.'
+  - id: f-kf-3
+    node: 2P/kumulativ-frekvens
+    del: 1
+    aspekt: [kf-til-og-med]
+    stamme: 'Grafen viser kumulativ frekvens for talet på mål i $28$ fotballkampar. Punktet $P(2, 18)$ ligg på grafen. Kva fortel punktet?'
+    figur:
+      type: graf
+      alt: Kumulativ frekvens for mål per kamp. Punkta er (0, 4), (1, 10), (2, 18), (3, 23), (4, 26) og (5, 28). Punktet P er (2, 18).
+      x: [0, 5, 1]
+      y: [0, 30, 5]
+      xnamn: mål per kamp
+      ynamn: kumulativ frekvens
+      kurver:
+        - {namn: K, punkt: [[0, 4], [1, 10], [2, 18], [3, 23], [4, 26], [5, 28]]}
+      punkt: [[2, 18, P]]
+    alternativ:
+      - tekst: '$18$ av kampane hadde $2$ mål eller færre.'
+        rett: true
+      - tekst: '$18$ av kampane hadde nøyaktig $2$ mål.'
+        misoppfatning: 'At kumulativ frekvens er frekvensen. Nøyaktig $2$ mål hadde $18 - 10 = 8$ kampar.'
+        aspekt: kf-til-og-med
+      - tekst: '$18$ av kampane hadde $2$ mål eller fleire.'
+        misoppfatning: 'At ein summerer ovanfrå. Kumulativ frekvens tel alle til og med verdien.'
+        aspekt: kf-til-og-med
+      - tekst: 'Det vart skåra $18$ mål i $2$ av kampane.'
+        misoppfatning: 'At aksane er bytte om. Førstekoordinaten er mål per kamp, andrekoordinaten er tal på kampar.'
+    forklaring: 'Kumulativ frekvens er summen til og med verdien. Punktet $(2, 18)$ seier at $18$ kampar hadde $0$, $1$ eller $2$ mål.'
+  - id: f-tab-3
+    node: 2P/frekvenstabell
+    del: 1
+    aspekt: [tab-summer, st-vekta]
+    stamme: 'Tabellen viser kor mange personar som sat i bilane som passerte ein bom. Til saman sat det $72$ personar i bilane. Kor mange bilar hadde $3$ personar?'
+    tabell:
+      hovud: ['Personar i bilen', 'Tal på bilar']
+      rader: [['$1$', '$18$'], ['$2$', '$12$'], ['$3$', '?'], ['$4$', '$3$']]
+    alternativ:
+      - tekst: '$6$'
+        rett: true
+      - tekst: '$18$'
+        misoppfatning: 'At $72 - 54 = 18$ er tal på bilar. Det er tal på personar, så ein må dele på $3$ personar per bil.'
+        aspekt: st-vekta
+      - tekst: '$39$'
+        misoppfatning: 'At $72$ er tal på bilar. $72$ er tal på personar, så kvar frekvens må gongast med personar per bil.'
+        aspekt: tab-summer
+    forklaring: 'Personar i dei kjende bilane: $1 \cdot 18 + 2 \cdot 12 + 4 \cdot 3 = 54$. Det manglar $72 - 54 = 18$ personar, og $\frac{18}{3} = 6$ bilar.'
+  - id: f-sm-3
+    node: 2P/sentralmaal
+    del: 1
+    aspekt: [sm-sorter]
+    stamme: 'Ei veke arbeidde ein elev $7,\ 2,\ 9,\ 4$ og $8$ timar på fem dagar. Finn gjennomsnittet og medianen. Etter ein sjette dag var gjennomsnittet $7$ timar. Kor mange timar arbeidde eleven den sjette dagen?'
+    talsvar:
+      - {etikett: 'Gjennomsnitt', verdi: 6, eining: 'timar'}
+      - {etikett: 'Median', verdi: 7, eining: 'timar'}
+      - {etikett: 'Dag seks', verdi: 12, eining: 'timar'}
+    alternativ:
+      - tekst: 'Gjennomsnitt $6$, median $7$, dag seks $12$'
+        rett: true
+      - tekst: 'Gjennomsnitt $6$, median $9$, dag seks $12$'
+        misoppfatning: 'At medianen er talet midt i lista slik ho står. Sortert: $2,\ 4,\ 7,\ 8,\ 9$.'
+        aspekt: sm-sorter
+      - tekst: 'Gjennomsnitt $6$, median $7$, dag seks $8$'
+        misoppfatning: 'At det nye gjennomsnittet er snittet av $6$ og den nye verdien. Summen av seks dagar må vere $6 \cdot 7 = 42$.'
+      - tekst: 'Gjennomsnitt $6$, median $7$, dag seks $7$'
+        misoppfatning: 'At den nye verdien er lik det nye gjennomsnittet. Han må dra snittet opp frå $6$ til $7$.'
+    forklaring: 'Summen er $30$, så gjennomsnittet er $\frac{30}{5} = 6$. Sortert: $2,\ 4,\ 7,\ 8,\ 9$, så medianen er $7$. Seks dagar med snitt $7$ gir $42$ timar, og $42 - 30 = 12$.'
+  - id: f-st-3
+    node: 2P/sentralmaal-fraa-tabell
+    del: 1
+    aspekt: [st-vekta, st-median-kumulativ]
+    stamme: 'Tabellen viser kor mange søsken $20$ elevar har. Finn gjennomsnittet og medianen.'
+    tabell:
+      hovud: ['Søsken', 'Frekvens']
+      rader: [['$0$', '$3$'], ['$1$', '$7$'], ['$2$', '$5$'], ['$3$', '$3$'], ['$4$', '$2$']]
+    talsvar:
+      - {etikett: 'Gjennomsnitt', verdi: 1.7}
+      - {etikett: 'Median', verdi: 1.5}
+    alternativ:
+      - tekst: 'Gjennomsnitt $1{,}7$, median $1{,}5$'
+        rett: true
+      - tekst: 'Gjennomsnitt $2$, median $2$'
+        misoppfatning: 'At ein kan sjå bort frå frekvensane og bruke verdiane $0$ til $4$ éin gong kvar.'
+        aspekt: st-vekta
+      - tekst: 'Gjennomsnitt $6{,}8$, median $1{,}5$'
+        misoppfatning: 'At ein deler summen på talet på verdiar, $5$. Ein deler på talet på elevar, $20$.'
+        aspekt: st-vekta
+      - tekst: 'Gjennomsnitt $1{,}7$, median $2$'
+        misoppfatning: 'At medianen er den midtarste verdien i tabellen. Kumulativ frekvens viser at elev $10$ har $1$ og elev $11$ har $2$.'
+        aspekt: st-median-kumulativ
+    forklaring: 'Sum: $0 \cdot 3 + 1 \cdot 7 + 2 \cdot 5 + 3 \cdot 3 + 4 \cdot 2 = 34$, og $\frac{34}{20} = 1{,}7$. Kumulativ frekvens er $3,\ 10,\ 15,\ 18,\ 20$. Elev $10$ har $1$ og elev $11$ har $2$, så medianen er $1{,}5$.'
+  - id: f-vs-3
+    node: 2P/velje-sentralmaal
+    del: 1
+    aspekt: [vs-uteliggjar]
+    stamme: 'Sju brukte syklar vart selde for $1500,\ 2000,\ 2000,\ 2500,\ 3000,\ 3500$ og $13\,500$ kr. Gjennomsnittet er $4000$ kr. Ein elev meiner gjennomsnittet er det beste målet på ein vanleg pris. Har eleven rett?'
+    alternativ:
+      - tekst: 'Nei. Seks av sju syklar kosta under $4000$ kr. Medianen passar betre.'
+        rett: true
+      - tekst: 'Ja. Gjennomsnittet tek med alle prisane, og det gjer ikkje medianen.'
+        misoppfatning: 'At det er ein fordel at alle prisane tel like mykje. Den eine dyre sykkelen drar gjennomsnittet opp.'
+        aspekt: vs-uteliggjar
+      - tekst: 'Ja. Gjennomsnittet ligg alltid midt mellom lågaste og høgaste pris.'
+        misoppfatning: 'At gjennomsnittet er midt mellom ytterverdiane. Midt mellom er $7500$ kr, og gjennomsnittet er $4000$ kr.'
+      - tekst: 'Nei. Gjennomsnittet blir for lågt fordi dei fleste syklane er billige.'
+        misoppfatning: 'At uteliggjaren drar gjennomsnittet ned. Den dyre sykkelen drar det opp.'
+        aspekt: vs-uteliggjar
+    forklaring: 'Medianen er $2500$ kr. Den dyre sykkelen til $13\,500$ kr drar gjennomsnittet opp til $4000$ kr, over seks av sju prisar. Medianen skildrar ein vanleg pris betre.'
+  - id: f-sp-3
+    node: 2P/spreiingsmaal
+    del: 1
+    aspekt: [sp-breidd]
+    stamme: 'Temperaturen klokka $7$ fem morgonar var $4,\ -2,\ 7,\ 1$ og $5\,^\circ\text{C}$. Finn gjennomsnittet og variasjonsbreidda.'
+    talsvar:
+      - {etikett: 'Gjennomsnitt', verdi: 3, eining: '$^\circ\text{C}$'}
+      - {etikett: 'Variasjonsbreidd', verdi: 9, eining: '$^\circ\text{C}$'}
+    alternativ:
+      - tekst: 'Gjennomsnitt $3$, variasjonsbreidd $9$'
+        rett: true
+      - tekst: 'Gjennomsnitt $3$, variasjonsbreidd $5$'
+        misoppfatning: 'At $-2$ kan reknast som $2$. Variasjonsbreidda er $7 - (-2) = 9$.'
+        aspekt: sp-breidd
+      - tekst: 'Gjennomsnitt $3$, variasjonsbreidd $7$'
+        misoppfatning: 'At variasjonsbreidda er den høgaste verdien. Ho er høgaste minus lågaste.'
+        aspekt: sp-breidd
+      - tekst: 'Gjennomsnitt $3{,}8$, variasjonsbreidd $9$'
+        misoppfatning: 'At $-2$ blir lagt til i summen. Summen er $4 - 2 + 7 + 1 + 5 = 15$.'
+    forklaring: 'Summen er $15$, så gjennomsnittet er $\frac{15}{5} = 3\,^\circ\text{C}$. Variasjonsbreidda er $7 - (-2) = 9\,^\circ\text{C}$.'
+  - id: f-kv-3
+    node: 2P/kvartilar
+    del: 1
+    aspekt: [kv-halvdelar, kv-breidd]
+    stamme: 'Alderen til ti deltakarar på eit kurs er $17,\ 22,\ 19,\ 35,\ 18,\ 24,\ 21,\ 16,\ 30$ og $20$ år. Finn medianen, variasjonsbreidda og kvartilbreidda.'
+    talsvar:
+      - {etikett: 'Median', verdi: 20.5, eining: 'år'}
+      - {etikett: 'Variasjonsbreidd', verdi: 19, eining: 'år'}
+      - {etikett: 'Kvartilbreidd', verdi: 6, eining: 'år'}
+    alternativ:
+      - tekst: 'Median $20{,}5$, variasjonsbreidd $19$, kvartilbreidd $6$'
+        rett: true
+      - tekst: 'Median $21$, variasjonsbreidd $19$, kvartilbreidd $6$'
+        misoppfatning: 'At ein kan ta dei to midtarste tala slik dei står. Tala må sorterast først.'
+        aspekt: sm-sorter
+      - tekst: 'Median $20{,}5$, variasjonsbreidd $19$, kvartilbreidd $19$'
+        misoppfatning: 'At kvartilbreidda er variasjonsbreidda. Ho er $Q_3 - Q_1 = 24 - 18$.'
+        aspekt: kv-breidd
+      - tekst: 'Median $20{,}5$, variasjonsbreidd $35$, kvartilbreidd $6$'
+        misoppfatning: 'At variasjonsbreidda er den høgaste alderen. Ho er høgaste minus lågaste, $35 - 16$.'
+        aspekt: sp-breidd
+    forklaring: 'Sortert: $16,\ 17,\ 18,\ 19,\ 20,\ 21,\ 22,\ 24,\ 30,\ 35$. Median: $\frac{20 + 21}{2} = 20{,}5$. Variasjonsbreidd: $35 - 16 = 19$. $Q_1 = 18$ og $Q_3 = 24$ (midten i kvar halvdel), så kvartilbreidda er $6$.'
+  - id: f-sa-3
+    node: 2P/standardavvik
+    del: 1
+    aspekt: [sa-spreiing, sp-same-snitt]
+    stamme: 'To klassar fekk begge gjennomsnitt $4{,}2$ på ei prøve. Standardavviket var $0{,}6$ i klasse A og $1{,}4$ i klasse B. Ein elev seier at klasse B gjorde det best. Har eleven rett?'
+    alternativ:
+      - tekst: 'Nei. Større standardavvik tyder at karakterane i B er meir spreidde.'
+        rett: true
+      - tekst: 'Ja. Eit større standardavvik tyder at karakterane i B er høgare.'
+        misoppfatning: 'At standardavviket seier kor store verdiane er. Det seier berre noko om spreiinga.'
+        aspekt: sa-spreiing
+      - tekst: 'Nei. Eit større standardavvik tyder at karakterane i B er lågare.'
+        misoppfatning: 'At standardavviket seier kor små verdiane er. Det seier berre noko om spreiinga.'
+        aspekt: sa-spreiing
+      - tekst: 'Ja. B har fleire toppkarakterar, og difor gjorde B det best i snitt.'
+        misoppfatning: 'At fleire høge karakterar gir høgare snitt. Snittet er likt, så B har òg fleire låge.'
+        aspekt: sp-same-snitt
+    forklaring: 'Gjennomsnitta er like, så ingen av klassane gjorde det best i snitt. Standardavviket $1{,}4$ mot $0{,}6$ viser berre at karakterane i B ligg meir spreidde rundt $4{,}2$.'
+  - id: f-sd-3
+    node: 2P/statistikk-digitalt
+    del: 1
+    aspekt: [sd-utskrift]
+    stamme: 'Programmet brukar reisetidene til fem elevar, i minutt. Kva skriv programmet ut?'
+    kode: |
+      tider = [12, 8, 15, 10, 5]
+      snitt = sum(tider) / len(tider)
+      tal = 0
+      for t in tider:
+          if t > snitt:
+              tal = tal + 1
+      print(snitt, tal)
+    talsvar:
+      - {etikett: 'Første tal', verdi: 10}
+      - {etikett: 'Andre tal', verdi: 2}
+    alternativ:
+      - tekst: '$10$ og $2$'
+        rett: true
+      - tekst: '$10$ og $3$'
+        misoppfatning: 'At `t > snitt` òg tel med tida som er lik snittet. Tida $10$ er ikkje større enn $10$.'
+      - tekst: '$10$ og $27$'
+        misoppfatning: 'At `tal = tal + 1` legg til tida. Linja aukar `tal` med $1$, så ho tel kor mange tider som er over snittet.'
+        aspekt: sd-utskrift
+      - tekst: '$50$ og $2$'
+        misoppfatning: 'At `snitt` er summen. `sum(tider)` blir delt på `len(tider)`, som er $5$.'
+        aspekt: sd-utskrift
+    forklaring: 'Summen er $50$, og `len(tider)` er $5$, så `snitt` er $10$. Berre $12$ og $15$ er større enn $10$, så `tal` blir $2$. Python skriv snittet som `10.0`, sidan deling gir desimaltal. Programmet skriv ut gjennomsnittet og kor mange tider som ligg over det.'
+  - id: f-sam-3
+    node: 2P/samanlikne-datasett
+    del: 1
+    aspekt: [sam-begge, sp-same-snitt]
+    stamme: 'To løparar sprang $3$ km fem gonger. Tidene i minutt var A: $14,\ 15,\ 15,\ 16,\ 15$ og B: $12,\ 18,\ 13,\ 19,\ 13$. Ein elev seier at B er best fordi B har den raskaste tida. Har eleven rett?'
+    alternativ:
+      - tekst: 'Nei. Snittet er $15$ minutt for begge, og A er mykje jamnare.'
+        rett: true
+      - tekst: 'Ja. Den raskaste tida er $12$ minutt, og ho er det som tel mest.'
+        misoppfatning: 'At beste enkeltresultat avgjer. Ein må samanlikne både snitt og spreiing.'
+        aspekt: sam-begge
+      - tekst: 'Nei. Like snitt tyder at dei to løparane er heilt like gode.'
+        misoppfatning: 'At same gjennomsnitt gir like datasett. Variasjonsbreidda er $2$ for A og $7$ for B.'
+        aspekt: sp-same-snitt
+      - tekst: 'Ja. B har størst variasjonsbreidd, og det viser at B er sterkast.'
+        misoppfatning: 'At stor spreiing er eit teikn på at ein er god. Ho viser at tidene er ujamne.'
+        aspekt: sam-begge
+    forklaring: 'Begge har gjennomsnitt $\frac{75}{5} = 15$ minutt. Variasjonsbreidda er $16 - 14 = 2$ for A og $19 - 12 = 7$ for B. Like snitt, men A er jamnare.'
+  - id: f-gm-3
+    node: 2P/gruppert-materiale
+    del: 1
+    aspekt: [gm-midtpunkt]
+    stamme: 'Tabellen viser kor mange minutt $20$ elevar trente ein dag. Kva er det beste overslaget for samla treningstid for alle elevane?'
+    tabell:
+      hovud: ['Treningstid (min)', 'Frekvens']
+      rader: [['$[0, 20\rangle$', '$5$'], ['$[20, 40\rangle$', '$9$'], ['$[40, 80\rangle$', '$6$']]
+    alternativ:
+      - tekst: '$680$ minutt'
+        rett: true
+      - tekst: '$420$ minutt'
+        misoppfatning: 'At nedre klassegrense står for klassen. Ein brukar midtpunktet.'
+        aspekt: gm-midtpunkt
+      - tekst: '$940$ minutt'
+        misoppfatning: 'At øvre klassegrense står for klassen. Ein brukar midtpunktet.'
+        aspekt: gm-midtpunkt
+      - tekst: '$620$ minutt'
+        misoppfatning: 'At alle klassane er $20$ breie. Midtpunktet i $[40, 80\rangle$ er $60$, ikkje $50$.'
+        aspekt: gm-midtpunkt
+    forklaring: 'Midtpunkta er $10$, $30$ og $60$. $10 \cdot 5 + 30 \cdot 9 + 60 \cdot 6 = 50 + 270 + 360 = 680$ minutt.'
+  - id: f-hi-3
+    node: 2P/histogram
+    del: 1
+    aspekt: [hi-areal, hi-hogd]
+    stamme: 'Histogrammet viser kor mange minutt nokre elevar brukte på lekser ein dag. Kor mange elevar brukte $20$ minutt eller meir?'
+    figur:
+      type: histogram
+      alt: Histogram med fire klassar. 0 til 10 minutt har høgd 1,2. 10 til 20 minutt har høgd 2,0. 20 til 40 minutt har høgd 1,5. 40 til 60 minutt har høgd 0,5.
+      klasser: [[0, 10], [10, 20], [20, 40], [40, 60]]
+      hogder: [1.2, 2.0, 1.5, 0.5]
+      x: [0, 60, 10]
+      y: [0, 2.5, 0.5]
+      xnamn: minutt
+      ynamn: frekvenstettleik
+    alternativ:
+      - tekst: '$40$'
+        rett: true
+      - tekst: '$2$'
+        misoppfatning: 'At høgda er talet på elevar. Talet på elevar er arealet, breidd gonger høgd.'
+        aspekt: hi-hogd
+      - tekst: '$20$'
+        misoppfatning: 'At alle klassane er $10$ breie. Dei to siste klassane er $20$ breie.'
+        aspekt: hi-areal
+      - tekst: '$32$'
+        misoppfatning: 'At ein tel dei som brukte under $20$ minutt. Spørsmålet gjeld $20$ minutt eller meir.'
+        aspekt: kf-til-og-med
+    forklaring: 'Frekvens er breidd gonger høgd: $20 \cdot 1{,}5 = 30$ og $20 \cdot 0{,}5 = 10$. Til saman $30 + 10 = 40$ elevar.'
+  - id: f-gg-3
+    node: 2P/gjennomsnitt-gruppert
+    del: 1
+    aspekt: [gg-midtpunkt-n, gm-midtpunkt]
+    stamme: 'Tabellen viser kor mange kilometer $20$ elevar har til skulen. Ein elev påstår at gjennomsnittet er om lag $6{,}4$ km. Har eleven rett?'
+    tabell:
+      hovud: ['Avstand (km)', 'Frekvens']
+      rader: [['$[0, 4\rangle$', '$6$'], ['$[4, 8\rangle$', '$8$'], ['$[8, 12\rangle$', '$4$'], ['$[12, 16\rangle$', '$2$']]
+    alternativ:
+      - tekst: 'Ja. Midtpunkt gonger frekvens gir $128$, og $128 : 20 = 6{,}4$.'
+        rett: true
+      - tekst: 'Nei. Midtpunkta $2,\ 6,\ 10$ og $14$ har gjennomsnitt $8$ km.'
+        misoppfatning: 'At ein kan sjå bort frå frekvensane. Kvart midtpunkt må gongast med talet på elevar i klassen.'
+        aspekt: gg-midtpunkt-n
+      - tekst: 'Nei. Nedre grense gonger frekvens gir $88$, og $88 : 20 = 4{,}4$.'
+        misoppfatning: 'At nedre klassegrense står for klassen. Ein brukar midtpunktet.'
+        aspekt: gm-midtpunkt
+      - tekst: 'Nei. Ein kan ikkje rekne ut gjennomsnitt når tala står i klassar.'
+        misoppfatning: 'At gruppert materiale ikkje gir noko gjennomsnitt. Med midtpunkta får ein eit godt overslag.'
+        aspekt: gm-midtpunkt
+    forklaring: 'Midtpunkta er $2,\ 6,\ 10,\ 14$. $2 \cdot 6 + 6 \cdot 8 + 10 \cdot 4 + 14 \cdot 2 = 128$, og $\frac{128}{20} = 6{,}4$. Ein går ut frå at midtpunktet står for alle i klassen, så svaret er eit overslag.'
+  - id: f-mg-3
+    node: 2P/median-gruppert
+    del: 1
+    aspekt: [mg-klasse, mg-interpoler]
+    stamme: 'Grafen viser kumulativ frekvens for reisetida til $40$ elevar. Kva er den tilnærma medianen?'
+    figur:
+      type: graf
+      alt: Kumulativ frekvens for reisetid i minutt. Grafen er rette linjer mellom punkta (0, 0), (10, 6), (20, 16), (30, 32) og (40, 40).
+      x: [0, 40, 5]
+      y: [0, 40, 4]
+      xnamn: minutt
+      ynamn: kumulativ frekvens
+      kurver:
+        - {namn: K, punkt: [[0, 0], [10, 6], [20, 16], [30, 32], [40, 40]]}
+    alternativ:
+      - tekst: '$22{,}5$ minutt'
+        rett: true
+      - tekst: '$25$ minutt'
+        misoppfatning: 'At medianen er midtpunktet i medianklassen. Elev $20$ ligg berre $4$ av $16$ inn i klassen.'
+        aspekt: mg-interpoler
+      - tekst: '$20$ minutt'
+        misoppfatning: 'At halvparten av elevane, $20$, kan lesast som $20$ minutt. Ein går frå $20$ på den loddrette aksen.'
+        aspekt: mg-klasse
+      - tekst: '$16$ minutt'
+        misoppfatning: 'At ein les av kumulativ frekvens ved $20$ minutt. Ein skal finne kor grafen når $20$ elevar.'
+        aspekt: mg-klasse
+    forklaring: 'Halvparten av $40$ er $20$. Grafen passerer $20$ mellom $(20, 16)$ og $(30, 32)$. Elev $20$ ligg $\frac{4}{16} = \frac{1}{4}$ inn i klassen: $20 + \frac{1}{4} \cdot 10 = 22{,}5$ minutt. Ein går ut frå at tidene er jamt fordelte i klassen.'

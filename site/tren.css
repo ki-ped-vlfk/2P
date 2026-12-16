@@ -96,3 +96,25 @@
 .temastrek .s-ferdig, .temastrek .s-heilt, .temastrek .s-ovd { background: var(--t-kan); }
 .temastrek .s-delvis { background: var(--t-delvis); }
 .temarutenett, .liste + h2 { margin-top: 0; } .liste + h2 { margin-top: 2rem; }
+
+/* A whole Del 1: no feedback until the set is handed in */
+.valknapp.valt { border-color: var(--t-aksent); background: var(--t-aksent-mjuk); }
+.nr-rad { display: flex; flex-wrap: wrap; gap: .35rem; margin-bottom: 1rem; }
+.nr { min-width: 2.75rem; min-height: 2.75rem; padding: 0; border-radius: var(--t-r); background: var(--t-flate); color: var(--t-tekst-sterk);
+  border: 1px solid var(--t-kant-sterk); font: 600 .875rem/1 var(--t-font-mono); }
+.nr.svart { background: var(--t-aksent-mjuk); border-color: var(--t-aksent); }
+.nr[aria-current="step"] { outline: 2px solid var(--t-tekst-sterk); outline-offset: 1px; }
+.del1-nav { margin-top: 1rem; }
+.del1-sist { margin-top: 1.25rem; }
+.del1-tid { font-weight: 400; }
+details.kort > summary { font-weight: 600; color: var(--t-tekst-sterk); cursor: pointer; min-height: 32px; }
+
+/* Number answers */
+.talsvar { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; }
+.talfelt { display: inline-flex; align-items: center; gap: .45rem; font-size: 1.05rem; color: var(--t-tekst-sterk); }
+.tal-etikett { font-weight: 600; }
+.talinn { width: 8.5rem; min-height: 44px; padding: .4rem .6rem; font: 500 1.1rem/1.2 var(--t-font-mono); color: var(--t-tekst-sterk);
+  background: var(--t-flate); border: 2px solid var(--t-kant-sterk); border-radius: var(--t-r); }
+.talinn:focus { outline: 3px solid var(--t-fokus); outline-offset: 1px; border-color: var(--t-aksent); }
+.talinn:disabled { border-color: var(--t-kan); background: var(--t-kan-mjuk); }
+a.knapp.sekundar { border: 1px solid var(--t-kant-sterk); }
