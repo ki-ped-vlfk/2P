@@ -20,6 +20,7 @@ ROOT = Path(__file__).resolve().parent.parent
 KART = ROOT / "data" / "2P.json"
 SPORSMAL = ROOT / "sporsmal"
 UT = ROOT / "site" / "data" / "kartleggar.json"
+UT_KART = ROOT / "site" / "data" / "omgrepskart.json"
 
 LOEYPE = "dette-maa-alle-kunne"
 FORKUNNSKAP = "forkunnskap"
@@ -229,6 +230,40 @@ def build(kart: dict, tema_filer: list[dict]) -> tuple[dict, list[str], list[str
     return bank, errors, warnings
 
 
+def omgrepskart(kart: dict) -> dict:
+    """Compact data for the illustrated concept map (site/omgrepskart.js).
+
+    N: id -> [namn, klynge, nivaa, tekst_elev, doeme, misoppfatning], ids without the "2P/" prefix.
+    K: [fra, til, "b" | "f"]: builds on / uses, or easily confused with (once per pair).
+    L: the core path. KL: cluster names.
+    """
+    nodar = [n for n in kart["nodar"] if n.get("type") != "kompetansemaal"]
+    ids = {n["id"] for n in nodar}
+    kort = lambda i: i.split("/", 1)[1]
+    n_ut = {
+        kort(n["id"]): [n["namn"], n["klynge"], n.get("nivaa", 1), n.get("tekst_elev", ""), n.get("doeme", ""), n.get("misoppfatning", "")]
+        for n in nodar
+    }
+    kantar, sett = [], set()
+    for k in kart["kantar"]:
+        if k["fra"] not in ids or k["til"] not in ids or k["type"] not in ("byggjer_paa", "brukar", "forvekslast_med"):
+            continue
+        slag = "f" if k["type"] == "forvekslast_med" else "b"
+        par = (kort(k["fra"]), kort(k["til"]))
+        nokkel = tuple(sorted(par)) if slag == "f" else par
+        if nokkel in sett:
+            continue
+        sett.add(nokkel)
+        kantar.append([*par, slag])
+    loeype = next(l for l in kart["loeyper"] if l["id"] == LOEYPE)
+    return {
+        "N": n_ut,
+        "K": kantar,
+        "L": [kort(i) for i in loeype["nodar"] if i in ids],
+        "KL": {k["id"]: k["namn"] for k in kart["klyngjer"]},
+    }
+
+
 def main() -> int:
     kart = json.loads(KART.read_text(encoding="utf-8"))
     bank, errors, warnings = build(kart, load_tema_files(SPORSMAL))
@@ -241,6 +276,8 @@ def main() -> int:
     UT.parent.mkdir(parents=True, exist_ok=True)
     UT.write_text(json.dumps(bank, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(f"Skreiv {UT.relative_to(ROOT)}: {len(bank['sporsmal'])} spørsmål, {len(bank['tema'])} tema.")
+    UT_KART.write_text(json.dumps(omgrepskart(kart), ensure_ascii=False) + "\n", encoding="utf-8")
+    print(f"Skreiv {UT_KART.relative_to(ROOT)}.")
     return 0
 
 

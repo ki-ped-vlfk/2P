@@ -315,6 +315,7 @@ function visNode(id) {
     ${st?.misoppfatning && v !== "ovd" ? `<div class="merknad"><strong>Vanleg felle:</strong> ${tekst(st.misoppfatning)}</div>` : ""}
     ${medTrening.has(id) ? `<p><a class="knapp primar" href="${trenLenkje(id)}">Øv på dette</a></p>` : ""}
     ${pre.length ? `<p class="meta byggjer">Byggjer på: ${pre.map((p) => esc(bank.nodar[p].namn)).join(", ")}</p>` : ""}
+    <p class="meta"><a href="omgrepskart.html#${encodeURIComponent(id.split("/").pop())}">Sjå i omgrepskartet</a></p>
     ${n.doeme ? `<details><summary>Døme</summary><p>${tekst(n.doeme)}</p></details>` : ""}
     ${
       svar.length
