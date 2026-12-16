@@ -1,0 +1,191 @@
+# Del 1-oppgåver i stilen til eksamen 2021–2026: Prosent og vekst
+tema: prosent
+fusjon:
+  - id: f-pe-3
+    node: 2P/prosentvis-endring
+    del: 1
+    aspekt: [pe-startverdi]
+    stamme: 'Eit sesongkort i symjehallen kostar $640$ kr. Ein enkeltbillett kostar $50$ kr. Kor mange prosent sparer ein med sesongkortet om ein symjer $16$ gonger?'
+    alternativ:
+      - tekst: '$20\,\%$'
+        rett: true
+      - tekst: '$25\,\%$'
+        misoppfatning: 'At ein deler innsparinga på prisen for sesongkortet. Ein samanliknar med det ein elles ville betalt, $800$ kr.'
+        aspekt: pe-startverdi
+      - tekst: '$80\,\%$'
+        misoppfatning: 'At $\frac{640}{800} = 0{,}8$ er innsparinga. Ein betaler $80\,\%$, så ein sparer $20\,\%$.'
+      - tekst: '$10\,\%$'
+        misoppfatning: 'At innsparinga på $10$ kr per gong er prosenten. Ein må dele $10$ kr på $50$ kr.'
+        aspekt: pe-startverdi
+    forklaring: 'Enkeltbillettar: $16 \cdot 50 = 800$ kr. Innsparing: $800 - 640 = 160$ kr. $\frac{160}{800} = 0{,}20 = 20\,\%$.'
+  - id: f-pp-3
+    node: 2P/prosentpoeng
+    del: 1
+    aspekt: [pp-differanse, pe-startverdi]
+    stamme: 'På eit parkeringsområde auka delen elbilar frå $20\,\%$ til $25\,\%$. Kor mange prosentpoeng og kor mange prosent auka delen med?'
+    talsvar:
+      - {etikett: 'Prosentpoeng', verdi: 5}
+      - {etikett: 'Prosent', verdi: 25, eining: '$\%$'}
+    alternativ:
+      - tekst: '$5$ prosentpoeng og $25\,\%$'
+        rett: true
+      - tekst: '$5$ prosentpoeng og $5\,\%$'
+        misoppfatning: 'At prosentpoeng og prosent er det same. Auken i prosent blir rekna av $20$.'
+        aspekt: pp-differanse
+      - tekst: '$25$ prosentpoeng og $5\,\%$'
+        misoppfatning: 'At dei to omgrepa er bytte om. Prosentpoeng er differansen $25 - 20 = 5$.'
+        aspekt: pp-differanse
+      - tekst: '$5$ prosentpoeng og $20\,\%$'
+        misoppfatning: 'At ein deler auken på den nye delen, $\frac{5}{25}$. Ein deler på startverdien $20$.'
+        aspekt: pe-startverdi
+    forklaring: 'Differansen er $25 - 20 = 5$ prosentpoeng. I prosent: $\frac{5}{20} = 0{,}25 = 25\,\%$.'
+  - id: f-vf-3
+    node: 2P/vekstfaktor
+    del: 1
+    aspekt: [vf-ein-pluss-minus]
+    stamme: 'Finn det som manglar i tabellen.'
+    tabell:
+      hovud: ['Rad', 'Prosentvis endring', 'Vekstfaktor']
+      rader: [['A', 'Auke $15\,\%$', '?'], ['B', 'Nedgang $6\,\%$', '?'], ['C', '?', '$0{,}7$']]
+    talsvar:
+      - {etikett: 'A: vekstfaktor', verdi: 1.15}
+      - {etikett: 'B: vekstfaktor', verdi: 0.94}
+      - {etikett: 'C: nedgang', verdi: 30, eining: '$\%$'}
+    alternativ:
+      - tekst: 'A $1{,}15$, B $0{,}94$, C nedgang $30\,\%$'
+        rett: true
+      - tekst: 'A $0{,}15$, B $0{,}06$, C nedgang $70\,\%$'
+        misoppfatning: 'At vekstfaktoren er endringa som desimaltal. Han er $1$ pluss eller minus endringa.'
+        aspekt: vf-ein-pluss-minus
+      - tekst: 'A $1{,}15$, B $0{,}94$, C nedgang $70\,\%$'
+        misoppfatning: 'At $0{,}7$ viser nedgangen. Han viser kva som er att, så nedgangen er $1 - 0{,}7 = 0{,}3$.'
+        aspekt: vf-ein-pluss-minus
+      - tekst: 'A $1{,}15$, B $1{,}06$, C nedgang $30\,\%$'
+        misoppfatning: 'At ein òg legg til $1$ ved nedgang. Ved nedgang er vekstfaktoren $1 - 0{,}06 = 0{,}94$.'
+        aspekt: vf-ein-pluss-minus
+    forklaring: 'A: $1 + 0{,}15 = 1{,}15$. B: $1 - 0{,}06 = 0{,}94$. C: $1 - 0{,}7 = 0{,}3$, altså ein nedgang på $30\,\%$.'
+  - id: f-fe-3
+    node: 2P/fleire-endringar
+    del: 1
+    aspekt: [fe-gonge, vf-ein-pluss-minus]
+    stamme: 'Ein pris blir fyrst sett opp $25\,\%$ og så sett ned $20\,\%$. Ein elev seier at prisen no er $5\,\%$ høgare enn før. Har eleven rett?'
+    alternativ:
+      - tekst: 'Nei. $1{,}25 \cdot 0{,}8 = 1$, så prisen er den same som før.'
+        rett: true
+      - tekst: 'Ja. $25\,\%$ opp og $20\,\%$ ned gir $5\,\%$ opp til saman.'
+        misoppfatning: 'At ein kan leggje saman prosentane. Ein gongar vekstfaktorane: $1{,}25 \cdot 0{,}8 = 1$.'
+        aspekt: fe-gonge
+      - tekst: 'Nei. Nedgangen kjem sist, så prisen er lågare enn han var før.'
+        misoppfatning: 'At ein nedgang til slutt alltid gir lågare pris. Her er $20\,\%$ av den høgare prisen like mykje som auken.'
+        aspekt: fe-gonge
+      - tekst: 'Ja. Vekstfaktoren er $1{,}25 - 0{,}2 = 1{,}05$, altså $5\,\%$ opp.'
+        misoppfatning: 'At ein trekkjer prosenten frå vekstfaktoren. Nedgangen på $20\,\%$ gir faktoren $0{,}8$, og ein gongar.'
+        aspekt: fe-gonge
+    forklaring: 'Samla vekstfaktor: $1{,}25 \cdot 0{,}8 = 1$. Prisen er den same som før. Til dømes blir $100$ kr til $125$ kr og så til $125 \cdot 0{,}8 = 100$ kr.'
+  - id: f-le-3
+    node: 2P/lineaer-mot-eksponentiell
+    del: 1
+    aspekt: [le-differanse-forhold]
+    stamme: 'Grafane viser to modellar for talet på brukarar av ei app $x$ veker etter start. Kva situasjon passar til grafen $g$?'
+    figur:
+      type: graf
+      alt: Grafane til f og g. f er ei rett linje gjennom (0, 64), (1, 96), (2, 128), (3, 160) og (4, 192). g er ei krum kurve gjennom (0, 64), (1, 96), (2, 144), (3, 216) og (4, 324).
+      x: [0, 4, 1]
+      y: [0, 360, 40]
+      xnamn: veker
+      ynamn: brukarar
+      kurver:
+        - {namn: f, linje: [32, 64]}
+        - {namn: g, eksp: [64, 1.5]}
+      punkt: [[0, 64], [1, 96], [2, 144], [3, 216], [4, 324], [2, 128], [3, 160], [4, 192]]
+    alternativ:
+      - tekst: 'Talet på brukarar aukar med $50\,\%$ kvar veke.'
+        rett: true
+      - tekst: 'Talet på brukarar aukar med $32$ kvar veke.'
+        misoppfatning: 'At fyrste veka viser heile mønsteret. Auken på $32$ held fram for $f$, men for $g$ blir auken større.'
+        aspekt: le-differanse-forhold
+      - tekst: 'Talet på brukarar aukar med $1{,}5\,\%$ kvar veke.'
+        misoppfatning: 'At vekstfaktoren $1{,}5$ er prosenten. $1{,}5$ betyr ein auke på $50\,\%$.'
+        aspekt: vf-ein-pluss-minus
+      - tekst: 'Talet på brukarar aukar med $48$ kvar veke.'
+        misoppfatning: 'At auken frå veke $1$ til $2$ er fast. Auken blir $48$, $72$ og $108$, men forholdet er $1{,}5$ heile tida.'
+        aspekt: le-differanse-forhold
+    forklaring: 'For $g$ er forholdet fast: $\frac{96}{64} = \frac{144}{96} = \frac{216}{144} = 1{,}5$. Det er ein auke på $50\,\%$ kvar veke. $f$ aukar med $32$ kvar veke.'
+  - id: f-em-3
+    node: 2P/eksponentiell-modell
+    del: 1
+    aspekt: [em-a-og-b, em-under-ein]
+    stamme: 'Programmet reknar ut verdien av ein bil $x$ år etter at han vart kjøpt. Kva fortel programmet om bilen?'
+    kode: |
+      def verdi(x):
+          return 240000 * 0.85**x
+
+      print(verdi(5))
+    alternativ:
+      - tekst: 'Bilen kosta $240\,000$ kr ny og tapar $15\,\%$ av verdien per år.'
+        rett: true
+      - tekst: 'Bilen kosta $240\,000$ kr ny og tapar $85\,\%$ av verdien per år.'
+        misoppfatning: 'At $0{,}85$ viser kor mykje som forsvinn. Bilen held $85\,\%$ av verdien, så han tapar $15\,\%$.'
+        aspekt: em-under-ein
+      - tekst: 'Bilen kosta $240\,000$ kr ny og tapar $0{,}85\,\%$ av verdien per år.'
+        misoppfatning: 'At vekstfaktoren er prosenten. $0{,}85$ betyr at $1 - 0{,}85 = 0{,}15 = 15\,\%$ forsvinn.'
+        aspekt: em-under-ein
+      - tekst: 'Bilen er verd $240\,000$ kr etter $5$ år og tapar $15\,\%$ av verdien per år.'
+        misoppfatning: 'At $240\,000$ er verdien som blir skriven ut. Det er startverdien, når $x = 0$.'
+        aspekt: em-a-og-b
+    forklaring: 'Modellen er $240\,000 \cdot 0{,}85^x$. Startverdien er $240\,000$ kr. Vekstfaktoren $0{,}85 = 1 - 0{,}15$ betyr at bilen tapar $15\,\%$ av verdien kvart år.'
+  - id: f-er-3
+    node: 2P/eksponentiell-regresjon
+    del: 1
+    aspekt: [er-les-b, em-under-ein]
+    stamme: 'Eksponentiell regresjon på talet på ein fugleart i eit område gav $f(x) = 2\,400 \cdot 0{,}92^x$, der $x$ er år etter 2018. Kor mange prosent minkar talet med per år?'
+    alternativ:
+      - tekst: '$8\,\%$'
+        rett: true
+      - tekst: '$92\,\%$'
+        misoppfatning: 'At $b = 0{,}92$ viser nedgangen. Det er $92\,\%$ att kvart år, så nedgangen er $8\,\%$.'
+        aspekt: em-under-ein
+      - tekst: '$0{,}08\,\%$'
+        misoppfatning: 'At $1 - 0{,}92 = 0{,}08$ er prosenten. Desimaltalet $0{,}08$ er $8\,\%$.'
+        aspekt: er-les-b
+    forklaring: '$b = 0{,}92$. $(0{,}92 - 1) \cdot 100\,\% = -8\,\%$. Talet minkar med $8\,\%$ per år.'
+  - id: f-lp-3
+    node: 2P/lese-program
+    del: 1
+    aspekt: [lp-runde-print]
+    stamme: 'Programmet viser ein konto med $10\,\%$ rente og eit uttak på $3000$ kr kvart år. Kva reknar programmet ut?'
+    kode: |
+      saldo = 10000
+      aar = 0
+      while saldo > 5000:
+          saldo = saldo * 1.1 - 3000
+          aar = aar + 1
+      print(aar)
+    alternativ:
+      - tekst: 'Talet på år før saldoen for fyrste gong er $5000$ kr eller mindre.'
+        rett: true
+      - tekst: 'Talet på år ein kan ta ut $3000$ kr før kontoen er heilt tom.'
+        misoppfatning: 'At løkka held fram til kontoen er tom. Ho stoppar når `saldo > 5000` ikkje lenger er sant.'
+        aspekt: lp-runde-print
+      - tekst: 'Saldoen på kontoen når det er teke ut $3000$ kr kvart år i fleire år.'
+        misoppfatning: 'At `print` skriv ut saldoen. Programmet skriv ut `aar`, altså talet på år.'
+        aspekt: lp-runde-print
+      - tekst: 'Talet på år før saldoen har vakse til meir enn $5000$ kr.'
+        misoppfatning: 'At saldoen veks. Uttaket er større enn renta, så saldoen minkar, og løkka går så lenge han er over $5000$ kr.'
+        aspekt: lp-runde-print
+    forklaring: 'Rundane gir $8000$, $5800$ og $3380$ kr. Etter tre år er saldoen ikkje lenger over $5000$ kr, og programmet skriv ut `3`, talet på år.'
+  - id: f-ft-3
+    node: 2P/finne-tid-eller-prosent
+    del: 1
+    aspekt: [ft-eksponent, le-differanse-forhold]
+    stamme: 'Ein bakteriekultur har $500$ bakteriar og blir dobla kvar time. Etter kor mange timar er det fyrste gong meir enn $10\,000$ bakteriar?'
+    alternativ:
+      - tekst: '$5$ timar'
+        rett: true
+      - tekst: '$4$ timar'
+        misoppfatning: 'At ein stoppar ein time for tidleg. Etter $4$ timar er det $8000$ bakteriar, som er under $10\,000$.'
+        aspekt: ft-eksponent
+      - tekst: '$20$ timar'
+        misoppfatning: 'At talet aukar med $500$ kvar time. Ved dobling blir auken større kvar time.'
+        aspekt: le-differanse-forhold
+    forklaring: '$500 \cdot 2^x$: $1000$, $2000$, $4000$, $8000$ og $16\,000$. Fyrste gong over $10\,000$ er etter $5$ timar.'

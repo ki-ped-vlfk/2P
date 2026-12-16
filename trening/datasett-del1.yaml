@@ -1,0 +1,112 @@
+# Del 1-oppgåver i stilen til eksamen 2021–2026: datasett
+tema: datasett
+fusjon:
+  - id: f-ss-3
+    node: 2P/statistisk-sporsmaal
+    del: 1
+    aspekt: [ss-kven-kva]
+    stamme: 'Kva for eit av spørsmåla er eit statistisk spørsmål?'
+    alternativ:
+      - tekst: '«Kor mange timar i veka trenar elevane i klassen vår?»'
+        rett: true
+      - tekst: '«Kor mange timar i veka trenar du sjølv ved sida av skulen?»'
+        misoppfatning: 'At eitt svar frå éin person er statistikk. Eit statistisk spørsmål gir mange svar som varierer.'
+        aspekt: ss-kven-kva
+      - tekst: '«Kor mange timar i veka bør ein ungdom trene for å vere frisk?»'
+        misoppfatning: 'At kva ein bør gjere, kan målast. Spørsmålet seier ikkje kven som skal svare, eller kva som blir målt.'
+        aspekt: ss-kven-kva
+      - tekst: '«Kor mange timar i veka er gymsalen open for elevane?»'
+        misoppfatning: 'At eit fast tal er data som varierer. Svaret er det same kven du enn spør.'
+        aspekt: ss-kven-kva
+    forklaring: 'Spørsmålet seier kven (elevane i klassen) og kva (timar trening i veka), og svara varierer frå elev til elev.'
+  - id: f-su-3
+    node: 2P/statistisk-undersoking
+    del: 1
+    aspekt: [su-utval, su-rekkjefolgje]
+    stamme: 'Elevrådet spør $40$ elevar som står i kø i kantina, om dei et der kvar dag. $36$ svarar ja. Ein elev seier: «$90\,\%$ av elevane på skulen et i kantina kvar dag.» Har eleven rett?'
+    alternativ:
+      - tekst: 'Nei. Alle i utvalet var alt i kantina, så det er skeivt.'
+        rett: true
+      - tekst: 'Ja. $36$ av $40$ er $90\,\%$, og det gjeld for heile skulen.'
+        misoppfatning: 'At eit utval alltid gjeld alle. Elevar som ikkje et i kantina, var ikkje med.'
+        aspekt: su-utval
+      - tekst: 'Nei. $40$ elevar er for få, dei måtte ha spurt minst $100$.'
+        misoppfatning: 'At eit stort utval alltid er godt. Hundre elevar i kantinekøen gir same skeive bilete.'
+        aspekt: su-utval
+      - tekst: 'Ja. Dei har planlagt, samla inn og ordna svara i rett rekkjefølgje.'
+        misoppfatning: 'At rett rekkjefølgje gjer utvalet godt. Utvalet må likne på alle elevane.'
+        aspekt: su-rekkjefolgje
+    forklaring: '$\frac{36}{40} = 90\,\%$ gjeld berre dei i køen. Dei som ikkje et i kantina, fekk ikkje spørsmålet, så talet kan ikkje gjelde heile skulen.'
+  - id: f-fd-3
+    node: 2P/finne-data
+    del: 1
+    aspekt: [fd-samanlikne]
+    stamme: 'Tabellen viser kor mange som syklar til jobben i to kommunar. Kor mange prosent av arbeidstakarane syklar i kvar kommune?'
+    tabell:
+      hovud: ['Kommune', 'Syklar til jobben', 'Arbeidstakarar']
+      rader: [['A', '$1\,200$', '$8\,000$'], ['B', '$800$', '$4\,000$']]
+    talsvar:
+      - {etikett: 'A', verdi: 15, eining: '$\%$'}
+      - {etikett: 'B', verdi: 20, eining: '$\%$'}
+    alternativ:
+      - tekst: 'A $15\,\%$, B $20\,\%$'
+        rett: true
+      - tekst: 'A $60\,\%$, B $40\,\%$'
+        misoppfatning: 'At ein deler på syklistane i begge kommunane. Delen skal reknast av arbeidstakarane i same kommune.'
+        aspekt: fd-samanlikne
+      - tekst: 'A $15\,\%$, B $10\,\%$'
+        misoppfatning: 'At ein deler begge på arbeidstakarane i A. B har $4\,000$ arbeidstakarar.'
+        aspekt: fd-samanlikne
+      - tekst: 'A $85\,\%$, B $80\,\%$'
+        misoppfatning: 'At ein reknar delen som ikkje syklar. Spørsmålet gjeld dei som syklar.'
+    forklaring: 'A: $\frac{1\,200}{8\,000} = 0{,}15 = 15\,\%$. B: $\frac{800}{4\,000} = 0{,}20 = 20\,\%$. Færre syklar i B, men delen er størst der.'
+  - id: f-vd-3
+    node: 2P/velje-diagram
+    del: 1
+    aspekt: [vd-akse]
+    stamme: 'Diagrammet viser utlån frå eit bibliotek. Ein elev seier: «Utlånet vart dobla frå 2024 til 2025.» Har eleven rett?'
+    figur:
+      type: soyle
+      alt: Søylediagram over utlån i tusen. 2024 har 40 og 2025 har 44. Aksen startar på 36.
+      kategoriar: ['2024', '2025']
+      verdiar: [40, 44]
+      y: [36, 46, 2]
+      ynamn: tusen utlån
+    alternativ:
+      - tekst: 'Nei. Utlånet auka med $10\,\%$, men aksen startar på $36$.'
+        rett: true
+      - tekst: 'Ja. Søyla for 2025 er dobbelt så høg som søyla for 2024.'
+        misoppfatning: 'At søylene er målte frå $0$. Aksen startar på $36$, så høgdene $4$ og $8$ gir eit overdrive bilete.'
+        aspekt: vd-akse
+      - tekst: 'Nei. Utlånet auka med $4\,\%$, frå $40$ til $44$ tusen.'
+        misoppfatning: 'At auken i tusen er prosenten. $4$ tusen av $40$ tusen er $10\,\%$.'
+      - tekst: 'Ja. Eit linjediagram ville vist den same doblinga tydelegare.'
+        misoppfatning: 'At diagramtypen er problemet. Det er den avkorta aksen som gjer auken stor.'
+        aspekt: vd-type
+    forklaring: 'Utlånet gjekk frå $40$ til $44$ tusen. Auken er $\frac{4}{40} = 10\,\%$. Søyla ser dobbelt så høg ut fordi aksen startar på $36$.'
+  - id: f-pf-3
+    node: 2P/presentere-funn
+    del: 1
+    aspekt: [pf-konklusjon, su-utval]
+    stamme: 'Diagrammet viser kor mange elevar i to klassar som syklar til skulen. Kva konklusjon kan ein trekkje ut frå diagrammet?'
+    figur:
+      type: soyle
+      alt: Stabla søyler. Klasse A har 30 elevar, 12 syklar og 18 syklar ikkje. Klasse B har 25 elevar, 15 syklar og 10 syklar ikkje.
+      kategoriar: ['Klasse A', 'Klasse B']
+      serier:
+        - {namn: Syklar, verdiar: [12, 15]}
+        - {namn: Syklar ikkje, verdiar: [18, 10]}
+      y: [0, 30, 5]
+      ynamn: elevar
+    alternativ:
+      - tekst: 'I A syklar $40\,\%$, og i B syklar $60\,\%$ av elevane.'
+        rett: true
+      - tekst: 'I A syklar $40\,\%$ og i B $60\,\%$, fordi elevane i B bur nærare.'
+        misoppfatning: 'At tala fortel kvifor. Diagrammet viser berre kor mange som syklar.'
+        aspekt: pf-konklusjon
+      - tekst: 'I A syklar $12\,\%$, og i B syklar $15\,\%$ av elevane.'
+        misoppfatning: 'At talet på elevar er prosenten. Delen er talet som syklar delt på alle i klassen.'
+      - tekst: 'På heile skulen syklar $60\,\%$, slik som i klasse B.'
+        misoppfatning: 'At éin klasse viser heile skulen. Tala gjeld berre dei to klassane.'
+        aspekt: su-utval
+    forklaring: 'A: $\frac{12}{30} = 40\,\%$. B: $\frac{15}{25} = 60\,\%$. Diagrammet seier ikkje kvifor, og det gjeld berre desse klassane.'

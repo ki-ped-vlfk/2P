@@ -1,0 +1,125 @@
+# Del 1-oppgåver i stilen til eksamen 2021–2026: ulikskapar
+tema: ulikskapar
+fusjon:
+  - id: f-ul-3
+    node: 2P/ulikskap
+    del: 1
+    aspekt: [ul-mengd, ul-endepunkt]
+    stamme: 'Programmet tel heile tal $x$ frå $-5$ til $5$ som oppfyller ein ulikskap. Kva skriv programmet ut?'
+    kode: |
+      tal = 0
+      for x in range(-5, 6):
+          if -2 < x <= 3:
+              tal = tal + 1
+      print(tal)
+    alternativ:
+      - tekst: '$5$'
+        rett: true
+      - tekst: '$6$'
+        misoppfatning: 'At begge endepunkta er med. Ved $<$ er $-2$ ikkje med, berre $3$ er med ved $\le$.'
+        aspekt: ul-endepunkt
+      - tekst: '$4$'
+        misoppfatning: 'At ingen av endepunkta er med. Ved $\le$ er $3$ med.'
+        aspekt: ul-endepunkt
+      - tekst: '$1$'
+        misoppfatning: 'At ein ulikskap berre har éi løysing. Alle heile tal frå $-1$ til $3$ oppfyller han.'
+        aspekt: ul-mengd
+    forklaring: 'Vilkåret `-2 < x <= 3` er sant for $x = -1, 0, 1, 2, 3$. Talet $-2$ er ikkje med, men $3$ er med. Programmet skriv ut $5$.'
+  - id: f-snu-3
+    node: 2P/snu-teiknet
+    del: 1
+    aspekt: [st-negativ, st-test]
+    stamme: 'Ein elev løyser $6 - 2x \ge 10$ og får $x \ge -2$. Har eleven rett?'
+    alternativ:
+      - tekst: 'Nei. Teiknet skal snu ved deling med $-2$'
+        rett: true
+      - tekst: 'Ja. Teiknet snur berre når ein gongar med $-1$'
+        misoppfatning: 'At deling med eit negativt tal ikkje snur teiknet. Både gonging og deling med negative tal snur det.'
+        aspekt: st-negativ
+      - tekst: 'Nei. Teiknet skal snu når $6$ blir flytta over'
+        misoppfatning: 'At teiknet snur når eit ledd blir flytta. Det snur berre ved gonging eller deling med eit negativt tal.'
+        aspekt: st-negativ
+      - tekst: 'Ja. Testen med $x = 0$ gir $6 \ge 10$'
+        misoppfatning: 'At testen stadfestar svaret. $x = 0$ ligg i $x \ge -2$, men $6 \ge 10$ er usant, så svaret er feil.'
+        aspekt: st-test
+    forklaring: 'Trekk frå $6$: $-2x \ge 4$. Del på $-2$ og snu teiknet: $x \le -2$. Test: $x = -3$ gir $12 \ge 10$, sant.'
+  - id: f-lu-3
+    node: 2P/losing-ulikskap
+    del: 1
+    aspekt: [lu-som-likning, ul-endepunkt]
+    stamme: 'Kva er det største heile talet $x$ som oppfyller $3(x - 2) < x + 8$?'
+    alternativ:
+      - tekst: '$6$'
+        rett: true
+      - tekst: '$7$'
+        misoppfatning: 'At endepunktet er med. Ved $<$ er $x = 7$ ikkje med: $15 < 15$ er usant.'
+        aspekt: ul-endepunkt
+      - tekst: '$4$'
+        misoppfatning: 'At ein berre gongar $x$ med $3$. Då blir det $3x - 2 < x + 8$ og $x < 5$.'
+        aspekt: lu-som-likning
+      - tekst: '$0$'
+        misoppfatning: 'At ein flyttar $-6$ over utan å endre forteikn. Då blir det $2x < 2$ og $x < 1$.'
+        aspekt: lu-som-likning
+    forklaring: '$3x - 6 < x + 8$. Trekk frå $x$ og legg til $6$: $2x < 14$, så $x < 7$. Største heile tal er $6$. Test: $3 \cdot 4 = 12 < 14$.'
+  - id: f-gu-3
+    node: 2P/grafisk-ulikskap
+    del: 1
+    aspekt: [gu-omrade, ul-endepunkt]
+    stamme: 'Figuren viser grafane til $f(x) = x^2 - 2x - 2$ og $g(x) = x + 2$. Bruk grafane til å løyse ulikskapen $f(x) \ge g(x)$.'
+    figur:
+      type: graf
+      alt: 'Grafane til f og g. f er ein parabel med botnpunkt (1, -3). g er ei rett linje gjennom (0, 2) og (2, 4). Grafane skjer kvarandre i (-1, 1) og (4, 6). Mellom dei ligg parabelen under linja.'
+      x: [-2, 5, 1]
+      y: [-4, 8, 1]
+      kurver:
+        - {namn: f, parabel: [1, -2, -2]}
+        - {namn: g, linje: [1, 2]}
+    alternativ:
+      - tekst: '$x \le -1$ eller $x \ge 4$'
+        rett: true
+      - tekst: '$-1 \le x \le 4$'
+        misoppfatning: 'At løysinga ligg mellom skjeringspunkta. Der ligg parabelen under linja, så der er $f(x) < g(x)$.'
+        aspekt: gu-omrade
+      - tekst: '$x < -1$ eller $x > 4$'
+        misoppfatning: 'At skjeringspunkta ikkje er med. Ved $\ge$ er $f(x) = g(x)$ med.'
+        aspekt: ul-endepunkt
+      - tekst: '$x \le 1$ eller $x \ge 6$'
+        misoppfatning: 'At grensene er $y$-koordinatane til skjeringspunkta. Grensene er $x$-koordinatane, $-1$ og $4$.'
+        aspekt: gu-omrade
+    forklaring: 'Grafane skjer kvarandre i $x = -1$ og $x = 4$. Til venstre for $-1$ og til høgre for $4$ ligg parabelen over linja. Ved $\ge$ er endepunkta med: $x \le -1$ eller $x \ge 4$.'
+  - id: f-uc-3
+    node: 2P/ulikskap-cas
+    del: 1
+    aspekt: [uc-tolk, ul-endepunkt]
+    stamme: 'Overskotet ved sal av $x$ lampar er $120x - 5000$ kr. CAS: `Løs(120x - 5000 > 0)` gir `x > 125/3`. Kor mange lampar må seljast, minst, for å gå med overskot?'
+    alternativ:
+      - tekst: '$42$ lampar'
+        rett: true
+      - tekst: '$41$ lampar'
+        misoppfatning: 'At ein rundar ned. $\frac{125}{3} \approx 41{,}7$, og $41$ lampar gir $4920 - 5000 = -80$ kr, altså underskot.'
+        aspekt: uc-tolk
+      - tekst: '$125$ lampar'
+        misoppfatning: 'At ein les teljaren som svaret. `125/3` er brøken $\frac{125}{3} \approx 41{,}7$.'
+        aspekt: uc-tolk
+      - tekst: '$41{,}7$ lampar'
+        misoppfatning: 'At svaret kan vere eit desimaltal. Talet på lampar må vere heilt, og første heile tal over $41{,}7$ er $42$.'
+        aspekt: uc-tolk
+    forklaring: '`x > 125/3` betyr $x > 41{,}7$. Første heile tal er $42$. Test: $120 \cdot 42 = 5040$, som gir $40$ kr i overskot.'
+  - id: f-au-3
+    node: 2P/andregradsulikskap
+    del: 1
+    aspekt: [au-mellom-utanfor, st-test]
+    stamme: 'Ein elev seier: «$x^2 + 4 > 0$ har inga løysing, for likninga $x^2 + 4 = 0$ har inga løysing.» Har eleven rett?'
+    alternativ:
+      - tekst: 'Nei. Alle $x$ er løysingar, for $x^2 + 4 \ge 4$'
+        rett: true
+      - tekst: 'Ja. Utan nullpunkt finst det ingen grenser og inga løysing'
+        misoppfatning: 'At ein ulikskap utan nullpunkt ikkje har løysing. Parabelen ligg heile tida over aksen, så alle $x$ passar.'
+        aspekt: au-mellom-utanfor
+      - tekst: 'Nei. Løysinga er $-2 < x < 2$, mellom nullpunkta'
+        misoppfatning: 'At $x^2 + 4$ har nullpunkt i $-2$ og $2$. Det har $x^2 - 4$. Test: $x = 3$ gir $13 > 0$, sant.'
+        aspekt: au-mellom-utanfor
+      - tekst: 'Nei. Berre $x > 0$ er løysingar, der $x^2$ er positiv'
+        misoppfatning: 'At $x^2$ er negativ for negative $x$. Test: $x = -1$ gir $1 + 4 = 5 > 0$, sant.'
+        aspekt: st-test
+    forklaring: '$x^2 \ge 0$ for alle $x$, så $x^2 + 4 \ge 4 > 0$. Ulikskapen er sann for alle $x$. Test: $x = 0$ gir $4 > 0$, og $x = -3$ gir $13 > 0$.'

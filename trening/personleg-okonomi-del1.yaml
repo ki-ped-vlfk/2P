@@ -1,0 +1,220 @@
+# Del 1-oppgåver i stilen til eksamen 2021–2026: personleg økonomi
+tema: personleg-okonomi
+fusjon:
+  - id: f-rf-3
+    node: 2P/rekneark-formlar
+    del: 1
+    aspekt: [rf-les-formel]
+    stamme: 'Reknearket viser løna for ein månad. B4 har formelen `=B2*B3`, B5 har `=B4*0,25` og B6 har `=B4-B5`. Kva tal viser B6?'
+    tabell:
+      hovud: ['Rad', 'A', 'B']
+      rader: [['1', 'Post', 'Beløp'], ['2', 'Timeløn', '$180$'], ['3', 'Timar', '$20$'], ['4', 'Bruttoløn', '?'], ['5', 'Skatt', '?'], ['6', 'Nettoløn', '?']]
+    alternativ:
+      - tekst: '$2700$'
+        rett: true
+      - tekst: '$3600$'
+        misoppfatning: 'At B6 viser det same som B4. Formelen i B6 trekkjer skatten i B5 frå.'
+        aspekt: rf-les-formel
+      - tekst: '$4500$'
+        misoppfatning: 'At B6 legg saman B4 og B5. Minusteiknet trekkjer B5 frå B4.'
+        aspekt: rf-les-formel
+      - tekst: '$900$'
+        misoppfatning: 'At B6 viser skatten. Skatten står i B5, og B6 er løna etter skatt.'
+        aspekt: rf-les-formel
+    forklaring: 'B4: $180 \cdot 20 = 3600$. B5: $3600 \cdot 0{,}25 = 900$. B6: $3600 - 900 = 2700$.'
+  - id: f-br-3
+    node: 2P/budsjett-og-rekneskap
+    del: 1
+    aspekt: [br-overskot, br-avvik]
+    stamme: 'Tabellen viser budsjett og rekneskap for ein månad. Kor stort er overskotet i budsjettet, og kor stort er overskotet i rekneskapen?'
+    tabell:
+      hovud: ['Post', 'Budsjett', 'Rekneskap']
+      rader: [['Inntekter', '$15\,000$ kr', '$15\,500$ kr'], ['Mat', '$4\,000$ kr', '$4\,600$ kr'], ['Transport', '$1\,500$ kr', '$1\,200$ kr'], ['Fritid', '$2\,500$ kr', '$3\,200$ kr']]
+    talsvar:
+      - {etikett: 'Budsjett', verdi: 7000, eining: 'kr'}
+      - {etikett: 'Rekneskap', verdi: 6500, eining: 'kr'}
+    alternativ:
+      - tekst: 'Budsjett $7\,000$ kr, rekneskap $6\,500$ kr'
+        rett: true
+      - tekst: 'Budsjett $7\,000$ kr, rekneskap $6\,000$ kr'
+        misoppfatning: 'At inntektene i rekneskapen er dei same som i budsjettet. Rekneskapen viser at inntektene vart $15\,500$ kr.'
+        aspekt: br-avvik
+      - tekst: 'Budsjett $7\,000$ kr, rekneskap $500$ kr'
+        misoppfatning: 'At avviket er overskotet i rekneskapen. Avviket er skilnaden mellom dei to overskota.'
+        aspekt: br-avvik
+      - tekst: 'Budsjett $23\,000$ kr, rekneskap $24\,500$ kr'
+        misoppfatning: 'At ein legg saman inntekter og kostnader. Overskotet er inntekter minus kostnader.'
+        aspekt: br-overskot
+    forklaring: 'Budsjett: $15\,000 - (4\,000 + 1\,500 + 2\,500) = 15\,000 - 8\,000 = 7\,000$ kr. Rekneskap: $15\,500 - (4\,600 + 1\,200 + 3\,200) = 15\,500 - 9\,000 = 6\,500$ kr.'
+  - id: f-sr-3
+    node: 2P/sparing-og-rente
+    del: 1
+    aspekt: [sr-renters-rente]
+    stamme: 'Konto A har $40\,000$ kr med $2\,\%$ rente per år. Konto B har $30\,000$ kr med $5\,\%$ rente per år. Ein elev seier: «B har mest etter eitt år, fordi renta er høgast.» Har eleven rett?'
+    alternativ:
+      - tekst: 'Nei. A har $40\,800$ kr, og B har $31\,500$ kr.'
+        rett: true
+      - tekst: 'Ja. Kontoen med høgast rente har alltid mest.'
+        misoppfatning: 'At renta åleine avgjer. Saldoen er innskotet gonga med vekstfaktoren, og A startar med mykje meir.'
+        aspekt: sr-renters-rente
+      - tekst: 'Ja. B får $1500$ kr i rente, og A får $800$ kr.'
+        misoppfatning: 'At mest rente i kroner gir mest på kontoen. Eleven påstår noko om saldoen, ikkje om renta.'
+        aspekt: sr-renters-rente
+    forklaring: 'A: $40\,000 \cdot 1{,}02 = 40\,800$ kr. B: $30\,000 \cdot 1{,}05 = 31\,500$ kr. A har mest, så eleven tek feil.'
+  - id: f-si-3
+    node: 2P/sparing-i-rekneark
+    del: 1
+    aspekt: [si-rad, sr-renters-rente]
+    stamme: 'Programmet reknar ut ei sparing der du set inn $10\,000$ kr i starten av kvart år, med $10\,\%$ rente. Kva skriv programmet ut?'
+    kode: |
+      saldo = 0
+      aar = 0
+      while saldo < 22000:
+          saldo = (saldo + 10000) * 1.1
+          aar = aar + 1
+      print(aar)
+      print(round(saldo))
+    talsvar:
+      - {etikett: 'Første linje', verdi: 2}
+      - {etikett: 'Andre linje', verdi: 23100}
+    alternativ:
+      - tekst: '`2` og `23100` på kvar si linje'
+        rett: true
+      - tekst: '`3` og `30000` på kvar si linje'
+        misoppfatning: 'At saldoen berre aukar med innskotet. Kvar runde gongar òg med vekstfaktoren $1{,}1$.'
+        aspekt: si-rad
+      - tekst: '`3` og `33100` på kvar si linje'
+        misoppfatning: 'At innskotet kjem etter renta. Parentesen gjer at innskotet får rente same året.'
+        aspekt: si-rad
+      - tekst: '`2` og `22000` på kvar si linje'
+        misoppfatning: 'At saldoen stoppar nøyaktig på grensa. Løkka stoppar først når saldoen er over $22\,000$.'
+    forklaring: 'Runde 1: $(0 + 10\,000) \cdot 1{,}1 = 11\,000$. Runde 2: $(11\,000 + 10\,000) \cdot 1{,}1 = 23\,100$. No er saldoen over $22\,000$, og `aar` er $2$.'
+  - id: f-rl-3
+    node: 2P/rente-og-lan
+    del: 1
+    aspekt: [rl-restlan, tb-delar]
+    stamme: 'Du lånte $100\,000$ kr. Etter eitt år har du betalt $15\,000$ kr til banken, og restlånet er $90\,000$ kr. Det er ingen gebyr. Kor mange prosent rente har lånet?'
+    alternativ:
+      - tekst: '$5\,\%$'
+        rett: true
+      - tekst: '$15\,\%$'
+        misoppfatning: 'At alt du betaler, er renter. $10\,000$ kr er avdrag, berre resten er renter.'
+        aspekt: tb-delar
+      - tekst: '$10\,\%$'
+        misoppfatning: 'At avdraget er renta. Lånet minka med $10\,000$ kr, og det er avdraget.'
+        aspekt: tb-delar
+      - tekst: '$5{,}6\,\%$'
+        misoppfatning: 'At renta blir rekna av restlånet etter avdraget. Det første året blir ho rekna av heile lånet.'
+        aspekt: rl-restlan
+    forklaring: 'Avdraget er $100\,000 - 90\,000 = 10\,000$ kr. Renta er $15\,000 - 10\,000 = 5\,000$ kr. $\frac{5\,000}{100\,000} = 5\,\%$.'
+  - id: f-tb-3
+    node: 2P/terminbelop
+    del: 1
+    aspekt: [tb-delar, rl-restlan]
+    stamme: 'Restlånet er $60\,000$ kr, og renta er $2\,\%$ per månad. Terminbeløpet denne månaden er $3\,000$ kr, og $50$ kr av det er gebyr. Kor mykje minkar lånet?'
+    alternativ:
+      - tekst: '$1\,750$ kr'
+        rett: true
+      - tekst: '$1\,800$ kr'
+        misoppfatning: 'At gebyret minkar lånet. Berre avdraget minkar lånet, og gebyret må trekkjast frå.'
+        aspekt: tb-delar
+      - tekst: '$3\,000$ kr'
+        misoppfatning: 'At heile terminbeløpet minkar lånet. Renter og gebyr kjem først.'
+        aspekt: tb-delar
+      - tekst: '$1\,200$ kr'
+        misoppfatning: 'At rentene minkar lånet. Rentene er det du betaler for å låne.'
+        aspekt: rl-restlan
+    forklaring: 'Renter: $60\,000 \cdot 0{,}02 = 1\,200$ kr. Avdrag: $3\,000 - 1\,200 - 50 = 1\,750$ kr. Lånet minkar med $1\,750$ kr.'
+  - id: f-sl-3
+    node: 2P/serielan
+    del: 1
+    aspekt: [sl-fast-avdrag, sl-minkande]
+    stamme: 'Diagrammet viser nedbetalinga av eit serielån med fire årlege terminar. Kor stort er lånet, og kor mange prosent rente har det?'
+    figur:
+      type: soyle
+      alt: Stabla søyler for termin 1 til 4. Avdraget er 20 000 kr i kvar termin. Rentene er 8 000 kr, 6 000 kr, 4 000 kr og 2 000 kr.
+      kategoriar: ['Termin 1', 'Termin 2', 'Termin 3', 'Termin 4']
+      serier:
+        - {namn: Avdrag, verdiar: [20000, 20000, 20000, 20000]}
+        - {namn: Renter, verdiar: [8000, 6000, 4000, 2000]}
+      y: [0, 30000, 2000]
+      ynamn: kr
+    talsvar:
+      - {etikett: 'Lån', verdi: 80000, eining: 'kr'}
+      - {etikett: 'Rente', verdi: 10, eining: '$\%$'}
+    alternativ:
+      - tekst: 'Lån $80\,000$ kr, rente $10\,\%$'
+        rett: true
+      - tekst: 'Lån $100\,000$ kr, rente $8\,\%$'
+        misoppfatning: 'At lånet er summen av terminbeløpa. Lånet er summen av avdraga, $4 \cdot 20\,000$ kr.'
+        aspekt: sl-fast-avdrag
+      - tekst: 'Lån $20\,000$ kr, rente $40\,\%$'
+        misoppfatning: 'At lånet er eitt avdrag. Avdraget er lånet delt på talet på terminar.'
+        aspekt: sl-fast-avdrag
+      - tekst: 'Lån $80\,000$ kr, rente $2{,}5\,\%$'
+        misoppfatning: 'At renta i siste termin er rekna av heile lånet. Ho er rekna av restlånet på $20\,000$ kr.'
+        aspekt: sl-minkande
+    forklaring: 'Lånet er $4 \cdot 20\,000 = 80\,000$ kr. Rentene i termin 1 er rekna av heile lånet: $\frac{8\,000}{80\,000} = 10\,\%$.'
+  - id: f-al-3
+    node: 2P/annuitetslan
+    del: 1
+    aspekt: [al-fast-termin, rl-restlan]
+    stamme: 'Eit annuitetslån på $120\,000$ kr har $5\,\%$ rente og årlege terminbeløp på $30\,000$ kr. Kor mykje er renter, og kor mykje er avdrag i termin $2$?'
+    talsvar:
+      - {etikett: 'Renter', verdi: 4800, eining: 'kr'}
+      - {etikett: 'Avdrag', verdi: 25200, eining: 'kr'}
+    alternativ:
+      - tekst: 'Renter $4\,800$ kr, avdrag $25\,200$ kr'
+        rett: true
+      - tekst: 'Renter $6\,000$ kr, avdrag $24\,000$ kr'
+        misoppfatning: 'At termin 2 er lik termin 1. Renta blir rekna av restlånet på $96\,000$ kr.'
+        aspekt: rl-restlan
+      - tekst: 'Renter $4\,800$ kr, avdrag $24\,000$ kr'
+        misoppfatning: 'At avdraget er likt kvar termin. Terminbeløpet er likt, så når rentene minkar, veks avdraget.'
+        aspekt: al-fast-termin
+    forklaring: 'Termin 1: renter $120\,000 \cdot 0{,}05 = 6\,000$ kr, avdrag $24\,000$ kr, restlån $96\,000$ kr. Termin 2: renter $96\,000 \cdot 0{,}05 = 4\,800$ kr, avdrag $30\,000 - 4\,800 = 25\,200$ kr.'
+  - id: f-sma-3
+    node: 2P/serie-mot-annuitet
+    del: 1
+    aspekt: [sma-samla, al-fast-termin]
+    stamme: 'Diagrammet viser nedbetalinga av eit lån med fem årlege terminar. Er det eit serielån eller eit annuitetslån?'
+    figur:
+      type: soyle
+      alt: Stabla søyler for termin 1 til 5. Alle søylene er 9 239 kr høge. Avdraget aukar frå 7 239 kr til 8 799 kr, og rentene minkar frå 2 000 kr til 440 kr.
+      kategoriar: ['Termin 1', 'Termin 2', 'Termin 3', 'Termin 4', 'Termin 5']
+      serier:
+        - {namn: Avdrag, verdiar: [7239, 7601, 7981, 8380, 8799]}
+        - {namn: Renter, verdiar: [2000, 1638, 1258, 859, 440]}
+      y: [0, 10000, 2000]
+      ynamn: kr
+    alternativ:
+      - tekst: 'Annuitetslån, for terminbeløpet er likt kvar termin.'
+        rett: true
+      - tekst: 'Serielån, for rentene blir mindre for kvar termin.'
+        misoppfatning: 'At berre serielån har minkande renter. Rentene minkar i begge låna, fordi restlånet minkar.'
+        aspekt: sma-samla
+      - tekst: 'Serielån, for avdraget blir større for kvar termin.'
+        misoppfatning: 'At serielån har aukande avdrag. I eit serielån er avdraget likt kvar termin.'
+        aspekt: sma-samla
+      - tekst: 'Annuitetslån, for avdraget er like stort kvar termin.'
+        misoppfatning: 'At annuitetslån har likt avdrag. Det er terminbeløpet som er likt, og avdraget veks.'
+        aspekt: al-fast-termin
+    forklaring: 'Søylene er like høge, så terminbeløpet er likt. Rentene minkar og avdraget aukar. Det er eit annuitetslån.'
+  - id: f-kk-3
+    node: 2P/kredittkort
+    del: 1
+    aspekt: [kk-effektiv, sr-renters-rente]
+    stamme: 'Eit kredittkort har $2\,\%$ rente per månad. Du betaler ikkje noko på eit år. Ein elev seier: «Effektiv rente per år er $24\,\%$.» Har eleven rett?'
+    alternativ:
+      - tekst: 'Nei. Renta får rente kvar månad, så ho blir over $24\,\%$.'
+        rett: true
+      - tekst: 'Ja. Tolv månader med $2\,\%$ gir $12 \cdot 2\,\% = 24\,\%$ i året.'
+        misoppfatning: 'At ein kan gonge månadsrenta med $12$. Vekstfaktoren er $1{,}02^{12}$, så renta gir renters rente.'
+        aspekt: kk-effektiv
+      - tekst: 'Nei. Effektiv rente er $2\,\%$, sidan renta står per månad.'
+        misoppfatning: 'At effektiv rente er månadsrenta. Effektiv rente er renta for eit heilt år.'
+        aspekt: kk-effektiv
+      - tekst: 'Nei. Renta blir berre rekna av kjøpet, så ho blir under $24\,\%$.'
+        misoppfatning: 'At renta berre blir rekna av kjøpesummen. Rentene blir lagde til gjelda og gir rente sjølve.'
+        aspekt: sr-renters-rente
+    forklaring: 'Vekstfaktoren per år er $1{,}02^{12}$. Kvar månad blir renta rekna av ei gjeld som har vakse, så den effektive renta er over $24\,\%$ (om lag $27\,\%$).'
