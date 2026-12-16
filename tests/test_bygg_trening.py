@@ -52,6 +52,21 @@ class TestByggTrening(unittest.TestCase):
         tekstar = {a["tekst"] for a in fil("prosent-aspekt.yaml")["aspekt"]}
         self.assertGreaterEqual(len(tekstar & kartleggar), 12)
 
+    def test_level_2_nodes_with_training_are_listed_as_ekstra(self):
+        filer = copy.deepcopy(FILER)
+        fil_ = next(f for f in filer if f["_fil"] == "statistikk-del1.yaml")
+        q = copy.deepcopy(fil_["fusjon"][0])
+        q["id"], q["node"] = "f-test-ekstra", "2P/boksplott"
+        fil_["fusjon"].append(q)
+        bank, errors, warnings = bygg_trening.build(KART, filer)
+        self.assertEqual(errors, [])
+        tema = next(t for t in bank["tema"] if t["id"] == "statistikk")
+        self.assertEqual(tema["ekstra"], ["2P/boksplott"])
+        self.assertNotIn("2P/boksplott", tema["nodar"])
+        self.assertIn("2P/boksplott", bank["nodar"])
+        # Same standard as the core nodes: the missing variation set and Del 2 task are flagged.
+        self.assertTrue(any("2P/boksplott" in w for w in warnings))
+
     def test_contrast_needs_exactly_two_tasks(self):
         filer = copy.deepcopy(FILER)
         fil_ = next(f for f in filer if f["_fil"] == "prosent-endring.yaml")

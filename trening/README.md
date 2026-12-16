@@ -16,6 +16,9 @@ Trenaren har to spor:
 2. **Bryt ned oppgåva.** Ei stor tekstoppgåve delt i segment, og fire grep: kva blir det spurt om,
    kva treng du (fakta mot støy), kva handlar ho om (node), og kva plan passar. Så svaret.
 
+Nodar på nivå 2 i kartet kan òg ha sett og fusjonsoppgåver. Dei står då under «Ekstra» nedst i temaet
+(`ekstra` i `trening.json`), med dei same krava som kjerneløypa, men blir ikkje med i «Heil Del 1».
+
 ```yaml
 tema: prosent
 aspekt:

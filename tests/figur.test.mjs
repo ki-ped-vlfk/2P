@@ -52,6 +52,9 @@ test("data figures draw to scale, with the curves, bars and the cut axis visible
   const hist = figurSvg({ type: "histogram", alt: "Histogram.", klasser: [[0, 10], [10, 30]], hogder: [1, 2], y: [0, 3, 1] });
   assert.equal((hist.match(/<rect/g) ?? []).length, 2);
   assert.ok(!hist.includes("NaN"));
+  const boks = figurSvg({ type: "boksplott", alt: "Boksplott.", x: [0, 20, 2], plott: [{ namn: "A", fem: [2, 5, 8, 12, 18] }, { namn: "B", fem: [4, 6, 7, 9, 14] }] });
+  assert.equal((boks.match(/<rect/g) ?? []).length, 2);
+  assert.ok(boks.includes(">A</text>") && !boks.includes("NaN"));
 });
 
 test("numbers on the axes use decimal comma and a minus sign", async () => {

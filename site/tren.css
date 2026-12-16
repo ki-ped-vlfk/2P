@@ -118,3 +118,4 @@ details.kort > summary { font-weight: 600; color: var(--t-tekst-sterk); cursor: 
 .talinn:focus { outline: 3px solid var(--t-fokus); outline-offset: 1px; border-color: var(--t-aksent); }
 .talinn:disabled { border-color: var(--t-kan); background: var(--t-kan-mjuk); }
 a.knapp.sekundar { border: 1px solid var(--t-kant-sterk); }
+h2.ekstra { font-size: 1.1rem; margin: 2rem 0 .75rem; }

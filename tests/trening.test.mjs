@@ -131,6 +131,14 @@ test("a new set prefers tasks the pupil has not solved or met", () => {
   for (let seed = 1; seed < 20; seed++) assert.ok(del1sett(bank, framgang, 12, lcg(seed)).includes(ny));
 });
 
+test("level 2 (ekstra) tasks never come in a whole Del 1", () => {
+  const ekstraBank = structuredClone(bank);
+  const t = ekstraBank.tema.find((x) => x.id === "datasett");
+  t.ekstra = ["2P/ekstra-node"];
+  t.fusjon = [{ ...t.fusjon.find((f) => f.del === 1), id: "f-ekstra-1", node: "2P/ekstra-node" }];
+  for (let seed = 1; seed < 10; seed++) assert.ok(!del1sett(ekstraBank, {}, 12, lcg(seed)).includes("f-ekstra-1"));
+});
+
 test("the result counts per topic and lists wrong and open tasks", () => {
   const ids = del1sett(bank, {}, 12, lcg(3));
   const svar = {};

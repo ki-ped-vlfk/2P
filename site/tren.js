@@ -85,7 +85,7 @@ function les() {
   }
 }
 
-const temaForNode = (node) => bank.tema.find((t) => t.nodar.includes(node));
+const temaForNode = (node) => bank.tema.find((t) => t.nodar.includes(node) || t.ekstra?.includes(node));
 const nodenamn = (id) => bank.nodar[id]?.namn ?? id;
 
 const temaHash = (tema, spor = "delar") => `#tema/${encodeURIComponent(tema.id)}${spor === "store" ? "/store" : ""}`;
@@ -205,16 +205,17 @@ function visTema(id, spor) {
       .join("");
   } else {
     spor = "delar";
-    rader = t.nodar
-      .filter((n) => stegFor(t, n).length)
-      .map((n) => {
-        const fus = t.fusjon.filter((f) => f.node === n);
-        const klart = fus.filter((f) => framgang.fusjon[f.id]).length;
-        return `<li><a class="rad" href="#node/${encodeURIComponent(n)}">${prikk(visstatus(n))}
-          <span class="rad-namn">${esc(nodenamn(n))}</span>
-          ${klart ? `<span class="merkelapp${klart === fus.length ? " ok" : ""}">${klart}/${fus.length}</span>` : ""}</a></li>`;
-      })
-      .join("");
+    const rad = (n) => {
+      const fus = t.fusjon.filter((f) => f.node === n);
+      const klart = fus.filter((f) => framgang.fusjon[f.id]).length;
+      return `<li><a class="rad" href="#node/${encodeURIComponent(n)}">${prikk(visstatus(n))}
+        <span class="rad-namn">${esc(nodenamn(n))}</span>
+        ${klart ? `<span class="merkelapp${klart === fus.length ? " ok" : ""}">${klart}/${fus.length}</span>` : ""}</a></li>`;
+    };
+    rader = t.nodar.filter((n) => stegFor(t, n).length).map(rad).join("");
+    // Level 2: optional extras after the core list, behind their own heading.
+    const ekstra = (t.ekstra ?? []).filter((n) => stegFor(t, n).length);
+    if (ekstra.length) rader += `</ul><h2 class="ekstra">Ekstra</h2><ul class="liste">${ekstra.map(rad).join("")}`;
   }
   // Not mapped yet: offer the short check first, so training starts at the right place.
   const sjekk = t.nodar.some((n) => kartstatus(n) !== "ukjend")

@@ -152,7 +152,7 @@ const TEIKN = {
 // ---------- data figures: a coordinate system, bar charts and histograms ----------
 // These are drawn to scale from numbers in the bank, unlike the sketches above.
 
-export const DATATYPAR = ["graf", "soyle", "histogram"];
+export const DATATYPAR = ["graf", "soyle", "histogram", "boksplott"];
 const DH = 240; // viewBox height for data figures
 const RAMME = { v: 46, h: 16, o: 22, u: 30 }; // plot margins: left, right, top, bottom
 
@@ -271,6 +271,32 @@ const DATA = {
         const x = a.x1 - (serier.length - j) * 84;
         return `<rect class="f-soyle f-s${j + 1}" x="${x}" y="4" width="10" height="10"/>` + merke(s.namn, x + 14, 13, "start");
       }).join("");
+    return ut;
+  },
+  boksplott(f) {
+    // Horizontal box plots over one number line; no y axis, one row per plot.
+    // Room on the left for the plot names, when there are any.
+    const v = f.plott.some((p) => p.namn) ? Math.max(24, 8 + 6.6 * Math.max(...f.plott.map((p) => (p.namn ?? "").length))) : 24;
+    const [x0, x1, y0] = [v, B - RAMME.h, DH - RAMME.u];
+    const sx = skala(f.x, x0, x1);
+    const n = f.plott.length;
+    const rad = (y0 - RAMME.o) / n;
+    let ut = PIL;
+    const xs = steg(f.x);
+    const kx = hvar(xs.length, 13);
+    xs.forEach((v, i) => (ut += linje([sx(v), y0], [sx(v), RAMME.o], "f-rute") + (i % kx ? "" : merke(talTekst(v), sx(v), y0 + 15))));
+    ut += `<line class="f-akse" x1="${x0}" y1="${y0}" x2="${x1 + 6}" y2="${y0}" marker-end="url(#f-pil)"/>`;
+    if (f.xnamn) ut += merke(f.xnamn, x1 + 6, y0 + 27, "end");
+    f.plott.forEach((p, i) => {
+      const [mn, q1, md, q3, mx] = p.fem.map(sx);
+      const ym = RAMME.o + rad * (i + 0.5);
+      const h = Math.min(36, rad * 0.5);
+      ut += linje([mn, ym], [q1, ym], "f-kurve") + linje([q3, ym], [mx, ym], "f-kurve");
+      ut += linje([mn, ym - h / 3], [mn, ym + h / 3], "f-kurve") + linje([mx, ym - h / 3], [mx, ym + h / 3], "f-kurve");
+      ut += `<rect class="f-soyle f-s1" x="${r1(q1)}" y="${r1(ym - h / 2)}" width="${r1(q3 - q1)}" height="${r1(h)}"/>`;
+      ut += linje([md, ym - h / 2], [md, ym + h / 2], "f-kurve");
+      if (p.namn) ut += merke(p.namn, x0 - 4, ym + 4, "end");
+    });
     return ut;
   },
   histogram(f) {

@@ -67,7 +67,7 @@ Eit spørsmål kan ha ein enkel figur. Du skildrar han, og sida teiknar han i pr
 
 ### Grafar og diagram
 
-Tre figurtypar blir teikna i målestokk frå tal, ikkje som skisse. Dei har `alt`, men ikkje `maal`.
+Fire figurtypar blir teikna i målestokk frå tal, ikkje som skisse. Dei har `alt`, men ikkje `maal`.
 
 ```yaml
     figur:
@@ -101,6 +101,15 @@ Tre figurtypar blir teikna i målestokk frå tal, ikkje som skisse. Dei har `alt
       y: [0, 2.5, 0.5]
       xnamn: cm
       ynamn: frekvenstettleik
+
+    figur:
+      type: boksplott                 # liggjande boksplott over éi tallinje
+      alt: To boksplott over reisetid i minutt. 8A: 5, 10, 15, 22, 35. 8B: 8, 12, 14, 18, 30.
+      x: [0, 40, 5]
+      xnamn: minutt
+      plott:                          # 1 til 3; namn (maks 10 teikn) når det er fleire
+        - {namn: 8A, fem: [5, 10, 15, 22, 35]}   # minst, Q1, median, Q3, størst
+        - {namn: 8B, fem: [8, 12, 14, 18, 30]}
 ```
 
 - Tala i figuren skal stemme med oppgåva. Alt-teksten seier det eleven treng for å løyse oppgåva utan å sjå figuren.

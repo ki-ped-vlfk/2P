@@ -77,6 +77,8 @@ class DataFigurTest(unittest.TestCase):
              "serier": [{"namn": "Avdrag", "verdiar": [5, 5, 5, 5]}, {"namn": "Renter", "verdiar": [2, 1.5, 1, 0.5]}], "y": [0, 8, 2]},
             {"type": "histogram", "alt": "Histogram over høgder i tre klasser.", "klasser": [[150, 160], [160, 180], [180, 190]],
              "hogder": [1, 2.5, 0.5], "y": [0, 3, 0.5], "xnamn": "cm"},
+            {"type": "boksplott", "alt": "To boksplott over reisetid.", "x": [0, 40, 5], "xnamn": "minutt",
+             "plott": [{"namn": "8A", "fem": [5, 10, 15, 22, 35]}, {"namn": "8B", "fem": [8, 12, 14, 18, 30]}]},
         ):
             self.assertEqual(feil(figur), [], figur["type"])
 
@@ -88,3 +90,5 @@ class DataFigurTest(unittest.TestCase):
         self.assertTrue(feil({**GRAF, "maal": {}}))
         self.assertTrue(feil({"type": "histogram", "alt": "Histogram med hol mellom klassene.", "klasser": [[0, 10], [20, 30]], "hogder": [1, 2], "y": [0, 3, 1]}))
         self.assertTrue(feil({"type": "soyle", "alt": "Søylediagram utan verdiar.", "kategoriar": ["A"], "y": [0, 3, 1]}))
+        self.assertTrue(feil({"type": "boksplott", "alt": "Boksplott i feil rekkjefølgje.", "x": [0, 20, 2], "plott": [{"fem": [2, 9, 8, 12, 18]}]}))
+        self.assertTrue(feil({"type": "boksplott", "alt": "Boksplott utanfor aksen.", "x": [0, 10, 2], "plott": [{"fem": [2, 5, 8, 12, 18]}]}))

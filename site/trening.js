@@ -109,7 +109,9 @@ function stokka(liste, rnd) {
 // so it holds the heavy topics and a random pick of the rest. Inside a topic, tasks the pupil has not
 // solved or met in an earlier set come first.
 export function del1sett(bank, framgang, n = 12, rnd = Math.random) {
-  const medDel1 = bank.tema.filter((t) => t.fusjon.some((f) => f.del === 1));
+  // Level 2 ("ekstra") nodes are optional and stay out of the exam set.
+  const del1 = (t) => t.fusjon.filter((f) => f.del === 1 && t.nodar.includes(f.node));
+  const medDel1 = bank.tema.filter((t) => del1(t).length);
   const tunge = medDel1.filter((t) => DEL1_TUNGE.includes(t.id));
   const lette = medDel1.filter((t) => !DEL1_TUNGE.includes(t.id));
   const plassar = [...stokka(tunge, rnd), ...stokka(lette, rnd), ...stokka(tunge, rnd)].slice(0, n);
@@ -117,7 +119,7 @@ export function del1sett(bank, framgang, n = 12, rnd = Math.random) {
   const valde = new Set();
   for (const tema of plassar) {
     const rang = (f) => (framgang.fusjon?.[f.id] ? 2 : sett.has(f.id) ? 1 : 0);
-    const kandidatar = stokka(tema.fusjon.filter((f) => f.del === 1 && !valde.has(f.id)), rnd).sort((a, b) => rang(a) - rang(b));
+    const kandidatar = stokka(del1(tema).filter((f) => !valde.has(f.id)), rnd).sort((a, b) => rang(a) - rang(b));
     if (kandidatar.length) valde.add(kandidatar[0].id);
   }
   return bank.tema.flatMap((t) => t.fusjon.filter((f) => valde.has(f.id)).map((f) => f.id));

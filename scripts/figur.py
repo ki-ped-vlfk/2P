@@ -27,6 +27,7 @@ DATATYPAR: dict[str, set[str]] = {
     "graf": {"x", "y", "xnamn", "ynamn", "kurver", "punkt"},
     "soyle": {"y", "ynamn", "kategoriar", "verdiar", "serier"},
     "histogram": {"x", "y", "xnamn", "ynamn", "klasser", "hogder"},
+    "boksplott": {"x", "xnamn", "plott"},
 }
 KURVETYPAR = ("linje", "parabel", "eksp", "punkt")
 MAKS_KATEGORI = 10
@@ -122,6 +123,22 @@ def check_data_figur(errors: list[str], where: str, figur: dict) -> dict | None:
             errors.append(f"{where}: klassene i eit histogram skal liggje kant i kant")
         elif not _talliste(figur.get("hogder"), len(kl)):
             errors.append(f"{where}: «hogder» treng eitt tal per klasse")
+    elif type_ == "boksplott":
+        ok = _akse(errors, where, "x", figur.get("x"))
+        plott = figur.get("plott")
+        if not (isinstance(plott, list) and 1 <= len(plott) <= 3):
+            errors.append(f"{where}: «plott» skal vere 1 til 3 boksplott")
+            return None
+        for j, p in enumerate(plott):
+            fem = p.get("fem") if isinstance(p, dict) else None
+            if not (_talliste(fem, 5) and all(a <= b for a, b in zip(fem, fem[1:]))):
+                errors.append(f"{where}: plott {j + 1} treng «fem»: [minst, Q1, median, Q3, størst] i stigande rekkjefølgje")
+            elif ok and not (figur["x"][0] <= fem[0] and fem[4] <= figur["x"][1]):
+                errors.append(f"{where}: plott {j + 1} går utanfor x-aksen")
+            if len(plott) > 1 or "namn" in p:
+                _rein(errors, where, f"plott {j + 1} namn", p.get("namn"), MAKS_KATEGORI)
+        if "xnamn" in figur:
+            _rein(errors, where, "xnamn", figur["xnamn"], MAKS_AKSENAMN)
     return dict(figur)
 
 

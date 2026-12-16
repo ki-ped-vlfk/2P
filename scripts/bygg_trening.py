@@ -314,7 +314,12 @@ def build_tema(nodar: dict, loeype: list[str], tema: str, filer: list[dict]) -> 
             })
 
     tema_nodar = [n for n in loeype if nodar[n].get("klynge") == tema]
-    for n in tema_nodar:
+    # Level 2 nodes ("ekstra") are optional: listed only when the bank has training for them,
+    # and then held to the same standard as the core nodes.
+    har = {s["node"] for s in sett_ut} | {q["node"] for q in fusjon_ut}
+    ekstra = [n for n, nd in nodar.items()
+              if nd.get("klynge") == tema and nd.get("nivaa") == 2 and n not in loeype and n in har]
+    for n in tema_nodar + ekstra:
         if not any(s["node"] == n for s in sett_ut):
             warnings.append(f"{namn}: noden {n} har ikkje variasjonssett")
         for d in (1, 2):
@@ -325,7 +330,7 @@ def build_tema(nodar: dict, loeype: list[str], tema: str, filer: list[dict]) -> 
             warnings.append(f"{namn}: aspektet {a['id']} har ikkje variasjonssett")
 
     check_shortest_share(c.errors, f"tema {tema}", c.kortast)
-    ut = {"id": tema, "nodar": tema_nodar, "aspekt": list(c.aspekt.values()),
+    ut = {"id": tema, "nodar": tema_nodar, "ekstra": ekstra, "aspekt": list(c.aspekt.values()),
           "sett": sett_ut, "fusjon": fusjon_ut, "store": store_ut}
     return ut, c.errors, warnings
 
@@ -354,7 +359,7 @@ def build(kart: dict, filer: list[dict]) -> tuple[dict, list[str], list[str]]:
         tema_ut.append(t)
         errors += e
         warnings += w
-        brukte |= set(t["nodar"]) | {a["node"] for a in t["aspekt"]} | {n for s in t["store"] for n in s["nodar"]}
+        brukte |= set(t["nodar"]) | set(t["ekstra"]) | {a["node"] for a in t["aspekt"]} | {n for s in t["store"] for n in s["nodar"]}
 
     bank = {
         "format": "trening/1",
