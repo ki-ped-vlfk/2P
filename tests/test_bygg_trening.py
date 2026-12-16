@@ -90,3 +90,27 @@ class TestByggTrening(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestTalsvar(unittest.TestCase):
+    def test_reads_numbers_with_units(self):
+        les = bygg_trening.les_talsvar
+        self.assertEqual(les("$36\\,300$ kr"), ("", 36300.0, 0, "kr"))
+        self.assertEqual(les("$2{,}7$ timar"), ("", 2.7, 1, "timar"))
+        self.assertEqual(les("$x = 4$"), ("$x =$", 4.0, 0, ""))
+        self.assertEqual(les("$64\\pi\\ \\text{m}^2$"), ("", 64.0, 0, "$\\pi\\ \\text{m}^2$"))
+        self.assertEqual(les("$50\\,\\%$"), ("", 50.0, 0, "$\\%$"))
+        self.assertEqual(les("2024"), ("", 2024.0, 0, ""))
+
+    def test_text_and_expressions_are_not_numbers(self):
+        les = bygg_trening.les_talsvar
+        for t in ("$x \\le 3$", "$V(x) = 10\\,000 \\cdot 0{,}8^x$", "Mia, med $1210$ kr", "$\\frac{20}{3}$ cm", "$(3, 5)$"):
+            self.assertIsNone(les(t), t)
+
+    def test_needs_same_unit_in_every_alternative(self):
+        alt = [{"tekst": "$3$ km", "rett": True}, {"tekst": "$300$ m"}, {"tekst": "$30$ km"}]
+        self.assertIsNone(bygg_trening.talsvar(alt))
+        alt[1]["tekst"] = "$300$ km"
+        tal = bygg_trening.talsvar(alt)
+        self.assertEqual(tal["felt"][0]["verdi"], 3.0)
+        self.assertEqual([f["alt"] for f in tal["feil"]], [1, 2])

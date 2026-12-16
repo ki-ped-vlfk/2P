@@ -108,3 +108,13 @@
 .del1-sist { margin-top: 1.25rem; }
 .del1-tid { font-weight: 400; }
 details.kort > summary { font-weight: 600; color: var(--t-tekst-sterk); cursor: pointer; min-height: 32px; }
+
+/* Number answers */
+.talsvar { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; }
+.talfelt { display: inline-flex; align-items: center; gap: .45rem; font-size: 1.05rem; color: var(--t-tekst-sterk); }
+.tal-etikett { font-weight: 600; }
+.talinn { width: 8.5rem; min-height: 44px; padding: .4rem .6rem; font: 500 1.1rem/1.2 var(--t-font-mono); color: var(--t-tekst-sterk);
+  background: var(--t-flate); border: 2px solid var(--t-kant-sterk); border-radius: var(--t-r); }
+.talinn:focus { outline: 3px solid var(--t-fokus); outline-offset: 1px; border-color: var(--t-aksent); }
+.talinn:disabled { border-color: var(--t-kan); background: var(--t-kan-mjuk); }
+a.knapp.sekundar { border: 1px solid var(--t-kant-sterk); }

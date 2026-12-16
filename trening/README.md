@@ -59,6 +59,18 @@ store:
       forklaring: '…'
 ```
 
+**Talsvar i Del 1.** Ei fusjonsoppgåve i Del 1 der alle alternativa er tal med same eining
+(`'$750$ kr'`, `'$x = 4$'`, `'$64\pi\ \text{m}^2$'`), får talsvar av seg sjølv: eleven skriv talet, og eit
+tal som er likt eit feilsvar, gir misoppfatninga til det feilsvaret. Etter to feil kan eleven få alternativa.
+`talsvar: false` held oppgåva som fleirval. Oppgåver som spør etter fleire tal, skriv felta sjølv:
+
+```yaml
+    talsvar:
+      - {etikett: 'Gjennomsnitt', verdi: 6}
+      - {etikett: 'Median', verdi: 5.5}     # verdi er eit tal med desimalpunktum
+      - {etikett: 'Pris', verdi: 120, eining: 'kr'}
+```
+
 Ei `<oppgåve>` har same form som i spørsmålsbanken (`sporsmal/README.md`): `id`, `stamme`, valfri
 `tabell`, `figur` og `kode`, `alternativ` (2 til 5, nøyaktig eitt rett, kvart feilsvar med `misoppfatning`)
 og `forklaring`. Eit feilsvar kan i tillegg ha `aspekt`: då sender trenaren eleven til kontrastparet

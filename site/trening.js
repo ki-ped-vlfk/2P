@@ -138,3 +138,29 @@ export function del1resultat(bank, ids, svar) {
   }
   return { rette, total: ids.length, perTema, feil };
 }
+
+// ---------- number answers ----------
+
+// Read what the pupil typed: decimal comma or point, spaces as thousands separators, a typographic minus.
+export function lesTal(tekst) {
+  const s = String(tekst ?? "").trim().replace(/[\s  ]/g, "").replace("−", "-").replace(",", ".");
+  if (!/^-?(\d+\.?\d*|\.\d+)$/.test(s)) return null;
+  return Number(s);
+}
+
+// A typed value is right when it equals the answer at the number of decimals the answer is given with.
+function likt(verdi, felt) {
+  const slakk = felt.desimalar > 0 ? 0.5 * 10 ** -felt.desimalar : 0;
+  return Math.abs(verdi - felt.verdi) <= slakk + 1e-9;
+}
+
+// Check typed values against a number answer {felt, feil}. `alt` is the alternative a wrong answer matches
+// (its misconception is the feedback), else null. `tom` is true while a field is empty or not a number.
+export function sjekkTal(tal, svar) {
+  const verdiar = tal.felt.map((_, i) => lesTal(svar?.[i]));
+  if (verdiar.some((v) => v === null)) return { tom: true, rett: false, alt: null, felt: verdiar.map(() => false) };
+  const felt = verdiar.map((v, i) => likt(v, tal.felt[i]));
+  const rett = felt.every(Boolean);
+  const treff = rett ? null : tal.feil.find((f) => f.verdiar.every((v, i) => likt(verdiar[i], { ...tal.felt[i], verdi: v })));
+  return { tom: false, rett, alt: treff ? treff.alt : null, felt };
+}

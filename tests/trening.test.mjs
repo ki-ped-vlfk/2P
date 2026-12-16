@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { startsteg, stegFor, finnSteg, nodeForAspekt, faktaVurdering, nodeFerdig, forslag, synleg, ovingsmerke, del1sett, del1resultat } from "../site/trening.js";
+import { startsteg, stegFor, finnSteg, nodeForAspekt, faktaVurdering, nodeFerdig, forslag, synleg, ovingsmerke, del1sett, del1resultat, lesTal, sjekkTal } from "../site/trening.js";
 
 const bank = JSON.parse(readFileSync(new URL("../site/data/trening.json", import.meta.url)));
 const tema = bank.tema[0];
@@ -150,4 +150,36 @@ test("the result counts per topic and lists wrong and open tasks", () => {
 test("the build does not leave the correct alternative in a fixed position", () => {
   const plass = new Set(del1.map((q) => q.alternativ.findIndex((a) => a.rett)));
   assert.ok(plass.size > 1);
+});
+
+test("typed numbers accept comma, point and spaces", () => {
+  assert.equal(lesTal("2,5"), 2.5);
+  assert.equal(lesTal(" 36 300 "), 36300);
+  assert.equal(lesTal("−3"), -3);
+  assert.equal(lesTal("1.000,5"), null);
+  assert.equal(lesTal("tolv"), null);
+  assert.equal(lesTal(""), null);
+});
+
+test("a number answer is right at its precision, and a wrong one finds its misconception", () => {
+  const tal = { felt: [{ verdi: 2.7, desimalar: 1 }], feil: [{ verdiar: [160], alt: 2 }] };
+  assert.equal(sjekkTal(tal, ["2,7"]).rett, true);
+  assert.equal(sjekkTal(tal, ["2,67"]).rett, true);
+  assert.equal(sjekkTal(tal, ["2,8"]).rett, false);
+  assert.equal(sjekkTal(tal, ["160"]).alt, 2);
+  assert.equal(sjekkTal(tal, ["7"]).alt, null);
+  assert.equal(sjekkTal(tal, [""]).tom, true);
+  const heil = { felt: [{ verdi: 12, desimalar: 0 }], feil: [] };
+  assert.equal(sjekkTal(heil, ["12,4"]).rett, false);
+});
+
+test("Del 1 tasks with numeric alternatives get a number answer that matches the key", () => {
+  const med = bank.tema.flatMap((t) => t.fusjon).filter((f) => f.tal);
+  assert.ok(med.length > 30);
+  for (const q of med) {
+    assert.equal(q.del, 1);
+    const feil = q.tal.feil.map((f) => q.alternativ[f.alt]);
+    assert.ok(feil.every((a) => a && !a.rett), q.id);
+    assert.equal(feil.length, q.alternativ.length - 1, q.id);
+  }
 });

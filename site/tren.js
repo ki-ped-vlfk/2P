@@ -1,5 +1,5 @@
 import { figurSvg } from "./figur.js";
-import { startsteg, stegFor, finnSteg, nodeForAspekt, faktaVurdering, nodeFerdig, forslag, synleg, ovingsmerke, del1sett, del1resultat } from "./trening.js";
+import { startsteg, stegFor, finnSteg, nodeForAspekt, faktaVurdering, nodeFerdig, forslag, synleg, ovingsmerke, del1sett, del1resultat, sjekkTal } from "./trening.js";
 
 const KARTLEGGING = "kartleggar-2P-status"; // written by the mapper, read-only here
 const FRAMGANG = "trening-2P-framgang";
@@ -96,20 +96,38 @@ function faner(tema, aktiv) {
 }
 
 // One multiple-choice task. `svar` maps task id to the chosen alternative index.
-function oppgaveHtml(q, svar, { kolonne = false, brei = false } = {}) {
+function oppgaveHtml(q, svar, { kolonne = false, brei = false, tal = null } = {}) {
   const valt = svar[q.id];
   const a = valt == null ? null : q.alternativ[valt];
   let melding = "";
   if (a?.rett) melding = `<p class="melding rett">${tekst(q.forklaring)}</p>`;
   else if (a) melding = `<p class="melding feil"><b>Vanleg felle:</b> ${tekst(a.misoppfatning)} Prøv ein gong til.</p>`;
+  else if (tal?.melding) melding = `<p class="melding feil">${tal.melding}</p>`;
+  if (tal?.feil >= 2 && !a?.rett) melding += `<p><button class="sekundar" data-h="visalt:${q.id}">Vis alternativa</button></p>`;
   return `<div class="kort${brei ? " brei" : ""}">
     <p>${tekst(q.stamme)}</p>
     ${q.tabell ? tabellHtml(q.tabell) : ""}
     ${figurSvg(q.figur)}
     ${q.kode ? `<pre class="kode"><code>${esc(q.kode)}</code></pre>` : ""}
-    ${valHtml(q.alternativ, valt, `svar:${q.id}`, kolonne)}
+    ${tal ? talHtml(q, tal.verdiar, { laast: a?.rett === true, sjekk: true }) : valHtml(q.alternativ, valt, `svar:${q.id}`, kolonne)}
     <div aria-live="polite">${melding}</div>
   </div>`;
+}
+
+// Plain text of a unit like "$\\text{m}^2$" for a screen reader label.
+const reintekst = (s) => String(s ?? "").replace(/\\text\{([^}]*)\}/g, "$1").replace(/\\pi/g, "pi").replace(/\\%/g, "%").replace(/[$\\{}^]/g, "").replace(/\s+/g, " ").trim();
+
+// Fields for a number answer. With `sjekk` the form has its own button; else Enter moves on (a whole Del 1).
+function talHtml(q, verdiar = [], { laast = false, sjekk = false } = {}) {
+  const felt = q.tal.felt
+    .map((f, i) => {
+      const namn = [f.etikett, reintekst(f.fore)].filter(Boolean).join(" ") || "Svaret ditt";
+      return `<label class="talfelt">${f.etikett ? `<span class="tal-etikett">${tekst(f.etikett)}</span>` : ""}${f.fore ? `<span>${tekst(f.fore)}</span>` : ""}
+        <input class="talinn" name="t${i}" inputmode="decimal" autocomplete="off" spellcheck="false" value="${esc(verdiar[i] ?? "")}"
+          aria-label="${esc(namn)}${f.etter ? ` i ${esc(reintekst(f.etter))}` : ""}"${laast ? " disabled" : ""}>${f.etter ? `<span>${tekst(f.etter)}</span>` : ""}</label>`;
+    })
+    .join("");
+  return `<form class="talsvar" data-tal="${q.id}" novalidate>${felt}${sjekk && !laast ? `<button class="primar" type="submit">Sjekk</button>` : ""}</form>`;
 }
 
 function valHtml(alternativ, valt, handling, kolonne, noytral = false) {
@@ -315,8 +333,9 @@ function fusjonHtml() {
         .map((p) => `<li><label><input type="checkbox"><span>${tekst(p)}</span></label></li>`)
         .join("")}</ul></div>`
     : "";
+  const tal = q.tal && !vis.visAlt?.[q.id] ? { verdiar: vis.talverdi?.[q.id], melding: vis.talmelding?.[q.id], feil: vis.talfeil?.[q.id] ?? 0 } : null;
   return `<div class="delval">${delval}<span class="meta">${hjelp}</span></div>
-    ${oppgaveHtml(q, vis.svar, { brei: true })}${a?.rett ? sjekk : ""}${etter}`;
+    ${oppgaveHtml(q, vis.svar, { brei: true, tal })}${a?.rett ? sjekk : ""}${etter}`;
 }
 
 // ---------- track 2: breaking down a large task ----------
@@ -444,7 +463,7 @@ function teiknDel1(tilTopp = false) {
         ${q.tabell ? tabellHtml(q.tabell) : ""}
         ${figurSvg(q.figur)}
         ${q.kode ? `<pre class="kode"><code>${esc(q.kode)}</code></pre>` : ""}
-        ${valHtml(q.alternativ, a.svar[q.id], `vel:${q.id}`, false, true)}
+        ${q.tal ? talHtml(q, a.tal?.[q.id]) : valHtml(q.alternativ, a.svar[q.id], `vel:${q.id}`, false, true)}
       </div>
       <div class="panel-rad del1-nav"><button class="sekundar" data-h="ga:${a.i - 1}"${a.i === 0 ? " disabled" : ""}>Førre</button>
         ${siste ? `<button class="primar" data-h="lever">Lever</button>` : `<span class="panel-knappar"><button class="sekundar" data-h="lever">Lever</button><button class="primar" data-h="ga:${a.i + 1}">Neste</button></span>`}</div>
@@ -462,11 +481,17 @@ function teiknDel1(tilTopp = false) {
       const valt = vis.svar[q.id];
       const alt = valt == null ? null : q.alternativ[valt];
       const rett = q.alternativ.find((x) => x.rett);
+      const skrive = vis.tal?.[q.id];
+      const svarte = alt
+        ? `<b>Du svarte:</b> ${tekst(alt.tekst)}<br><b>Vanleg felle:</b> ${tekst(alt.misoppfatning)}`
+        : skrive?.some((x) => String(x ?? "").trim())
+          ? `<b>Du svarte:</b> ${q.tal.felt.map((f, i) => `${f.etikett ? `${tekst(f.etikett)} ` : ""}${tekst(f.fore)} ${esc(skrive[i] ?? "")} ${tekst(f.etter)}`).join(", ")}`
+          : "Du svarte ikkje.";
       const ovLenkje = `#node/${encodeURIComponent(q.node)}/kontrast${alt?.aspekt ? `/${alt.aspekt}` : ""}`;
       return `<li><details class="kort"><summary>${esc(nodenamn(q.node))}</summary>
         <p>${tekst(q.stamme)}</p>${q.tabell ? tabellHtml(q.tabell) : ""}${figurSvg(q.figur)}
         ${q.kode ? `<pre class="kode"><code>${esc(q.kode)}</code></pre>` : ""}
-        ${alt ? `<p class="melding feil"><b>Du svarte:</b> ${tekst(alt.tekst)}<br><b>Vanleg felle:</b> ${tekst(alt.misoppfatning)}</p>` : `<p class="melding feil">Du svarte ikkje.</p>`}
+        <p class="melding feil">${svarte}</p>
         <p class="melding rett"><b>Rett svar:</b> ${tekst(rett.tekst)}<br>${tekst(q.forklaring)}</p>
         <p><a class="knapp sekundar" href="${ovLenkje}">Tren på dette</a></p></details></li>`;
     })
@@ -509,7 +534,7 @@ function del1Klikk(h, a, b) {
         d.sett = [...new Set([...d.sett, ...akt.ids])];
         d.sist = { rette: r.rette, total: r.total };
         d.aktiv = null;
-        vis = { slag: "del1", fase: "resultat", resultat: r, svar: akt.svar };
+        vis = { slag: "del1", fase: "resultat", resultat: r, svar: akt.svar, tal: akt.tal ?? {} };
       }
     }
     if (h !== "lever") vis.spor = false;
@@ -550,6 +575,7 @@ app.addEventListener("click", (e) => {
       if (vis.steg[vis.i].type === "fusjon" && merkOving(true)) lagre();
     }
     else if (h === "del") vis.del = Number(a);
+    else if (h === "visalt") (vis.visAlt ??= {})[a] = true;
     teiknNode(h === "type" || h === "neste");
   } else {
     if (h === "grep") {
@@ -565,6 +591,53 @@ app.addEventListener("click", (e) => {
     } else if (h === "vidare") vis.g += 1;
     teiknStor(h === "vidare");
   }
+});
+
+// Number answers. In training a form is checked on submit; in a whole Del 1 every keystroke is kept
+// and Enter moves on.
+app.addEventListener("submit", (e) => {
+  const form = e.target.closest("form[data-tal]");
+  if (!form || !vis) return;
+  e.preventDefault();
+  const id = form.dataset.tal;
+  if (vis.slag === "del1") return del1Klikk("ga", String(framgang.del1.aktiv.i + 1));
+  const q = vis.tema.fusjon.find((f) => f.id === id);
+  const verdiar = [...form.querySelectorAll("input")].map((i) => i.value);
+  (vis.talverdi ??= {})[id] = verdiar;
+  vis.talmelding ??= {};
+  vis.talfeil ??= {};
+  const r = sjekkTal(q.tal, verdiar);
+  delete vis.svar[id];
+  vis.talmelding[id] = "";
+  if (r.tom) vis.talmelding[id] = q.tal.felt.length > 1 ? "Skriv eit tal i kvart felt." : "Skriv eit tal.";
+  else if (r.rett) {
+    vis.svar[id] = q.alternativ.findIndex((x) => x.rett);
+    framgang.fusjon[id] = true;
+    merkOving();
+    lagre();
+  } else {
+    vis.talfeil[id] = (vis.talfeil[id] ?? 0) + 1;
+    if (r.alt != null) vis.svar[id] = r.alt;
+    else vis.talmelding[id] = "Ikkje rett. Rekn ein gong til.";
+  }
+  teiknNode();
+  if (!r.rett) app.querySelector(`form[data-tal="${CSS.escape(id)}"] input`)?.focus();
+});
+
+app.addEventListener("input", (e) => {
+  const form = e.target.closest("form[data-tal]");
+  if (!form || vis?.slag !== "del1" || vis.fase !== "prov") return;
+  const akt = framgang.del1.aktiv;
+  const id = form.dataset.tal;
+  const q = fusjonFor(id);
+  const verdiar = [...form.querySelectorAll("input")].map((i) => i.value);
+  (akt.tal ??= {})[id] = verdiar;
+  const r = sjekkTal(q.tal, verdiar);
+  if (verdiar.every((v) => !v.trim())) delete akt.svar[id];
+  else akt.svar[id] = r.rett ? q.alternativ.findIndex((x) => x.rett) : (r.alt ?? -1);
+  lagre();
+  const nr = app.querySelectorAll(".nr")[akt.i];
+  nr?.classList.toggle("svart", akt.svar[id] != null);
 });
 
 // Node ids contain a slash ("2P/prosentpoeng") and are URL-encoded: #node/<id>[/type[/aspekt]].
