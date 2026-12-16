@@ -206,13 +206,12 @@ function oversikt() {
     ${startHer}
     ${harResultat ? "" : porsjonsval(false)}
     <div class="tankekart">${kartSvg(app.clientWidth < SMALT)}</div>
-    ${harResultat ? porsjonsval(true) : ""}
+    ${harResultat ? porsjonsval(true, stopp.length > 0) : ""}
     <div class="fot">
       ${forklaring()}
       ${
         harResultat
           ? `<div class="fot-knappar"><button class="sekundar liten" id="del">Del med lærar</button>
-             <button class="sekundar liten" id="eksport">Til fagkartet</button>
              <button class="sekundar liten" id="slett">Slett resultata</button></div>`
           : ""
       }
@@ -234,12 +233,13 @@ function oversikt() {
 }
 
 // The main action on the home page: one topic, about five minutes.
-function porsjonsval(harResultat) {
+// Secondary when the page already shows a next step to practise, so there is one main button.
+function porsjonsval(harResultat, harNeste = false) {
   const p = nestePorsjon();
   const tal = bank.tema.filter(kartlagt).length;
   const verb = !harResultat ? "Start" : p?.vidare ? "Kartlegg vidare" : "Kartlegg neste";
   return `<div class="porsjon">
-    ${p ? `<button class="primar" data-kartlegg="${esc(p.tema.id)}">${emo("tid")} ${verb}: ${esc(p.tema.namn)}</button>` : ""}
+    ${p ? `<button class="${harNeste ? "sekundar" : "primar"}" data-kartlegg="${esc(p.tema.id)}">${emo("tid")} ${verb}: ${esc(p.tema.namn)}</button>` : ""}
     <p class="meta">${harResultat ? `${tal} av ${bank.tema.length} tema kartlagde. ` : ""}${p ? "Ca. 5 min. Ikkje ei prøve, og ingen ser svara dine." : ""}</p>
     ${p ? `<button class="lenkje" data-kartlegg="alle">Alle tema etter kvarandre</button>` : ""}
   </div>`;
@@ -278,7 +278,6 @@ function bind() {
     b.onclick = () => startKartlegging(b.dataset.kartlegg, "nytt" in b.dataset);
   });
   document.getElementById("del")?.addEventListener("click", delDialog);
-  document.getElementById("eksport")?.addEventListener("click", eksportDialog);
   document.getElementById("slett")?.addEventListener("click", slettDialog);
 }
 
@@ -295,7 +294,7 @@ function opne(html) {
   d.onclick = (e) => {
     if (e.target === d) d.close();
   };
-  d.showModal();
+  if (!d.open) d.showModal();
   return d;
 }
 
@@ -389,7 +388,9 @@ async function delDialog() {
     <details><summary>Sjå kva som blir delt</summary>
       <ul class="forklaring">${["heilt", "truleg", "delvis", "ikkje"].map(linje).join("")}</ul>
       <p>Koden seier kva status kvar ting i kartet har${trena.length ? `, og at du er ferdig med ${trena.length} i trenaren` : ""}. Svara dine og tida du brukte er ikkje med.</p>
-    </details>`);
+    </details>
+    <p class="meta"><button class="lenkje" id="tilfagkart">Last ned som fil til fagkartet</button></p>`);
+  d.querySelector("#tilfagkart").onclick = eksportDialog;
   d.querySelector("#kopier").onclick = async (e) => {
     const b = e.currentTarget;
     try {
