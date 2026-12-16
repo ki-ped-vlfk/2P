@@ -306,7 +306,10 @@ function fusjonHtml() {
   const alle = vis.tema.fusjon.filter((f) => f.node === vis.node);
   const delar = [1, 2].filter((d) => alle.some((f) => f.del === d));
   if (!delar.includes(vis.del)) vis.del = delar[0];
-  const q = alle.find((f) => f.del === vis.del);
+  // Several tasks per part: show the one picked, else the first the pupil has not solved yet.
+  const iDel = alle.filter((f) => f.del === vis.del);
+  const q = iDel.find((f) => f.id === vis.fusjonId) ?? iDel.find((f) => !framgang.fusjon[f.id]) ?? iDel[0];
+  vis.fusjonId = q.id;
   const valt = vis.svar[q.id];
   const a = valt == null ? null : q.alternativ[valt];
   const delval = delar
@@ -324,7 +327,7 @@ function fusjonHtml() {
       ? `<span class="melding rett">${emo("ferdig")} ${esc(nodenamn(vis.node))}: frå ${ETIKETT[vis.fraa]} til <span class="prikk p-ovd" aria-hidden="true">✓</span> Øvd</span>`
       : `<span class="melding rett">Rett. Dette er eksamensnivå.</span>`;
     const vidare = att
-      ? `<button class="primar" data-h="del:${att.del}">Prøv Del ${att.del}</button>`
+      ? `<button class="primar" data-h="fusjon:${att.id}">${att.del === q.del ? "Ei til" : `Prøv Del ${att.del}`}</button>`
       : `<span class="panel-knappar"><a class="knapp sekundar" href="./">Sjå kartet</a><a class="knapp primar" href="#">Vidare</a></span>`;
     etter = `<div class="panel"><div class="panel-rad">${ros}${vidare}</div></div>`;
   }
@@ -574,7 +577,14 @@ app.addEventListener("click", (e) => {
       // Through contrast and generalization: the node is on its way.
       if (vis.steg[vis.i].type === "fusjon" && merkOving(true)) lagre();
     }
-    else if (h === "del") vis.del = Number(a);
+    else if (h === "del") {
+      vis.del = Number(a);
+      vis.fusjonId = null;
+    } else if (h === "fusjon") {
+      const f = vis.tema.fusjon.find((x) => x.id === a);
+      vis.del = f.del;
+      vis.fusjonId = a;
+    }
     else if (h === "visalt") (vis.visAlt ??= {})[a] = true;
     teiknNode(h === "type" || h === "neste");
   } else {

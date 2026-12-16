@@ -168,6 +168,11 @@ function skala([min, max], fra, til) {
   return (v) => fra + ((v - min) / (max - min)) * (til - fra);
 }
 
+// Label every k-th tick when there are many, so labels never run into each other.
+function hvar(n, maks) {
+  return Math.ceil(n / maks);
+}
+
 function steg([min, max, d]) {
   const ut = [];
   for (let v = min; v <= max + d * 1e-6; v += d) ut.push(Math.round(v * 1e6) / 1e6);
@@ -179,11 +184,15 @@ function aksar({ x, y, xnamn, ynamn }, { xkat = null, xakseVedNull = true } = {}
   const [x0, x1, y0, y1] = [RAMME.v, B - RAMME.h, DH - RAMME.u, RAMME.o];
   const sy = skala(y, y0, y1);
   let ut = "";
-  for (const v of steg(y)) ut += linje([x0, sy(v)], [x1, sy(v)], "f-rute") + merke(talTekst(v), x0 - 5, sy(v) + 4, "end");
+  const ys = steg(y);
+  const ky = hvar(ys.length, 11);
+  ys.forEach((v, i) => (ut += linje([x0, sy(v)], [x1, sy(v)], "f-rute") + (i % ky ? "" : merke(talTekst(v), x0 - 5, sy(v) + 4, "end"))));
   let sx = null;
   if (!xkat) {
     sx = skala(x, x0, x1);
-    for (const v of steg(x)) ut += linje([sx(v), y0], [sx(v), y1], "f-rute") + merke(talTekst(v), sx(v), y0 + 15);
+    const xs = steg(x);
+    const kx = hvar(xs.length, 13);
+    xs.forEach((v, i) => (ut += linje([sx(v), y0], [sx(v), y1], "f-rute") + (i % kx ? "" : merke(talTekst(v), sx(v), y0 + 15))));
   }
   // Axes through zero when zero is inside the range, else along the edge.
   const ay = xakseVedNull && y[0] < 0 && y[1] > 0 ? sy(0) : y0;
@@ -252,7 +261,9 @@ const DATA = {
         ut += `<rect class="f-soyle f-s${j + 1}" x="${r1(a.x0 + bredd * i + bredd * 0.18)}" y="${r1(Math.min(ya, yb))}" width="${r1(bredd * 0.64)}" height="${r1(Math.abs(ya - yb))}"/>`;
         botn += v;
       });
-      ut += merke(kat, a.x0 + bredd * (i + 0.5), a.y0 + 15);
+      // A label wider than its bar slot goes on two lines.
+      const [l1, l2] = kat.length * 6.6 > bredd && kat.includes(" ") ? [kat.slice(0, kat.lastIndexOf(" ")), kat.slice(kat.lastIndexOf(" ") + 1)] : [kat, ""];
+      ut += merke(l1, a.x0 + bredd * (i + 0.5), a.y0 + 14) + (l2 ? merke(l2, a.x0 + bredd * (i + 0.5), a.y0 + 25) : "");
     });
     if (serier.length > 1)
       // Legend at the top right, clear of the y axis name at the top left.

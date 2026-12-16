@@ -72,6 +72,29 @@ def talsvar(alternativ: list[dict]):
     }
 
 
+def tal_i_tekst(tekst: str) -> list[float]:
+    """Every bank number inside the math or code of a text, in order (exponents of units left out)."""
+    segment = re.findall(r"\$([^$]*)\$|`([^`]*)`", str(tekst))
+    return [tal_verdi(m)[0] for seg in segment for m in re.findall(TAL, re.sub(r"\^\d", "", "".join(seg)))]
+
+
+def feil_fleire(felt: list[dict], alternativ: list[dict]) -> list[dict]:
+    """Map wrong alternatives to typed values for a task with given number fields.
+
+    Works when the correct alternative states exactly the field values, in field order; each wrong
+    alternative with as many numbers then counts as a known wrong answer.
+    """
+    rett = next((a for a in alternativ if a.get("rett")), None)
+    if rett is None or tal_i_tekst(rett.get("tekst", "")) != [f["verdi"] for f in felt]:
+        return []
+    ut = []
+    for i, a in enumerate(alternativ):
+        verdiar = tal_i_tekst(a.get("tekst", ""))
+        if not a.get("rett") and len(verdiar) == len(felt):
+            ut.append({"verdiar": verdiar, "alt": i})
+    return ut
+
+
 class Checker:
     def __init__(self, nodar: dict, tema: str):
         self.nodar = nodar
@@ -157,7 +180,7 @@ class Checker:
                          "verdi": float(f["verdi"]), "desimalar": len(tekst.split(".")[1]) if "." in tekst else 0})
         if len(felt) > 1 and any(not f["etikett"] for f in felt):
             self.err(where, "talsvar med fleire felt treng etikett på kvart felt")
-        return {"felt": felt, "feil": []}
+        return {"felt": felt, "feil": feil_fleire(felt, o["alternativ"])}
 
     def oppgave(self, where: str, q: dict, node: str, del_: int) -> dict:
         qid = self.new_id(where, q)

@@ -93,6 +93,17 @@ if __name__ == "__main__":
 
 
 class TestTalsvar(unittest.TestCase):
+    def test_several_fields_map_wrong_alternatives(self):
+        felt = [{"verdi": 5.0}, {"verdi": 25.0}]
+        alt = [
+            {"tekst": "$5$ prosentpoeng og $25\\,\\%$", "rett": True},
+            {"tekst": "$5$ prosentpoeng og $5\\,\\%$"},
+            {"tekst": "Areal $12\\ \\text{cm}^2$"},
+        ]
+        self.assertEqual(bygg_trening.feil_fleire(felt, alt), [{"verdiar": [5.0, 5.0], "alt": 1}])
+        self.assertEqual(bygg_trening.tal_i_tekst("Areal $34\\ \\text{m}^2$, omkrets `30`"), [34.0, 30.0])
+        self.assertEqual(bygg_trening.feil_fleire([{"verdi": 6.0}, {"verdi": 25.0}], alt), [])
+
     def test_reads_numbers_with_units(self):
         les = bygg_trening.les_talsvar
         self.assertEqual(les("$36\\,300$ kr"), ("", 36300.0, 0, "kr"))

@@ -180,6 +180,8 @@ test("Del 1 tasks with numeric alternatives get a number answer that matches the
     assert.equal(q.del, 1);
     const feil = q.tal.feil.map((f) => q.alternativ[f.alt]);
     assert.ok(feil.every((a) => a && !a.rett), q.id);
-    assert.equal(feil.length, q.alternativ.length - 1, q.id);
+    if (q.tal.felt.length === 1) assert.equal(feil.length, q.alternativ.length - 1, q.id);
+    else assert.ok(feil.length <= q.alternativ.length - 1, q.id);
+    for (const f of q.tal.feil) assert.equal(f.verdiar.length, q.tal.felt.length, q.id);
   }
 });
