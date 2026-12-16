@@ -23,6 +23,20 @@ class TestBygg(unittest.TestCase):
         bank, _, warnings = bygg.build(KART, FILER)
         self.assertEqual(warnings, [])
 
+    def test_concept_map_data(self):
+        d = bygg.omgrepskart(KART)
+        self.assertEqual(set(d["KL"]), {k["id"] for k in KART["klyngjer"]})
+        for id_, n in d["N"].items():
+            self.assertNotIn("/", id_)
+            self.assertIn(n[1], d["KL"])
+        for fra, til, slag in d["K"]:
+            self.assertIn(fra, d["N"])
+            self.assertIn(til, d["N"])
+            self.assertIn(slag, ("b", "f"))
+        par = [tuple(sorted(k[:2])) for k in d["K"] if k[2] == "f"]
+        self.assertEqual(len(par), len(set(par)))
+        self.assertTrue(set(d["L"]) <= set(d["N"]))
+
     def test_map_covers_the_whole_core_path(self):
         bank, _, _ = bygg.build(KART, FILER)
         loeype = next(l for l in KART["loeyper"] if l["id"] == bygg.LOEYPE)["nodar"]
