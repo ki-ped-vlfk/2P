@@ -208,3 +208,14 @@ dialog details p { margin: .4rem 0; }
 .figur .f-hjelp { fill: none; stroke: var(--t-dempa); stroke-width: 1.5; stroke-dasharray: 5 4; }
 .figur .f-punkt { fill: var(--t-tekst-sterk); }
 .figur text { fill: var(--t-tekst-sterk); font: 500 13px var(--t-font-mono); }
+.figur-data { max-width: 26rem; }
+.figur .f-rute { stroke: var(--t-kant); stroke-width: 1; }
+.figur .f-akse { stroke: var(--t-tekst-sterk); stroke-width: 1.5; }
+.figur .f-pilspiss { fill: var(--t-tekst-sterk); }
+.figur .f-kurve { fill: none; stroke: var(--t-tekst-sterk); stroke-width: 2.5; stroke-linejoin: round; }
+.figur .f-namn { font-weight: 700; font-style: italic; font-family: var(--t-font); font-size: 15px; }
+.figur .f-soyle { stroke: var(--t-tekst-sterk); stroke-width: 1.5; }
+.figur .f-s1 { fill: var(--t-gruppe-1); }
+.figur .f-s2 { fill: var(--t-gruppe-2); }
+.figur .f-s3 { fill: var(--t-gruppe-3); }
+.figur-data text { font-size: 11px; }

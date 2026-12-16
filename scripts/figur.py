@@ -22,6 +22,109 @@ MED_TOPP = {"trekant", "formlike"}
 MAKS_MERKE = 14  # characters; longer labels collide in the drawing
 
 
+# Data figures are drawn to scale from numbers (site/figur.js, DATATYPAR).
+DATATYPAR: dict[str, set[str]] = {
+    "graf": {"x", "y", "xnamn", "ynamn", "kurver", "punkt"},
+    "soyle": {"y", "ynamn", "kategoriar", "verdiar", "serier"},
+    "histogram": {"x", "y", "xnamn", "ynamn", "klasser", "hogder"},
+}
+KURVETYPAR = ("linje", "parabel", "eksp", "punkt")
+MAKS_KATEGORI = 10
+MAKS_AKSENAMN = 20
+
+
+def _tal(v) -> bool:
+    return isinstance(v, (int, float)) and not isinstance(v, bool)
+
+
+def _talliste(v, n=None) -> bool:
+    return isinstance(v, list) and (n is None or len(v) == n) and all(_tal(x) for x in v)
+
+
+def _akse(errors, where, namn, v) -> bool:
+    """An axis is [min, max, step] with at most 20 steps."""
+    if not (_talliste(v, 3) and v[0] < v[1] and v[2] > 0 and (v[1] - v[0]) / v[2] <= 20 + 1e-9):
+        errors.append(f"{where}: «{namn}» skal vere [min, maks, steg] med høgst 20 steg")
+        return False
+    return True
+
+
+def _rein(errors, where, namn, tekst, maks) -> None:
+    if not isinstance(tekst, str) or not tekst.strip() or len(tekst) > maks or "$" in tekst or "\\" in tekst:
+        errors.append(f"{where}: «{namn}» skal vere rein tekst utan LaTeX, 1 til {maks} teikn")
+
+
+def check_data_figur(errors: list[str], where: str, figur: dict) -> dict | None:
+    type_ = figur["type"]
+    for key in figur:
+        if key not in DATATYPAR[type_] | {"type", "alt"}:
+            errors.append(f"{where}: ukjent felt «{key}» for {type_} (lovlege: {', '.join(sorted(DATATYPAR[type_]))})")
+    for key in ("xnamn", "ynamn"):
+        if key in figur:
+            _rein(errors, where, key, figur[key], MAKS_AKSENAMN)
+    if type_ == "graf":
+        ok = _akse(errors, where, "x", figur.get("x")) & _akse(errors, where, "y", figur.get("y"))
+        kurver = figur.get("kurver") or []
+        if not isinstance(kurver, list) or len(kurver) > 3:
+            errors.append(f"{where}: «kurver» skal vere ei liste med høgst tre kurver")
+            kurver = []
+        for i, k in enumerate(kurver):
+            w = f"{where} kurve {i + 1}"
+            typar = [t for t in KURVETYPAR if t in (k or {})]
+            if not isinstance(k, dict) or len(typar) != 1:
+                errors.append(f"{w}: skal ha nøyaktig éin av {', '.join(KURVETYPAR)}")
+                continue
+            t = typar[0]
+            n = {"linje": 2, "parabel": 3, "eksp": 2}.get(t)
+            if t == "punkt":
+                if not (isinstance(k[t], list) and len(k[t]) >= 2 and all(_talliste(p, 2) for p in k[t])):
+                    errors.append(f"{w}: «punkt» skal vere minst to punkt [x, y]")
+            elif not _talliste(k[t], n):
+                errors.append(f"{w}: «{t}» skal vere {n} tal")
+            for key in k:
+                if key not in (t, "namn"):
+                    errors.append(f"{w}: ukjent felt «{key}»")
+            if "namn" in k:
+                _rein(errors, w, "namn", k["namn"], 6)
+        for i, p in enumerate(figur.get("punkt") or []):
+            if not (isinstance(p, list) and len(p) in (2, 3) and _talliste(p[:2])):
+                errors.append(f"{where}: punkt {i + 1} skal vere [x, y] eller [x, y, namn]")
+            elif len(p) == 3:
+                _rein(errors, where, f"punkt {i + 1}", p[2], 6)
+            elif ok and not (figur["x"][0] <= p[0] <= figur["x"][1] and figur["y"][0] <= p[1] <= figur["y"][1]):
+                errors.append(f"{where}: punkt {i + 1} ligg utanfor aksane")
+    elif type_ == "soyle":
+        _akse(errors, where, "y", figur.get("y"))
+        kat = figur.get("kategoriar")
+        if not (isinstance(kat, list) and 1 <= len(kat) <= 8):
+            errors.append(f"{where}: «kategoriar» skal vere 1 til 8 namn")
+            return None
+        for k in kat:
+            _rein(errors, where, "kategoriar", k, MAKS_KATEGORI)
+        if ("verdiar" in figur) == ("serier" in figur):
+            errors.append(f"{where}: skriv anten «verdiar» (éin serie) eller «serier» (stabla)")
+        serier = figur.get("serier") or [{"verdiar": figur.get("verdiar")}]
+        if len(serier) > 3:
+            errors.append(f"{where}: høgst tre serier")
+        for j, se in enumerate(serier):
+            if not _talliste(se.get("verdiar"), len(kat)):
+                errors.append(f"{where}: serie {j + 1} treng eitt tal per kategori")
+            if "serier" in figur:
+                _rein(errors, where, f"serie {j + 1} namn", se.get("namn"), 12)
+    elif type_ == "histogram":
+        _akse(errors, where, "y", figur.get("y"))
+        if "x" in figur:
+            _akse(errors, where, "x", figur["x"])
+        kl = figur.get("klasser")
+        if not (isinstance(kl, list) and kl and all(_talliste(k, 2) and k[0] < k[1] for k in kl)):
+            errors.append(f"{where}: «klasser» skal vere intervall [frå, til]")
+        elif any(a[1] != b[0] for a, b in zip(kl, kl[1:])):
+            errors.append(f"{where}: klassene i eit histogram skal liggje kant i kant")
+        elif not _talliste(figur.get("hogder"), len(kl)):
+            errors.append(f"{where}: «hogder» treng eitt tal per klasse")
+    return dict(figur)
+
+
 def check_figur(errors: list[str], where: str, figur) -> dict | None:
     """Append errors for a bad figure and return the cleaned figure (or None when the task has none)."""
     if figur is None:
@@ -31,8 +134,13 @@ def check_figur(errors: list[str], where: str, figur) -> dict | None:
         errors.append(f"{where}: skal vere ei liste med felt (type, alt, maal)")
         return None
     type_ = figur.get("type")
+    if type_ in DATATYPAR:
+        alt = figur.get("alt")
+        if not isinstance(alt, str) or len(alt.strip()) < 10 or "$" in alt:
+            errors.append(f"{where}: treng «alt», ei setning i rein tekst som skildrar figuren og tala i han")
+        return check_data_figur(errors, where, figur)
     if type_ not in FIGURTYPAR:
-        errors.append(f"{where}: ukjend type «{type_}» (lovlege: {', '.join(FIGURTYPAR)})")
+        errors.append(f"{where}: ukjend type «{type_}» (lovlege: {', '.join([*FIGURTYPAR, *DATATYPAR])})")
         return None
     alt = figur.get("alt")
     if not isinstance(alt, str) or len(alt.strip()) < 10:

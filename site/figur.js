@@ -149,8 +149,137 @@ const TEIKN = {
   },
 };
 
+// ---------- data figures: a coordinate system, bar charts and histograms ----------
+// These are drawn to scale from numbers in the bank, unlike the sketches above.
+
+export const DATATYPAR = ["graf", "soyle", "histogram"];
+const DH = 240; // viewBox height for data figures
+const RAMME = { v: 46, h: 16, o: 22, u: 30 }; // plot margins: left, right, top, bottom
+
+// Number as on the page: decimal comma, thin space as thousands separator, minus sign.
+export function talTekst(n) {
+  const r = Math.round(n * 1e6) / 1e6;
+  const [heil, des] = String(Math.abs(r)).split(".");
+  const tusen = heil.length > 4 ? heil.replace(/\B(?=(\d{3})+(?!\d))/g, " ") : heil;
+  return (r < 0 ? "−" : "") + tusen + (des ? `,${des}` : "");
+}
+
+function skala([min, max], fra, til) {
+  return (v) => fra + ((v - min) / (max - min)) * (til - fra);
+}
+
+function steg([min, max, d]) {
+  const ut = [];
+  for (let v = min; v <= max + d * 1e-6; v += d) ut.push(Math.round(v * 1e6) / 1e6);
+  return ut;
+}
+
+// Grid, axes and tick labels. With `xkat` the x axis has categories (bar chart), not numbers.
+function aksar({ x, y, xnamn, ynamn }, { xkat = null, xakseVedNull = true } = {}) {
+  const [x0, x1, y0, y1] = [RAMME.v, B - RAMME.h, DH - RAMME.u, RAMME.o];
+  const sy = skala(y, y0, y1);
+  let ut = "";
+  for (const v of steg(y)) ut += linje([x0, sy(v)], [x1, sy(v)], "f-rute") + merke(talTekst(v), x0 - 5, sy(v) + 4, "end");
+  let sx = null;
+  if (!xkat) {
+    sx = skala(x, x0, x1);
+    for (const v of steg(x)) ut += linje([sx(v), y0], [sx(v), y1], "f-rute") + merke(talTekst(v), sx(v), y0 + 15);
+  }
+  // Axes through zero when zero is inside the range, else along the edge.
+  const ay = xakseVedNull && y[0] < 0 && y[1] > 0 ? sy(0) : y0;
+  const ax = sx && x[0] < 0 && x[1] > 0 ? sx(0) : x0;
+  ut += `<line class="f-akse" x1="${x0}" y1="${r1(ay)}" x2="${x1 + 6}" y2="${r1(ay)}" marker-end="url(#f-pil)"/>`;
+  ut += `<line class="f-akse" x1="${r1(ax)}" y1="${y0}" x2="${r1(ax)}" y2="${y1 - 8}" marker-end="url(#f-pil)"/>`;
+  // The x axis name sits under the tick labels when the axis is the bottom edge, so bars never hide it.
+  if (xnamn) ut += ay === y0 ? merke(xnamn, x1 + 6, y0 + 27, "end") : merke(xnamn, x1 + 2, ay - 7, "end");
+  if (ynamn) ut += merke(ynamn, ax + 6, y1 - 6, "start");
+  // A y axis that does not start at zero gets a break mark, so a cut axis is visible.
+  if (xkat && y[0] > 0) ut += `<path class="f-strek" d="M${x0 - 5},${y0 - 9} l10,-4 M${x0 - 5},${y0 - 4} l10,-4"/>`;
+  return { ut, sx, sy, x0, x1, y0, y1 };
+}
+
+const PIL = `<defs><marker id="f-pil" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path class="f-pilspiss" d="M0,0 L8,4 L0,8 z"/></marker></defs>`;
+const STREK = ["", "7 5", "2 4"]; // solid, dashed, dotted: curves differ without colour
+let klippNr = 0;
+
+const DATA = {
+  graf(f) {
+    const a = aksar(f);
+    const id = `f-klipp-${++klippNr}`;
+    let ut = PIL + `<clipPath id="${id}"><rect x="${a.x0}" y="${a.y1}" width="${a.x1 - a.x0}" height="${a.y0 - a.y1}"/></clipPath>` + a.ut;
+    const brukte = []; // label positions, so two names never land on each other
+    (f.kurver ?? []).forEach((k, i) => {
+      let p;
+      if (k.punkt) p = k.punkt.map(([x, y]) => [x, y]);
+      else {
+        const fn = k.linje ? (x) => k.linje[0] * x + k.linje[1]
+          : k.parabel ? (x) => k.parabel[0] * x * x + k.parabel[1] * x + k.parabel[2]
+          : (x) => k.eksp[0] * k.eksp[1] ** x;
+        const n = 160;
+        p = Array.from({ length: n + 1 }, (_, j) => f.x[0] + ((f.x[1] - f.x[0]) * j) / n).map((x) => [x, fn(x)]);
+      }
+      const px = p.map(([x, y]) => [a.sx(x), a.sy(y)]);
+      ut += `<polyline class="f-kurve" clip-path="url(#${id})" ${STREK[i % 3] ? `stroke-dasharray="${STREK[i % 3]}" ` : ""}points="${pkt(px)}"/>`;
+      if (k.namn) {
+        // Name at the last point inside the plot.
+        const inne = px.filter(([x, y]) => x >= a.x0 && x <= a.x1 && y >= a.y1 && y <= a.y0);
+        const [lx, ly] = inne[inne.length - 1] ?? px[px.length - 1];
+        const hogre = lx > a.x1 - 20;
+        const tx = hogre ? lx - 8 : lx + 6;
+        let ty = Math.max(ly + (hogre ? 4 : -6), a.y1 + 12);
+        while (brukte.some(([bx, by]) => Math.abs(bx - tx) < 14 && Math.abs(by - ty) < 14)) ty += 15;
+        brukte.push([tx, ty]);
+        ut += `<text class="f-namn" x="${r1(tx)}" y="${r1(ty)}" text-anchor="${hogre ? "end" : "start"}">${esc(k.namn)}</text>`;
+      }
+    });
+    for (const [x, y, namn] of f.punkt ?? []) {
+      ut += `<circle class="f-punkt" cx="${r1(a.sx(x))}" cy="${r1(a.sy(y))}" r="3.5"/>` + merke(namn, a.sx(x) + 6, a.sy(y) - 6, "start");
+    }
+    return ut;
+  },
+  soyle(f) {
+    const serier = f.serier ?? [{ verdiar: f.verdiar }];
+    const a = aksar(f, { xkat: f.kategoriar });
+    const n = f.kategoriar.length;
+    const bredd = (a.x1 - a.x0) / n;
+    let ut = PIL + a.ut;
+    f.kategoriar.forEach((kat, i) => {
+      let botn = 0;
+      serier.forEach((s, j) => {
+        const v = s.verdiar[i];
+        // A cut axis: the bar starts at the bottom of the plot, not at zero.
+        const [ya, yb] = [a.sy(Math.max(botn, f.y[0])), a.sy(botn + v)];
+        ut += `<rect class="f-soyle f-s${j + 1}" x="${r1(a.x0 + bredd * i + bredd * 0.18)}" y="${r1(Math.min(ya, yb))}" width="${r1(bredd * 0.64)}" height="${r1(Math.abs(ya - yb))}"/>`;
+        botn += v;
+      });
+      ut += merke(kat, a.x0 + bredd * (i + 0.5), a.y0 + 15);
+    });
+    if (serier.length > 1)
+      // Legend at the top right, clear of the y axis name at the top left.
+      ut += serier.map((s, j) => {
+        const x = a.x1 - (serier.length - j) * 84;
+        return `<rect class="f-soyle f-s${j + 1}" x="${x}" y="4" width="10" height="10"/>` + merke(s.namn, x + 14, 13, "start");
+      }).join("");
+    return ut;
+  },
+  histogram(f) {
+    const x = f.x ?? [f.klasser[0][0], f.klasser[f.klasser.length - 1][1], f.klasser[0][1] - f.klasser[0][0]];
+    const a = aksar({ ...f, x });
+    let ut = PIL + a.ut;
+    f.klasser.forEach(([fra, til], i) => {
+      const [xa, xb, ya] = [a.sx(fra), a.sx(til), a.sy(f.hogder[i])];
+      ut += `<rect class="f-soyle f-s1" x="${r1(xa)}" y="${r1(ya)}" width="${r1(xb - xa)}" height="${r1(a.y0 - ya)}"/>`;
+    });
+    return ut;
+  },
+};
+
 // Returns "" for a missing or unknown figure, so a page never breaks on one.
 export function figurSvg(figur) {
+  if (DATA[figur?.type]) {
+    const innhald = DATA[figur.type](figur);
+    return `<svg class="figur figur-data" viewBox="0 0 ${B} ${DH}" role="img" aria-label="${esc(figur.alt)}">${innhald}</svg>`;
+  }
   const teikn = TEIKN[figur?.type];
   if (!teikn) return "";
   const innhald = teikn({ ...figur, maal: figur.maal ?? {} });
