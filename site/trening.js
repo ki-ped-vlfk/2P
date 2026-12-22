@@ -164,3 +164,50 @@ export function sjekkTal(tal, svar) {
   const treff = rett ? null : tal.feil.find((f) => f.verdiar.every((v, i) => likt(verdiar[i], { ...tal.felt[i], verdi: v })));
   return { tom: false, rett, alt: treff ? treff.alt : null, felt };
 }
+
+// Splits task text into tokens; a formula ($…$) or code span (`…`) is one token, so marking never cuts through it.
+const delOpp = (s) => String(s ?? "").match(/\$[^$]*\$|`[^`]*`|\s+|[^\s$`]+/g) ?? [];
+
+// What is new in `no` compared with `forrige`, as segments [{t, ny}]. The pupil sees one task at a time,
+// so the contrast is carried by marking the changed words. Nothing is marked when more than half the
+// text differs: then the two tasks are not a minimal pair in their wording.
+export function merkNytt(forrige, no) {
+  const a = delOpp(forrige);
+  const b = delOpp(no);
+  // Longest common subsequence over tokens.
+  const l = Array.from({ length: a.length + 1 }, () => new Array(b.length + 1).fill(0));
+  for (let i = a.length - 1; i >= 0; i--)
+    for (let j = b.length - 1; j >= 0; j--) l[i][j] = a[i] === b[j] ? l[i + 1][j + 1] + 1 : Math.max(l[i + 1][j], l[i][j + 1]);
+  const ny = new Array(b.length).fill(true);
+  for (let i = 0, j = 0; i < a.length && j < b.length; ) {
+    if (a[i] === b[j]) ny[j++] = (i++, false);
+    else if (l[i + 1][j] >= l[i][j + 1]) i++;
+    else j++;
+  }
+  const ord = b.map((t, j) => ({ t, rom: /^\s+$/.test(t), ny: ny[j] }));
+  const tel = ord.filter((o) => !o.rom);
+  if (!tel.length || tel.filter((o) => o.ny).length > tel.length / 2) return [{ t: String(no ?? ""), ny: false }];
+  // Whitespace between two changed words belongs to the mark; other whitespace never does.
+  ord.forEach((o, j) => {
+    if (o.rom) o.ny = ord[j - 1]?.ny === true && ord[j + 1]?.ny === true;
+  });
+  const ut = [];
+  for (const o of ord) {
+    const sist = ut.at(-1);
+    if (sist && sist.ny === o.ny) sist.t += o.t;
+    else ut.push({ t: o.t, ny: o.ny });
+  }
+  return ut;
+}
+
+// "Try more" ends early: `n` tasks in a row right at the first attempt are enough.
+// `forste` maps task id to whether the first answer was right. Returns true when the pupil may move on after task `i`.
+export function nokPaaRad(ids, forste, i, n = 2) {
+  if (i >= ids.length - 1) return true;
+  let rad = 0;
+  for (let k = 0; k <= i; k++) {
+    rad = forste[ids[k]] === true ? rad + 1 : 0;
+    if (rad >= n && k === i) return true;
+  }
+  return false;
+}

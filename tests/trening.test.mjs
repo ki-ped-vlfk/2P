@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { startsteg, stegFor, finnSteg, nodeForAspekt, faktaVurdering, nodeFerdig, forslag, synleg, ovingsmerke, del1sett, del1resultat, lesTal, sjekkTal } from "../site/trening.js";
+import { startsteg, stegFor, finnSteg, nodeForAspekt, faktaVurdering, nodeFerdig, forslag, synleg, ovingsmerke, del1sett, del1resultat, lesTal, sjekkTal, merkNytt, nokPaaRad } from "../site/trening.js";
 
 const bank = JSON.parse(readFileSync(new URL("../site/data/trening.json", import.meta.url)));
 const tema = bank.tema[0];
@@ -184,4 +184,37 @@ test("Del 1 tasks with numeric alternatives get a number answer that matches the
     else assert.ok(feil.length <= q.alternativ.length - 1, q.id);
     for (const f of q.tal.feil) assert.equal(f.verdiar.length, q.tal.felt.length, q.id);
   }
+});
+
+test("what changed between two tasks is marked, with formulas kept whole", () => {
+  const a = "Ei jakke kostar $1200$ kr og blir sett ned til $900$ kr. Kor mange prosent er prisen sett ned?";
+  const b = "Ei jakke kostar $900$ kr og blir sett opp til $1200$ kr. Kor mange prosent er prisen sett opp?";
+  const d = merkNytt(a, b);
+  assert.equal(d.map((x) => x.t).join(""), b);
+  assert.deepEqual(d.filter((x) => x.ny).map((x) => x.t), ["$900$", "opp", "$1200$", "opp?"]);
+  const f = merkNytt("Modellen $f(x) = 6000 \\cdot 1{,}08^x$ viser besøk.", "Modellen $f(x) = 6000 \\cdot 0{,}92^x$ viser besøk.");
+  assert.deepEqual(f.filter((x) => x.ny).map((x) => x.t), ["$f(x) = 6000 \\cdot 0{,}92^x$"]);
+});
+
+test("nothing is marked when the tasks are equal or mostly different", () => {
+  assert.deepEqual(merkNytt("Same tekst her.", "Same tekst her."), [{ t: "Same tekst her.", ny: false }]);
+  assert.deepEqual(merkNytt("Ein bil kostar mykje.", "Kor høg er trekanten?"), [{ t: "Kor høg er trekanten?", ny: false }]);
+});
+
+test("every contrast pair in the bank survives marking with its text intact", () => {
+  for (const t of bank.tema)
+    for (const s of t.sett) {
+      const [a, b] = s.kontrast.par;
+      assert.equal(merkNytt(a.stamme, b.stamme).map((x) => x.t).join(""), b.stamme, b.id);
+    }
+});
+
+test("two right in a row at the first attempt end the set early", () => {
+  const ids = ["a", "b", "c", "d"];
+  assert.equal(nokPaaRad(ids, { a: true }, 0), false);
+  assert.equal(nokPaaRad(ids, { a: true, b: true }, 1), true);
+  assert.equal(nokPaaRad(ids, { a: false, b: true }, 1), false);
+  assert.equal(nokPaaRad(ids, { a: false, b: true, c: true }, 2), true);
+  assert.equal(nokPaaRad(ids, { a: true, b: false, c: true }, 2), false);
+  assert.equal(nokPaaRad(ids, { a: true, b: false, c: true, d: false }, 3), true);
 });
