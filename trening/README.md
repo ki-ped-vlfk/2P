@@ -7,10 +7,13 @@ Trenaren har to spor:
 
 1. **Delferdigheiter** (variasjonsteori). Kvar node har eitt til tre *kritiske aspekt*, altså det eleven
    må leggje merke til. Kvart aspekt har eitt *variasjonssett*:
-   - **Kontrast:** to oppgåver side om side der berre det kritiske aspektet er ulikt. Tal, kontekst og
-     ordlyd er elles like. Etterpå eit «kvifor»-spørsmål som set ord på skilnaden.
+   - **Kontrast:** to oppgåver der berre det kritiske aspektet er ulikt. Tal, kontekst og ordlyd er
+     elles like. Eleven ser éi oppgåve om gongen: den fyrste blir ståande som éi linje øvst, og orda
+     som er bytte i den andre blir merkte automatisk. Jo likare ordlyd, jo tydelegare merking.
+     Etterpå eit «kvifor»-spørsmål som set ord på skilnaden.
    - **Generalisering:** minst tre korte oppgåver der aspektet er det same, medan kontekst, tal og
      framstilling (tekst, tabell, formel, kode) varierer.
+     Eleven får éi om gongen og går vidare etter to rette på rad på fyrste forsøk.
    - **Fusjon** ligg per node: ei oppgåve i stilen til eksamen der fleire aspekt varierer samstundes.
      Merkt Del 1 (utan hjelpemiddel) eller Del 2 (kalkulator, notat og bøker, ikkje datamaskin).
 2. **Bryt ned oppgåva.** Ei stor tekstoppgåve delt i segment, og fire grep: kva blir det spurt om,

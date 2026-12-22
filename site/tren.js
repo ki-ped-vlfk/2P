@@ -1,5 +1,5 @@
 import { figurSvg } from "./figur.js";
-import { startsteg, stegFor, finnSteg, nodeForAspekt, faktaVurdering, nodeFerdig, forslag, synleg, ovingsmerke, del1sett, del1resultat, sjekkTal } from "./trening.js";
+import { startsteg, stegFor, finnSteg, nodeForAspekt, faktaVurdering, nodeFerdig, forslag, synleg, ovingsmerke, del1sett, del1resultat, sjekkTal, merkNytt, nokPaaRad } from "./trening.js";
 
 const KARTLEGGING = "kartleggar-2P-status"; // written by the mapper, read-only here
 const FRAMGANG = "trening-2P-framgang";
@@ -96,7 +96,7 @@ function faner(tema, aktiv) {
 }
 
 // One multiple-choice task. `svar` maps task id to the chosen alternative index.
-function oppgaveHtml(q, svar, { kolonne = false, brei = false, tal = null } = {}) {
+function oppgaveHtml(q, svar, { kolonne = false, brei = false, tal = null, stamme = null, over = null } = {}) {
   const valt = svar[q.id];
   const a = valt == null ? null : q.alternativ[valt];
   let melding = "";
@@ -105,7 +105,8 @@ function oppgaveHtml(q, svar, { kolonne = false, brei = false, tal = null } = {}
   else if (tal?.melding) melding = `<p class="melding feil">${tal.melding}</p>`;
   if (tal?.feil >= 2 && !a?.rett) melding += `<p><button class="sekundar" data-h="visalt:${q.id}">Vis alternativa</button></p>`;
   return `<div class="kort${brei ? " brei" : ""}">
-    <p>${tekst(q.stamme)}</p>
+    ${over ? `<p class="grep-nr">${over}</p>` : ""}
+    <p>${stamme ?? tekst(q.stamme)}</p>
     ${q.tabell ? tabellHtml(q.tabell) : ""}
     ${figurSvg(q.figur)}
     ${q.kode ? `<pre class="kode"><code>${esc(q.kode)}</code></pre>` : ""}
@@ -149,7 +150,7 @@ const erRett = (q, svar) => q.alternativ[svar[q.id]]?.rett === true;
 // ---------- start page and topic pages ----------
 
 // Plain words for the pupil. The terms from variation theory stay in the code and the authoring guide.
-const stegnamn = { kontrast: "Ca. 5 min · to like oppgåver", generalisering: "Ca. 5 min · fleire av same slag", fusjon: "Eksamensoppgåve" };
+const stegnamn = { kontrast: "Ca. 5 min · éi oppgåve om gongen", generalisering: "Ca. 5 min · fleire av same slag", fusjon: "Eksamensoppgåve" };
 
 function visStart() {
   vis = null;
@@ -231,7 +232,7 @@ function opneNode(node, type, aspekt) {
   const steg = stegFor(tema, node);
   if (!steg.length) return visStart();
   const status = kartstatus(node);
-  vis = { slag: "node", tema, node, steg, i: finnSteg(steg, type ?? startsteg(status), aspekt), svar: {}, kvifor: {}, del: 1, status, fraa: visstatus(node) };
+  vis = { slag: "node", tema, node, steg, i: finnSteg(steg, type ?? startsteg(status), aspekt), svar: {}, kvifor: {}, pos: {}, forste: {}, del: 1, status, fraa: visstatus(node) };
   framgang.sist = node;
   lagre();
   teiknNode(true);
@@ -274,21 +275,48 @@ function nesteKnapp() {
   return `<button class="primar" data-h="neste">${namn}</button>`;
 }
 
+// One task at a time. Position inside the current step (which task of the pair or set is on screen).
+const plass = () => vis.pos[vis.i] ?? 0;
+
+function prikkar(n, no, ferdig) {
+  const p = Array.from({ length: n }, (_, k) => `<span class="${k < no || (k === no && ferdig) ? "ferdig" : k === no ? "no" : ""}"></span>`).join("");
+  return `<div class="framdrift" role="img" aria-label="Del ${Math.min(no + 1, n)} av ${n}">${p}</div>`;
+}
+
+// A solved task shrunk to one line, so the contrast stays in sight without a second task to read.
+function sporHtml(q, open = false) {
+  const rett = q.alternativ.find((x) => x.rett);
+  const ekstra = `${q.tabell ? tabellHtml(q.tabell) : ""}${figurSvg(q.figur)}${q.kode ? `<pre class="kode"><code>${esc(q.kode)}</code></pre>` : ""}`;
+  const linje = `<span class="spor-tekst">${tekst(q.stamme)}</span><b class="spor-svar">${tekst(rett.tekst)} ✓</b>`;
+  return ekstra ? `<details class="spor"${open ? " open" : ""}><summary>${linje}</summary>${ekstra}</details>` : `<div class="spor">${linje}</div>`;
+}
+
+const framover = (namn = "Neste") => `<button class="primar" data-h="framover">${namn}</button>`;
+
 function kontrastHtml() {
   const s = settFor(vis.steg[vis.i].aspekt);
   const k = s.kontrast;
-  const beggeRette = k.par.every((q) => erRett(q, vis.svar));
+  const n = Math.min(plass(), k.par.length);
+  const loyste = k.par.slice(0, n);
+  // Same wording but another table, figure or code: keep the solved one open, so the pupil can compare.
+  const anna = n > 0 && n < k.par.length && k.par[n - 1].stamme === k.par[n].stamme
+    ? [["tabell", "Tabellen er ny"], ["figur", "Figuren er ny"], ["kode", "Koden er ny"]].find(([f]) => k.par[n][f])?.[1] : null;
+  const spor = loyste.length ? `<p class="grep-nr">Du løyste nett</p>${loyste.map((q) => sporHtml(q, Boolean(anna))).join("")}` : "";
+  if (n < k.par.length) {
+    const q = k.par[n];
+    const deler = n > 0 ? merkNytt(k.par[n - 1].stamme, q.stamme) : null;
+    const merkt = deler?.some((d) => d.ny);
+    const stamme = deler ? deler.map((d) => (d.ny ? `<mark class="nytt">${tekst(d.t)}</mark>` : tekst(d.t))).join("") : null;
+    return `${spor}${n > 0 ? `<p class="leietekst">${tekst(k.leietekst)}</p>` : ""}
+      ${oppgaveHtml(q, vis.svar, { brei: true, stamme, over: merkt ? "Dette er bytt" : anna })}
+      <div class="steg-fot">${prikkar(k.par.length + 1, n, erRett(q, vis.svar))}${erRett(q, vis.svar) ? framover() : ""}</div>`;
+  }
   const valt = vis.kvifor[s.aspekt];
   const a = valt == null ? null : k.kvifor.alternativ[valt];
-  let kvifor = "";
-  if (beggeRette) {
-    kvifor = `<div class="panel"><p><b>${tekst(k.kvifor.stamme)}</b></p>
+  return `${spor}<div class="kort brei"><p><b>${tekst(k.kvifor.stamme)}</b></p>
       ${valHtml(k.kvifor.alternativ, valt, `kvifor:${s.aspekt}`, true)}
-      <div aria-live="polite">${a && !a.rett ? `<p class="melding feil">${tekst(a.hint)}</p>` : ""}</div>
-      ${a?.rett ? `<div class="panel-rad"><span class="melding rett">${tekst(bank_aspekt(s.aspekt))}</span>${nesteKnapp()}</div>` : ""}</div>`;
-  }
-  return `<p class="leietekst">${tekst(k.leietekst)}</p>
-    <div class="kort-rad">${k.par.map((q) => oppgaveHtml(q, vis.svar)).join("")}</div>${kvifor}`;
+      <div aria-live="polite">${a && !a.rett ? `<p class="melding feil">${tekst(a.hint)}</p>` : ""}${a?.rett ? `<p class="melding rett">${tekst(bank_aspekt(s.aspekt))}</p>` : ""}</div></div>
+    <div class="steg-fot">${prikkar(k.par.length + 1, k.par.length, a?.rett)}${a?.rett ? nesteKnapp() : ""}</div>`;
 }
 
 const bank_aspekt = (id) => vis.tema.aspekt.find((a) => a.id === id)?.tekst ?? "";
@@ -296,10 +324,14 @@ const bank_aspekt = (id) => vis.tema.aspekt.find((a) => a.id === id)?.tekst ?? "
 function generaliseringHtml() {
   const s = settFor(vis.steg[vis.i].aspekt);
   const g = s.generalisering;
-  const alle = g.oppgaver.every((q) => erRett(q, vis.svar));
+  const n = Math.min(plass(), g.oppgaver.length - 1);
+  const q = g.oppgaver[n];
+  const rett = erRett(q, vis.svar);
+  const ferdig = rett && nokPaaRad(g.oppgaver.map((o) => o.id), vis.forste, n);
   return `<p class="leietekst">${tekst(g.leietekst)}</p>
-    <div class="kort-rad">${g.oppgaver.map((q) => oppgaveHtml(q, vis.svar)).join("")}</div>
-    ${alle ? `<div class="panel"><div class="panel-rad"><span class="melding rett">${tekst(bank_aspekt(s.aspekt))}</span>${nesteKnapp()}</div></div>` : ""}`;
+    ${oppgaveHtml(q, vis.svar, { brei: true })}
+    ${ferdig ? `<p class="melding rett">${tekst(bank_aspekt(s.aspekt))}</p>` : ""}
+    <div class="steg-fot">${prikkar(g.oppgaver.length, ferdig ? g.oppgaver.length : n, rett)}${ferdig ? nesteKnapp() : rett ? framover("Ei til") : ""}</div>`;
 }
 
 function fusjonHtml() {
@@ -564,6 +596,8 @@ app.addEventListener("click", (e) => {
   if (vis.slag === "node") {
     if (h === "svar") {
       vis.svar[a] = Number(b);
+      const q = vis.tema.sett.flatMap((x) => [...x.kontrast.par, ...x.generalisering.oppgaver]).find((x) => x.id === a);
+      if (q) vis.forste[a] ??= erRett(q, vis.svar);
       const fus = vis.tema.fusjon.find((f) => f.id === a);
       if (fus && erRett(fus, vis.svar)) {
         framgang.fusjon[a] = true;
@@ -572,6 +606,7 @@ app.addEventListener("click", (e) => {
       }
     } else if (h === "kvifor") vis.kvifor[a] = Number(b);
     else if (h === "type") vis.i = finnSteg(vis.steg, a);
+    else if (h === "framover") vis.pos[vis.i] = plass() + 1;
     else if (h === "neste") {
       vis.i = Math.min(vis.i + 1, vis.steg.length - 1);
       // Through contrast and generalization: the node is on its way.
@@ -586,7 +621,7 @@ app.addEventListener("click", (e) => {
       vis.fusjonId = a;
     }
     else if (h === "visalt") (vis.visAlt ??= {})[a] = true;
-    teiknNode(h === "type" || h === "neste");
+    teiknNode(h === "type" || h === "neste" || h === "framover");
   } else {
     if (h === "grep") {
       vis.val[a] = Number(b);

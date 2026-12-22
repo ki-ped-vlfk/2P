@@ -20,7 +20,6 @@
 .stegknapp small { font-size: .8125rem; opacity: .85; }
 .stegknapp[aria-current="step"] { background: var(--t-aksent); border-color: var(--t-aksent); color: var(--t-paa-aksent); }
 .leietekst { font-size: 1.15rem; font-weight: 600; color: var(--t-tekst-sterk); margin: 0 0 1rem; }
-.kort-rad { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1rem; }
 .kort { display: flex; flex-direction: column; gap: .75rem; padding: 1.1rem 1.25rem; border: 1px solid var(--t-kant-sterk); border-radius: var(--t-r-lg); background: var(--t-flate); }
 .kort.brei { max-width: 42rem; }
 .kort p { margin: 0; }
@@ -118,3 +117,13 @@ details.kort > summary { font-weight: 600; color: var(--t-tekst-sterk); cursor: 
 .talinn:focus { outline: 3px solid var(--t-fokus); outline-offset: 1px; border-color: var(--t-aksent); }
 .talinn:disabled { border-color: var(--t-kan); background: var(--t-kan-mjuk); }
 a.knapp.sekundar { border: 1px solid var(--t-kant-sterk); }
+
+/* One task at a time: the solved task shrinks to one line, and what changed is marked. */
+.spor { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .25rem 1rem; max-width: 42rem; margin: .35rem 0 .75rem;
+  padding: .55rem .9rem; border-radius: var(--t-r); background: var(--t-kan-mjuk); font-size: .9rem; color: var(--t-tekst); }
+details.spor { display: block; }
+details.spor summary { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .25rem 1rem; cursor: pointer; }
+.spor-svar { font-family: var(--t-font-mono); white-space: nowrap; color: var(--t-tekst-sterk); }
+mark.nytt { background: var(--t-val); color: var(--t-paa-val); border-radius: var(--t-r-sm); padding: 0 .2em; font-weight: 600; }
+.steg-fot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; max-width: 42rem; margin-top: 1rem; min-height: 44px; }
+.kort .grep-nr { margin-bottom: -.35rem; }
