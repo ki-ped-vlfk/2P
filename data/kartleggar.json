@@ -1,0 +1,4442 @@
+{
+ "format": "kartleggar/1",
+ "kart": {
+  "kode": "2P",
+  "versjon": "2026.1",
+  "namn": "Matematikk 2P"
+ },
+ "tema": [
+  {
+   "id": "prosent",
+   "namn": "Prosent og vekst",
+   "nodar": [
+    "2P/prosentvis-endring",
+    "2P/prosentpoeng",
+    "2P/vekstfaktor",
+    "2P/fleire-endringar",
+    "2P/lineaer-mot-eksponentiell",
+    "2P/eksponentiell-modell",
+    "2P/eksponentiell-regresjon",
+    "2P/lese-program",
+    "2P/finne-tid-eller-prosent"
+   ]
+  },
+  {
+   "id": "likningar",
+   "namn": "Likningar",
+   "nodar": [
+    "2P/likning-og-losing",
+    "2P/losingsstrategi",
+    "2P/setje-opp-likning",
+    "2P/formelregning",
+    "2P/likningssett",
+    "2P/innsetjingsmetoden",
+    "2P/grafisk-losing",
+    "2P/losing-med-cas",
+    "2P/andregradslikning",
+    "2P/likningssett-andre-grad"
+   ]
+  },
+  {
+   "id": "ulikskapar",
+   "namn": "Ulikskapar",
+   "nodar": [
+    "2P/ulikskap",
+    "2P/snu-teiknet",
+    "2P/losing-ulikskap",
+    "2P/grafisk-ulikskap",
+    "2P/ulikskap-cas",
+    "2P/andregradsulikskap"
+   ]
+  },
+  {
+   "id": "indeksar",
+   "namn": "Lønn, indeksar og reallønn",
+   "nodar": [
+    "2P/brutto-og-nettolonn",
+    "2P/skatt-og-trekk",
+    "2P/prisindeks",
+    "2P/rekne-med-indeks",
+    "2P/kpi",
+    "2P/kroneverdi",
+    "2P/nominell-og-reallonn",
+    "2P/rekne-reallonn"
+   ]
+  },
+  {
+   "id": "personleg-okonomi",
+   "namn": "Personleg økonomi",
+   "nodar": [
+    "2P/rekneark-formlar",
+    "2P/budsjett-og-rekneskap",
+    "2P/sparing-og-rente",
+    "2P/sparing-i-rekneark",
+    "2P/rente-og-lan",
+    "2P/terminbelop",
+    "2P/serielan",
+    "2P/annuitetslan",
+    "2P/serie-mot-annuitet",
+    "2P/kredittkort"
+   ]
+  },
+  {
+   "id": "statistikk",
+   "namn": "Sentralmål og spreiingsmål",
+   "nodar": [
+    "2P/frekvens",
+    "2P/kumulativ-frekvens",
+    "2P/frekvenstabell",
+    "2P/sentralmaal",
+    "2P/sentralmaal-fraa-tabell",
+    "2P/velje-sentralmaal",
+    "2P/spreiingsmaal",
+    "2P/kvartilar",
+    "2P/standardavvik",
+    "2P/statistikk-digitalt",
+    "2P/samanlikne-datasett",
+    "2P/gruppert-materiale",
+    "2P/histogram",
+    "2P/gjennomsnitt-gruppert",
+    "2P/median-gruppert"
+   ]
+  },
+  {
+   "id": "datasett",
+   "namn": "Datasett og presentasjon",
+   "nodar": [
+    "2P/statistisk-sporsmaal",
+    "2P/statistisk-undersoking",
+    "2P/finne-data",
+    "2P/velje-diagram",
+    "2P/presentere-funn"
+   ]
+  },
+  {
+   "id": "geometri",
+   "namn": "Geometri",
+   "nodar": [
+    "2P/omkrets-og-areal",
+    "2P/samansette-figurar",
+    "2P/sirkel",
+    "2P/pytagoras",
+    "2P/volum",
+    "2P/kjegle-pyramide-kule",
+    "2P/formlikskap",
+    "2P/formlike-trekantar",
+    "2P/maalestokk",
+    "2P/rekne-med-maalestokk"
+   ]
+  }
+ ],
+ "kartgrupper": [
+  {
+   "id": "tal-og-algebra",
+   "namn": "Tal og algebra",
+   "farge": "havbla",
+   "klyngjer": [
+    {
+     "id": "prosent",
+     "namn": "Prosent og vekst",
+     "nodar": [
+      "2P/prosentvis-endring",
+      "2P/prosentpoeng",
+      "2P/vekstfaktor",
+      "2P/fleire-endringar",
+      "2P/lineaer-mot-eksponentiell",
+      "2P/eksponentiell-modell",
+      "2P/eksponentiell-regresjon",
+      "2P/lese-program",
+      "2P/finne-tid-eller-prosent"
+     ],
+     "kartlegg": true
+    },
+    {
+     "id": "likningar",
+     "namn": "Likningar og likningssett",
+     "nodar": [
+      "2P/likning-og-losing",
+      "2P/losingsstrategi",
+      "2P/setje-opp-likning",
+      "2P/formelregning",
+      "2P/likningssett",
+      "2P/innsetjingsmetoden",
+      "2P/grafisk-losing",
+      "2P/losing-med-cas",
+      "2P/andregradslikning",
+      "2P/likningssett-andre-grad"
+     ],
+     "kartlegg": true
+    },
+    {
+     "id": "ulikskapar",
+     "namn": "Ulikskapar",
+     "nodar": [
+      "2P/ulikskap",
+      "2P/snu-teiknet",
+      "2P/losing-ulikskap",
+      "2P/grafisk-ulikskap",
+      "2P/ulikskap-cas",
+      "2P/andregradsulikskap"
+     ],
+     "kartlegg": true
+    }
+   ]
+  },
+  {
+   "id": "okonomi",
+   "namn": "Økonomi",
+   "farge": "molte",
+   "klyngjer": [
+    {
+     "id": "indeksar",
+     "namn": "Lønn, indeksar og reallønn",
+     "nodar": [
+      "2P/brutto-og-nettolonn",
+      "2P/skatt-og-trekk",
+      "2P/prisindeks",
+      "2P/rekne-med-indeks",
+      "2P/kpi",
+      "2P/kroneverdi",
+      "2P/nominell-og-reallonn",
+      "2P/rekne-reallonn"
+     ],
+     "kartlegg": true
+    },
+    {
+     "id": "personleg-okonomi",
+     "namn": "Personleg økonomi",
+     "nodar": [
+      "2P/rekneark-formlar",
+      "2P/budsjett-og-rekneskap",
+      "2P/sparing-og-rente",
+      "2P/sparing-i-rekneark",
+      "2P/rente-og-lan",
+      "2P/terminbelop",
+      "2P/serielan",
+      "2P/annuitetslan",
+      "2P/serie-mot-annuitet",
+      "2P/kredittkort"
+     ],
+     "kartlegg": true
+    }
+   ]
+  },
+  {
+   "id": "statistikk-gruppe",
+   "namn": "Statistikk",
+   "farge": "lyng",
+   "klyngjer": [
+    {
+     "id": "statistikk",
+     "namn": "Sentralmål og spreiingsmål",
+     "nodar": [
+      "2P/frekvens",
+      "2P/kumulativ-frekvens",
+      "2P/frekvenstabell",
+      "2P/sentralmaal",
+      "2P/sentralmaal-fraa-tabell",
+      "2P/velje-sentralmaal",
+      "2P/spreiingsmaal",
+      "2P/kvartilar",
+      "2P/standardavvik",
+      "2P/statistikk-digitalt",
+      "2P/samanlikne-datasett",
+      "2P/gruppert-materiale",
+      "2P/histogram",
+      "2P/gjennomsnitt-gruppert",
+      "2P/median-gruppert"
+     ],
+     "kartlegg": true
+    },
+    {
+     "id": "datasett",
+     "namn": "Datasett og presentasjon",
+     "nodar": [
+      "2P/statistisk-sporsmaal",
+      "2P/statistisk-undersoking",
+      "2P/finne-data",
+      "2P/velje-diagram",
+      "2P/presentere-funn"
+     ],
+     "kartlegg": true
+    }
+   ]
+  },
+  {
+   "id": "geometri-gruppe",
+   "namn": "Geometri",
+   "farge": "tare",
+   "klyngjer": [
+    {
+     "id": "geometri",
+     "namn": "Geometri i praksis",
+     "nodar": [
+      "2P/omkrets-og-areal",
+      "2P/samansette-figurar",
+      "2P/sirkel",
+      "2P/pytagoras",
+      "2P/volum",
+      "2P/kjegle-pyramide-kule",
+      "2P/formlikskap",
+      "2P/formlike-trekantar",
+      "2P/maalestokk",
+      "2P/rekne-med-maalestokk"
+     ],
+     "kartlegg": true
+    }
+   ]
+  }
+ ],
+ "forkunnskap": [
+  "2P/brok-desimal-prosent"
+ ],
+ "nodar": {
+  "2P/andregradslikning": {
+   "namn": "Andregradslikning",
+   "klynge": "likningar",
+   "nivaa": 1,
+   "tekst_elev": "Ei andregradslikning har $x^2$ i seg, til dømes $x^2 - 5x + 4 = 0$. Ho kan ha to, éi eller ingen løysingar. Med GeoGebra finn du dei som nullpunkt eller med `Løs`.",
+   "doeme": "$x^2 - 5x + 4 = 0$ har løysingane $x = 1$ og $x = 4$ (to nullpunkt). $x^2 - 4x + 4 = 0$ har berre $x = 2$ (parabelen rører $x$-aksen). $x^2 + 1 = 0$ har ingen løysing (parabelen ligg over aksen).",
+   "misoppfatning": "At ei likning med $x^2$ alltid har to løysingar. $x^2 - 4x + 4 = 0$ har éi løysing, og $x^2 + 1 = 0$ har ingen.",
+   "pre": [
+    "2P/likning-og-losing",
+    "2P/funksjon-og-graf"
+   ]
+  },
+  "2P/andregradsulikskap": {
+   "namn": "Andregradsulikskapar",
+   "klynge": "ulikskapar",
+   "nivaa": 1,
+   "tekst_elev": "Ordne slik at det er null på ei side. Teikn grafen, finn nullpunkta, og les av kvar grafen ligg under eller over $x$-aksen.",
+   "doeme": "$x^2 - 5x + 4 < 0$ har nullpunkt $x = 1$ og $x = 4$. Parabelen opnar oppover, så han ligg under aksen mellom nullpunkta: $1 < x < 4$.",
+   "misoppfatning": "At svaret er $x < 1$ eller $x > 4$. Det er løysinga til $x^2 - 5x + 4 > 0$, ikkje til $<$.",
+   "pre": [
+    "2P/andregradslikning",
+    "2P/grafisk-ulikskap"
+   ]
+  },
+  "2P/annuitetslan": {
+   "namn": "Annuitetslån",
+   "klynge": "personleg-okonomi",
+   "nivaa": 1,
+   "tekst_elev": "Same terminbeløp kvar gong. Etter kvart går mindre til renter og meir til avdrag. Terminbeløpet finn du i rekneark eller med lånekalkulator.",
+   "doeme": "Eit lån på $200\\,000$ kr med $5\\,\\%$ rente og fem årlege terminar på $46\\,195$ kr. Termin 1: renter $200\\,000 \\cdot 0{,}05 = 10\\,000$ kr, avdrag $46\\,195 - 10\\,000 = 36\\,195$ kr, restlån $200\\,000 - 36\\,195 = 163\\,805$ kr. Termin 2: renter $163\\,805 \\cdot 0{,}05 \\approx 8\\,190$ kr, så avdraget blir $46\\,195 - 8\\,190 = 38\\,005$ kr.",
+   "misoppfatning": "At avdraget òg er likt kvar gong fordi terminbeløpet er likt. Rentedelen minkar, så avdragsdelen veks: $36\\,195$ kr i termin 1 og $38\\,005$ kr i termin 2.",
+   "pre": [
+    "2P/terminbelop",
+    "2P/rekneark-formlar"
+   ]
+  },
+  "2P/brok-desimal-prosent": {
+   "namn": "Brøk, desimaltal og prosent",
+   "klynge": "forkunnskap",
+   "nivaa": 1,
+   "tekst_elev": "Du må kunne skrive same del som brøk, desimaltal og prosent, til dømes $\\frac{3}{4} = 0{,}75 = 75\\,\\%$.",
+   "doeme": "Av 25 elevar er 6 borte: $\\frac{6}{25} = 0{,}24 = 24\\,\\%$.",
+   "misoppfatning": "At $5\\,\\%$ er det same som $0{,}5$ i staden for $0{,}05$.",
+   "pre": []
+  },
+  "2P/brutto-og-nettolonn": {
+   "namn": "Bruttolønn og nettolønn",
+   "klynge": "indeksar",
+   "nivaa": 1,
+   "tekst_elev": "Bruttolønn er lønna i avtalen. Nettolønn er det du får utbetalt etter skatt og andre trekk.",
+   "doeme": "Per har årslønn $564\\,000$ kr. Månadslønna er $564\\,000 / 12 = 47\\,000$ kr, og timelønna er $564\\,000 / 1\\,950 \\approx 289{,}23$ kr.",
+   "misoppfatning": "At lønna i arbeidsavtalen er det som kjem inn på kontoen. Det er bruttolønna; nettolønna er lågare.",
+   "pre": [
+    "2P/brok-desimal-prosent"
+   ]
+  },
+  "2P/budsjett-og-rekneskap": {
+   "namn": "Budsjett og rekneskap",
+   "klynge": "personleg-okonomi",
+   "nivaa": 1,
+   "tekst_elev": "Budsjett er planen, rekneskap er det som skjedde. Overskot er inntekter minus kostnader.",
+   "doeme": "Thea budsjetterer med lønn $21\\,400$ kr og kostnader $18\\,400$ kr, altså overskot $3\\,000$ kr. Rekneskapen viser kostnader $20\\,700$ kr og overskot $700$ kr, så avviket er $2\\,300$ kr.",
+   "misoppfatning": "At eit budsjett er det same som ein rekneskap. Budsjettet er eit overslag i førevegen, rekneskapen er det som skjedde.",
+   "pre": []
+  },
+  "2P/einingar": {
+   "namn": "Omgjering av einingar",
+   "klynge": "forkunnskap",
+   "nivaa": 1,
+   "tekst_elev": "Gjer om mellom m, cm og mm, og mellom volum og liter. Husk at $1\\ \\text{m}^2 = 10\\,000\\ \\text{cm}^2$.",
+   "doeme": "$1\\ \\text{m}^3 = 1000$ liter, og $1\\ \\text{dm}^3 = 1$ liter.",
+   "misoppfatning": "At $1\\ \\text{m}^2$ er $100\\ \\text{cm}^2$. Omgjeringstalet blir kvadrert for areal, så det er $100^2 = 10\\,000$.",
+   "pre": []
+  },
+  "2P/eksponentialfunksjon-1p": {
+   "namn": "Eksponentialfunksjon frå 1P",
+   "klynge": "forkunnskap",
+   "nivaa": 1,
+   "tekst_elev": "I $f(x) = a \\cdot b^x$ er $a$ startverdien og $b$ kor mykje det blir gonga med for kvar $x$.",
+   "doeme": "Ein bil som kostar $200\\,000$ kr og mistar $10\\,\\%$ per år: $f(x) = 200\\,000 \\cdot 0{,}9^x$.",
+   "misoppfatning": "At $b^x$ er det same som $b \\cdot x$. Med $b = 1{,}05$ er $1{,}05^3 \\neq 3{,}15$.",
+   "pre": []
+  },
+  "2P/eksponentiell-modell": {
+   "namn": "Eksponentiell modell",
+   "klynge": "prosent",
+   "nivaa": 1,
+   "tekst_elev": "$f(x) = a \\cdot b^x$: $a$ er startverdien, $b$ er vekstfaktoren. Éin periode til gir ein ny multiplikasjon med $b$.",
+   "doeme": "Eit innskot på $50\\,000$ kr med $5{,}5\\,\\%$ rente per år: $B(x) = 50\\,000 \\cdot 1{,}055^x$. Etter $6$ år er $B(6) \\approx 68\\,942$ kr.",
+   "misoppfatning": "At ein skriv $B(x) = 50\\,000 \\cdot 5{,}5^x$ eller $50\\,000 \\cdot 0{,}055^x$ i staden for vekstfaktoren $1{,}055$.",
+   "pre": [
+    "2P/eksponentialfunksjon-1p",
+    "2P/vekstfaktor",
+    "2P/funksjon-og-graf",
+    "2P/fleire-endringar"
+   ]
+  },
+  "2P/eksponentiell-regresjon": {
+   "namn": "Eksponentiell regresjon",
+   "klynge": "prosent",
+   "nivaa": 1,
+   "tekst_elev": "Legg tala i ein tabell og vel regresjon med modellen «Eksponentiell». Då får du $a$ og $b$. Prosentvis vekst er $(b - 1) \\cdot 100\\,\\%$.",
+   "doeme": "Ein sum var $50\\,000$ kr ved start og $55\\,600$, $66\\,500$ og $87\\,400$ kr etter $2$, $5$ og $10$ år. Eksponentiell regresjon på dei fire punkta gir $a \\approx 49\\,940$ og $b \\approx 1{,}058$, altså ei gjennomsnittleg rente på om lag $5{,}8\\,\\%$ per år.",
+   "misoppfatning": "At $b = 1{,}058$ betyr $1{,}058\\,\\%$ rente. Renta er $b - 1 = 0{,}058 = 5{,}8\\,\\%$.",
+   "pre": [
+    "2P/eksponentiell-modell",
+    "2P/geogebra-grunnar"
+   ]
+  },
+  "2P/finne-data": {
+   "namn": "Finne og vurdere data",
+   "klynge": "datasett",
+   "nivaa": 1,
+   "tekst_elev": "Finn tal frå SSB eller ei anna sikker kjelde. Sjekk kven som har samla dei, når og korleis.",
+   "doeme": "Ein elev finn folketalet i kommunen frå SSB: 8 000 i 2015 og 8 800 i 2025. Eleven sjekkar at begge tala er folketal per 1. januar og gjeld same kommunegrenser, slik at samanlikninga er rimeleg.",
+   "misoppfatning": "At alle tal på nettet er like pålitelege. Ei kjelde utan opplysning om kven som har samla dataa eller korleis, kan ein ikkje stole på utan vidare.",
+   "pre": [
+    "2P/statistisk-sporsmaal",
+    "2P/rekneark-grunnar"
+   ]
+  },
+  "2P/finne-tid-eller-prosent": {
+   "namn": "Finne tid eller prosent i vekstmodellen",
+   "klynge": "prosent",
+   "nivaa": 1,
+   "tekst_elev": "Set modellen lik verdien du vil nå. Løys med skjeringspunkt i GeoGebra eller `Løs(...)` i CAS.",
+   "doeme": "$50\\,000 \\cdot 1{,}055^x = 75\\,000$ gir $x \\approx 7{,}6$ år. Skal $10\\,000$ kr bli $15\\,000$ kr på $8$ år, må $b^8 = 1{,}5$, altså $b \\approx 1{,}052$ og rente $5{,}2\\,\\%$.",
+   "misoppfatning": "At ein kan finne tida ved å dele: $75\\,000 / 50\\,000 = 1{,}5$ og dele på $1{,}055$. Tida står i eksponenten, så likninga må løysast.",
+   "pre": [
+    "2P/eksponentiell-modell",
+    "2P/geogebra-grunnar",
+    "2P/grafisk-losing"
+   ]
+  },
+  "2P/fleire-endringar": {
+   "namn": "Fleire prosentvise endringar etter kvarandre",
+   "klynge": "prosent",
+   "nivaa": 1,
+   "tekst_elev": "Gonger vekstfaktorane. Same endring $n$ gonger gir $b^n$. Ikkje legg saman prosentane.",
+   "doeme": "Ein pris stig $10\\,\\%$ og så $10\\,\\%$ til. Faktor $1{,}10 \\cdot 1{,}10 = 1{,}21$, altså $21\\,\\%$ og ikkje $20\\,\\%$. Fem år med $4\\,\\%$: $1{,}04^5 \\approx 1{,}217$.",
+   "misoppfatning": "At to aukar på $10\\,\\%$ og $20\\,\\%$ gir ein samla auke på $30\\,\\%$. Faktoren er $1{,}1 \\cdot 1{,}2 = 1{,}32$, altså $32\\,\\%$.",
+   "pre": [
+    "2P/vekstfaktor",
+    "2P/prosentvis-endring",
+    "2P/potensar-og-rotter"
+   ]
+  },
+  "2P/formelregning": {
+   "namn": "Formelrekning",
+   "klynge": "likningar",
+   "nivaa": 1,
+   "tekst_elev": "Ein formel er ei likning med fleire bokstavar. Set inn dei tala du veit, og løys for den ukjende. Du kan òg snu formelen slik at det du leitar etter står aleine.",
+   "doeme": "Arealet av eit trapes er $A = \\frac{(a + b) \\cdot h}{2}$. Med $A = 36$, $a = 5$ og $b = 7$ er $36 = \\frac{12 \\cdot h}{2}$, så $h = 6$. Snudd formel: $h = \\frac{2A}{a + b}$.",
+   "misoppfatning": "At ein kan stryke bokstavar som «ser like ut» på kvar side. I $h = \\frac{2A}{a + b}$ kan ein ikkje stryke $a$ mot $A$.",
+   "pre": [
+    "2P/losingsstrategi"
+   ]
+  },
+  "2P/formlike-trekantar": {
+   "namn": "Formlike trekantar og ukjende sider",
+   "klynge": "geometri",
+   "nivaa": 1,
+   "tekst_elev": "Finn kva sider som svarar til kvarandre. Set opp forholdet mellom dei og løys likninga. To like vinklar er nok til å vite at trekantane er formlike.",
+   "doeme": "Ein stong på $2{,}0$ m kastar skugge på $1{,}5$ m. Samtidig kastar eit tre skugge på $9$ m. Treet har høgd $x$, og $\\frac{x}{9} = \\frac{2{,}0}{1{,}5}$, så $x = \\frac{2{,}0 \\cdot 9}{1{,}5} = 12$ m.",
+   "misoppfatning": "At ein kan setje saman sider som ikkje svarar til kvarandre, til dømes den korte sida i den eine trekanten mot den lange i den andre. Teikn begge trekantane likt orienterte og merk samsvarande sider.",
+   "pre": [
+    "2P/formlikskap",
+    "2P/proporsjonalitet"
+   ]
+  },
+  "2P/formlikskap": {
+   "namn": "Formlikskap",
+   "klynge": "geometri",
+   "nivaa": 1,
+   "tekst_elev": "Formlike figurar har same form, men ulik storleik. Vinklane er like, og sidene står i same forhold $k$. Lengder gonger du med $k$, areal med $k^2$.",
+   "doeme": "Eit foto på $10$ cm $\\cdot$ $15$ cm blir forstørra til $20$ cm $\\cdot$ $30$ cm. Forholdstalet er $k = 2$. Lengdene doblar seg, men arealet går frå $150\\ \\text{cm}^2$ til $600\\ \\text{cm}^2$, fire gonger så stort.",
+   "misoppfatning": "At eit rektangel med dobbel sidelengd også har dobbelt areal. Når alle sidene blir dobla, blir arealet firedobla. Ein annan feil er å tru at to rektangel er formlike berre fordi vinklane er like.",
+   "pre": [
+    "2P/proporsjonalitet",
+    "2P/omkrets-og-areal"
+   ]
+  },
+  "2P/frekvens": {
+   "namn": "Frekvens og relativ frekvens",
+   "klynge": "statistikk",
+   "nivaa": 1,
+   "tekst_elev": "Frekvensen seier kor mange gonger ein verdi er med. Relativ frekvens er frekvensen delt på alle observasjonane, ofte skriven i prosent.",
+   "doeme": "I ein klasse på 20 elevar fekk 6 karakteren 3. Frekvensen er $6$, og den relative frekvensen er $\\frac{6}{20} = 0{,}30 = 30\\,\\%$. Ein annan klasse på 25 elevar har 7 med karakteren 3, så relativ frekvens er $\\frac{7}{25} = 28\\,\\%$. Fleire elevar i den siste klassen, men mindre del.",
+   "misoppfatning": "At flest i tal betyr størst del. Klassen med $7$ av $25$ har fleire med karakteren 3 enn klassen med $6$ av $20$, men mindre del ($28\\,\\%$ mot $30\\,\\%$). Når gruppene er ulike store, må ein samanlikne relative frekvensar.",
+   "pre": [
+    "2P/brok-desimal-prosent"
+   ]
+  },
+  "2P/frekvenstabell": {
+   "namn": "Frekvenstabell",
+   "klynge": "statistikk",
+   "nivaa": 1,
+   "tekst_elev": "Ein frekvenstabell viser kor mange gonger kvar verdi er med. Han kan òg ha kolonner for relativ og kumulativ frekvens.",
+   "doeme": "Karakterar i ein klasse: verdi 1, 2, 3, 4, 5, 6 har frekvens 1, 3, 6, 5, 3, 2, relativ frekvens $5\\,\\%,\\ 15\\,\\%,\\ 30\\,\\%,\\ 25\\,\\%,\\ 15\\,\\%,\\ 10\\,\\%$ og kumulativ frekvens 1, 4, 10, 15, 18, 20.",
+   "misoppfatning": "At ein kan rekne gjennomsnittet ved å leggje saman dei ulike verdiane og dele på kor mange dei er. For karakterane $1$ til $6$ gir det $3{,}5$, men det riktige gjennomsnittet er $3{,}6$ fordi verdiane har ulik frekvens.",
+   "pre": [
+    "2P/frekvens",
+    "2P/kumulativ-frekvens"
+   ]
+  },
+  "2P/funksjon-og-graf": {
+   "namn": "Funksjon, verditabell og graf",
+   "klynge": "forkunnskap",
+   "nivaa": 1,
+   "tekst_elev": "Ein funksjon knyter kvar $x$ til éin $y$. Du kan vise han som formel, tabell og graf, og lese av verdiar frå grafen.",
+   "doeme": "Ein taxi tek $60$ kr i startpris og $18$ kr per km: $f(x) = 18x + 60$. Etter $10$ km er prisen $f(10) = 240$ kr.",
+   "misoppfatning": "At ein les av på feil akse. Prisen for ein gitt avstand finn ein ved å gå opp frå $x$-aksen til grafen og så bort til $y$-aksen.",
+   "pre": []
+  },
+  "2P/geogebra-grunnar": {
+   "namn": "GeoGebra: algebrafelt, CAS og rekneark",
+   "klynge": "forkunnskap",
+   "nivaa": 1,
+   "tekst_elev": "Skriv funksjonen i algebrafeltet, så teiknar GeoGebra grafen. CAS-feltet løyser likningar med `Løs(...)`.",
+   "doeme": "Skriv `f(x)=2x+3` og `g(x)=x+5`. Verktøyet «Skjæring mellom to objekt» gir $(2, 7)$.",
+   "misoppfatning": "At CAS og vanleg algebrafelt er det same. CAS kan løyse og forenkle symbolsk, algebrafeltet reknar ut tal.",
+   "pre": []
+  },
+  "2P/gjennomsnitt-gruppert": {
+   "namn": "Gjennomsnitt i gruppert materiale",
+   "klynge": "statistikk",
+   "nivaa": 1,
+   "tekst_elev": "Gonge kvart klassemidtpunkt med frekvensen, legg saman, og del på talet observasjonar.",
+   "doeme": "For høgdene $[150, 160\\rangle$: 10, $[160, 170\\rangle$: 30, $[170, 180\\rangle$: 40, $[180, 190\\rangle$: 20 blir $\\bar{x} \\approx \\frac{155 \\cdot 10 + 165 \\cdot 30 + 175 \\cdot 40 + 185 \\cdot 20}{100} = \\frac{17\\,200}{100} = 172$ cm.",
+   "misoppfatning": "At ein skal dele på talet klassar i staden for talet observasjonar. Her ville det gitt $\\frac{17\\,200}{4}$, som er meiningslaust.",
+   "pre": [
+    "2P/gruppert-materiale",
+    "2P/sentralmaal-fraa-tabell"
+   ]
+  },
+  "2P/grafisk-losing": {
+   "namn": "Grafisk løysing",
+   "klynge": "likningar",
+   "nivaa": 1,
+   "tekst_elev": "Teikn begge grafane. Skjeringspunktet gir løysinga. Les av $x$ og $y$, og set prøve.",
+   "doeme": "$2x + 3 = -x + 12$: skriv $f(x) = 2x + 3$ og $g(x) = -x + 12$ i GeoGebra. Skjeringspunktet er $(3, 9)$, så $x = 3$ er løysinga.",
+   "misoppfatning": "At $y$-koordinaten er løysinga på likninga. Løysinga på $f(x) = g(x)$ er $x$-koordinaten til skjeringspunktet.",
+   "pre": [
+    "2P/funksjon-og-graf",
+    "2P/geogebra-grunnar",
+    "2P/likning-og-losing"
+   ]
+  },
+  "2P/grafisk-ulikskap": {
+   "namn": "Grafisk løysing av ulikskapar",
+   "klynge": "ulikskapar",
+   "nivaa": 1,
+   "tekst_elev": "Teikn begge sidene som grafar. Der den eine grafen ligg under den andre, har du løysinga. Skjeringspunkta er endepunkta.",
+   "doeme": "$2x + 3 < 4x + 9$: grafane $f(x) = 2x + 3$ og $g(x) = 4x + 9$ skjer kvarandre i $x = -3$. Til høgre for det ligg $f$ under $g$, så løysinga er $x > -3$.",
+   "misoppfatning": "At løysinga er skjeringspunktet. Skjeringspunktet er berre endepunktet; løysinga er eit heilt område av $x$-aksen.",
+   "pre": [
+    "2P/grafisk-losing",
+    "2P/ulikskap"
+   ]
+  },
+  "2P/gruppert-materiale": {
+   "namn": "Gruppert datamateriale",
+   "klynge": "statistikk",
+   "nivaa": 1,
+   "tekst_elev": "Gruppert materiale er sortert i klassar, til dømes $[160, 170\\rangle$. Midten i klassen står som representant for alle verdiane i han.",
+   "doeme": "Høgda til 100 elevar: $[150, 160\\rangle$: 10, $[160, 170\\rangle$: 30, $[170, 180\\rangle$: 40, $[180, 190\\rangle$: 20. Klassebreidda er $10$ cm og klassemidtpunkta er $155,\\ 165,\\ 175,\\ 185$. Ein elev på akkurat $170$ cm høyrer til klassen $[170, 180\\rangle$.",
+   "misoppfatning": "At ein kan finne eksakt gjennomsnitt frå gruppert materiale. Rett nok kan ein rekne ut eit tal, men det er berre eit overslag fordi ein har gjort om alle verdiar i klassen til midtpunktet.",
+   "pre": [
+    "2P/frekvenstabell"
+   ]
+  },
+  "2P/histogram": {
+   "namn": "Histogram",
+   "klynge": "statistikk",
+   "nivaa": 1,
+   "tekst_elev": "Eit histogram viser klassar som søyler utan mellomrom. Arealet av søyla viser kor mange observasjonar som er i klassen.",
+   "doeme": "Klassen $[20, 30\\rangle$ har 40 observasjonar og breidd $10$, så histogramhøgda er $4$. Klassen $[30, 50\\rangle$ har 40 observasjonar og breidd $20$, så høgda er $2$. Begge søylene har areal $40$.",
+   "misoppfatning": "At høgda alltid er frekvensen. Ved ulik klassebreidd blir den breiaste klassen elles framstilt som mykje større enn han er.",
+   "pre": [
+    "2P/gruppert-materiale"
+   ]
+  },
+  "2P/innsetjingsmetoden": {
+   "namn": "Innsetjingsmetoden",
+   "klynge": "likningar",
+   "nivaa": 1,
+   "tekst_elev": "Få ein ukjend aleine i den eine likninga. Set uttrykket inn i den andre. Då har du berre ein ukjend att.",
+   "doeme": "$y = 2x - 1$ og $3x + y = 14$. Set inn: $3x + 2x - 1 = 14$, så $5x = 15$ og $x = 3$. Då er $y = 2 \\cdot 3 - 1 = 5$.",
+   "misoppfatning": "At ein set uttrykket inn i den same likninga som det kom frå. Då får ein $y = y$ eller $0 = 0$, og ingen informasjon.",
+   "pre": [
+    "2P/likningssett",
+    "2P/losingsstrategi"
+   ]
+  },
+  "2P/kjegle-pyramide-kule": {
+   "namn": "Volum av kjegle, pyramide og kule",
+   "klynge": "geometri",
+   "nivaa": 1,
+   "tekst_elev": "Kjegle og pyramide: $V = \\frac{G \\cdot h}{3}$. Kule: $V = \\frac{4\\pi r^3}{3}$. Bruk høgda rett opp, ikkje den skrå sida.",
+   "doeme": "Eit kjegleforma isbeger har $r = 3$ cm og $h = 10$ cm: $V = \\frac{\\pi \\cdot 3^2 \\cdot 10}{3} \\approx 94\\ \\text{cm}^3$. Ein ball med $r = 11$ cm har $V = \\frac{4\\pi \\cdot 11^3}{3} \\approx 5575\\ \\text{cm}^3 \\approx 5{,}6$ liter.",
+   "misoppfatning": "At ei kjegle har same volum som ein sylinder med same grunnflate og høgd. Kjeglevolumet er berre ein tredjedel. Ein brukar òg ofte skråsida i staden for høgda.",
+   "pre": [
+    "2P/volum",
+    "2P/sirkel"
+   ]
+  },
+  "2P/kpi": {
+   "namn": "Konsumprisindeksen (KPI)",
+   "klynge": "indeksar",
+   "nivaa": 1,
+   "tekst_elev": "KPI måler korleis prisane på eit vanleg kjøp har endra seg. Han er $100$ i basisåret.",
+   "doeme": "KPI var $59{,}7$ i 2005 og $97{,}1$ i 2024. Vekstfaktor $97{,}1 / 59{,}7 \\approx 1{,}626$, altså $62{,}6\\,\\%$ høgare prisnivå. Bensinindeksen steig $100{,}4\\,\\%$, så bensin vart dyrare enn gjennomsnittet.",
+   "misoppfatning": "At KPI viser prisen på alle varer likt. Han er eit vekta gjennomsnitt, og enkeltvarer kan stige meir eller mindre.",
+   "pre": [
+    "2P/prisindeks",
+    "2P/vekstfaktor"
+   ]
+  },
+  "2P/kredittkort": {
+   "namn": "Kredittkort og konsekvensar",
+   "klynge": "personleg-okonomi",
+   "nivaa": 1,
+   "tekst_elev": "Kredittkort er eit lån. Betaler du ikkje alt i tide, blir renta høg, og du betaler mykje meir enn kjøpet kosta. Effektiv rente er renta per år når ein tek med at renta blir lagd til kvar månad.",
+   "doeme": "Du har $10\\,000$ kr uteståande på kredittkortet, med $1{,}75\\,\\%$ rente per månad. Første månad er renta $10\\,000 \\cdot 0{,}0175 = 175$ kr. Over eit år svarar det til effektiv rente $1{,}0175^{12} - 1 \\approx 23\\,\\%$, ikkje berre $12 \\cdot 1{,}75 = 21\\,\\%$. Eit forbrukslån på $100\\,000$ kr over fem år med $2\\,374{,}18$ kr i månaden (effektiv rente $16{,}0\\,\\%$) gir samla betaling $2\\,374{,}18 \\cdot 12 \\cdot 5 = 142\\,450{,}80$ kr, altså $42\\,450{,}80$ kr i kostnad.",
+   "misoppfatning": "At det er det same å bruke kredittkort og betalingskort. Med kredittkort låner du, og du betaler renter om du ikkje betaler i tide.",
+   "pre": [
+    "2P/rente-og-lan",
+    "2P/terminbelop"
+   ]
+  },
+  "2P/kroneverdi": {
+   "namn": "Kroneverdi",
+   "klynge": "indeksar",
+   "nivaa": 1,
+   "tekst_elev": "Kroneverdi $= 100 / \\text{KPI}$. Når prisane stig, kan ei krone kjøpe mindre, og kroneverdien går ned.",
+   "doeme": "KPI var $9{,}3$ i 1970: kroneverdi $100 / 9{,}3 \\approx 10{,}75$. I januar 2026 var KPI $101{,}6$: kroneverdi $100 / 101{,}6 \\approx 0{,}98$.",
+   "misoppfatning": "At ein høgare kroneverdi betyr høgare KPI. Dei er omvendt proporsjonale.",
+   "pre": [
+    "2P/kpi"
+   ]
+  },
+  "2P/kumulativ-frekvens": {
+   "namn": "Kumulativ frekvens",
+   "klynge": "statistikk",
+   "nivaa": 1,
+   "tekst_elev": "Kumulativ frekvens er summen av frekvensane til og med ein verdi. Han fortel kor mange observasjonar som er lik eller under denne verdien.",
+   "doeme": "Karakterfordelinga $1$: 1, $2$: 3, $3$: 6, $4$: 5, $5$: 3, $6$: 2 gir kumulativ frekvens $1,\\ 4,\\ 10,\\ 15,\\ 18,\\ 20$. Til og med karakteren 3 er det $10$ elevar, altså $\\frac{10}{20} = 50\\,\\%$ med 3 eller lågare.",
+   "misoppfatning": "At kumulativ frekvens for ein verdi er det same som frekvensen til verdien. Karakteren 4 har frekvens $5$, men kumulativ frekvens $15$.",
+   "pre": [
+    "2P/frekvens"
+   ]
+  },
+  "2P/kvartilar": {
+   "namn": "Kvartilar og kvartilbreidd",
+   "klynge": "statistikk",
+   "nivaa": 1,
+   "tekst_elev": "Kvartilane deler dataa i fire delar. $Q_1$ er medianen i nedre halvdel, $Q_3$ medianen i øvre halvdel. Kvartilbreidda er $Q_3 - Q_1$.",
+   "doeme": "For $3,\\ 4,\\ 6,\\ 7,\\ 9,\\ 10,\\ 12,\\ 13$ er medianen $\\frac{7 + 9}{2} = 8$. Nedre halvdel $3,\\ 4,\\ 6,\\ 7$ har median $Q_1 = 5$, og øvre halvdel $9,\\ 10,\\ 12,\\ 13$ har $Q_3 = 11$. Kvartilbreidda er $11 - 5 = 6$.",
+   "misoppfatning": "At kvartilbreidda er det same som variasjonsbreidda. Her er variasjonsbreidda $10$ og kvartilbreidda $6$, og kvartilbreidda endrar seg knapt om ein legg til ein uteliggjar.",
+   "pre": [
+    "2P/sentralmaal",
+    "2P/spreiingsmaal"
+   ]
+  },
+  "2P/lese-program": {
+   "namn": "Lese program for vekst og sparing",
+   "klynge": "prosent",
+   "nivaa": 1,
+   "tekst_elev": "Gå gjennom løkka for hand. Skriv ned verdiane etter kvar runde, og sjå kva `print` viser til slutt.",
+   "doeme": "`b = 1000` og `for i in range(3): b = b * 1.05`, så `print(b)`. Etter tre rundar er $b$ lik $1050$, $1102{,}5$ og $1157{,}625$. Programmet skriv ut berre sluttverdien, `1157.625` (Python skriv punktum som desimaltegn).",
+   "misoppfatning": "At `print` inne i løkka og `print` etter løkka gir same utskrift. Den første skriv ut kvar runde, den andre berre sluttverdien.",
+   "pre": [
+    "2P/python-grunnar",
+    "2P/fleire-endringar"
+   ]
+  },
+  "2P/likning-og-losing": {
+   "namn": "Likning og løysing",
+   "klynge": "likningar",
+   "nivaa": 1,
+   "tekst_elev": "Ei likning har ein ukjend, til dømes $x$. Løysinga er talet som gjer at begge sidene blir like. Set alltid prøve: set talet inn i likninga og sjekk.",
+   "doeme": "Likninga $3x + 12 = 45$ har løysinga $x = 11$. Prøve: $3 \\cdot 11 + 12 = 33 + 12 = 45$, så løysinga stemmer.",
+   "misoppfatning": "At likskapsteiknet berre betyr «og svaret er». I $3x + 12 = 45$ seier teiknet at dei to sidene har same verdi, og det er berre sant for ein bestemt $x$.",
+   "pre": []
+  },
+  "2P/likningssett": {
+   "namn": "Likningssett",
+   "klynge": "likningar",
+   "nivaa": 1,
+   "tekst_elev": "Eit likningssett har to likningar og to ukjende. Løysinga er eit par $(x, y)$ som passar i begge likningane på same tid. Frå ein tekst: kall dei ukjende $x$ og $y$, og skriv kva dei tyder. Lag så éi likning for kvar opplysning.",
+   "doeme": "To billettprisar: $3x + 2y = 380$ og $4x + 3y = 540$. Løysinga er $x = 60$ og $y = 100$. Prøve i den første: $3 \\cdot 60 + 2 \\cdot 100 = 380$. Frå tekst: tre vaksne og to barn betaler $380$ kr, og ein vaksen og fire barn betaler $260$ kr. La $x$ vere prisen for ein vaksen og $y$ prisen for eit barn, begge i kroner. Då er $3x + 2y = 380$ og $x + 4y = 260$. Frå den siste er $x = 260 - 4y$. Innsett: $3(260 - 4y) + 2y = 380$, så $780 - 10y = 380$ og $y = 40$, og $x = 260 - 160 = 100$. Ein vaksen kostar $100$ kr og eit barn $40$ kr. Prøve: $3 \\cdot 100 + 2 \\cdot 40 = 380$ og $100 + 4 \\cdot 40 = 260$.",
+   "misoppfatning": "At det held at paret passar i ei av likningane. $(x, y) = (80, 70)$ passar i $3x + 2y = 380$, men ikkje i $4x + 3y = 540$.",
+   "pre": [
+    "2P/likning-og-losing"
+   ]
+  },
+  "2P/likningssett-andre-grad": {
+   "namn": "Likningssett av første og andre grad",
+   "klynge": "likningar",
+   "nivaa": 1,
+   "tekst_elev": "Teikn linja og parabelen i GeoGebra. Skjeringspunkta er løysingane. Du kan òg bruke `Løs({…})` i CAS.",
+   "doeme": "$y = x^2$ og $y = x + 2$. Skjeringspunkta er $(-1, 1)$ og $(2, 4)$, så løysingane er $x = -1, y = 1$ og $x = 2, y = 4$.",
+   "misoppfatning": "At eit likningssett alltid har akkurat ei løysing. Her er det to løysingspar, og begge må oppgjevast.",
+   "pre": [
+    "2P/andregradslikning",
+    "2P/likningssett",
+    "2P/grafisk-losing"
+   ]
+  },
+  "2P/lineaer-mot-eksponentiell": {
+   "namn": "Lineær mot eksponentiell vekst",
+   "klynge": "prosent",
+   "nivaa": 1,
+   "tekst_elev": "Lineær: same tal legg til kvar gong. Eksponentiell: same prosent kvar gong. Sjå på differansen og forholdet i tabellen.",
+   "doeme": "Spar $500$ kr i månaden: $500, 1000, 1500, \\dots$ er lineært. Ein sum på $5000$ kr med $5\\,\\%$ rente: $5000, 5250, 5512{,}50, \\dots$ er eksponentielt.",
+   "misoppfatning": "At vekst som blir større hastig må vere eksponentiell. Ein tabell med differansar $2, 4, 6$ er kvadratisk, ikkje eksponentiell.",
+   "pre": [
+    "2P/funksjon-og-graf",
+    "2P/vekstfaktor"
+   ]
+  },
+  "2P/losing-med-cas": {
+   "namn": "Løysing med CAS",
+   "klynge": "likningar",
+   "nivaa": 1,
+   "tekst_elev": "Skriv likninga eller likningssettet i CAS med `Løs(…)`. Les svaret og tolk det. Sjekk at det gir meining.",
+   "doeme": "`Løs(3x+12=45)` gir $x = 11$. `Løs({3x+2y=380, 4x+3y=540})` gir $x = 60$ og $y = 100$.",
+   "misoppfatning": "At CAS alltid gir eit ferdig svar med eining. Verktøyet løyser berre likninga som er tasta inn, og tolkinga i samanhengen må eleven gjere sjølv.",
+   "pre": [
+    "2P/geogebra-grunnar",
+    "2P/likning-og-losing"
+   ]
+  },
+  "2P/losing-ulikskap": {
+   "namn": "Løyse lineære ulikskapar for hand",
+   "klynge": "ulikskapar",
+   "nivaa": 1,
+   "tekst_elev": "Løys som ei likning, men sjå på teiknet når du gongar eller deler med eit negativt tal. Test ein verdi til slutt.",
+   "doeme": "$2x + 3 < 4x + 9$. Trekk frå $4x$ og $3$: $-2x < 6$. Del på $-2$ og snu teiknet: $x > -3$. Test med $x = 0$: $3 < 9$ er sant.",
+   "misoppfatning": "At ein ikkje treng å snu teiknet. Frå $-2x < 6$ gir «$x < -3$» feil svar; $x = -4$ gir $8 < 6$, som er usant.",
+   "pre": [
+    "2P/ulikskap",
+    "2P/losingsstrategi",
+    "2P/snu-teiknet"
+   ]
+  },
+  "2P/losingsstrategi": {
+   "namn": "Løyse lineære likningar",
+   "klynge": "likningar",
+   "nivaa": 1,
+   "tekst_elev": "Gjer det same på begge sidene til $x$ står aleine. Ordne først parentesar og brøkar. Set prøve til slutt.",
+   "doeme": "$2(x - 3) = 14$. Gongar ut: $2x - 6 = 14$. Legg til $6$: $2x = 20$. Del på $2$: $x = 10$. Prøve: $2(10 - 3) = 14$.",
+   "misoppfatning": "At ein berre kan «flytte» eit tal over likskapsteiknet utan å endre noko anna. Frå $x + 5 = 12$ til $x = 12 + 5$ gir $17$, men rett er $x = 12 - 5 = 7$.",
+   "pre": [
+    "2P/likning-og-losing"
+   ]
+  },
+  "2P/maalestokk": {
+   "namn": "Målestokk",
+   "klynge": "geometri",
+   "nivaa": 1,
+   "tekst_elev": "Målestokk $1 : 50\\,000$ betyr at $1$ cm på kartet er $50\\,000$ cm, altså $500$ m, i verkelegheita. Målestokken gjeld lengder, ikkje areal.",
+   "doeme": "På eit kart i målestokk $1 : 50\\,000$ er det $12$ cm mellom to toppar. Det svarar til $12 \\cdot 50\\,000 = 600\\,000$ cm $= 6$ km i terrenget.",
+   "misoppfatning": "At målestokk $1 : 100$ betyr at arealet er $100$ gonger mindre. Det er lengdene som er $100$ gonger mindre; arealet er $100^2 = 10\\,000$ gonger mindre.",
+   "pre": [
+    "2P/formlikskap",
+    "2P/proporsjonalitet",
+    "2P/einingar"
+   ]
+  },
+  "2P/median-gruppert": {
+   "namn": "Tilnærma median i gruppert materiale",
+   "klynge": "statistikk",
+   "nivaa": 1,
+   "tekst_elev": "Finn klassen der kumulativ frekvens går forbi halvparten. Anta jamn fordeling i klassen og rekn ut kvar i klassen midten ligg.",
+   "doeme": "Høgdene gir kumulativ frekvens $10,\\ 40,\\ 80,\\ 100$. Halvparten er $50$, så medianklassen er $[170, 180\\rangle$. Median $\\approx 170 + \\frac{50 - 40}{40} \\cdot 10 = 172{,}5$ cm. Del som er høgare enn $175$ cm: $175$ ligg midt i klassen $[170, 180\\rangle$, så halvparten av klassen, $20$ elevar, er over, og $20$ elevar ligg i klassen over. Det gir $\\frac{20 + 20}{100} = 40\\,\\%$.",
+   "misoppfatning": "At medianen er midtpunktet i medianklassen. Det er berre rett når akkurat halvparten av klassen ligg under midtpunktet. Elles må ein interpolere.",
+   "pre": [
+    "2P/gruppert-materiale",
+    "2P/kumulativ-frekvens"
+   ]
+  },
+  "2P/nominell-og-reallonn": {
+   "namn": "Nominell lønn og reallønn",
+   "klynge": "indeksar",
+   "nivaa": 1,
+   "tekst_elev": "Nominell lønn er lønna i kroner. Reallønn viser kva lønna er verdt når vi tek omsyn til prisane.",
+   "doeme": "Grete tente $520\\,000$ kr i 2023 og $536\\,640$ kr i 2024. Lønna steig $3{,}2\\,\\%$, og KPI steig også om lag $3{,}2\\,\\%$. Då fekk ho ikkje betre råd, og reallønna var om lag lik.",
+   "misoppfatning": "At høgare lønn alltid gir betre råd. Stig prisane like mykje, er reallønna den same.",
+   "pre": [
+    "2P/kpi",
+    "2P/kroneverdi"
+   ]
+  },
+  "2P/omkrets-og-areal": {
+   "namn": "Omkrets og areal av plane figurar",
+   "klynge": "geometri",
+   "nivaa": 1,
+   "tekst_elev": "Omkrets er lengda rundt figuren. Areal er kor mykje flate figuren dekkjer. Trekant: $A = \\frac{g \\cdot h}{2}$. Rektangel: $A = g \\cdot h$. Høgda står alltid normalt på grunnlinja.",
+   "doeme": "Ei tomt er eit rektangel på $18$ m $\\cdot$ $25$ m. Omkrets: $2 \\cdot 18 + 2 \\cdot 25 = 86$ m gjerde. Areal: $18 \\cdot 25 = 450\\ \\text{m}^2$. Ein trekanta hage med grunnlinje $12$ m og høgd $7$ m har areal $\\frac{12 \\cdot 7}{2} = 42\\ \\text{m}^2$.",
+   "misoppfatning": "At høgda i ein trekant eller eit parallellogram er den skrå sida. Høgda skal målast normalt på grunnlinja, ikkje langs sida.",
+   "pre": [
+    "2P/einingar"
+   ]
+  },
+  "2P/potensar-og-rotter": {
+   "namn": "Potensar og kvadratrot",
+   "klynge": "forkunnskap",
+   "nivaa": 1,
+   "tekst_elev": "$a^n$ betyr $a$ gonga med seg sjølv $n$ gonger. Kvadratrota $\\sqrt{a}$ er talet som gir $a$ når du gongar det med seg sjølv.",
+   "doeme": "$1{,}05^3 = 1{,}05 \\cdot 1{,}05 \\cdot 1{,}05 \\approx 1{,}158$, og $\\sqrt{25} = 5$ fordi $5^2 = 25$.",
+   "misoppfatning": "At $\\sqrt{a^2 + b^2}$ er det same som $a + b$. Med $a = 3$ og $b = 4$ er $\\sqrt{9 + 16} = 5$, ikkje $7$.",
+   "pre": []
+  },
+  "2P/presentere-funn": {
+   "namn": "Analysere og presentere funn",
+   "klynge": "datasett",
+   "nivaa": 1,
+   "tekst_elev": "Svar på spørsmålet ditt med tal og diagram, og forklar kva tala seier. Ikkje konkluder meir enn dataa tillèt.",
+   "doeme": "Folketalet i kommunen auka frå 8 000 til 8 800, eller $\\frac{800}{8000} = 10\\,\\%$ på ti år, altså om lag $0{,}96\\,\\%$ per år i snitt. Ein kommenterer at tala ikkje seier kvifor auken kom, og at nabokommunen kan ha hatt ei anna utvikling.",
+   "misoppfatning": "At ein berre må vise tala og diagrammet. Utan kommentar og tolking er det ikkje ein analyse, og ein kan sjå ut til å påstå meir enn tala viser.",
+   "pre": [
+    "2P/velje-diagram",
+    "2P/samanlikne-datasett",
+    "2P/sentralmaal",
+    "2P/finne-data"
+   ]
+  },
+  "2P/prisindeks": {
+   "namn": "Prisindeks",
+   "klynge": "indeksar",
+   "nivaa": 1,
+   "tekst_elev": "Ein indeks viser prisen i forhold til eit basisår, der indeksen er $100$. Indeks $125$ betyr $25\\,\\%$ dyrare enn i basisåret.",
+   "doeme": "KPI var $81{,}5$ i 2020 og $97{,}1$ i 2024. Endringa er $15{,}6$ poeng, men prosentvis $15{,}6 / 81{,}5 \\approx 19{,}1\\,\\%$. Frå $100$ til $101{,}6$ er det både $1{,}6$ poeng og $1{,}6\\,\\%$.",
+   "misoppfatning": "At indeksauke i poeng er lik auke i prosent. Det stemmer berre når utgangspunktet er $100$.",
+   "pre": [
+    "2P/proporsjonalitet",
+    "2P/prosentvis-endring"
+   ]
+  },
+  "2P/proporsjonalitet": {
+   "namn": "Proporsjonalitet og forholdstal",
+   "klynge": "forkunnskap",
+   "nivaa": 1,
+   "tekst_elev": "To storleikar er proporsjonale når forholdet mellom dei er fast. Dobbel mengd gir dobbel pris.",
+   "doeme": "Ein vare kostar $12$ kr per stykk. Då kostar $5$ stykke $5 \\cdot 12 = 60$ kr.",
+   "misoppfatning": "At alle samanhengar der begge storleikane aukar, er proporsjonale. Ei timelønn med fast tillegg er ikkje proporsjonal med talet på timar.",
+   "pre": []
+  },
+  "2P/prosentpoeng": {
+   "namn": "Prosentpoeng",
+   "klynge": "prosent",
+   "nivaa": 1,
+   "tekst_elev": "Prosentpoeng er differansen mellom to prosenttal. Prosent endring er ein del av startverdien.",
+   "doeme": "Renta går frå $4\\,\\%$ til $5\\,\\%$. Det er ein auke på $1$ prosentpoeng, men ein auke på $\\frac{1}{4} = 25\\,\\%$ i renta.",
+   "misoppfatning": "At «auke med $1$ prosent» og «auke med $1$ prosentpoeng» betyr det same.",
+   "pre": [
+    "2P/brok-desimal-prosent"
+   ]
+  },
+  "2P/prosentvis-endring": {
+   "namn": "Prosentvis endring",
+   "klynge": "prosent",
+   "nivaa": 1,
+   "tekst_elev": "Prosentvis endring $=$ endring delt på startverdien. Startverdien er alltid den du samanliknar med.",
+   "doeme": "Ei jakke går frå $1200$ kr til $900$ kr. Endringa er $-300$ kr, og $\\frac{-300}{1200} = -0{,}25$, altså ein nedgang på $25\\,\\%$.",
+   "misoppfatning": "At ein kan dele på den nye verdien. Går prisen frå $1200$ til $900$, er nedgangen $25\\,\\%$, ikkje $33\\,\\%$. Auke frå $900$ til $1200$ er $33\\,\\%$.",
+   "pre": [
+    "2P/brok-desimal-prosent"
+   ]
+  },
+  "2P/pytagoras": {
+   "namn": "Pytagoras' setning",
+   "klynge": "geometri",
+   "nivaa": 1,
+   "tekst_elev": "I ein rettvinkla trekant er $c^2 = a^2 + b^2$, der $c$ er den lengste sida (hypotenusen). Då kan du finne ei side når du kjenner dei to andre.",
+   "doeme": "Ein stige står $2{,}4$ m frå veggen og er $5{,}2$ m lang. Kor høgt når han? $a^2 + 2{,}4^2 = 5{,}2^2$, så $a = \\sqrt{27{,}04 - 5{,}76} = \\sqrt{21{,}28} \\approx 4{,}6$ m. Ein trekant med katetar $3$ og $4$ har hypotenus $\\sqrt{9 + 16} = 5$.",
+   "misoppfatning": "At ein alltid adderer kvadrata. Er hypotenusen ukjend, adderer ein, men er ein katet ukjend, må ein subtrahere. Ein gløymer òg ofte å ta kvadratrota til slutt.",
+   "pre": [
+    "2P/potensar-og-rotter"
+   ]
+  },
+  "2P/python-grunnar": {
+   "namn": "Python: variablar, løkker og vilkår",
+   "klynge": "forkunnskap",
+   "nivaa": 1,
+   "tekst_elev": "I Python gir `x = 5` ein variabel. `for`-løkka gjentek kode eit bestemt tal gonger, og `if` vel kva som skal skje.",
+   "doeme": "`for i in range(3): print(i)` skriv ut $0$, $1$ og $2$, ikkje $1$ til $3$.",
+   "misoppfatning": "At `x = x + 1` er ei likning utan løysing. Det er ei tilordning: ta verdien til `x`, legg til $1$ og lagre.",
+   "pre": []
+  },
+  "2P/rekne-med-indeks": {
+   "namn": "Rekne med indeks",
+   "klynge": "indeksar",
+   "nivaa": 1,
+   "tekst_elev": "Forholdet mellom to indeksar er lik forholdet mellom dei to prisane. Set opp ein proporsjon og løys han for den ukjende.",
+   "doeme": "Ei vare kosta $500$ kr då indeksen var $94{,}2$. Prisen er no $650$ kr. Då er $\\frac{x}{94{,}2} = \\frac{650}{500}$, så $x = 94{,}2 \\cdot 1{,}3 \\approx 122{,}5$.",
+   "misoppfatning": "At ein finn ny indeks ved å leggje prisendringa i kroner til den gamle indeksen. Det er forholdet som er fast.",
+   "pre": [
+    "2P/prisindeks",
+    "2P/proporsjonalitet"
+   ]
+  },
+  "2P/rekne-med-maalestokk": {
+   "namn": "Rekne med målestokk",
+   "klynge": "geometri",
+   "nivaa": 1,
+   "tekst_elev": "Kart til verkelegheit: gonge med $n$. Verkelegheit til kart: dele på $n$. Gjer svaret om til eining som passar.",
+   "doeme": "Ein vegg er $4{,}5$ m lang. På ei teikning i målestokk $1 : 50$ blir han $450 : 50 = 9$ cm. Ein gangsti på $15$ km er $\\frac{1\\,500\\,000}{50\\,000} = 30$ cm på eit kart i målestokk $1 : 50\\,000$.",
+   "misoppfatning": "At ein skal gonge når ein skal dele. Ein tenkjer ikkje over om svaret skal bli større eller mindre enn det ein starta med: ei lengd på kartet må bli større i verkelegheita.",
+   "pre": [
+    "2P/maalestokk",
+    "2P/einingar"
+   ]
+  },
+  "2P/rekne-reallonn": {
+   "namn": "Rekne reallønn",
+   "klynge": "indeksar",
+   "nivaa": 1,
+   "tekst_elev": "Reallønn $=$ nominell lønn $\\cdot \\, 100 / \\text{KPI}$. Set opp ein proporsjon og løys for det du ikkje veit.",
+   "doeme": "Grete 2023: $520\\,000 \\cdot 100 / 94{,}1 \\approx 552\\,604$ kr. Trine hadde reallønn $550\\,000$ kr når KPI var $61{,}1$, så nominell lønn var $550\\,000 \\cdot 61{,}1 / 100 = 336\\,050$ kr.",
+   "misoppfatning": "At ein gongar nominell lønn med KPI. Reallønna får ein ved å gonge med $100/\\text{KPI}$.",
+   "pre": [
+    "2P/nominell-og-reallonn",
+    "2P/rekne-med-indeks"
+   ]
+  },
+  "2P/rekneark-formlar": {
+   "namn": "Rekneark og formlar",
+   "klynge": "personleg-okonomi",
+   "nivaa": 1,
+   "tekst_elev": "Bruk cellereferansar i formlane, til dømes `=B2-B3`. `SUMMER(B2:B9)` legg saman eit område, og `HVIS` vel mellom to svar.",
+   "doeme": "Kostnadene til Thea står i `B5:B12`. `=SUMMER(B5:B12)` gir sum kostnader, og `=HVIS(B3-B13<0;\"underskot\";\"overskot\")` seier om budsjettet går i pluss.",
+   "misoppfatning": "At ein kan skrive «kr 564 000» i cella. Då blir det tekst, og formlane gir feilmelding.",
+   "pre": [
+    "2P/rekneark-grunnar"
+   ]
+  },
+  "2P/rekneark-grunnar": {
+   "namn": "Rekneark: celler og formlar",
+   "klynge": "forkunnskap",
+   "nivaa": 1,
+   "tekst_elev": "Ein formel startar med `=`. Skriv til dømes `=B2*1,05` og dra i hjørnet for å kopiere formelen nedover.",
+   "doeme": "I `B2` står $1000$. Formelen `=B2*1,05` i `B3` gir $1050$.",
+   "misoppfatning": "At ein kan skrive tal rett inn i formelen og forvente at han blir oppdatert når tala i cellene endrar seg. Bruk cellereferansar.",
+   "pre": []
+  },
+  "2P/rente-og-lan": {
+   "namn": "Rente og lån",
+   "klynge": "personleg-okonomi",
+   "nivaa": 1,
+   "tekst_elev": "Du betaler renter og gebyr for å låne. Banken kan krevje pant, og renta kan vere fast eller flytande.",
+   "doeme": "Boliglån $1\\,200\\,000$ kr med $5\\,\\%$ rente: renta det første året er $1\\,200\\,000 \\cdot 0{,}05 = 60\\,000$ kr. Per månad er det $60\\,000 / 12 = 5\\,000$ kr.",
+   "misoppfatning": "At lånet berre er det du låner. Rente og gebyr gjer at du betaler tilbake meir.",
+   "pre": [
+    "2P/brok-desimal-prosent"
+   ]
+  },
+  "2P/samanlikne-datasett": {
+   "namn": "Samanlikne datasett",
+   "klynge": "statistikk",
+   "nivaa": 1,
+   "tekst_elev": "Samanlikn både sentralmål og spreiingsmål. Same gjennomsnitt kan skjule stor skilnad i spreiing.",
+   "doeme": "Klasse A og B har gjennomsnitt $3{,}5$. Standardavvik $0{,}5$ mot $1{,}5$ viser at A er jamnare, medan B har fleire som ligg langt over og langt under. Dermed treng B truleg meir variert oppfølging.",
+   "misoppfatning": "At det er nok å samanlikne gjennomsnitt. Då overser ein kva som skjer med spreiinga.",
+   "pre": [
+    "2P/sentralmaal",
+    "2P/spreiingsmaal",
+    "2P/standardavvik"
+   ]
+  },
+  "2P/samansette-figurar": {
+   "namn": "Samansette figurar",
+   "klynge": "geometri",
+   "nivaa": 1,
+   "tekst_elev": "Del figuren opp i enkle former du kan rekne ut. Legg saman areala. Du kan òg rekne ut ein stor form og trekkje frå delen som manglar. Omkrets er berre kanten utanpå.",
+   "doeme": "Eit L-forma rom er $6$ m $\\cdot$ $4$ m med eit hjørne på $2$ m $\\cdot$ $3$ m borte. Areal: $6 \\cdot 4 - 2 \\cdot 3 = 24 - 6 = 18\\ \\text{m}^2$. Rommet kan òg delast i to rektangel, $6 \\cdot 1 + 4 \\cdot 3 = 18\\ \\text{m}^2$.",
+   "misoppfatning": "At ein skal ta med delelinjene når ein reknar omkrets. Dei ligg inni figuren og er ikkje ein del av kanten.",
+   "pre": [
+    "2P/omkrets-og-areal"
+   ]
+  },
+  "2P/sentralmaal": {
+   "namn": "Sentralmål: typetal, gjennomsnitt og median",
+   "klynge": "statistikk",
+   "nivaa": 1,
+   "tekst_elev": "Typetalet er den verdien som er med flest gonger. Gjennomsnittet får du ved å leggje saman alt og dele på talet observasjonar. Medianen er midtverdien når tala står i rekkjefølgje.",
+   "doeme": "Verdiane $2,\\ 3,\\ 3,\\ 5,\\ 7$ har typetal $3$, median $3$ og gjennomsnitt $\\frac{20}{5} = 4$. Med $2,\\ 3,\\ 3,\\ 5,\\ 7,\\ 8$ er medianen $\\frac{3 + 5}{2} = 4$.",
+   "misoppfatning": "At medianen er verdien midt i lista slik ho står. Tala må sorterast først.",
+   "pre": [
+    "2P/frekvens"
+   ]
+  },
+  "2P/sentralmaal-fraa-tabell": {
+   "namn": "Gjennomsnitt og median frå frekvenstabell",
+   "klynge": "statistikk",
+   "nivaa": 1,
+   "tekst_elev": "Gjennomsnitt: gonge kvar verdi med frekvensen, summer, og del på $n$. Median: bruk kumulativ frekvens og finn verdien der den passerer halvparten av $n$.",
+   "doeme": "Karakterane $1$ til $6$ med frekvens 1, 3, 6, 5, 3, 2 gir sum $1 + 6 + 18 + 20 + 15 + 12 = 72$ og $\\bar{x} = \\frac{72}{20} = 3{,}6$. Kumulativ frekvens til og med 3 er 10, og til og med 4 er 15. Observasjon 10 er $3$ og observasjon 11 er $4$, så medianen er $3{,}5$. Typetalet er $3$.",
+   "misoppfatning": "At ein finn medianen ved å ta midtverdien av dei ulike verdiane i tabellen. Med frekvens $1,\\ 2,\\ 3,\\ 6,\\ 5,\\ 3$ for karakterane $1$ til $6$ ($n = 20$) gir det $3{,}5$. Kumulativ frekvens er $1,\\ 3,\\ 6,\\ 12,\\ 17,\\ 20$, så observasjon 10 og 11 er begge $4$, og medianen er $4$. Frekvensane avgjer kvar midten ligg.",
+   "pre": [
+    "2P/sentralmaal",
+    "2P/frekvenstabell",
+    "2P/kumulativ-frekvens"
+   ]
+  },
+  "2P/serie-mot-annuitet": {
+   "namn": "Serielån eller annuitetslån",
+   "klynge": "personleg-okonomi",
+   "nivaa": 1,
+   "tekst_elev": "Serielån: høge første terminar, mindre renter til saman. Annuitetslån: jamne terminar, litt meir renter til saman. Vel ut frå kva du kan betale.",
+   "doeme": "Lån $100\\,000$ kr, $4\\,\\%$, $10$ år, årlege terminar (oppdikta samanlikning). Serielån: renter til saman $22\\,000$ kr, første termin $14\\,000$ kr. Annuitetslån: om lag $12\\,329$ kr per år, renter til saman om lag $23\\,290$ kr.",
+   "misoppfatning": "At lånet med lågast terminbeløp er billigast. Då er lånet ofte lengre, og samla kostnad er større.",
+   "pre": [
+    "2P/serielan",
+    "2P/annuitetslan"
+   ]
+  },
+  "2P/serielan": {
+   "namn": "Serielån",
+   "klynge": "personleg-okonomi",
+   "nivaa": 1,
+   "tekst_elev": "Fast avdrag kvar termin. Renta blir mindre fordi restlånet minkar, så terminbeløpa blir mindre og mindre.",
+   "doeme": "Lån $100\\,000$ kr, $4\\,\\%$ rente, $10$ år med éin termin i året. Avdrag $10\\,000$ kr. Termin 1: $10\\,000 + 100\\,000 \\cdot 0{,}04 = 14\\,000$ kr. Termin 2: $10\\,000 + 90\\,000 \\cdot 0{,}04 = 13\\,600$ kr.",
+   "misoppfatning": "At terminbeløpet er likt kvar gong. Det er avdraget som er likt; renta og dermed terminbeløpet minkar.",
+   "pre": [
+    "2P/terminbelop"
+   ]
+  },
+  "2P/setje-opp-likning": {
+   "namn": "Setje opp likning frå tekst",
+   "klynge": "likningar",
+   "nivaa": 1,
+   "tekst_elev": "Vel ein bokstav for det ukjende, og skriv kva han tyder. Gjer teksten om til ei likning, løys ho og skriv svaret med eining.",
+   "doeme": "Ei teneste kostar $200$ kr i startgebyr og $150$ kr per time. Totalprisen er $1\\,100$ kr. Likninga er $200 + 150x = 1\\,100$, som gir $x = 6$ timar.",
+   "misoppfatning": "At ein skal starte å rekne før ein har sagt kva $x$ står for. Utan definisjon blir svaret ofte feiltolka, til dømes kroner i staden for timar.",
+   "pre": [
+    "2P/losingsstrategi"
+   ]
+  },
+  "2P/sirkel": {
+   "namn": "Sirkel, omkrets og areal",
+   "klynge": "geometri",
+   "nivaa": 1,
+   "tekst_elev": "Omkrets: $O = 2\\pi r$. Areal: $A = \\pi r^2$. Radius $r$ er halvparten av diameteren. Hugs å kvadrere berre $r$, ikkje $\\pi r$.",
+   "doeme": "Ei rund trampoline har diameter $3{,}6$ m, så $r = 1{,}8$ m. Omkrets: $\\pi \\cdot 3{,}6 \\approx 11{,}3$ m. Areal: $\\pi \\cdot 1{,}8^2 \\approx 10{,}2\\ \\text{m}^2$. Ein sirkel med $r = 6$ cm har $A = 36\\pi\\ \\text{cm}^2 \\approx 113\\ \\text{cm}^2$.",
+   "misoppfatning": "At ein dobbel radius gir dobbelt areal. Arealet blir fire gonger så stort fordi $r$ står i andre. Ein annan feil er å setje inn diameteren i staden for radius i $\\pi r^2$.",
+   "pre": [
+    "2P/omkrets-og-areal"
+   ]
+  },
+  "2P/skatt-og-trekk": {
+   "namn": "Skatt og trekk",
+   "klynge": "indeksar",
+   "nivaa": 1,
+   "tekst_elev": "Skatt og andre trekk går ut av bruttolønna. Fagforeiningskontingenten blir trekt før skatten blir rekna ut. Frå netto til brutto: når berre skatt er trekt, deler du netto på $1$ minus trekkprosenten, til dømes $0{,}73$ ved $27\\,\\%$.",
+   "doeme": "Olav har månadslønn $40\\,000$ kr, fagforeining $450$ kr og $27\\,\\%$ skatt. Trekkgrunnlag $40\\,000 - 450 = 39\\,550$ kr. Skatt $39\\,550 \\cdot 0{,}27 = 10\\,678{,}50$ kr. Netto $39\\,550 - 10\\,678{,}50 = 28\\,871{,}50$ kr. Baklengs: netto $36\\,500$ kr etter $27\\,\\%$ skatt gir brutto $36\\,500 / 0{,}73 = 50\\,000$ kr.",
+   "misoppfatning": "At brutto finst ved å leggje $27\\,\\%$ til nettobeløpet. Skatten er $27\\,\\%$ av brutto, ikkje av netto, så du må dele på $0{,}73$.",
+   "pre": [
+    "2P/brutto-og-nettolonn",
+    "2P/vekstfaktor"
+   ]
+  },
+  "2P/snu-teiknet": {
+   "namn": "Snu teiknet og grunngi løysinga",
+   "klynge": "ulikskapar",
+   "nivaa": 1,
+   "tekst_elev": "Gonga med eit negativt tal byter rekkjefølgja: $2 < 5$, men $-2 > -5$. Difor snur teiknet når du gongar eller deler med eit negativt tal. Grunngi òg om ulikskapen har løysing: $x^2 + 1 < 0$ har ingen, for $x^2 \\ge 0$.",
+   "doeme": "Frå $3 < 7$ gongar vi med $-1$ og får $-3$ og $-7$. Då er $-3 > -7$. Ulikskapen $x^2 + 1 < 0$ har ingen løysing, for $x^2 \\ge 0$ gir $x^2 + 1 \\ge 1$.",
+   "misoppfatning": "At teiknet snur når ein flyttar eit ledd over til andre sida. Teiknet snur berre ved multiplikasjon eller divisjon med eit negativt tal.",
+   "pre": [
+    "2P/ulikskap"
+   ]
+  },
+  "2P/sparing-i-rekneark": {
+   "namn": "Sparing i rekneark",
+   "klynge": "personleg-okonomi",
+   "nivaa": 1,
+   "tekst_elev": "Lag ei rad per år. Formelen tek saldoen frå året før, legg til innskotet og gongar med vekstfaktoren. Kopier han nedover.",
+   "doeme": "Innskot $10\\,000$ kr i starten av kvart år, rente $3\\,\\%$ (oppdikta). Saldo: år 1 $10\\,300$ kr, år 2 $(10\\,300 + 10\\,000) \\cdot 1{,}03 = 20\\,909$ kr, år 3 $31\\,836{,}27$ kr. Formel: `=(B2+$E$1)*(1+$E$2)`.",
+   "misoppfatning": "At saldoen er innskot $\\cdot$ tal på år. Då blir renta gløymd.",
+   "pre": [
+    "2P/sparing-og-rente",
+    "2P/rekneark-formlar",
+    "2P/fleire-endringar"
+   ]
+  },
+  "2P/sparing-og-rente": {
+   "namn": "Sparing og rente",
+   "klynge": "personleg-okonomi",
+   "nivaa": 1,
+   "tekst_elev": "Spararenta gir ein vekstfaktor. Med $4\\,\\%$ rente er han $1{,}04$, og saldoen etter $n$ år er innskotet gonga med $1{,}04^n$.",
+   "doeme": "$20\\,000$ kr med $4\\,\\%$ rente per år: etter $5$ år står det $20\\,000 \\cdot 1{,}04^5 \\approx 24\\,333$ kr.",
+   "misoppfatning": "At renta kvart år er den same summen i kroner. Renter på renter gjer at beløpet aukar meir og meir.",
+   "pre": [
+    "2P/vekstfaktor",
+    "2P/eksponentialfunksjon-1p"
+   ]
+  },
+  "2P/spreiingsmaal": {
+   "namn": "Spreiingsmål og variasjonsbreidd",
+   "klynge": "statistikk",
+   "nivaa": 1,
+   "tekst_elev": "Spreiingsmål seier kor langt frå kvarandre tala ligg. Variasjonsbreidda er største verdi minus minste verdi.",
+   "doeme": "Målingane $3,\\ 4,\\ 6,\\ 7,\\ 9,\\ 10,\\ 12,\\ 13$ har variasjonsbreidd $13 - 3 = 10$. Karakterane i klassen går frå 1 til 6, så variasjonsbreidda er $5$.",
+   "misoppfatning": "At to datasett med same gjennomsnitt er like. $4,\\ 4,\\ 4,\\ 4$ og $0,\\ 2,\\ 6,\\ 8$ har begge gjennomsnitt $4$, men variasjonsbreidd $0$ og $8$.",
+   "pre": [
+    "2P/sentralmaal"
+   ]
+  },
+  "2P/standardavvik": {
+   "namn": "Standardavvik",
+   "klynge": "statistikk",
+   "nivaa": 1,
+   "tekst_elev": "Standardavviket seier kor langt frå gjennomsnittet tala ligg i snitt. Stort standardavvik gir stor spreiing, og lite gir tett samla tal.",
+   "doeme": "To klassar har gjennomsnittskarakter $3{,}5$. Klasse A har standardavvik $0{,}5$ og klasse B har $1{,}5$. Dei fleste i A har ein karakter nær 3 eller 4, i B finst både mange lågare og høgare karakterar.",
+   "misoppfatning": "At eit stort standardavvik betyr at gjennomsnittet er stort. Standardavviket seier berre noko om spreiinga, ikkje om storleiken på verdiane.",
+   "pre": [
+    "2P/sentralmaal",
+    "2P/spreiingsmaal"
+   ]
+  },
+  "2P/statistikk-digitalt": {
+   "namn": "Rekne statistikk digitalt",
+   "klynge": "statistikk",
+   "nivaa": 1,
+   "tekst_elev": "Legg dataa i ei liste i GeoGebra eller ei kolonne i rekneark, og bruk innebygde funksjonar for gjennomsnitt, median og standardavvik. Bruk GeoGebra til kvartilar: rekneark kan gi andre svar.",
+   "doeme": "I GeoGebra gir `Gjennomsnitt({2, 4, 4, 4, 5, 5, 7, 9})` verdien $5$, og `stavvp({2, 4, 4, 4, 5, 5, 7, 9})` gir $2$. I rekneark gir `=MEDIAN(A1:A8)` medianen $4{,}5$. For $3,\\ 4,\\ 6,\\ 7,\\ 9,\\ 10,\\ 12,\\ 13$ gir `Q1` og `Q3` i GeoGebra $5$ og $11$, men `=KVARTIL(A1:A8; 1)` og `=KVARTIL(A1:A8; 3)` i rekneark gir $5{,}5$ og $10{,}5$.",
+   "misoppfatning": "At alle verktøy gir same standardavvik. `stavvp` deler på $n$, `stavv` på $n - 1$. For dataa over gir den siste $\\approx 2{,}14$.",
+   "pre": [
+    "2P/sentralmaal",
+    "2P/kvartilar",
+    "2P/standardavvik",
+    "2P/geogebra-grunnar",
+    "2P/rekneark-grunnar"
+   ]
+  },
+  "2P/statistisk-sporsmaal": {
+   "namn": "Statistisk spørsmål",
+   "klynge": "datasett",
+   "nivaa": 1,
+   "tekst_elev": "Eit statistisk spørsmål kan svarast på med data som varierer, og seier kven og kva ein undersøker.",
+   "doeme": "«Kor mange timar søv elevane på skulen vår i vekedagane?» er eit statistisk spørsmål. «Søv folk nok?» er det ikkje, for det er uklart kva «nok» er og kven «folk» er.",
+   "misoppfatning": "At eit spørsmål som «Kva er best?» kan svarast på med statistikk. Utan ei presis avgrensing kan ikkje ei måling avgjere noko.",
+   "pre": []
+  },
+  "2P/statistisk-undersoking": {
+   "namn": "Gjennomføre ei statistisk undersøking",
+   "klynge": "datasett",
+   "nivaa": 1,
+   "tekst_elev": "Planlegg, samle inn, ordne og presenter. Tenk gjennom kven som er med i utvalet.",
+   "doeme": "Ein klasse vil undersøke kor lenge elevane brukar til skulen. Dei spør alle 30 i klassen, noterer minutt i ei liste, lagar ein frekvenstabell og reknar gjennomsnitt og median. Dei merkar seg at ein elev bur svært langt unna.",
+   "misoppfatning": "At eit stort utval alltid er eit godt utval. Spør du berre dei som tek buss, får du eit skeivt bilete av alle elevane.",
+   "pre": [
+    "2P/statistisk-sporsmaal",
+    "2P/frekvenstabell"
+   ]
+  },
+  "2P/terminbelop": {
+   "namn": "Terminbeløp",
+   "klynge": "personleg-okonomi",
+   "nivaa": 1,
+   "tekst_elev": "Terminbeløpet er det du betaler kvar gong: avdrag pluss renter pluss gebyr. Berre avdraget minkar lånet.",
+   "doeme": "Ei avbetaling på $14\\,999$ kr med $1{,}75\\,\\%$ rente per månad, $1\\,000$ kr i terminbeløp og $50$ kr i gebyr: første rente er $262{,}48$ kr, avdraget er $1\\,000 - 262{,}48 - 50 = 687{,}52$ kr, og restlånet er $14\\,311{,}48$ kr.",
+   "misoppfatning": "At heile terminbeløpet går til å betale ned lånet. Renter og gebyr kjem først.",
+   "pre": [
+    "2P/rente-og-lan"
+   ]
+  },
+  "2P/ulikskap": {
+   "namn": "Ulikskap og løysingsmengd",
+   "klynge": "ulikskapar",
+   "nivaa": 1,
+   "tekst_elev": "Ein ulikskap har $<$ eller $>$ i staden for $=$. Løysinga er ofte alle tala i eit område, ikkje berre eitt tal.",
+   "doeme": "$x + 4 > 9$ har løysingsmengda $x > 5$. Både $5{,}1$ og $100$ er løysingar, men $5$ er det ikkje. Med $x \\ge 5$ er $5$ òg med.",
+   "misoppfatning": "At ein ulikskap har éi løysing. $x > 5$ har uendeleg mange løysingar.",
+   "pre": [
+    "2P/likning-og-losing"
+   ]
+  },
+  "2P/ulikskap-cas": {
+   "namn": "Løyse ulikskapar med CAS",
+   "klynge": "ulikskapar",
+   "nivaa": 1,
+   "tekst_elev": "Skriv ulikskapen i CAS med `Løs(…)`. Les svaret nøye, og sjekk det med ein test eller ein graf.",
+   "doeme": "`Løs(x^2<5x-4)` gir $1 < x < 4$. Test: $x = 2$ gir $4 < 6$, som er sant.",
+   "misoppfatning": "At CAS-svaret $x > -3$ og $x \\ge -3$ er same svar. Endepunktet er berre med ved $\\ge$.",
+   "pre": [
+    "2P/losing-med-cas",
+    "2P/ulikskap"
+   ]
+  },
+  "2P/vekstfaktor": {
+   "namn": "Vekstfaktor",
+   "klynge": "prosent",
+   "nivaa": 1,
+   "tekst_elev": "Vekstfaktor er talet du gonger med. Auke på $8\\,\\%$ gir $1{,}08$, nedgang på $8\\,\\%$ gir $0{,}92$. Kjenner du den nye verdien, finn du den opphavlege ved å dele på vekstfaktoren.",
+   "doeme": "Ei månadslønn på $40\\,000$ kr aukar med $3\\,\\%$. Vekstfaktoren er $1{,}03$, og ny lønn er $40\\,000 \\cdot 1{,}03 = 41\\,200$ kr. Ei jakke er sett ned med $20\\,\\%$ og kostar no $400$ kr. Vekstfaktoren er $0{,}80$, så prisen før var $\\frac{400}{0{,}80} = 500$ kr.",
+   "misoppfatning": "At vekstfaktoren ved ein nedgang på $20\\,\\%$ er $0{,}20$. Han er $1 - 0{,}20 = 0{,}80$. Ein feil er òg å finne den opphavlege prisen ved å leggje prosenten til den nye: $20\\,\\%$ avslag og ny pris $400$ kr gir ikkje $400 \\cdot 1{,}2 = 480$ kr. Avslaget er rekna av den opphavlege prisen, så han var $\\frac{400}{0{,}8} = 500$ kr.",
+   "pre": [
+    "2P/brok-desimal-prosent"
+   ]
+  },
+  "2P/velje-diagram": {
+   "namn": "Velje diagram",
+   "klynge": "datasett",
+   "nivaa": 1,
+   "tekst_elev": "Søyler samanliknar, sektor viser delar av ein heilskap, linje viser utvikling over tid. Sjekk at aksane er ærlege.",
+   "doeme": "Folketalet i kommunen kvart femte år (8 000 i 2015, 8 400 i 2020, 8 800 i 2025) passar i eit linjediagram. Kor mange som bur i ulike delar av kommunen på eitt tidspunkt, passar i søyle- eller sektordiagram. Eit søylediagram der aksen startar på 7 900 får auken frå 8 000 til 8 800 til å sjå mykje større ut enn han er.",
+   "misoppfatning": "At eit diagram med stor skilnad mellom søylene viser ein stor skilnad. Sjå på aksen: ved avkorta akse blir små skilnader store.",
+   "pre": [
+    "2P/frekvenstabell"
+   ]
+  },
+  "2P/velje-sentralmaal": {
+   "namn": "Kva sentralmål passar?",
+   "klynge": "statistikk",
+   "nivaa": 1,
+   "tekst_elev": "Gjennomsnittet blir dratt mot uvanleg store eller små verdiar. Medianen gjer ikkje det. Ligg det uteliggjarar i dataa, passar medianen ofte betre.",
+   "doeme": "Fem lønningar i ei lita bedrift: $480\\,000,\\ 500\\,000,\\ 520\\,000,\\ 540\\,000$ og $2\\,000\\,000$ kr. Gjennomsnittet er $808\\,000$ kr, men medianen er $520\\,000$ kr. Medianen gir best bilete av ei vanleg lønn. Styret vil kanskje bruke gjennomsnittet, og tilsette medianen.",
+   "misoppfatning": "At gjennomsnittet alltid er det beste og mest rettferdige sentralmålet. I dømet ligg fire av fem lønningar under gjennomsnittet.",
+   "pre": [
+    "2P/sentralmaal",
+    "2P/sentralmaal-fraa-tabell"
+   ]
+  },
+  "2P/volum": {
+   "namn": "Volum av prisme og sylinder",
+   "klynge": "geometri",
+   "nivaa": 1,
+   "tekst_elev": "Volum er kor mykje som får plass inni. For prisme og sylinder er $V = G \\cdot h$, altså grunnflata gonger høgda. For sylinder er $V = \\pi r^2 h$.",
+   "doeme": "Ein vasstank er ein sylinder med $r = 0{,}5$ m og høgd $1{,}2$ m. $V = \\pi \\cdot 0{,}5^2 \\cdot 1{,}2 \\approx 0{,}94\\ \\text{m}^3$, som er om lag $940$ liter. Ein boks på $20$ cm $\\cdot$ $10$ cm $\\cdot$ $5$ cm har $V = 1000\\ \\text{cm}^3 = 1$ liter.",
+   "misoppfatning": "At $1\\ \\text{m}^3$ er $100$ liter fordi $1\\ \\text{m} = 100\\ \\text{cm}$. Ein kubikkmeter er $1000$ liter, for ein må gonge med $100$ tre gonger i volum.",
+   "pre": [
+    "2P/omkrets-og-areal",
+    "2P/sirkel",
+    "2P/einingar"
+   ]
+  }
+ },
+ "sporsmal": [
+  {
+   "id": "p01",
+   "tema": "prosent",
+   "node": "2P/brok-desimal-prosent",
+   "del": 1,
+   "kritisk_aspekt": "Prosent betyr hundredelar, så $5\\,\\%$ er $\\frac{5}{100}$.",
+   "stamme": "Kva er $5\\,\\%$ skrive som desimaltal?",
+   "alternativ": [
+    {
+     "tekst": "$0{,}05$",
+     "rett": true
+    },
+    {
+     "tekst": "$0{,}5$",
+     "misoppfatning": "At $5\\,\\%$ er det same som $0{,}5$. Prosent er hundredelar, så $5\\,\\%$ er $0{,}05$."
+    },
+    {
+     "tekst": "$5$",
+     "misoppfatning": "At prosenttalet kan brukast som det er. Du må dele på $100$."
+    },
+    {
+     "tekst": "$0{,}005$",
+     "misoppfatning": "At ein skal dele på $1000$. Prosent er hundredelar, så ein deler på $100$."
+    }
+   ],
+   "forklaring": "$5\\,\\% = \\frac{5}{100} = 0{,}05$."
+  },
+  {
+   "id": "p02",
+   "tema": "prosent",
+   "node": "2P/brok-desimal-prosent",
+   "del": 1,
+   "kritisk_aspekt": "Ein brøk blir prosent når du deler teljaren på nemnaren og gongar med $100$.",
+   "stamme": "$\\frac{3}{8}$ av elevane i ein klasse syklar til skulen. Kor mange prosent er det?",
+   "alternativ": [
+    {
+     "tekst": "$37{,}5\\,\\%$",
+     "rett": true
+    },
+    {
+     "tekst": "$0{,}375\\,\\%$",
+     "misoppfatning": "At desimaltalet er prosenten. $0{,}375$ må gongast med $100$ for å bli prosent."
+    },
+    {
+     "tekst": "$3{,}8\\,\\%$",
+     "misoppfatning": "At teljar og nemnar kan skrivast etter kvarandre som eit desimaltal. Ein må dele $3$ på $8$."
+    },
+    {
+     "tekst": "$267\\,\\%$",
+     "misoppfatning": "At ein deler nemnaren på teljaren. Delen er teljaren delt på nemnaren."
+    }
+   ],
+   "forklaring": "$3 : 8 = 0{,}375$, og $0{,}375 \\cdot 100\\,\\% = 37{,}5\\,\\%$."
+  },
+  {
+   "id": "p03",
+   "tema": "prosent",
+   "node": "2P/prosentvis-endring",
+   "del": 1,
+   "kritisk_aspekt": "Den prosentvise endringa blir rekna av startverdien.",
+   "stamme": "Ei jakke kostar $1200$ kr. På sal kostar ho $900$ kr. Kor mange prosent er prisen sett ned?",
+   "alternativ": [
+    {
+     "tekst": "$25\\,\\%$",
+     "rett": true
+    },
+    {
+     "tekst": "$33\\,\\%$",
+     "misoppfatning": "At ein kan dele endringa på den nye verdien. Ein deler alltid på startverdien: $\\frac{300}{1200}$."
+    },
+    {
+     "tekst": "$30\\,\\%$",
+     "misoppfatning": "At endringa i kroner kan lesast som prosent. $300$ kr må setjast i forhold til startverdien."
+    },
+    {
+     "tekst": "$75\\,\\%$",
+     "misoppfatning": "At den nye prisen sin del av den gamle er nedgangen. $75\\,\\%$ er det som er att, ikkje det som er trekt frå."
+    }
+   ],
+   "forklaring": "Endringa er $1200 - 900 = 300$ kr. $\\frac{300}{1200} = 0{,}25 = 25\\,\\%$."
+  },
+  {
+   "id": "p04",
+   "tema": "prosent",
+   "node": "2P/prosentvis-endring",
+   "del": 1,
+   "kritisk_aspekt": "Den prosentvise endringa blir rekna av startverdien.",
+   "stamme": "Talet på elevar ved ein skule aukar frå $400$ til $460$. Kor mange prosent er auken?",
+   "alternativ": [
+    {
+     "tekst": "$15\\,\\%$",
+     "rett": true
+    },
+    {
+     "tekst": "$13\\,\\%$",
+     "misoppfatning": "At ein kan dele endringa på den nye verdien. Ein deler på startverdien $400$."
+    },
+    {
+     "tekst": "$60\\,\\%$",
+     "misoppfatning": "At auken i tal kan lesast som prosent. $60$ elevar må setjast i forhold til $400$."
+    },
+    {
+     "tekst": "$115\\,\\%$",
+     "misoppfatning": "At ny verdi delt på gammal verdi er auken. $115\\,\\%$ er den nye verdien i prosent av den gamle, auken er $15\\,\\%$."
+    }
+   ],
+   "forklaring": "Auken er $60$. $\\frac{60}{400} = 0{,}15 = 15\\,\\%$."
+  },
+  {
+   "id": "p05",
+   "tema": "prosent",
+   "node": "2P/prosentpoeng",
+   "del": 1,
+   "kritisk_aspekt": "Prosentpoeng er differansen mellom to prosenttal, prosent er endringa i forhold til startverdien.",
+   "stamme": "Renta på eit lån går opp frå $4\\,\\%$ til $5\\,\\%$. Kva er rett?",
+   "alternativ": [
+    {
+     "tekst": "Renta har auka med $1$ prosentpoeng, som er ein auke på $25\\,\\%$.",
+     "rett": true
+    },
+    {
+     "tekst": "Renta har auka med $1\\,\\%$, som er $1$ prosentpoeng.",
+     "misoppfatning": "At «auke med $1$ prosent» og «auke med $1$ prosentpoeng» betyr det same."
+    },
+    {
+     "tekst": "Renta har auka med $25$ prosentpoeng, som er $1\\,\\%$.",
+     "misoppfatning": "At prosentpoeng er den relative endringa. Prosentpoeng er differansen $5 - 4 = 1$."
+    },
+    {
+     "tekst": "Renta har auka med $1$ prosentpoeng, som er ein auke på $20\\,\\%$.",
+     "misoppfatning": "At ein kan dele endringa på den nye renta. Ein deler på startverdien: $\\frac{1}{4} = 25\\,\\%$."
+    }
+   ],
+   "forklaring": "Differansen er $5 - 4 = 1$ prosentpoeng. I forhold til startverdien er det $\\frac{1}{4} = 25\\,\\%$."
+  },
+  {
+   "id": "p06",
+   "tema": "prosent",
+   "node": "2P/prosentpoeng",
+   "del": 1,
+   "kritisk_aspekt": "Prosentpoeng er differansen mellom to prosenttal, prosent er endringa i forhold til startverdien.",
+   "stamme": "Oppslutnaden til eit parti går ned frå $20\\,\\%$ til $15\\,\\%$. Kor mange prosent har oppslutnaden gått ned?",
+   "alternativ": [
+    {
+     "tekst": "$25\\,\\%$",
+     "rett": true
+    },
+    {
+     "tekst": "$5\\,\\%$",
+     "misoppfatning": "At nedgangen i prosentpoeng er det same som nedgangen i prosent. $5$ prosentpoeng er $25\\,\\%$ av $20$."
+    },
+    {
+     "tekst": "$33{,}3\\,\\%$",
+     "misoppfatning": "At ein kan dele endringa på den nye verdien. Ein deler på startverdien $20$."
+    },
+    {
+     "tekst": "$75\\,\\%$",
+     "misoppfatning": "At den nye verdien sin del av den gamle er nedgangen. $75\\,\\%$ er det som er att."
+    }
+   ],
+   "forklaring": "Nedgangen er $5$ prosentpoeng. $\\frac{5}{20} = 0{,}25 = 25\\,\\%$."
+  },
+  {
+   "id": "p07",
+   "tema": "prosent",
+   "node": "2P/vekstfaktor",
+   "del": 1,
+   "kritisk_aspekt": "Vekstfaktoren er $1$ pluss eller minus endringa som desimaltal.",
+   "stamme": "Ei vare blir sett ned med $20\\,\\%$. Kva er vekstfaktoren?",
+   "alternativ": [
+    {
+     "tekst": "$0{,}80$",
+     "rett": true
+    },
+    {
+     "tekst": "$0{,}20$",
+     "misoppfatning": "At vekstfaktoren ved ein nedgang på $20\\,\\%$ er $0{,}20$. Han er $1 - 0{,}20 = 0{,}80$."
+    },
+    {
+     "tekst": "$1{,}20$",
+     "misoppfatning": "At vekstfaktoren alltid er over $1$. Ved nedgang trekkjer ein frå: $1 - 0{,}20$."
+    },
+    {
+     "tekst": "$0{,}98$",
+     "misoppfatning": "At $20\\,\\%$ er $0{,}02$. Det er $0{,}20$, så faktoren blir $0{,}80$."
+    }
+   ],
+   "forklaring": "Det er att $100\\,\\% - 20\\,\\% = 80\\,\\%$ av prisen. Vekstfaktoren er $0{,}80$."
+  },
+  {
+   "id": "p08",
+   "tema": "prosent",
+   "node": "2P/vekstfaktor",
+   "del": 1,
+   "kritisk_aspekt": "Den opphavlege verdien finn du ved å dele den nye verdien på vekstfaktoren.",
+   "stamme": "Etter $20\\,\\%$ avslag kostar ei jakke $400$ kr. Kva kosta jakka før avslaget?",
+   "alternativ": [
+    {
+     "tekst": "$500$ kr",
+     "rett": true
+    },
+    {
+     "tekst": "$480$ kr",
+     "misoppfatning": "At ein finn den opphavlege prisen ved å leggje $20\\,\\%$ til den nye. Avslaget er rekna av den opphavlege prisen, så ein deler på $0{,}8$."
+    },
+    {
+     "tekst": "$320$ kr",
+     "misoppfatning": "At ein skal trekkje frå avslaget ein gong til. $400$ kr er alt prisen etter avslaget."
+    },
+    {
+     "tekst": "$2000$ kr",
+     "misoppfatning": "At ein deler på prosentsatsen $0{,}2$. Ein deler på vekstfaktoren $0{,}8$."
+    }
+   ],
+   "forklaring": "Vekstfaktoren er $0{,}8$, så den opphavlege prisen er $\\frac{400}{0{,}8} = 500$ kr."
+  },
+  {
+   "id": "p09",
+   "tema": "prosent",
+   "node": "2P/fleire-endringar",
+   "del": 1,
+   "kritisk_aspekt": "Fleire prosentvise endringar gongar ein saman som vekstfaktorar, ein legg ikkje saman prosentane.",
+   "stamme": "Ein pris aukar først med $10\\,\\%$ og så med $20\\,\\%$. Kor mange prosent har prisen auka til saman?",
+   "alternativ": [
+    {
+     "tekst": "$32\\,\\%$",
+     "rett": true
+    },
+    {
+     "tekst": "$30\\,\\%$",
+     "misoppfatning": "At ein kan leggje saman prosentane. Den andre auken blir rekna av ein høgare pris, så faktoren er $1{,}1 \\cdot 1{,}2 = 1{,}32$."
+    },
+    {
+     "tekst": "$15\\,\\%$",
+     "misoppfatning": "At samla endring er gjennomsnittet av endringane. Ein gongar vekstfaktorane."
+    },
+    {
+     "tekst": "$2\\,\\%$",
+     "misoppfatning": "At ein gongar prosentane, $0{,}1 \\cdot 0{,}2$. Ein gongar vekstfaktorane $1{,}1$ og $1{,}2$."
+    }
+   ],
+   "forklaring": "$1{,}1 \\cdot 1{,}2 = 1{,}32$, så prisen har auka med $32\\,\\%$."
+  },
+  {
+   "id": "p10",
+   "tema": "prosent",
+   "node": "2P/fleire-endringar",
+   "del": 1,
+   "kritisk_aspekt": "Same endring $n$ gonger gir vekstfaktoren opphøgd i $n$.",
+   "stamme": "Ein bil kostar $300\\,000$ kr no og fell i verdi med $15\\,\\%$ per år. Kva uttrykk gir verdien om $4$ år?",
+   "alternativ": [
+    {
+     "tekst": "$300\\,000 \\cdot 0{,}85^4$",
+     "rett": true
+    },
+    {
+     "tekst": "$300\\,000 \\cdot (1 - 4 \\cdot 0{,}15)$",
+     "misoppfatning": "At ein kan leggje saman prosentane, $4 \\cdot 15\\,\\% = 60\\,\\%$. Kvart år blir rekna av ein lågare verdi."
+    },
+    {
+     "tekst": "$300\\,000 \\cdot 0{,}15^4$",
+     "misoppfatning": "At prosentsatsen er vekstfaktoren. Ved $15\\,\\%$ nedgang er faktoren $0{,}85$."
+    },
+    {
+     "tekst": "$300\\,000 \\cdot 0{,}85 \\cdot 4$",
+     "misoppfatning": "At $b^n$ er det same som $b \\cdot n$. Fire år gir $0{,}85 \\cdot 0{,}85 \\cdot 0{,}85 \\cdot 0{,}85$."
+    }
+   ],
+   "forklaring": "Vekstfaktoren er $0{,}85$ per år. Etter $4$ år: $300\\,000 \\cdot 0{,}85^4$."
+  },
+  {
+   "id": "p11",
+   "tema": "prosent",
+   "node": "2P/lineaer-mot-eksponentiell",
+   "del": 1,
+   "kritisk_aspekt": "Lineær vekst har fast differanse, eksponentiell vekst har fast forhold mellom verdiane.",
+   "stamme": "Kva tabell viser eksponentiell vekst?",
+   "tabell": {
+    "hovud": [
+     "$x$",
+     "$0$",
+     "$1$",
+     "$2$",
+     "$3$"
+    ],
+    "rader": [
+     [
+      "A",
+      "$100$",
+      "$120$",
+      "$140$",
+      "$160$"
+     ],
+     [
+      "B",
+      "$100$",
+      "$120$",
+      "$144$",
+      "$172{,}8$"
+     ]
+    ]
+   },
+   "alternativ": [
+    {
+     "tekst": "B, fordi kvar verdi er $1{,}2$ gonger den førre.",
+     "rett": true
+    },
+    {
+     "tekst": "A, fordi verdiane aukar like mykje kvar gong.",
+     "misoppfatning": "At fast tillegg er eksponentiell vekst. Fast tillegg er lineær vekst, eksponentiell vekst er fast prosent."
+    },
+    {
+     "tekst": "Begge, fordi verdiane aukar.",
+     "misoppfatning": "At all vekst er eksponentiell. Ein må sjekke om forholdet mellom verdiane er fast."
+    },
+    {
+     "tekst": "Ingen av dei, eksponentiell vekst aukar mykje raskare.",
+     "misoppfatning": "At eksponentiell vekst alltid er dramatisk. Med vekstfaktor $1{,}2$ aukar det roleg i starten."
+    }
+   ],
+   "forklaring": "I A er differansen $20$ kvar gong (lineær). I B er forholdet $\\frac{120}{100} = \\frac{144}{120} = 1{,}2$ kvar gong (eksponentiell)."
+  },
+  {
+   "id": "p12",
+   "tema": "prosent",
+   "node": "2P/eksponentiell-modell",
+   "del": 1,
+   "kritisk_aspekt": "I $a \\cdot b^x$ er $a$ startverdien og $b$ vekstfaktoren.",
+   "stamme": "Du set inn $50\\,000$ kr i banken med $5{,}5\\,\\%$ rente per år. Kva modell gir saldoen $B(x)$ etter $x$ år?",
+   "alternativ": [
+    {
+     "tekst": "$B(x) = 50\\,000 \\cdot 1{,}055^x$",
+     "rett": true
+    },
+    {
+     "tekst": "$B(x) = 50\\,000 \\cdot 5{,}5^x$",
+     "misoppfatning": "At prosenttalet kan brukast som vekstfaktor. Vekstfaktoren er $1 + 0{,}055 = 1{,}055$."
+    },
+    {
+     "tekst": "$B(x) = 50\\,000 \\cdot 0{,}055^x$",
+     "misoppfatning": "At renta som desimaltal er vekstfaktoren. Ein må leggje til $1$: $1{,}055$."
+    },
+    {
+     "tekst": "$B(x) = 50\\,000 \\cdot 1{,}055 \\cdot x$",
+     "misoppfatning": "At $b^x$ er det same som $b \\cdot x$. Kvart år blir saldoen gonga med $1{,}055$ ein gong til."
+    }
+   ],
+   "forklaring": "Startverdien er $50\\,000$ og vekstfaktoren $1{,}055$, så $B(x) = 50\\,000 \\cdot 1{,}055^x$."
+  },
+  {
+   "id": "p13",
+   "tema": "prosent",
+   "node": "2P/eksponentiell-modell",
+   "del": 1,
+   "kritisk_aspekt": "Vekstfaktoren under $1$ fortel kor mange prosent som forsvinn kvar periode.",
+   "stamme": "Modellen $f(x) = 2400 \\cdot 0{,}92^x$ viser kor mange hjortar det er i eit område $x$ år etter $2025$. Kva fortel modellen?",
+   "alternativ": [
+    {
+     "tekst": "Det var $2400$ hjortar i $2025$, og talet minkar med $8\\,\\%$ per år.",
+     "rett": true
+    },
+    {
+     "tekst": "Det var $2400$ hjortar i $2025$, og talet minkar med $92\\,\\%$ per år.",
+     "misoppfatning": "At vekstfaktoren er nedgangen. $0{,}92$ betyr at $92\\,\\%$ er att, så nedgangen er $8\\,\\%$."
+    },
+    {
+     "tekst": "Det var $2400$ hjortar i $2025$, og talet minkar med $8$ dyr per år.",
+     "misoppfatning": "At ein eksponentiell modell minkar med eit fast tal. Han minkar med ein fast prosent."
+    },
+    {
+     "tekst": "Det var $2400 \\cdot 0{,}92$ hjortar i $2025$.",
+     "misoppfatning": "At startverdien er $a \\cdot b$. Når $x = 0$, er $0{,}92^0 = 1$, så startverdien er $a = 2400$."
+    }
+   ],
+   "forklaring": "$a = 2400$ er talet når $x = 0$. $b = 0{,}92 = 1 - 0{,}08$, altså $8\\,\\%$ nedgang per år."
+  },
+  {
+   "id": "p14",
+   "tema": "prosent",
+   "node": "2P/eksponentiell-regresjon",
+   "del": 2,
+   "kritisk_aspekt": "Prosentvis vekst les du av $b$ som $(b - 1) \\cdot 100\\,\\%$.",
+   "stamme": "Eksponentiell regresjon i GeoGebra gir modellen $f(x) = 812 \\cdot 1{,}058^x$ for prisen på ei vare $x$ år etter $2020$. Kor mange prosent aukar prisen per år ifølgje modellen?",
+   "alternativ": [
+    {
+     "tekst": "$5{,}8\\,\\%$",
+     "rett": true
+    },
+    {
+     "tekst": "$1{,}058\\,\\%$",
+     "misoppfatning": "At $b = 1{,}058$ betyr $1{,}058\\,\\%$. Veksten er $b - 1 = 0{,}058 = 5{,}8\\,\\%$."
+    },
+    {
+     "tekst": "$105{,}8\\,\\%$",
+     "misoppfatning": "At $b$ gonga med $100$ er veksten. $105{,}8\\,\\%$ er den nye prisen i prosent av den gamle."
+    },
+    {
+     "tekst": "$0{,}058\\,\\%$",
+     "misoppfatning": "At desimaltalet er prosenten. $0{,}058$ må gongast med $100$."
+    }
+   ],
+   "forklaring": "$b - 1 = 1{,}058 - 1 = 0{,}058 = 5{,}8\\,\\%$ per år.",
+   "utlei": false
+  },
+  {
+   "id": "p15",
+   "tema": "prosent",
+   "node": "2P/finne-tid-eller-prosent",
+   "del": 2,
+   "kritisk_aspekt": "Når tida er ukjend, står ho i eksponenten, og ein må løyse ei likning.",
+   "stamme": "Du set inn $50\\,000$ kr med $5{,}5\\,\\%$ rente per år. Du vil vite kor mange år det tek før du har $75\\,000$ kr. Kva likning skal du løyse?",
+   "alternativ": [
+    {
+     "tekst": "$50\\,000 \\cdot 1{,}055^x = 75\\,000$",
+     "rett": true
+    },
+    {
+     "tekst": "$50\\,000 \\cdot 1{,}055 \\cdot x = 75\\,000$",
+     "misoppfatning": "At tida står som ein faktor. Tida står i eksponenten, fordi saldoen blir gonga med $1{,}055$ kvart år."
+    },
+    {
+     "tekst": "$x = \\dfrac{75\\,000}{50\\,000 \\cdot 1{,}055}$",
+     "misoppfatning": "At ein kan finne tida ved å dele. Tida står i eksponenten, så likninga må løysast."
+    },
+    {
+     "tekst": "$x = 50\\,000 \\cdot 1{,}055^{75\\,000}$",
+     "misoppfatning": "At sluttverdien skal stå i eksponenten. Eksponenten er talet på år."
+    }
+   ],
+   "forklaring": "Saldoen etter $x$ år er $50\\,000 \\cdot 1{,}055^x$. Set han lik $75\\,000$ og løys likninga i CAS eller med skjeringspunkt mellom grafar."
+  },
+  {
+   "id": "p16",
+   "tema": "prosent",
+   "node": "2P/lese-program",
+   "del": 1,
+   "kritisk_aspekt": "Gå gjennom løkka runde for runde, og sjå kvar `print` står.",
+   "stamme": "Kva skriv programmet ut?",
+   "kode": "saldo = 10000\nfor aar in range(3):\n    saldo = saldo * 1.1\nprint(saldo)",
+   "alternativ": [
+    {
+     "tekst": "Om lag $13\\,310$",
+     "rett": true
+    },
+    {
+     "tekst": "$13\\,000$",
+     "misoppfatning": "At saldoen aukar med like mykje kvar runde. Kvar runde blir saldoen gonga med $1{,}1$, så auken blir større og større."
+    },
+    {
+     "tekst": "$11\\,000$, $12\\,100$ og $13\\,310$ på kvar si linje",
+     "misoppfatning": "At `print` etter løkka skriv ut kvar runde. Han står utanfor løkka og skriv berre sluttverdien."
+    },
+    {
+     "tekst": "Om lag $14\\,641$",
+     "misoppfatning": "At `range(3)` gir fire rundar. Han gir rundane $0$, $1$ og $2$, altså tre."
+    }
+   ],
+   "forklaring": "Tre rundar: $10\\,000 \\cdot 1{,}1^3 = 13\\,310$. `print` står etter løkka, så berre sluttverdien blir skriven ut."
+  },
+  {
+   "id": "l01",
+   "tema": "likningar",
+   "node": "2P/likning-og-losing",
+   "del": 1,
+   "kritisk_aspekt": "Løysinga er talet som gjer dei to sidene like. Prøve avgjer.",
+   "stamme": "Kva for eit tal er løysing av likninga $5x + 2 = 17$?",
+   "alternativ": [
+    {
+     "tekst": "$x = 3$",
+     "rett": true
+    },
+    {
+     "tekst": "$x = 15$",
+     "misoppfatning": "At ein berre kan trekkje $2$ frå høgre side og stoppe. Ein må òg dele på $5$. Prøve: $5 \\cdot 15 + 2 = 77$."
+    },
+    {
+     "tekst": "$x = \\frac{19}{5}$",
+     "misoppfatning": "At ein skal leggje til $2$ når ein flyttar det over. Ein trekkjer frå $2$ på båe sider."
+    },
+    {
+     "tekst": "$x = 17$",
+     "misoppfatning": "At talet på høgre side er løysinga. Set inn og sjekk: $5 \\cdot 17 + 2 = 87$."
+    }
+   ],
+   "forklaring": "$5x = 17 - 2 = 15$, så $x = 3$. Prøve: $5 \\cdot 3 + 2 = 17$."
+  },
+  {
+   "id": "l02",
+   "tema": "likningar",
+   "node": "2P/losingsstrategi",
+   "del": 1,
+   "kritisk_aspekt": "Gjer det same på begge sider, med motsett rekneart.",
+   "stamme": "Løys likninga $7x - 5 = 3x + 15$.",
+   "alternativ": [
+    {
+     "tekst": "$x = 5$",
+     "rett": true
+    },
+    {
+     "tekst": "$x = 2{,}5$",
+     "misoppfatning": "At $-5$ kan flyttast over utan å byte forteikn. Ein legg til $5$ på båe sider, så ein får $4x = 20$."
+    },
+    {
+     "tekst": "$x = 2$",
+     "misoppfatning": "At $3x$ kan flyttast over utan å byte forteikn. Ein trekkjer frå $3x$ på båe sider."
+    },
+    {
+     "tekst": "$x = \\frac{20}{7}$",
+     "misoppfatning": "At ein kan gløyme å trekkje frå $3x$ på høgre side. Då står $7x = 20$ att, men $3x$ må bort frå begge sider."
+    }
+   ],
+   "forklaring": "Legg til $5$ og trekk frå $3x$ på båe sider: $4x = 20$. Då er $x = 5$."
+  },
+  {
+   "id": "l03",
+   "tema": "likningar",
+   "node": "2P/losingsstrategi",
+   "del": 1,
+   "kritisk_aspekt": "Parentes og brøk blir ordna først, og alle ledd blir gonga.",
+   "stamme": "Løys likninga $3(x - 2) = 2x + 5$.",
+   "alternativ": [
+    {
+     "tekst": "$x = 11$",
+     "rett": true
+    },
+    {
+     "tekst": "$x = 7$",
+     "misoppfatning": "At ein berre gongar første ledd i parentesen. Då blir det $3x - 2$, men begge ledda skal gongast med $3$."
+    },
+    {
+     "tekst": "$x = -1$",
+     "misoppfatning": "At ein kan snu forteikn på $6$ når ein flyttar over. Du får $3x - 2x = 5 - 6$, men det skal vere $5 + 6$."
+    },
+    {
+     "tekst": "$x = \\frac{11}{5}$",
+     "misoppfatning": "At $2x$ kan flyttast over utan å byte forteikn. Ein trekkjer frå $2x$ på båe sider, så ein får $3x - 2x$."
+    }
+   ],
+   "forklaring": "$3x - 6 = 2x + 5$. Då er $3x - 2x = 5 + 6$, så $x = 11$."
+  },
+  {
+   "id": "l04",
+   "tema": "likningar",
+   "node": "2P/setje-opp-likning",
+   "del": 1,
+   "kritisk_aspekt": "Skil fast beløp frå beløp per eining, og sei kva $x$ står for.",
+   "stamme": "Eit mobilabonnement kostar $99$ kr i fast pris og $20$ kr per GB. Ein månad kosta det $199$ kr. $x$ er talet på GB. Kva likning passar?",
+   "alternativ": [
+    {
+     "tekst": "$99 + 20x = 199$",
+     "rett": true
+    },
+    {
+     "tekst": "$20 + 99x = 199$",
+     "misoppfatning": "At fast pris og pris per eining kan bytast om. Det som blir gonga med $x$ er prisen per GB."
+    },
+    {
+     "tekst": "$(99 + 20)x = 199$",
+     "misoppfatning": "At fast pris og pris per GB kan leggjast saman og gongast med $x$. Berre prisen per GB skal gongast med $x$."
+    },
+    {
+     "tekst": "$99 \\cdot 20 \\cdot x = 199$",
+     "misoppfatning": "At alle tala i teksten skal gongast saman. Fast pris blir lagd til, ikkje gonga."
+    }
+   ],
+   "forklaring": "Fast pris $99$ kr blir lagd til, og $20$ kr gonga med $x$ GB. Total pris er $199$ kr: $99 + 20x = 199$."
+  },
+  {
+   "id": "l05",
+   "tema": "likningar",
+   "node": "2P/setje-opp-likning",
+   "del": 1,
+   "kritisk_aspekt": "Løysinga blir tolka attende i teksten, med eining.",
+   "stamme": "Ei sykkelleige kostar $150$ kr i fast pris og $50$ kr per time. Du betalte $650$ kr. Med $x$ som talet på timar blir likninga $150 + 50x = 650$, og løysinga er $x = 10$. Kva tyder det?",
+   "alternativ": [
+    {
+     "tekst": "Du leigde sykkelen i $10$ timar.",
+     "rett": true
+    },
+    {
+     "tekst": "Prisen for kvar time var $10$ kr.",
+     "misoppfatning": "At løysinga er prisen. $x$ står for talet på timar, så svaret er $10$ timar."
+    },
+    {
+     "tekst": "Du betalte $10$ kr til saman for leiga.",
+     "misoppfatning": "At løysinga er det totale beløpet. Totalen er gitt, $650$ kr, og $x$ er talet på timar."
+    }
+   ],
+   "forklaring": "$50x = 650 - 150 = 500$, så $x = 10$. Sidan $x$ er talet på timar, leigde du sykkelen i $10$ timar."
+  },
+  {
+   "id": "l06",
+   "tema": "likningar",
+   "node": "2P/formelregning",
+   "del": 1,
+   "kritisk_aspekt": "Set inn dei kjende tala, og løys for den ukjende.",
+   "stamme": "Ein drosje har prisen $P = 50 + 20k$ kroner, der $k$ er talet på kilometer. Kva blir prisen for $8$ km?",
+   "alternativ": [
+    {
+     "tekst": "$210$ kr",
+     "rett": true
+    },
+    {
+     "tekst": "$560$ kr",
+     "misoppfatning": "At ein legg saman $50$ og $20$ før ein gongar med $k$. Rekn først $20 \\cdot 8$, og legg så til $50$."
+    },
+    {
+     "tekst": "$420$ kr",
+     "misoppfatning": "At tala i formelen kan bytast om. $20$ er prisen per km, og $50$ er startgebyret."
+    },
+    {
+     "tekst": "$160$ kr",
+     "misoppfatning": "At ein kan gløyme startgebyret. Det på $50$ kr kjem i tillegg."
+    }
+   ],
+   "forklaring": "Set inn $k = 8$: $P = 50 + 20 \\cdot 8 = 50 + 160 = 210$ kr."
+  },
+  {
+   "id": "l07",
+   "tema": "likningar",
+   "node": "2P/formelregning",
+   "del": 1,
+   "kritisk_aspekt": "Snu formelen med motsette operasjonar i rett rekkjefølgje.",
+   "stamme": "Ein drosje har prisen $P = 50 + 20k$ kroner. Du betalte $P = 250$ kr. Kor mange kilometer køyrde du?",
+   "alternativ": [
+    {
+     "tekst": "$10$ km",
+     "rett": true
+    },
+    {
+     "tekst": "$12{,}5$ km",
+     "misoppfatning": "At ein kan dele heile prisen på $20$ og gløyme startgebyret. Trekk frå $50$ først."
+    },
+    {
+     "tekst": "$15$ km",
+     "misoppfatning": "At ein skal leggje til startgebyret. Det motsette av å leggje til $50$ er å trekkje frå $50$."
+    },
+    {
+     "tekst": "$200$ km",
+     "misoppfatning": "At ein kan stoppe etter å ha trekt frå $50$. Ein må òg dele på $20$."
+    }
+   ],
+   "forklaring": "$250 - 50 = 200$, og $200 : 20 = 10$. Du køyrde $10$ km."
+  },
+  {
+   "id": "l08",
+   "tema": "likningar",
+   "node": "2P/likningssett",
+   "del": 1,
+   "kritisk_aspekt": "Løysinga er eit par som passar i begge likningane.",
+   "stamme": "Kva par $(x, y)$ passar i begge likningane $x + y = 7$ og $x - y = 3$?",
+   "alternativ": [
+    {
+     "tekst": "$(5, 2)$",
+     "rett": true
+    },
+    {
+     "tekst": "$(4, 3)$",
+     "misoppfatning": "At det held at paret passar i den første likninga. Det må passe i begge: $4 - 3 = 1$, ikkje $3$."
+    },
+    {
+     "tekst": "$(6, 3)$",
+     "misoppfatning": "At det held at paret passar i den andre likninga. Det må passe i begge: $6 + 3 = 9$, ikkje $7$."
+    },
+    {
+     "tekst": "$(2, 5)$",
+     "misoppfatning": "At $x$ og $y$ kan bytast om. Då blir $2 - 5 = -3$, ikkje $3$."
+    }
+   ],
+   "forklaring": "Prøv $(5, 2)$: $5 + 2 = 7$ og $5 - 2 = 3$. Paret passar i begge likningane."
+  },
+  {
+   "id": "l09",
+   "tema": "likningar",
+   "node": "2P/innsetjingsmetoden",
+   "del": 1,
+   "kritisk_aspekt": "Uttrykket blir sett inn i den andre likninga, med parentes.",
+   "stamme": "Vi har $y = x - 2$ og $3x + 2y = 16$. Kva likning får du med berre $x$ når du set inn for $y$?",
+   "alternativ": [
+    {
+     "tekst": "$3x + 2(x - 2) = 16$",
+     "rett": true
+    },
+    {
+     "tekst": "$3x + 2x - 2 = 16$",
+     "misoppfatning": "At parentesen kan sløyfast. Heile uttrykket $x - 2$ skal gongast med $2$."
+    },
+    {
+     "tekst": "$3(x - 2) + 2y = 16$",
+     "misoppfatning": "At ein set inn for $x$ i staden for $y$. Uttrykket gir $y$, så det er $y$ som blir bytt ut."
+    },
+    {
+     "tekst": "$y = 3x + 2(x - 2) - 16$",
+     "misoppfatning": "At ein beheld $y$ i likninga etter innsetjinga. Då $y$ er bytt ut, skal berre $x$ vere att."
+    }
+   ],
+   "forklaring": "Bytt ut $y$ med $x - 2$ i den andre likninga: $3x + 2(x - 2) = 16$. Då er $5x - 4 = 16$, så $x = 4$ og $y = 2$."
+  },
+  {
+   "id": "l10",
+   "tema": "likningar",
+   "node": "2P/grafisk-losing",
+   "del": 1,
+   "kritisk_aspekt": "Løysinga er $x$-koordinaten til skjeringspunktet.",
+   "stamme": "Verdiane til $f$ og $g$ står i tabellen. Grafane skjer kvarandre der verdiane er like. Kva er løysinga av $f(x) = g(x)$?",
+   "tabell": {
+    "hovud": [
+     "$x$",
+     "$f(x)$",
+     "$g(x)$"
+    ],
+    "rader": [
+     [
+      "$1$",
+      "$5$",
+      "$3$"
+     ],
+     [
+      "$2$",
+      "$7$",
+      "$6$"
+     ],
+     [
+      "$3$",
+      "$9$",
+      "$9$"
+     ],
+     [
+      "$4$",
+      "$11$",
+      "$12$"
+     ]
+    ]
+   },
+   "alternativ": [
+    {
+     "tekst": "$x = 3$",
+     "rett": true
+    },
+    {
+     "tekst": "$x = 9$",
+     "misoppfatning": "At løysinga er $y$-koordinaten til skjeringspunktet. Løysinga er $x$-verdien, der $f(x) = g(x)$."
+    },
+    {
+     "tekst": "$x = 2$",
+     "misoppfatning": "At verdiane berre må vere nære kvarandre. Dei må vere like: $7 \\neq 6$."
+    },
+    {
+     "tekst": "$x = 12$",
+     "misoppfatning": "At ein les av ein $g$-verdi. Løysinga er $x$ der $f(x) = g(x)$."
+    }
+   ],
+   "forklaring": "I raden med $x = 3$ er $f(3) = g(3) = 9$. Grafane skjer kvarandre i $(3, 9)$, og løysinga er $x = 3$."
+  },
+  {
+   "id": "l11",
+   "tema": "likningar",
+   "node": "2P/losing-med-cas",
+   "del": 2,
+   "kritisk_aspekt": "CAS-svaret må tolkast i samanhengen, med eining og rimelegheit.",
+   "stamme": "Køyretimar kostar $350$ kr i gebyr og $90$ kr per time. Du har $1000$ kr. $x$ er talet på timar. CAS: `Løs(350 + 90x = 1000)` gir `x = 7,22`. Kor mange heile timar kan du ta?",
+   "alternativ": [
+    {
+     "tekst": "$7$ heile timar, og $20$ kr er att",
+     "rett": true
+    },
+    {
+     "tekst": "$8$ timar, fordi ein rundar opp",
+     "misoppfatning": "At ein alltid rundar opp. $8$ timar kostar $350 + 720 = 1070$ kr, og det er meir enn $1000$ kr."
+    },
+    {
+     "tekst": "$7{,}22$ timar, rett frå CAS-svaret",
+     "misoppfatning": "At CAS-svaret kan brukast utan å tolkast. Ein kan berre kjøpe heile timar."
+    },
+    {
+     "tekst": "Inga løysing, for $x$ er ikkje eit heilt tal",
+     "misoppfatning": "At likninga manglar løysing når svaret ikkje er eit heilt tal. Likninga har løysing, men ho må tolkast."
+    }
+   ],
+   "forklaring": "$7$ timar kostar $350 + 90 \\cdot 7 = 980$ kr, og $8$ timar kostar $1070$ kr. Du kan ta $7$ heile timar, og $20$ kr er att."
+  },
+  {
+   "id": "l12",
+   "tema": "likningar",
+   "node": "2P/andregradslikning",
+   "del": 1,
+   "kritisk_aspekt": "Ei andregradslikning kan ha to, éi eller ingen løysingar.",
+   "stamme": "Kva er løysinga av likninga $x^2 + 1 = 10$?",
+   "alternativ": [
+    {
+     "tekst": "$x = 3$ og $x = -3$",
+     "rett": true
+    },
+    {
+     "tekst": "$x = 3$",
+     "misoppfatning": "At ei andregradslikning berre har den positive løysinga. Både $3^2$ og $(-3)^2$ er $9$."
+    },
+    {
+     "tekst": "$x = 4{,}5$",
+     "misoppfatning": "At $x^2$ er det same som $2x$. Likninga $x^2 = 9$ blir løyst med kvadratrot, ikkje deling med $2$."
+    },
+    {
+     "tekst": "Inga løysing, fordi eit kvadrat ikkje kan vere $9$",
+     "misoppfatning": "At eit kvadrat ikkje kan vere eit slikt tal. $3 \\cdot 3 = 9$ og $(-3) \\cdot (-3) = 9$."
+    }
+   ],
+   "forklaring": "$x^2 = 10 - 1 = 9$, så $x = 3$ eller $x = -3$. Prøve: $3^2 + 1 = 10$ og $(-3)^2 + 1 = 10$."
+  },
+  {
+   "id": "l13",
+   "tema": "likningar",
+   "node": "2P/likningssett-andre-grad",
+   "del": 2,
+   "kritisk_aspekt": "Linje og parabel kan ha to skjeringspunkt, og begge para skal med.",
+   "stamme": "Parabelen $y = x^2$ og linja $y = x + 2$ har desse verdiane. Kva par løyser likningssettet?",
+   "tabell": {
+    "hovud": [
+     "$x$",
+     "$x^2$",
+     "$x + 2$"
+    ],
+    "rader": [
+     [
+      "$-2$",
+      "$4$",
+      "$0$"
+     ],
+     [
+      "$-1$",
+      "$1$",
+      "$1$"
+     ],
+     [
+      "$0$",
+      "$0$",
+      "$2$"
+     ],
+     [
+      "$1$",
+      "$1$",
+      "$3$"
+     ],
+     [
+      "$2$",
+      "$4$",
+      "$4$"
+     ],
+     [
+      "$3$",
+      "$9$",
+      "$5$"
+     ]
+    ]
+   },
+   "alternativ": [
+    {
+     "tekst": "$(-1, 1)$ og $(2, 4)$",
+     "rett": true
+    },
+    {
+     "tekst": "$(2, 4)$",
+     "misoppfatning": "At likningssettet berre har eitt par. Linje og parabel kan skjere kvarandre to stader, og $(-1, 1)$ passar òg."
+    },
+    {
+     "tekst": "$(-1, 1)$, $(2, 4)$ og $(0, 0)$ til saman",
+     "misoppfatning": "At nullpunktet til parabelen alltid er med. Berre punkt der verdiane i tabellen er like, er løysingar."
+    },
+    {
+     "tekst": "$x = -1$ og $x = 2$ utan $y$-verdiar",
+     "misoppfatning": "At det held å oppgi $x$-verdiane. I eit likningssett skal paret $(x, y)$ vere med."
+    }
+   ],
+   "forklaring": "Verdiane er like for $x = -1$ ($1$ og $1$) og $x = 2$ ($4$ og $4$). Løysingane er $(-1, 1)$ og $(2, 4)$."
+  },
+  {
+   "id": "u01",
+   "tema": "ulikskapar",
+   "node": "2P/ulikskap",
+   "del": 1,
+   "kritisk_aspekt": "Løysinga er alle tala i eit område, ikkje eitt tal.",
+   "stamme": "Kva beskriv alle løysingane til $x + 4 > 9$?",
+   "alternativ": [
+    {
+     "tekst": "$x > 5$",
+     "rett": true
+    },
+    {
+     "tekst": "$x = 5$",
+     "misoppfatning": "At ein ulikskap har éi løysing. Alle tal større enn $5$ er løysingar."
+    },
+    {
+     "tekst": "$x < 5$",
+     "misoppfatning": "At teiknet peikar mot området med løysingar. Tal som $6$ gir $10 > 9$, så løysinga er $x > 5$."
+    },
+    {
+     "tekst": "$x > 13$",
+     "misoppfatning": "At ein legg til $4$ på høgre side. Ein trekkjer frå $4$ på begge sider."
+    }
+   ],
+   "forklaring": "Trekk frå $4$ på begge sider: $x > 9 - 4 = 5$. Alle tal større enn $5$ er løysingar."
+  },
+  {
+   "id": "u02",
+   "tema": "ulikskapar",
+   "node": "2P/ulikskap",
+   "del": 1,
+   "kritisk_aspekt": "Endepunktet er berre med ved $\\ge$ og $\\le$.",
+   "stamme": "Kva er løysinga av $x - 3 \\le 2$?",
+   "alternativ": [
+    {
+     "tekst": "$x \\le 5$",
+     "rett": true
+    },
+    {
+     "tekst": "$x < 5$",
+     "misoppfatning": "At endepunktet ikkje er med. Ved $\\le$ er $5$ med, for $5 - 3 = 2$ er lik $2$."
+    },
+    {
+     "tekst": "$x \\ge 5$",
+     "misoppfatning": "At teiknet bytter retning når ein flyttar $3$ over. Teiknet står i ro ved pluss og minus."
+    },
+    {
+     "tekst": "$x \\le -1$",
+     "misoppfatning": "At ein trekkjer $3$ frå på høgre side. Ein skal leggje til $3$ på begge sider."
+    }
+   ],
+   "forklaring": "Legg til $3$ på begge sider: $x \\le 2 + 3 = 5$. Talet $5$ er med."
+  },
+  {
+   "id": "u03",
+   "tema": "ulikskapar",
+   "node": "2P/snu-teiknet",
+   "del": 1,
+   "kritisk_aspekt": "Teiknet snur berre når ein gongar eller deler med eit negativt tal.",
+   "stamme": "Kva er løysinga av $-3x < 12$?",
+   "alternativ": [
+    {
+     "tekst": "$x > -4$",
+     "rett": true
+    },
+    {
+     "tekst": "$x < -4$",
+     "misoppfatning": "At teiknet ikkje snur når ein deler med eit negativt tal. Test $x = -5$: $15 < 12$ er usant."
+    },
+    {
+     "tekst": "$x > 4$",
+     "misoppfatning": "At ein snur teiknet og òg byter forteikn på svaret. $-3 \\cdot 4 = -12$, ikkje $12$ eller mindre."
+    },
+    {
+     "tekst": "$x < 4$",
+     "misoppfatning": "At ein deler $12$ på $3$ og ser bort frå minusteiknet. Ein må dele på $-3$ og snu teiknet."
+    }
+   ],
+   "forklaring": "Del på $-3$ og snu teiknet: $x > \\frac{12}{-3} = -4$. Test $x = 0$: $0 < 12$ er sant."
+  },
+  {
+   "id": "u04",
+   "tema": "ulikskapar",
+   "node": "2P/snu-teiknet",
+   "del": 1,
+   "kritisk_aspekt": "Ein test med eitt tal viser om svaret kan stemme, og om ulikskapen har løysing.",
+   "stamme": "Du set $x = 0$, $x = 2$ og $x = -3$ inn i $x^2 + 1 < 0$. Kva kan du konkludere?",
+   "alternativ": [
+    {
+     "tekst": "Ulikskapen har ingen løysing.",
+     "rett": true
+    },
+    {
+     "tekst": "Berre negative tal er løysingar.",
+     "misoppfatning": "At ein ulikskap med $<$ berre har negative løysingar. For $x = -3$ er $x^2 + 1 = 10$, og $10 < 0$ er usant."
+    },
+    {
+     "tekst": "Alle tal er løysingar.",
+     "misoppfatning": "At ein kan slutte frå éin verdi. Ingen av testane gir ein sann ulikskap, for $x^2 + 1 \\ge 1$."
+    },
+    {
+     "tekst": "Berre $x = 0$ er løysing.",
+     "misoppfatning": "At ein ser bort frå $+1$. For $x = 0$ er $x^2 + 1 = 1$, og $1 < 0$ er usant."
+    }
+   ],
+   "forklaring": "Alle tre testane gir ein usann ulikskap: $1$, $5$ og $10$ er ikkje mindre enn $0$. Sidan $x^2 \\ge 0$, er $x^2 + 1 \\ge 1$, så det finst ingen løysing."
+  },
+  {
+   "id": "u05",
+   "tema": "ulikskapar",
+   "node": "2P/losing-ulikskap",
+   "del": 1,
+   "kritisk_aspekt": "Ulikskapen blir løyst som ei likning, og teiknet står i ro ved pluss, minus og positive tal.",
+   "stamme": "Kva er løysinga av $3x + 2 < 14$?",
+   "alternativ": [
+    {
+     "tekst": "$x < 4$",
+     "rett": true
+    },
+    {
+     "tekst": "$x > 4$",
+     "misoppfatning": "At teiknet snur når ein flyttar $2$ over og deler. Teiknet snur berre ved negative tal."
+    },
+    {
+     "tekst": "$x < 12$",
+     "misoppfatning": "At ein ikkje treng å dele på $3$. Ein må dele begge sider på $3$."
+    },
+    {
+     "tekst": "$x < \\frac{16}{3}$",
+     "misoppfatning": "At ein legg til $2$ på høgre side. Ein trekkjer frå $2$ på begge sider."
+    }
+   ],
+   "forklaring": "Trekk frå $2$: $3x < 12$. Del på $3$: $x < 4$. Teiknet står i ro. Test $x = 0$: $2 < 14$ er sant."
+  },
+  {
+   "id": "u06",
+   "tema": "ulikskapar",
+   "node": "2P/grafisk-ulikskap",
+   "del": 1,
+   "kritisk_aspekt": "Løysinga er området der den eine grafen ligg under den andre. Skjeringspunktet er berre grensa.",
+   "stamme": "Grafane til $f(x) = x + 1$ og $g(x) = 2x - 1$ skjer kvarandre i $x = 2$. Kva er løysinga av $f(x) < g(x)$?",
+   "tabell": {
+    "hovud": [
+     "$x$",
+     "$f(x)$",
+     "$g(x)$"
+    ],
+    "rader": [
+     [
+      "$0$",
+      "$1$",
+      "$-1$"
+     ],
+     [
+      "$2$",
+      "$3$",
+      "$3$"
+     ],
+     [
+      "$4$",
+      "$5$",
+      "$7$"
+     ]
+    ]
+   },
+   "alternativ": [
+    {
+     "tekst": "$x > 2$",
+     "rett": true
+    },
+    {
+     "tekst": "$x < 2$",
+     "misoppfatning": "At området der $f$ ligg over $g$ er løysinga. For $x = 0$ er $f(x) = 1$ over $g(x) = -1$, så det er $f > g$."
+    },
+    {
+     "tekst": "$x = 2$",
+     "misoppfatning": "At løysinga er skjeringspunktet. Skjeringspunktet er berre grensa, og løysinga er eit heilt område."
+    },
+    {
+     "tekst": "$x \\ge 2$",
+     "misoppfatning": "At skjeringspunktet er med. I $x = 2$ er grafane like høge, så $f < g$ er ikkje sant."
+    }
+   ],
+   "forklaring": "For $x = 4$ er $f(4) = 5$ under $g(4) = 7$. Då ligg $f$ under $g$ til høgre for skjeringspunktet: $x > 2$. Punktet $x = 2$ er ikkje med."
+  },
+  {
+   "id": "u07",
+   "tema": "ulikskapar",
+   "node": "2P/ulikskap-cas",
+   "del": 2,
+   "kritisk_aspekt": "CAS-svaret blir lese nøye: retning, endepunkt og kva det tyder i samanhengen.",
+   "stamme": "Ein elev tener $150$ kr per dag og har $200$ kr frå før. Ho vil ha minst $1100$ kr. La $x$ vere talet på dagar. CAS: `Løs(200 + 150x >= 1100)` gir `x >= 6`. Kva tyder svaret?",
+   "alternativ": [
+    {
+     "tekst": "Ho må jobbe minst $6$ dagar for å nå målet.",
+     "rett": true
+    },
+    {
+     "tekst": "Ho må jobbe meir enn $6$ dagar for å nå målet.",
+     "misoppfatning": "At endepunktet ikkje er med. Ved $\\ge$ er $6$ med: $200 + 150 \\cdot 6 = 1100$."
+    },
+    {
+     "tekst": "Ho kan jobbe høgst $6$ dagar.",
+     "misoppfatning": "At $\\ge$ tyder «høgst». Fleire dagar gir meir pengar, så ho må jobbe minst $6$ dagar."
+    },
+    {
+     "tekst": "Ho må jobbe nøyaktig $6$ dagar for å nå målet.",
+     "misoppfatning": "At CAS-svaret er eitt tal. Ulikskapen har alle tal frå og med $6$ som løysing."
+    }
+   ],
+   "forklaring": "Med $6$ dagar er $200 + 150 \\cdot 6 = 1100$, akkurat nok. Med fleire dagar blir det meir. Altså minst $6$ dagar."
+  },
+  {
+   "id": "u08",
+   "tema": "ulikskapar",
+   "node": "2P/andregradsulikskap",
+   "del": 2,
+   "kritisk_aspekt": "Løysinga ligg mellom nullpunkta eller utanfor dei, alt etter teiknet.",
+   "stamme": "Parabelen $y = x^2 - 6x + 5$ opnar oppover og har nullpunkt i $x = 1$ og $x = 5$. Kva er løysinga av $x^2 - 6x + 5 < 0$?",
+   "alternativ": [
+    {
+     "tekst": "$1 < x < 5$",
+     "rett": true
+    },
+    {
+     "tekst": "$x < 1$ eller $x > 5$",
+     "misoppfatning": "At løysinga er utanfor nullpunkta. Det er løysinga til $> 0$. Der parabelen ligg under aksen, er det mellom nullpunkta."
+    },
+    {
+     "tekst": "$1 \\le x \\le 5$",
+     "misoppfatning": "At nullpunkta er med. Ved $<$ er $y = 0$ ikkje under aksen, så endepunkta er ikkje med."
+    },
+    {
+     "tekst": "$-5 < x < -1$",
+     "misoppfatning": "At nullpunkta har motsett forteikn av faktorane. Nullpunkta er $x = 1$ og $x = 5$."
+    }
+   ],
+   "forklaring": "Parabelen opnar oppover, så han ligg under aksen mellom nullpunkta. Test $x = 3$: $9 - 18 + 5 = -4 < 0$. Løysinga er $1 < x < 5$."
+  },
+  {
+   "id": "i01",
+   "tema": "indeksar",
+   "node": "2P/brutto-og-nettolonn",
+   "del": 1,
+   "kritisk_aspekt": "Nettolønn er bruttolønna minus skatt og andre trekk.",
+   "stamme": "Ei bruttolønn er $40\\,000$ kr i månaden. Skatten er $8\\,000$ kr, og pensjonstrekket er $1\\,000$ kr. Kva er nettolønna?",
+   "alternativ": [
+    {
+     "tekst": "$31\\,000$ kr",
+     "rett": true
+    },
+    {
+     "tekst": "$32\\,000$ kr",
+     "misoppfatning": "At berre skatten blir trekt frå. Andre trekk, som pensjon, går òg ut av bruttolønna."
+    },
+    {
+     "tekst": "$39\\,000$ kr",
+     "misoppfatning": "At ein berre trekkjer frå det vesle trekket og gløymer skatten. Både skatt og andre trekk går ut."
+    },
+    {
+     "tekst": "$49\\,000$ kr",
+     "misoppfatning": "At skatt og trekk blir lagde til bruttolønna. Dei blir trekte frå."
+    }
+   ],
+   "forklaring": "$40\\,000 - 8\\,000 - 1\\,000 = 31\\,000$ kr."
+  },
+  {
+   "id": "i02",
+   "tema": "indeksar",
+   "node": "2P/brutto-og-nettolonn",
+   "del": 1,
+   "kritisk_aspekt": "Årslønn, månadslønn og timelønn er same lønn delt på ulik tid.",
+   "stamme": "Ei timelønn er $200$ kr. Eit årsverk er $1\\,950$ timar. Kva er årslønna?",
+   "alternativ": [
+    {
+     "tekst": "$390\\,000$ kr",
+     "rett": true
+    },
+    {
+     "tekst": "$2\\,400$ kr",
+     "misoppfatning": "At ein gongar timelønna med talet på månader. Årslønna er timelønna gonga med talet på timar i eit år."
+    },
+    {
+     "tekst": "$32\\,500$ kr",
+     "misoppfatning": "At ein har rekna ut månadslønna og ikkje årslønna. Etter at du har gonga med $1\\,950$, må du ikkje dele på $12$."
+    },
+    {
+     "tekst": "$10\\,400$ kr",
+     "misoppfatning": "At ein gongar timelønna med talet på veker i året. Eit årsverk er $1\\,950$ timar."
+    }
+   ],
+   "forklaring": "$200 \\cdot 1\\,950 = 390\\,000$ kr."
+  },
+  {
+   "id": "i03",
+   "tema": "indeksar",
+   "node": "2P/skatt-og-trekk",
+   "del": 1,
+   "kritisk_aspekt": "Trekk som fagforeiningskontingent går ut før skatten blir rekna.",
+   "stamme": "Ei bruttolønn er $40\\,000$ kr i månaden. Fagforeiningskontingenten er $1\\,000$ kr, og skatten er $20\\,\\%$. Kva er nettolønna?",
+   "alternativ": [
+    {
+     "tekst": "$31\\,200$ kr",
+     "rett": true
+    },
+    {
+     "tekst": "$31\\,000$ kr",
+     "misoppfatning": "At skatten blir rekna av heile bruttolønna. Kontingenten går ut først, så skatten er $20\\,\\%$ av $39\\,000$ kr."
+    },
+    {
+     "tekst": "$32\\,000$ kr",
+     "misoppfatning": "At ein gløymer kontingenten. Han skal trekkjast frå i tillegg til skatten."
+    },
+    {
+     "tekst": "$39\\,000$ kr",
+     "misoppfatning": "At ein stoppar når kontingenten er trekt frå. Skatten skal òg trekkjast frå."
+    }
+   ],
+   "forklaring": "Trekkgrunnlag: $40\\,000 - 1\\,000 = 39\\,000$ kr. Skatt: $0{,}2 \\cdot 39\\,000 = 7\\,800$ kr. Netto: $39\\,000 - 7\\,800 = 31\\,200$ kr."
+  },
+  {
+   "id": "i04",
+   "tema": "indeksar",
+   "node": "2P/skatt-og-trekk",
+   "del": 1,
+   "kritisk_aspekt": "Frå netto til brutto deler du på $1$ minus skatteprosenten som desimaltal.",
+   "stamme": "Etter $20\\,\\%$ skatt er nettolønna $40\\,000$ kr. Kva var bruttolønna? Det er ingen andre trekk.",
+   "alternativ": [
+    {
+     "tekst": "$50\\,000$ kr",
+     "rett": true
+    },
+    {
+     "tekst": "$48\\,000$ kr",
+     "misoppfatning": "At brutto finst ved å leggje $20\\,\\%$ til nettolønna. Skatten er $20\\,\\%$ av brutto, så du må dele på $0{,}8$."
+    },
+    {
+     "tekst": "$200\\,000$ kr",
+     "misoppfatning": "At ein deler på skatteprosenten $0{,}2$. Du skal dele på $1 - 0{,}2 = 0{,}8$."
+    },
+    {
+     "tekst": "$32\\,000$ kr",
+     "misoppfatning": "At ein tek $80\\,\\%$ av nettolønna, som om ho var brutto. Nettolønna er $80\\,\\%$ av brutto, ikkje omvendt."
+    }
+   ],
+   "forklaring": "Netto er $80\\,\\%$ av brutto. $40\\,000 / 0{,}8 = 50\\,000$ kr."
+  },
+  {
+   "id": "i05",
+   "tema": "indeksar",
+   "node": "2P/prisindeks",
+   "del": 1,
+   "kritisk_aspekt": "Indeksen er $100$ i basisåret, og indeks $125$ betyr $25\\,\\%$ dyrare enn då.",
+   "stamme": "Prisindeksen for ei vare er $150$ i 2025. Basisåret er 2010. Kva seier indeksen?",
+   "alternativ": [
+    {
+     "tekst": "Prisen er $50\\,\\%$ dyrare enn i 2010.",
+     "rett": true
+    },
+    {
+     "tekst": "Prisen er $150\\,\\%$ dyrare enn i 2010.",
+     "misoppfatning": "At indeksen er prosentauken. Indeksen er $100$ i basisåret, så indeks $150$ er $50\\,\\%$ over."
+    },
+    {
+     "tekst": "Prisen er $150$ kr høgare enn i 2010.",
+     "misoppfatning": "At indeksen er ein pris i kroner. Han viser berre forholdet til basisåret."
+    },
+    {
+     "tekst": "Prisen er $1{,}5\\,\\%$ dyrare enn i 2010.",
+     "misoppfatning": "At ein deler indeksen på $100$ og kallar svaret prosent. Vekstfaktoren er $1{,}5$, som er $50\\,\\%$ auke."
+    }
+   ],
+   "forklaring": "Basisåret er $100$. Indeks $150$ er $50$ poeng over, og $50$ av $100$ er $50\\,\\%$."
+  },
+  {
+   "id": "i06",
+   "tema": "indeksar",
+   "node": "2P/prisindeks",
+   "del": 1,
+   "kritisk_aspekt": "Endring i indekspoeng er berre lik endring i prosent når ein startar på $100$.",
+   "stamme": "Ein prisindeks steig frå $80$ til $100$. Kor mange prosent steig prisane?",
+   "alternativ": [
+    {
+     "tekst": "$25\\,\\%$",
+     "rett": true
+    },
+    {
+     "tekst": "$20\\,\\%$",
+     "misoppfatning": "At indeksauke i poeng er lik auke i prosent. Det stemmer berre når ein startar på $100$."
+    },
+    {
+     "tekst": "$125\\,\\%$",
+     "misoppfatning": "At vekstfaktoren $1{,}25$ er auken. Auken er $1{,}25 - 1 = 0{,}25$, altså $25\\,\\%$."
+    },
+    {
+     "tekst": "$80\\,\\%$",
+     "misoppfatning": "At ein les startindeksen som prosentauken. Auken er $20$ poeng av startverdien $80$."
+    }
+   ],
+   "forklaring": "Auke: $100 - 80 = 20$ poeng. Prosent: $\\frac{20}{80} = 0{,}25 = 25\\,\\%$."
+  },
+  {
+   "id": "i07",
+   "tema": "indeksar",
+   "node": "2P/rekne-med-indeks",
+   "del": 1,
+   "kritisk_aspekt": "Forholdet mellom to indeksar er lik forholdet mellom dei to prisane.",
+   "stamme": "Ei vare kosta $240$ kr då indeksen var $80$. Kva kostar ho når indeksen er $120$?",
+   "alternativ": [
+    {
+     "tekst": "$360$ kr",
+     "rett": true
+    },
+    {
+     "tekst": "$280$ kr",
+     "misoppfatning": "At ein legg indeksauken i poeng til prisen i kroner. Det er forholdet mellom indeksane som er fast."
+    },
+    {
+     "tekst": "$288$ kr",
+     "misoppfatning": "At ein gongar med $1{,}2$ fordi indeksen er $120$. Det gjeld berre når den gamle indeksen er $100$."
+    },
+    {
+     "tekst": "$160$ kr",
+     "misoppfatning": "At ein snur forholdet. Ny pris er gammal pris gonga med $\\frac{120}{80}$."
+    }
+   ],
+   "forklaring": "$\\frac{x}{240} = \\frac{120}{80} = 1{,}5$, så $x = 240 \\cdot 1{,}5 = 360$ kr."
+  },
+  {
+   "id": "i08",
+   "tema": "indeksar",
+   "node": "2P/kpi",
+   "del": 1,
+   "kritisk_aspekt": "KPI er eit vekta gjennomsnitt. Enkeltvarer kan stige meir eller mindre enn KPI.",
+   "stamme": "KPI steig $5\\,\\%$ frå eitt år til neste. Kva er rett?",
+   "alternativ": [
+    {
+     "tekst": "Nokre varer steig meir enn $5\\,\\%$, andre mindre.",
+     "rett": true
+    },
+    {
+     "tekst": "Alle varer steig $5\\,\\%$.",
+     "misoppfatning": "At KPI viser prisauken på kvar vare. Han er eit vekta gjennomsnitt av mange varer."
+    },
+    {
+     "tekst": "Ingen vare steig meir enn $5\\,\\%$.",
+     "misoppfatning": "At KPI er ei øvre grense. Eit gjennomsnitt kan ha varer både over og under."
+    },
+    {
+     "tekst": "Ei jakke til $1\\,000$ kr kostar no nøyaktig $1\\,050$ kr, for ho følgjer KPI.",
+     "misoppfatning": "At KPI gjeld ei enkelt vare. Prisen på jakka kan ha endra seg meir eller mindre enn KPI."
+    }
+   ],
+   "forklaring": "KPI måler prisane på eit vanleg kjøp. Enkeltvarer kan stige meir eller mindre enn gjennomsnittet."
+  },
+  {
+   "id": "i09",
+   "tema": "indeksar",
+   "node": "2P/kroneverdi",
+   "del": 1,
+   "kritisk_aspekt": "Kroneverdien er $100$ delt på KPI. Når KPI stig, går kroneverdien ned.",
+   "stamme": "KPI er $125$ med basisår $100$. Kva er kroneverdien?",
+   "alternativ": [
+    {
+     "tekst": "$0{,}80$ kr",
+     "rett": true
+    },
+    {
+     "tekst": "$1{,}25$ kr",
+     "misoppfatning": "At kroneverdien er KPI delt på $100$. Det er omvendt: kroneverdien er $100$ delt på KPI."
+    },
+    {
+     "tekst": "$0{,}75$ kr",
+     "misoppfatning": "At ein trekkjer prisauken på $25\\,\\%$ frå ei krone. Kroneverdien er $\\frac{100}{125}$."
+    },
+    {
+     "tekst": "$1{,}00$ kr",
+     "misoppfatning": "At ei krone alltid er verd ei krone. Når prisane stig, kjøper ho mindre."
+    }
+   ],
+   "forklaring": "Kroneverdi $= \\frac{100}{\\text{KPI}} = \\frac{100}{125} = 0{,}80$ kr."
+  },
+  {
+   "id": "i10",
+   "tema": "indeksar",
+   "node": "2P/nominell-og-reallonn",
+   "del": 1,
+   "kritisk_aspekt": "Reallønna stig berre når lønna stig meir enn prisane.",
+   "stamme": "Lønna di steig $4\\,\\%$, og KPI steig $6\\,\\%$. Kva skjedde med reallønna?",
+   "alternativ": [
+    {
+     "tekst": "Ho gjekk ned.",
+     "rett": true
+    },
+    {
+     "tekst": "Ho steig, fordi lønna steig.",
+     "misoppfatning": "At høgare lønn alltid gir betre råd. Stig prisane meir, kan ho kjøpe mindre."
+    },
+    {
+     "tekst": "Ho vart uendra, fordi både lønn og prisar steig.",
+     "misoppfatning": "At det held at begge stig. Reallønna er uendra berre når dei stig like mykje."
+    },
+    {
+     "tekst": "Ho steig $10\\,\\%$.",
+     "misoppfatning": "At ein legg saman prosentane. Ein samanliknar dei: lønna steig mindre enn prisane."
+    }
+   ],
+   "forklaring": "Lønna steig mindre enn prisane ($4\\,\\%$ mot $6\\,\\%$), så ho kan kjøpe mindre. Reallønna gjekk ned."
+  },
+  {
+   "id": "i11",
+   "tema": "indeksar",
+   "node": "2P/rekne-reallonn",
+   "del": 2,
+   "kritisk_aspekt": "Reallønna er nominell lønn gonga med $100$ og delt på KPI.",
+   "stamme": "Ei årslønn er $468\\,000$ kr. KPI er $117{,}3$ med basisår $100$. Kva er reallønna? Rund av til heile kroner.",
+   "alternativ": [
+    {
+     "tekst": "$398\\,977$ kr",
+     "rett": true
+    },
+    {
+     "tekst": "$548\\,964$ kr",
+     "misoppfatning": "At ein gongar nominell lønn med KPI og deler på $100$. Reallønna får ein ved å gonge med $100$ og dele på KPI."
+    },
+    {
+     "tekst": "$3\\,990$ kr",
+     "misoppfatning": "At ein deler lønna på KPI og gløymer å gonge med $100$."
+    },
+    {
+     "tekst": "$467\\,883$ kr",
+     "misoppfatning": "At ein trekkjer KPI frå lønna. Reallønna finn ein ved å dele på KPI, ikkje ved å trekkje frå."
+    }
+   ],
+   "forklaring": "$\\frac{468\\,000 \\cdot 100}{117{,}3} \\approx 398\\,977$ kr."
+  },
+  {
+   "id": "i12",
+   "tema": "indeksar",
+   "node": "2P/rekne-reallonn",
+   "del": 2,
+   "kritisk_aspekt": "Frå reallønn til nominell lønn gongar du med KPI og deler på $100$.",
+   "stamme": "Ei reallønn er $480\\,000$ kr, rekna i kroner frå basisåret. KPI er no $104{,}6$. Kva er den nominelle lønna?",
+   "alternativ": [
+    {
+     "tekst": "$502\\,080$ kr",
+     "rett": true
+    },
+    {
+     "tekst": "$458\\,891$ kr",
+     "misoppfatning": "At ein gongar med $100$ og deler på KPI, slik ein gjer frå nominell lønn til reallønn. Her skal du gå motsett veg."
+    },
+    {
+     "tekst": "$4\\,589$ kr",
+     "misoppfatning": "At ein deler reallønna på KPI. Nominell lønn er reallønn gonga med KPI delt på $100$."
+    },
+    {
+     "tekst": "$457\\,920$ kr",
+     "misoppfatning": "At ein trekkjer KPI-auken frå reallønna. Nominell lønn er høgare, og ein finn henne ved å gonge."
+    }
+   ],
+   "forklaring": "Nominell lønn $= \\frac{480\\,000 \\cdot 104{,}6}{100} = 502\\,080$ kr."
+  },
+  {
+   "id": "o01",
+   "tema": "personleg-okonomi",
+   "node": "2P/rekneark-formlar",
+   "del": 1,
+   "kritisk_aspekt": "Ein formel reknar med innhaldet i cellene han viser til.",
+   "stamme": "Celle B5 har formelen `=B1-SUMMER(B2:B4)`. Kva står det i B5?",
+   "tabell": {
+    "hovud": [
+     "Rad",
+     "A",
+     "B"
+    ],
+    "rader": [
+     [
+      "1",
+      "Inntekt",
+      "$20\\,000$"
+     ],
+     [
+      "2",
+      "Mat",
+      "$6\\,000$"
+     ],
+     [
+      "3",
+      "Transport",
+      "$2\\,000$"
+     ],
+     [
+      "4",
+      "Klede",
+      "$3\\,000$"
+     ],
+     [
+      "5",
+      "Rest",
+      "?"
+     ]
+    ]
+   },
+   "alternativ": [
+    {
+     "tekst": "$9\\,000$",
+     "rett": true
+    },
+    {
+     "tekst": "$11\\,000$",
+     "misoppfatning": "At formelen berre gir summen av kostnadene. Formelen trekkjer òg summen frå B1."
+    },
+    {
+     "tekst": "$31\\,000$",
+     "misoppfatning": "At formelen legg saman alle cellene han nemner. Minustegnet gjer at kostnadene blir trekte frå B1."
+    },
+    {
+     "tekst": "$12\\,000$",
+     "misoppfatning": "At området B2:B4 berre går til og med B3. Området tek med alle cellene frå B2 til og med B4."
+    }
+   ],
+   "forklaring": "$\\text{SUMMER(B2:B4)} = 6\\,000 + 2\\,000 + 3\\,000 = 11\\,000$. Så $20\\,000 - 11\\,000 = 9\\,000$."
+  },
+  {
+   "id": "o02",
+   "tema": "personleg-okonomi",
+   "node": "2P/budsjett-og-rekneskap",
+   "del": 1,
+   "kritisk_aspekt": "Overskotet er inntekter minus kostnader.",
+   "stamme": "Ein elev har $18\\,000$ kr i lønn og $2\\,000$ kr i stipend i månaden. Kostnadene er $17\\,000$ kr. Kva er overskotet?",
+   "alternativ": [
+    {
+     "tekst": "$3\\,000$ kr",
+     "rett": true
+    },
+    {
+     "tekst": "$1\\,000$ kr",
+     "misoppfatning": "At berre lønna tel som inntekt. Stipendet er òg ei inntekt."
+    },
+    {
+     "tekst": "$37\\,000$ kr",
+     "misoppfatning": "At ein legg saman inntekter og kostnader. Overskotet er inntekter minus kostnader."
+    },
+    {
+     "tekst": "$-3\\,000$ kr",
+     "misoppfatning": "At ein trekkjer inntektene frå kostnadene. Overskotet er inntekter minus kostnader, ikkje omvendt."
+    }
+   ],
+   "forklaring": "Inntekter: $18\\,000 + 2\\,000 = 20\\,000$ kr. Overskot: $20\\,000 - 17\\,000 = 3\\,000$ kr."
+  },
+  {
+   "id": "o03",
+   "tema": "personleg-okonomi",
+   "node": "2P/budsjett-og-rekneskap",
+   "del": 1,
+   "kritisk_aspekt": "Budsjettet er planen, rekneskapen er det som skjedde, og avviket er skilnaden.",
+   "stamme": "Budsjettet for mat var $3\\,000$ kr. Rekneskapen viser at det vart brukt $3\\,600$ kr. Kva stemmer?",
+   "alternativ": [
+    {
+     "tekst": "Rekneskapen er $600$ kr høgare enn budsjettet.",
+     "rett": true
+    },
+    {
+     "tekst": "Budsjettet er $600$ kr høgare enn rekneskapen.",
+     "misoppfatning": "At budsjettet er det som vart brukt. Budsjettet er planen, og rekneskapen er det som skjedde."
+    },
+    {
+     "tekst": "Avviket er $3\\,600$ kr.",
+     "misoppfatning": "At avviket er rekneskapen. Avviket er skilnaden mellom rekneskap og budsjett."
+    },
+    {
+     "tekst": "Avviket er $6\\,600$ kr.",
+     "misoppfatning": "At avviket er budsjettet og rekneskapen lagde saman. Avviket er skilnaden, så ein trekkjer frå."
+    }
+   ],
+   "forklaring": "Avviket er $3\\,600 - 3\\,000 = 600$ kr. Det vart brukt $600$ kr meir enn planlagt."
+  },
+  {
+   "id": "o04",
+   "tema": "personleg-okonomi",
+   "node": "2P/sparing-og-rente",
+   "del": 1,
+   "kritisk_aspekt": "Renta blir rekna av saldoen, så beløpet veks meir for kvart år.",
+   "stamme": "Du set inn $10\\,000$ kr med $10\\,\\%$ rente per år. Kor mykje står på kontoen etter to år?",
+   "alternativ": [
+    {
+     "tekst": "$12\\,100$ kr",
+     "rett": true
+    },
+    {
+     "tekst": "$12\\,000$ kr",
+     "misoppfatning": "At ein får like mykje i rente kvart år. Andre året blir renta rekna av saldoen, som no er $11\\,000$ kr."
+    },
+    {
+     "tekst": "$11\\,000$ kr",
+     "misoppfatning": "At renta berre blir lagd til éin gong. Det går to år, så vekstfaktoren $1{,}1$ blir brukt to gonger."
+    }
+   ],
+   "forklaring": "Etter eitt år: $10\\,000 \\cdot 1{,}1 = 11\\,000$ kr. Etter to år: $11\\,000 \\cdot 1{,}1 = 12\\,100$ kr."
+  },
+  {
+   "id": "o05",
+   "tema": "personleg-okonomi",
+   "node": "2P/sparing-i-rekneark",
+   "del": 1,
+   "kritisk_aspekt": "Kvar rad tek saldoen frå året før, legg til innskotet og gongar med vekstfaktoren.",
+   "stamme": "Du sparer $10\\,000$ kr i starten av kvart år med $10\\,\\%$ rente. Formelen i B3 er `=(B2+10000)*1,1`. Kva står det i B3?",
+   "tabell": {
+    "hovud": [
+     "Rad",
+     "A",
+     "B"
+    ],
+    "rader": [
+     [
+      "1",
+      "År",
+      "Saldo"
+     ],
+     [
+      "2",
+      "$1$",
+      "$11\\,000$"
+     ],
+     [
+      "3",
+      "$2$",
+      "?"
+     ]
+    ]
+   },
+   "alternativ": [
+    {
+     "tekst": "$23\\,100$ kr",
+     "rett": true
+    },
+    {
+     "tekst": "$22\\,100$ kr",
+     "misoppfatning": "At det nye innskotet ikkje får rente same året. I formelen står innskotet inni parentesen, så det blir gonga med $1{,}1$."
+    },
+    {
+     "tekst": "$21\\,000$ kr",
+     "misoppfatning": "At ein berre legg til innskotet. Summen i parentesen skal òg gongast med vekstfaktoren $1{,}1$."
+    },
+    {
+     "tekst": "$12\\,100$ kr",
+     "misoppfatning": "At ein gløymer innskotet. Formelen legg til $10\\,000$ før han gongar."
+    }
+   ],
+   "forklaring": "$(11\\,000 + 10\\,000) \\cdot 1{,}1 = 21\\,000 \\cdot 1{,}1 = 23\\,100$ kr."
+  },
+  {
+   "id": "o06",
+   "tema": "personleg-okonomi",
+   "node": "2P/rente-og-lan",
+   "del": 1,
+   "kritisk_aspekt": "Renta blir rekna av restlånet, og renta per månad er årsrenta delt på $12$.",
+   "stamme": "Eit lån på $200\\,000$ kr har $6\\,\\%$ rente per år og månadlege terminar. Avdraget i første termin er $2\\,000$ kr. Kva er renta i andre termin?",
+   "alternativ": [
+    {
+     "tekst": "$990$ kr",
+     "rett": true
+    },
+    {
+     "tekst": "$1\\,000$ kr",
+     "misoppfatning": "At renta framleis blir rekna av heile lånet. Renta blir rekna av restlånet, som no er $198\\,000$ kr."
+    },
+    {
+     "tekst": "$11\\,880$ kr",
+     "misoppfatning": "At årsrenta kan brukast for ein månad. Renta for ein månad er årsrenta delt på $12$."
+    }
+   ],
+   "forklaring": "Restlånet er $200\\,000 - 2\\,000 = 198\\,000$ kr. Renta per månad er $6\\,\\% : 12 = 0{,}5\\,\\%$, og $198\\,000 \\cdot 0{,}005 = 990$ kr."
+  },
+  {
+   "id": "o07",
+   "tema": "personleg-okonomi",
+   "node": "2P/terminbelop",
+   "del": 1,
+   "kritisk_aspekt": "Terminbeløpet er avdrag, renter og gebyr. Berre avdraget minkar lånet.",
+   "stamme": "Terminbeløpet er $5\\,000$ kr. Av dette er $800$ kr renter og $50$ kr gebyr. Kor mykje minkar restlånet?",
+   "alternativ": [
+    {
+     "tekst": "$4\\,150$ kr",
+     "rett": true
+    },
+    {
+     "tekst": "$5\\,000$ kr",
+     "misoppfatning": "At heile terminbeløpet går til å betale ned lånet. Renter og gebyr minkar ikkje restlånet."
+    },
+    {
+     "tekst": "$4\\,200$ kr",
+     "misoppfatning": "At berre rentene skal trekkjast frå. Gebyret er heller ikkje avdrag."
+    },
+    {
+     "tekst": "$4\\,950$ kr",
+     "misoppfatning": "At berre gebyret skal trekkjast frå. Rentene går òg til banken og minkar ikkje lånet."
+    }
+   ],
+   "forklaring": "Avdraget er $5\\,000 - 800 - 50 = 4\\,150$ kr. Berre avdraget minkar restlånet."
+  },
+  {
+   "id": "o08",
+   "tema": "personleg-okonomi",
+   "node": "2P/serielan",
+   "del": 1,
+   "kritisk_aspekt": "I eit serielån er avdraget lånet delt på talet på terminar, og det er likt kvar gong.",
+   "stamme": "Eit serielån på $120\\,000$ kr har $6$ årlege terminar og $5\\,\\%$ rente. Kor stort er avdraget i termin $3$?",
+   "alternativ": [
+    {
+     "tekst": "$20\\,000$ kr",
+     "rett": true
+    },
+    {
+     "tekst": "$40\\,000$ kr",
+     "misoppfatning": "At ein deler lånet på terminnummeret. Ein deler på det totale talet på terminar, $6$."
+    },
+    {
+     "tekst": "$26\\,000$ kr",
+     "misoppfatning": "At avdraget er heile terminbeløpet i første termin. Det beløpet inneheld òg renter, $6\\,000$ kr."
+    }
+   ],
+   "forklaring": "$120\\,000 : 6 = 20\\,000$ kr. Avdraget er det same i alle terminane."
+  },
+  {
+   "id": "o09",
+   "tema": "personleg-okonomi",
+   "node": "2P/serielan",
+   "del": 1,
+   "kritisk_aspekt": "Renta blir rekna av restlånet, så terminbeløpet minkar for kvar termin.",
+   "stamme": "Eit serielån på $100\\,000$ kr har $5$ årlege terminar og $10\\,\\%$ rente. Kva er terminbeløpet i termin $2$?",
+   "alternativ": [
+    {
+     "tekst": "$28\\,000$ kr",
+     "rett": true
+    },
+    {
+     "tekst": "$30\\,000$ kr",
+     "misoppfatning": "At terminbeløpet er likt kvar gong. I eit serielån er avdraget likt, men renta minkar."
+    },
+    {
+     "tekst": "$20\\,000$ kr",
+     "misoppfatning": "At terminbeløpet berre er avdraget. Terminbeløpet er avdrag pluss renter."
+    },
+    {
+     "tekst": "$26\\,000$ kr",
+     "misoppfatning": "At renta blir rekna av restlånet etter terminen. Renta blir rekna av restlånet i starten av terminen."
+    }
+   ],
+   "forklaring": "Avdraget er $100\\,000 : 5 = 20\\,000$ kr. Restlånet i starten av termin $2$ er $80\\,000$ kr, så renta er $8\\,000$ kr. Terminbeløpet er $20\\,000 + 8\\,000 = 28\\,000$ kr."
+  },
+  {
+   "id": "o10",
+   "tema": "personleg-okonomi",
+   "node": "2P/annuitetslan",
+   "del": 2,
+   "kritisk_aspekt": "I eit annuitetslån er terminbeløpet likt. Rentedelen minkar, og avdragsdelen veks.",
+   "stamme": "Eit annuitetslån på $100\\,000$ kr har $10\\,\\%$ rente og tre årlege terminar på $40\\,211$ kr. Kor stort er avdraget i termin $2$?",
+   "alternativ": [
+    {
+     "tekst": "$33\\,232$ kr",
+     "rett": true
+    },
+    {
+     "tekst": "$30\\,211$ kr",
+     "misoppfatning": "At avdraget er likt kvar gong fordi terminbeløpet er likt. Rentedelen minkar, så avdragsdelen veks."
+    },
+    {
+     "tekst": "$6\\,979$ kr",
+     "misoppfatning": "At ein har rekna ut rentedelen og ikkje avdraget. Avdraget er terminbeløpet minus renta."
+    },
+    {
+     "tekst": "$40\\,211$ kr",
+     "misoppfatning": "At heile terminbeløpet er avdrag. Ein del av det går til renter."
+    }
+   ],
+   "forklaring": "Termin $1$: renter $10\\,000$ kr, avdrag $40\\,211 - 10\\,000 = 30\\,211$ kr, restlån $69\\,789$ kr. Termin $2$: renter $69\\,789 \\cdot 0{,}1 \\approx 6\\,979$ kr, avdrag $40\\,211 - 6\\,979 = 33\\,232$ kr."
+  },
+  {
+   "id": "o11",
+   "tema": "personleg-okonomi",
+   "node": "2P/serie-mot-annuitet",
+   "del": 1,
+   "kritisk_aspekt": "Serielån har høgare første terminar, men mindre renter til saman.",
+   "stamme": "To lån på $100\\,000$ kr har $10\\,\\%$ rente og fire årlege terminar. Kva lån har minst renter til saman?",
+   "tabell": {
+    "hovud": [
+     "Termin",
+     "Serielån",
+     "Annuitetslån"
+    ],
+    "rader": [
+     [
+      "$1$",
+      "$35\\,000$ kr",
+      "$31\\,547$ kr"
+     ],
+     [
+      "$2$",
+      "$32\\,500$ kr",
+      "$31\\,547$ kr"
+     ],
+     [
+      "$3$",
+      "$30\\,000$ kr",
+      "$31\\,547$ kr"
+     ],
+     [
+      "$4$",
+      "$27\\,500$ kr",
+      "$31\\,547$ kr"
+     ]
+    ]
+   },
+   "alternativ": [
+    {
+     "tekst": "Serielånet",
+     "rett": true
+    },
+    {
+     "tekst": "Annuitetslånet",
+     "misoppfatning": "At lånet med lågast første terminbeløp er billigast. Ein må leggje saman alle terminane."
+    },
+    {
+     "tekst": "Dei har like mykje renter",
+     "misoppfatning": "At same rente og same lån gir same kostnad. Renta blir rekna av restlånet, og det minkar raskare i serielånet."
+    }
+   ],
+   "forklaring": "Serielån: $35\\,000 + 32\\,500 + 30\\,000 + 27\\,500 = 125\\,000$ kr. Annuitetslån: $4 \\cdot 31\\,547 = 126\\,188$ kr. Serielånet har mindre renter til saman."
+  },
+  {
+   "id": "o12",
+   "tema": "personleg-okonomi",
+   "node": "2P/serie-mot-annuitet",
+   "del": 1,
+   "kritisk_aspekt": "Lågare terminbeløp over lengre tid gir større samla kostnad.",
+   "stamme": "To annuitetslån på $100\\,000$ kr har $5\\,\\%$ rente per år og årlege terminar. Kva lån er billigast samla?",
+   "tabell": {
+    "hovud": [
+     "Lån",
+     "Terminar",
+     "Terminbeløp"
+    ],
+    "rader": [
+     [
+      "A",
+      "$5$",
+      "om lag $23\\,100$ kr"
+     ],
+     [
+      "B",
+      "$10$",
+      "om lag $12\\,950$ kr"
+     ]
+    ]
+   },
+   "alternativ": [
+    {
+     "tekst": "Lån A",
+     "rett": true
+    },
+    {
+     "tekst": "Lån B",
+     "misoppfatning": "At lånet med lågast terminbeløp er billigast. Lån B har fleire terminar, så ein betaler meir til saman."
+    },
+    {
+     "tekst": "Dei kostar like mykje",
+     "misoppfatning": "At same lån og same rente gir same kostnad. Lengre tid gir meir renter."
+    }
+   ],
+   "forklaring": "Lån A: $5 \\cdot 23\\,100 \\approx 115\\,500$ kr. Lån B: $10 \\cdot 12\\,950 \\approx 129\\,500$ kr. Lån A er billigast."
+  },
+  {
+   "id": "o13",
+   "tema": "personleg-okonomi",
+   "node": "2P/kredittkort",
+   "del": 2,
+   "kritisk_aspekt": "Effektiv rente per år er vekstfaktoren per månad opphøgd i $12$, ikkje $12$ gonger månadsrenta.",
+   "stamme": "Eit kredittkort har $2\\,\\%$ rente per månad. Kva er den effektive renta per år?",
+   "alternativ": [
+    {
+     "tekst": "$26{,}8\\,\\%$",
+     "rett": true
+    },
+    {
+     "tekst": "$24\\,\\%$",
+     "misoppfatning": "At ein kan gonge månadsrenta med $12$. Renta blir lagd til kvar månad, så det blir renter på renter."
+    },
+    {
+     "tekst": "$126{,}8\\,\\%$",
+     "misoppfatning": "At vekstfaktoren er den effektive renta. Du må trekkje frå $1$: $1{,}268 - 1 = 0{,}268$."
+    },
+    {
+     "tekst": "$2\\,\\%$",
+     "misoppfatning": "At renta per månad er lik renta per år. Over eit år blir renta lagd til $12$ gonger."
+    }
+   ],
+   "forklaring": "Vekstfaktoren per månad er $1{,}02$. Over eit år: $1{,}02^{12} \\approx 1{,}268$. Effektiv rente: $1{,}268 - 1 = 0{,}268 = 26{,}8\\,\\%$."
+  },
+  {
+   "id": "o14",
+   "tema": "personleg-okonomi",
+   "node": "2P/kredittkort",
+   "del": 1,
+   "kritisk_aspekt": "Kostnaden med eit lån er alt du betaler minus det du lånte.",
+   "stamme": "Du lånar $80\\,000$ kr og betaler tilbake $18\\,000$ kr kvart år i fem år. Kva er kostnaden med lånet?",
+   "alternativ": [
+    {
+     "tekst": "$10\\,000$ kr",
+     "rett": true
+    },
+    {
+     "tekst": "$90\\,000$ kr",
+     "misoppfatning": "At kostnaden er alt du betaler. Du må trekkje frå beløpet du lånte."
+    },
+    {
+     "tekst": "$18\\,000$ kr",
+     "misoppfatning": "At kostnaden er éin termin. Kostnaden er samla betaling minus lånebeløpet."
+    },
+    {
+     "tekst": "$170\\,000$ kr",
+     "misoppfatning": "At lånebeløpet kjem i tillegg til det du betaler. Du skal trekkje frå det du lånte."
+    }
+   ],
+   "forklaring": "Samla betaling: $5 \\cdot 18\\,000 = 90\\,000$ kr. Kostnad: $90\\,000 - 80\\,000 = 10\\,000$ kr."
+  },
+  {
+   "id": "s01",
+   "tema": "statistikk",
+   "node": "2P/frekvens",
+   "del": 1,
+   "kritisk_aspekt": "Når gruppene er ulike store, samanliknar ein relativ frekvens, ikkje tal.",
+   "stamme": "I klasse A fekk $7$ av $25$ elevar karakteren $3$. I klasse B fekk $6$ av $20$ elevar karakteren $3$. Kva klasse har størst del elevar med karakteren $3$?",
+   "alternativ": [
+    {
+     "tekst": "Klasse B, fordi $30\\,\\%$ er meir enn $28\\,\\%$.",
+     "rett": true
+    },
+    {
+     "tekst": "Klasse A, fordi $7$ er meir enn $6$.",
+     "misoppfatning": "At flest i tal betyr størst del. Når klassane er ulike store, må ein samanlikne relativ frekvens."
+    },
+    {
+     "tekst": "Klasse A, fordi $\\frac{25}{7}$ er større enn $\\frac{20}{6}$.",
+     "misoppfatning": "At ein deler talet på elevar på dei som fekk $3$. Delen er dei som fekk $3$ delt på alle: $\\frac{7}{25}$."
+    },
+    {
+     "tekst": "Like stor del, fordi begge er om lag $\\frac{1}{3}$.",
+     "misoppfatning": "At ein kan runde så grovt at skilnaden forsvinn. $28\\,\\%$ og $30\\,\\%$ er ulike."
+    }
+   ],
+   "forklaring": "A: $\\frac{7}{25} = 0{,}28 = 28\\,\\%$. B: $\\frac{6}{20} = 0{,}30 = 30\\,\\%$."
+  },
+  {
+   "id": "s02",
+   "tema": "statistikk",
+   "node": "2P/kumulativ-frekvens",
+   "del": 1,
+   "kritisk_aspekt": "Kumulativ frekvens er summen av frekvensane til og med verdien.",
+   "stamme": "Tabellen viser karakterane på ein prøve. Kva er den kumulative frekvensen for karakteren $4$?",
+   "tabell": {
+    "hovud": [
+     "Karakter",
+     "$1$",
+     "$2$",
+     "$3$",
+     "$4$",
+     "$5$",
+     "$6$"
+    ],
+    "rader": [
+     [
+      "Frekvens",
+      "$1$",
+      "$2$",
+      "$3$",
+      "$6$",
+      "$5$",
+      "$3$"
+     ]
+    ]
+   },
+   "alternativ": [
+    {
+     "tekst": "$12$",
+     "rett": true
+    },
+    {
+     "tekst": "$6$",
+     "misoppfatning": "At kumulativ frekvens er det same som frekvensen. Han er summen av frekvensane til og med karakteren $4$."
+    },
+    {
+     "tekst": "$20$",
+     "misoppfatning": "At kumulativ frekvens alltid er talet på alle observasjonar. Det gjeld berre for den største verdien."
+    },
+    {
+     "tekst": "$14$",
+     "misoppfatning": "At ein summerer frå og med verdien og oppover. Kumulativ frekvens summerer frå den minste verdien."
+    }
+   ],
+   "forklaring": "$1 + 2 + 3 + 6 = 12$ elevar fekk $4$ eller lågare."
+  },
+  {
+   "id": "s03",
+   "tema": "statistikk",
+   "node": "2P/frekvenstabell",
+   "del": 1,
+   "kritisk_aspekt": "Ein frekvenstabell viser kor mange som har kvar verdi, og ein kan summere delar av han.",
+   "stamme": "Tabellen viser karakterane på ein prøve. Kor mange elevar fekk $4$ eller betre?",
+   "tabell": {
+    "hovud": [
+     "Karakter",
+     "$1$",
+     "$2$",
+     "$3$",
+     "$4$",
+     "$5$",
+     "$6$"
+    ],
+    "rader": [
+     [
+      "Frekvens",
+      "$1$",
+      "$2$",
+      "$3$",
+      "$6$",
+      "$5$",
+      "$3$"
+     ]
+    ]
+   },
+   "alternativ": [
+    {
+     "tekst": "$14$",
+     "rett": true
+    },
+    {
+     "tekst": "$6$",
+     "misoppfatning": "At ein berre skal ta med frekvensen for $4$. «$4$ eller betre» tek med $4$, $5$ og $6$."
+    },
+    {
+     "tekst": "$12$",
+     "misoppfatning": "At ein summerer frå den lågaste karakteren. Då får ein $4$ eller dårlegare."
+    },
+    {
+     "tekst": "$8$",
+     "misoppfatning": "At ein kan trekkje kumulativ frekvens for $4$ frå $n$. Då manglar dei som fekk $4$."
+    }
+   ],
+   "forklaring": "$6 + 5 + 3 = 14$ elevar fekk $4$, $5$ eller $6$."
+  },
+  {
+   "id": "s04",
+   "tema": "statistikk",
+   "node": "2P/sentralmaal",
+   "del": 1,
+   "kritisk_aspekt": "Medianen er midtverdien når tala står sorterte.",
+   "stamme": "Finn medianen til tala $7,\\ 2,\\ 9,\\ 4,\\ 5$.",
+   "alternativ": [
+    {
+     "tekst": "$5$",
+     "rett": true
+    },
+    {
+     "tekst": "$9$",
+     "misoppfatning": "At medianen er verdien midt i lista slik ho står. Tala må sorterast først."
+    },
+    {
+     "tekst": "$5{,}4$",
+     "misoppfatning": "At medianen og gjennomsnittet er det same. $5{,}4$ er gjennomsnittet."
+    },
+    {
+     "tekst": "$5{,}5$",
+     "misoppfatning": "At medianen ligg midt mellom minste og største verdi. Han er midtverdien i den sorterte lista."
+    }
+   ],
+   "forklaring": "Sortert: $2,\\ 4,\\ 5,\\ 7,\\ 9$. Midtverdien er $5$."
+  },
+  {
+   "id": "s05",
+   "tema": "statistikk",
+   "node": "2P/sentralmaal",
+   "del": 1,
+   "kritisk_aspekt": "Typetalet er den verdien som er med flest gonger.",
+   "stamme": "Kva er typetalet i $3,\\ 5,\\ 5,\\ 6,\\ 8,\\ 8,\\ 8,\\ 10$?",
+   "alternativ": [
+    {
+     "tekst": "$8$",
+     "rett": true
+    },
+    {
+     "tekst": "$3$",
+     "misoppfatning": "At typetalet er kor mange gonger den vanlegaste verdien er med. Typetalet er sjølve verdien."
+    },
+    {
+     "tekst": "$6{,}625$",
+     "misoppfatning": "At typetalet er gjennomsnittet. $6{,}625$ er gjennomsnittet."
+    },
+    {
+     "tekst": "$7$",
+     "misoppfatning": "At typetalet er medianen. $7$ er medianen."
+    }
+   ],
+   "forklaring": "$8$ er med tre gonger, fleire enn nokon annan verdi."
+  },
+  {
+   "id": "s06",
+   "tema": "statistikk",
+   "node": "2P/sentralmaal-fraa-tabell",
+   "del": 1,
+   "kritisk_aspekt": "Frekvensane avgjer kvar midten ligg. Bruk kumulativ frekvens.",
+   "stamme": "Tabellen viser karakterane til $20$ elevar. Kva er medianen?",
+   "tabell": {
+    "hovud": [
+     "Karakter",
+     "$1$",
+     "$2$",
+     "$3$",
+     "$4$",
+     "$5$",
+     "$6$"
+    ],
+    "rader": [
+     [
+      "Frekvens",
+      "$1$",
+      "$2$",
+      "$3$",
+      "$6$",
+      "$5$",
+      "$3$"
+     ]
+    ]
+   },
+   "alternativ": [
+    {
+     "tekst": "$4$",
+     "rett": true
+    },
+    {
+     "tekst": "$3{,}5$",
+     "misoppfatning": "At medianen er midtverdien av dei ulike karakterane. Frekvensane avgjer kvar midten ligg."
+    },
+    {
+     "tekst": "$3$",
+     "misoppfatning": "At ein finn medianen av frekvensane. Medianen er ein karakter, ikkje ein frekvens."
+    },
+    {
+     "tekst": "$4{,}05$",
+     "misoppfatning": "At medianen og gjennomsnittet er det same. $4{,}05$ er gjennomsnittet."
+    }
+   ],
+   "forklaring": "Kumulativ frekvens: $1,\\ 3,\\ 6,\\ 12,\\ 17,\\ 20$. Observasjon nummer $10$ og $11$ er begge $4$, så medianen er $4$."
+  },
+  {
+   "id": "s07",
+   "tema": "statistikk",
+   "node": "2P/sentralmaal-fraa-tabell",
+   "del": 1,
+   "kritisk_aspekt": "Gjennomsnittet frå tabell: gong kvar verdi med frekvensen og del på talet på observasjonar.",
+   "stamme": "Tabellen viser karakterane til $20$ elevar. Kva er gjennomsnittskarakteren?",
+   "tabell": {
+    "hovud": [
+     "Karakter",
+     "$1$",
+     "$2$",
+     "$3$",
+     "$4$",
+     "$5$",
+     "$6$"
+    ],
+    "rader": [
+     [
+      "Frekvens",
+      "$1$",
+      "$2$",
+      "$3$",
+      "$6$",
+      "$5$",
+      "$3$"
+     ]
+    ]
+   },
+   "alternativ": [
+    {
+     "tekst": "$4{,}05$",
+     "rett": true
+    },
+    {
+     "tekst": "$3{,}5$",
+     "misoppfatning": "At ein kan rekne gjennomsnittet av dei ulike karakterane. Kvar karakter må vektast med frekvensen."
+    },
+    {
+     "tekst": "$3{,}33$",
+     "misoppfatning": "At ein reknar gjennomsnittet av frekvensane. Det er karakterane som skal ha gjennomsnitt."
+    },
+    {
+     "tekst": "$13{,}5$",
+     "misoppfatning": "At ein deler på talet på ulike karakterar. Ein deler på talet på elevar, $n = 20$."
+    }
+   ],
+   "forklaring": "$1 \\cdot 1 + 2 \\cdot 2 + 3 \\cdot 3 + 4 \\cdot 6 + 5 \\cdot 5 + 6 \\cdot 3 = 81$. $\\frac{81}{20} = 4{,}05$."
+  },
+  {
+   "id": "s08",
+   "tema": "statistikk",
+   "node": "2P/velje-sentralmaal",
+   "del": 1,
+   "kritisk_aspekt": "Gjennomsnittet blir dratt mot uteliggjarar, medianen gjer ikkje det.",
+   "stamme": "Lønningane i ei lita bedrift er $420\\,000$, $440\\,000$, $450\\,000$, $460\\,000$ og $2\\,400\\,000$ kr. Kva sentralmål gir best bilete av ei vanleg lønn?",
+   "alternativ": [
+    {
+     "tekst": "Medianen, fordi han ikkje blir dratt opp av den eine høge lønna.",
+     "rett": true
+    },
+    {
+     "tekst": "Gjennomsnittet, fordi alle lønningane er med i utrekninga og tel like mykje.",
+     "misoppfatning": "At gjennomsnittet alltid er det beste og mest rettferdige sentralmålet. Her ligg fire av fem lønningar under gjennomsnittet."
+    },
+    {
+     "tekst": "Typetalet, fordi det er den vanlegaste lønna.",
+     "misoppfatning": "At det alltid finst eit typetal. Her er alle lønningane ulike."
+    },
+    {
+     "tekst": "Variasjonsbreidda, fordi ho viser kor ulike lønningane er.",
+     "misoppfatning": "At variasjonsbreidda er eit sentralmål. Ho er eit spreiingsmål."
+    }
+   ],
+   "forklaring": "Gjennomsnittet er $834\\,000$ kr, høgare enn fire av fem lønningar. Medianen er $450\\,000$ kr."
+  },
+  {
+   "id": "s09",
+   "tema": "statistikk",
+   "node": "2P/spreiingsmaal",
+   "del": 1,
+   "kritisk_aspekt": "Same gjennomsnitt kan skjule ulik spreiing.",
+   "stamme": "Datasett A er $4,\\ 4,\\ 4,\\ 4$. Datasett B er $0,\\ 2,\\ 6,\\ 8$. Kva er rett?",
+   "alternativ": [
+    {
+     "tekst": "Dei har same gjennomsnitt, men B har større spreiing.",
+     "rett": true
+    },
+    {
+     "tekst": "Dei er like, fordi gjennomsnittet er det same.",
+     "misoppfatning": "At to datasett med same gjennomsnitt er like. Variasjonsbreidda er $0$ i A og $8$ i B."
+    },
+    {
+     "tekst": "B har høgast gjennomsnitt, fordi det har det største talet.",
+     "misoppfatning": "At den største verdien bestemmer gjennomsnittet. Begge har gjennomsnitt $4$."
+    },
+    {
+     "tekst": "Begge har spreiing $4$, fordi gjennomsnittet er $4$.",
+     "misoppfatning": "At spreiinga er det same som gjennomsnittet. Spreiinga seier kor langt frå kvarandre tala ligg."
+    }
+   ],
+   "forklaring": "Begge har gjennomsnitt $4$. Variasjonsbreidda er $0$ i A og $8 - 0 = 8$ i B."
+  },
+  {
+   "id": "s10",
+   "tema": "statistikk",
+   "node": "2P/spreiingsmaal",
+   "del": 1,
+   "kritisk_aspekt": "Variasjonsbreidda er største verdi minus minste verdi.",
+   "stamme": "Kva er variasjonsbreidda til $12,\\ 5,\\ 19,\\ 8,\\ 14$?",
+   "alternativ": [
+    {
+     "tekst": "$14$",
+     "rett": true
+    },
+    {
+     "tekst": "$2$",
+     "misoppfatning": "At ein tek siste minus første tal i lista. Ein tek største minus minste verdi."
+    },
+    {
+     "tekst": "$12$",
+     "misoppfatning": "At variasjonsbreidda er midtverdien. $12$ er medianen."
+    },
+    {
+     "tekst": "$19$",
+     "misoppfatning": "At variasjonsbreidda er den største verdien. Ein må trekkje frå den minste."
+    }
+   ],
+   "forklaring": "$19 - 5 = 14$."
+  },
+  {
+   "id": "s11",
+   "tema": "statistikk",
+   "node": "2P/kvartilar",
+   "del": 1,
+   "kritisk_aspekt": "Kvartilbreidda er $Q_3 - Q_1$, spreiinga i den midtre halvdelen.",
+   "stamme": "Tala $2,\\ 3,\\ 5,\\ 6,\\ 8,\\ 9,\\ 11,\\ 14$ står sorterte. Kva er kvartilbreidda?",
+   "alternativ": [
+    {
+     "tekst": "$6$",
+     "rett": true
+    },
+    {
+     "tekst": "$12$",
+     "misoppfatning": "At kvartilbreidda er det same som variasjonsbreidda. $12$ er variasjonsbreidda."
+    },
+    {
+     "tekst": "$7$",
+     "misoppfatning": "At kvartilbreidda er medianen. $7$ er medianen."
+    },
+    {
+     "tekst": "$10$",
+     "misoppfatning": "At kvartilbreidda er øvre kvartil. Ein må trekkje frå nedre kvartil."
+    }
+   ],
+   "forklaring": "Nedre halvdel $2,\\ 3,\\ 5,\\ 6$ gir $Q_1 = 4$. Øvre halvdel $8,\\ 9,\\ 11,\\ 14$ gir $Q_3 = 10$. $Q_3 - Q_1 = 6$."
+  },
+  {
+   "id": "s12",
+   "tema": "statistikk",
+   "node": "2P/standardavvik",
+   "del": 1,
+   "kritisk_aspekt": "Standardavviket seier noko om spreiinga, ikkje om kor store verdiane er.",
+   "stamme": "To klassar har same gjennomsnitt på ein prøve. Klasse A har standardavvik $0{,}6$, og klasse B har standardavvik $1{,}4$. Kva er rett?",
+   "alternativ": [
+    {
+     "tekst": "Karakterane i B er meir spreidde enn i A.",
+     "rett": true
+    },
+    {
+     "tekst": "B har betre karakterar enn A.",
+     "misoppfatning": "At eit stort standardavvik betyr at verdiane er store. Det seier berre noko om spreiinga."
+    },
+    {
+     "tekst": "Karakterane i A er meir spreidde, fordi standardavviket er mindre.",
+     "misoppfatning": "At lite standardavvik betyr stor spreiing. Det er motsett: lite standardavvik betyr tett samla verdiar."
+    },
+    {
+     "tekst": "Klasse B har fleire elevar enn klasse A.",
+     "misoppfatning": "At standardavviket seier kor mange det er. Det seier kor spreidde verdiane er."
+    }
+   ],
+   "forklaring": "Større standardavvik betyr at verdiane ligg lenger frå gjennomsnittet. B har mest spreiing."
+  },
+  {
+   "id": "s13",
+   "tema": "statistikk",
+   "node": "2P/statistikk-digitalt",
+   "del": 2,
+   "kritisk_aspekt": "Rekneark har innebygde funksjonar for sentralmål og spreiingsmål.",
+   "stamme": "Du har $30$ målingar i cellene `A2` til `A31` i eit rekneark. Kva formel gir gjennomsnittet?",
+   "alternativ": [
+    {
+     "tekst": "`=GJENNOMSNITT(A2:A31)`",
+     "rett": true
+    },
+    {
+     "tekst": "`=SUMMER(A2:A31)`",
+     "misoppfatning": "At summen er gjennomsnittet. Summen må delast på talet på målingar."
+    },
+    {
+     "tekst": "`=MEDIAN(A2:A31)`",
+     "misoppfatning": "At medianen og gjennomsnittet er det same."
+    },
+    {
+     "tekst": "`=GJENNOMSNITT(A2:A31)/30`",
+     "misoppfatning": "At ein må dele på talet på målingar etter `GJENNOMSNITT`. Funksjonen har alt delt."
+    }
+   ],
+   "forklaring": "`GJENNOMSNITT` summerer og deler på talet på målingar.",
+   "utlei": false
+  },
+  {
+   "id": "s14",
+   "tema": "statistikk",
+   "node": "2P/samanlikne-datasett",
+   "del": 1,
+   "kritisk_aspekt": "Ein samanliknar både sentralmål og spreiingsmål.",
+   "stamme": "To løparar har sprunge $100$ m ti gonger. Løpar A: gjennomsnitt $12{,}1$ s, standardavvik $0{,}2$ s. Løpar B: gjennomsnitt $12{,}0$ s, standardavvik $0{,}9$ s. Kva er den beste samanlikninga?",
+   "alternativ": [
+    {
+     "tekst": "B er litt raskare i snitt, men A er mykje jamnare.",
+     "rett": true
+    },
+    {
+     "tekst": "B er best, fordi gjennomsnittet er lågast.",
+     "misoppfatning": "At det er nok å samanlikne gjennomsnitt. Då overser ein spreiinga."
+    },
+    {
+     "tekst": "A er raskast, fordi standardavviket er lågast.",
+     "misoppfatning": "At standardavviket seier kor rask løparen er. Det seier kor jamn løparen er."
+    },
+    {
+     "tekst": "Dei er like gode, fordi gjennomsnitta er nesten like.",
+     "misoppfatning": "At same gjennomsnitt betyr like datasett. Spreiinga er svært ulik."
+    }
+   ],
+   "forklaring": "Gjennomsnittet seier kven som er raskast i snitt (B). Standardavviket seier kven som er jamnast (A)."
+  },
+  {
+   "id": "s15",
+   "tema": "statistikk",
+   "node": "2P/gruppert-materiale",
+   "del": 1,
+   "kritisk_aspekt": "Midten i klassen står som representant for alle verdiane i han.",
+   "stamme": "Høgder er gruppert i klassar. Kva verdi brukar du for klassen $[160, 170\\rangle$ når du reknar ut gjennomsnittet?",
+   "alternativ": [
+    {
+     "tekst": "$165$",
+     "rett": true
+    },
+    {
+     "tekst": "$160$",
+     "misoppfatning": "At nedre klassegrense representerer klassen. Ein brukar midtpunktet."
+    },
+    {
+     "tekst": "$170$",
+     "misoppfatning": "At øvre klassegrense representerer klassen. Ein brukar midtpunktet."
+    },
+    {
+     "tekst": "$330$",
+     "misoppfatning": "At ein summerer grensene. Ein må dele summen på $2$."
+    }
+   ],
+   "forklaring": "Klassemidtpunktet er $\\frac{160 + 170}{2} = 165$."
+  },
+  {
+   "id": "s16",
+   "tema": "statistikk",
+   "node": "2P/histogram",
+   "del": 1,
+   "kritisk_aspekt": "I eit histogram viser arealet av søyla kor mange observasjonar klassen har.",
+   "stamme": "I eit histogram har klassane ulik breidd. Kva viser kor mange observasjonar det er i ein klasse?",
+   "alternativ": [
+    {
+     "tekst": "Arealet av søyla.",
+     "rett": true
+    },
+    {
+     "tekst": "Høgda på søyla.",
+     "misoppfatning": "At høgda alltid er frekvensen. Ved ulik klassebreidd er det arealet som viser frekvensen."
+    },
+    {
+     "tekst": "Breidda på søyla.",
+     "misoppfatning": "At breidda viser frekvensen. Breidda er klassebreidda."
+    },
+    {
+     "tekst": "Høgda delt på breidda.",
+     "misoppfatning": "At ein deler høgda på breidda. Det er frekvensen som blir delt på breidda for å finne høgda."
+    }
+   ],
+   "forklaring": "Areal = klassebreidd $\\cdot$ høgd. Høgda er frekvensen delt på klassebreidda.",
+   "utlei": false
+  },
+  {
+   "id": "s17",
+   "tema": "statistikk",
+   "node": "2P/gjennomsnitt-gruppert",
+   "del": 1,
+   "kritisk_aspekt": "Gong kvart klassemidtpunkt med frekvensen og del på talet på observasjonar.",
+   "stamme": "Tabellen viser kor mange minutt $20$ elevar brukar på skulevegen. Kva er gjennomsnittet?",
+   "tabell": {
+    "hovud": [
+     "Minutt",
+     "$[0, 10\\rangle$",
+     "$[10, 20\\rangle$",
+     "$[20, 30\\rangle$"
+    ],
+    "rader": [
+     [
+      "Frekvens",
+      "$4$",
+      "$10$",
+      "$6$"
+     ]
+    ]
+   },
+   "alternativ": [
+    {
+     "tekst": "$16$ minutt",
+     "rett": true
+    },
+    {
+     "tekst": "$106{,}7$ minutt",
+     "misoppfatning": "At ein deler på talet på klassar. Ein deler på talet på observasjonar, $n = 20$."
+    },
+    {
+     "tekst": "$15$ minutt",
+     "misoppfatning": "At gjennomsnittet er midtpunktet i midtklassen. Frekvensane må vere med."
+    },
+    {
+     "tekst": "$6{,}67$ minutt",
+     "misoppfatning": "At ein reknar gjennomsnittet av frekvensane. Det er minutta som skal ha gjennomsnitt."
+    }
+   ],
+   "forklaring": "$5 \\cdot 4 + 15 \\cdot 10 + 25 \\cdot 6 = 320$. $\\frac{320}{20} = 16$ minutt."
+  },
+  {
+   "id": "s18",
+   "tema": "statistikk",
+   "node": "2P/median-gruppert",
+   "del": 1,
+   "kritisk_aspekt": "Finn klassen der kumulativ frekvens passerer halvparten, og rekn ut kvar i klassen midten ligg.",
+   "stamme": "Tabellen viser kor mange minutt $10$ elevar brukar på leksene. Kva er den tilnærma medianen?",
+   "tabell": {
+    "hovud": [
+     "Minutt",
+     "$[0, 10\\rangle$",
+     "$[10, 20\\rangle$",
+     "$[20, 30\\rangle$"
+    ],
+    "rader": [
+     [
+      "Frekvens",
+      "$2$",
+      "$4$",
+      "$4$"
+     ]
+    ]
+   },
+   "alternativ": [
+    {
+     "tekst": "$17{,}5$ minutt",
+     "rett": true
+    },
+    {
+     "tekst": "$15$ minutt",
+     "misoppfatning": "At medianen er midtpunktet i medianklassen. Det stemmer berre når halvparten av klassen ligg under midtpunktet."
+    },
+    {
+     "tekst": "$5$ minutt",
+     "misoppfatning": "At $\\frac{n}{2} = 5$ er medianen. $5$ er plassnummeret, ikkje verdien."
+    },
+    {
+     "tekst": "$17$ minutt",
+     "misoppfatning": "At medianen og gjennomsnittet er det same. $17$ er gjennomsnittet."
+    }
+   ],
+   "forklaring": "Kumulativ frekvens: $2,\\ 6,\\ 10$. Midten (observasjon $5$) ligg i $[10, 20\\rangle$, $3$ av $4$ inn i klassen: $10 + \\frac{3}{4} \\cdot 10 = 17{,}5$."
+  },
+  {
+   "id": "d01",
+   "tema": "datasett",
+   "node": "2P/statistisk-sporsmaal",
+   "del": 1,
+   "kritisk_aspekt": "Spørsmålet seier kven og kva som blir målt, og svaret varierer.",
+   "stamme": "Kva for eit av desse er eit statistisk spørsmål?",
+   "alternativ": [
+    {
+     "tekst": "Kor mange timar søv elevane på skulen vår per natt?",
+     "rett": true
+    },
+    {
+     "tekst": "Kor gamal er rektoren på skulen vår i dag?",
+     "misoppfatning": "At alle spørsmål om tal er statistiske. Her finst berre eitt svar, og det varierer ikkje."
+    },
+    {
+     "tekst": "Er det lurt at elevane på skulen vår søv lenge før ein prøve?",
+     "misoppfatning": "At eit spørsmål om meining er statistisk. Det måler ingenting, og ein kan ikkje svare med tal."
+    },
+    {
+     "tekst": "Kva er det beste ein kan gjere for å sove godt kvar einaste natt?",
+     "misoppfatning": "At eit spørsmål utan kven og kva som blir målt er statistisk. Ein må seie kven og kva ein måler."
+    }
+   ],
+   "forklaring": "Eit statistisk spørsmål seier kven (elevane på skulen) og kva som blir målt (timar søvn), og svaret varierer frå elev til elev."
+  },
+  {
+   "id": "d02",
+   "tema": "datasett",
+   "node": "2P/statistisk-undersoking",
+   "del": 1,
+   "kritisk_aspekt": "Utvalet må likne på dei ein vil seie noko om.",
+   "stamme": "Ein vil finne ut kor mykje skjermtid elevane på ein skule har. Kva utval er best?",
+   "alternativ": [
+    {
+     "tekst": "$30$ elevar som er trekte tilfeldig frå elevlista",
+     "rett": true
+    },
+    {
+     "tekst": "Alle $200$ elevane på spelkurset i valfaget",
+     "misoppfatning": "At eit stort utval alltid er godt. Utvalet må likne på alle elevane, og spelkurset gjer det ikkje."
+    },
+    {
+     "tekst": "Dei elevane som svarer på ei lenkje som blir lagd ut på skulen si nettside",
+     "misoppfatning": "At frivillig svar gir eit godt utval. Dei som vel å svare, liknar ofte ikkje på dei andre."
+    },
+    {
+     "tekst": "Dei $30$ første elevane som kjem inn i kantina etter at siste time er slutt",
+     "misoppfatning": "At det er nok å velje dei som er lette å nå. Då kan utvalet bli skeivt, og alle får ikkje same sjanse."
+    }
+   ],
+   "forklaring": "Eit tilfeldig utval gir alle elevane same sjanse til å kome med, så utvalet likner på heile skulen. Eit stort eller lettvint utval kan vere skeivt."
+  },
+  {
+   "id": "d03",
+   "tema": "datasett",
+   "node": "2P/statistisk-undersoking",
+   "del": 1,
+   "kritisk_aspekt": "Rekkjefølgja er planleggje, samle inn, ordne og presentere.",
+   "stamme": "Ein klasse skal gjere ei undersøking om skuleveg. Kva er rett rekkjefølgje?",
+   "alternativ": [
+    {
+     "tekst": "Planleggje, samle inn, ordne og så presentere",
+     "rett": true
+    },
+    {
+     "tekst": "Samle inn, planleggje, ordne og presentere",
+     "misoppfatning": "At ein kan byrje med å samle inn. Utan plan veit ein ikkje kven ein skal spørje eller kva ein skal måle."
+    },
+    {
+     "tekst": "Planleggje, samle inn, presentere og så ordne",
+     "misoppfatning": "At ein presenterer før dataa er ordna. Først må tala sorterast, så kan ein lage tabell og diagram."
+    },
+    {
+     "tekst": "Ordne, planleggje, samle inn og så presentere",
+     "misoppfatning": "At ein kan ordne før ein har samla inn. Ein kan ikkje ordne data ein ikkje har."
+    }
+   ],
+   "forklaring": "Først planlegg ein spørsmål og utval. Så samlar ein inn, ordnar tala, og til slutt presenterer ein resultatet."
+  },
+  {
+   "id": "d04",
+   "tema": "datasett",
+   "node": "2P/finne-data",
+   "del": 1,
+   "kritisk_aspekt": "Ei kjelde er påliteleg når ho seier kven som samla inn tala, når og korleis.",
+   "stamme": "Du skal bruke tal om bruk av kollektivtransport. Kva kjelde er mest påliteleg?",
+   "alternativ": [
+    {
+     "tekst": "Ein rapport som oppgir kven som samla inn tala, når og korleis",
+     "rett": true
+    },
+    {
+     "tekst": "Ei nettside med mange delingar og likar, men utan opplysning om kven som står bak",
+     "misoppfatning": "At mange delingar gjer tala sikre. Popularitet seier ikkje kven som samla inn, når eller korleis."
+    },
+    {
+     "tekst": "Ein tabell med pene diagram, men utan kjelde eller årstal",
+     "misoppfatning": "At pen framstilling og mange tal er nok. Utan kjelde og årstal kan ein ikkje sjekke tala."
+    },
+    {
+     "tekst": "Eit innlegg der skribenten er heilt sikker på tala, men ikkje seier kvar dei kjem frå",
+     "misoppfatning": "At det held at nokon er sikker. Ei kjelde må seie kven, når og korleis, ikkje berre at ho har rett."
+    }
+   ],
+   "forklaring": "Ei påliteleg kjelde seier kven som samla inn tala, når dei vart samla inn, og korleis. Då kan ein vurdere dei."
+  },
+  {
+   "id": "d05",
+   "tema": "datasett",
+   "node": "2P/finne-data",
+   "del": 1,
+   "kritisk_aspekt": "Tal kan berre samanliknast når dei måler det same på same måte.",
+   "stamme": "Tabellen viser kor mange elevar som tek buss til skulen. Kva skule har størst del som tek buss?",
+   "tabell": {
+    "hovud": [
+     "Skule",
+     "Elevar i alt",
+     "Tek buss"
+    ],
+    "rader": [
+     [
+      "A",
+      "$200$",
+      "$40$"
+     ],
+     [
+      "B",
+      "$400$",
+      "$60$"
+     ]
+    ]
+   },
+   "alternativ": [
+    {
+     "tekst": "Skule A, fordi $20\\,\\%$ er meir enn $15\\,\\%$",
+     "rett": true
+    },
+    {
+     "tekst": "Skule B, fordi $60$ er fleire enn $40$",
+     "misoppfatning": "At ein kan samanlikne talet på elevar direkte. Skulane har ulikt tal på elevar, så ein må samanlikne delen."
+    },
+    {
+     "tekst": "Like stor del, fordi skilnaden mellom tala er lik",
+     "misoppfatning": "At ein kan samanlikne ved å sjå på skilnaden mellom dei to tala. Del er $40$ av $200$ og $60$ av $400$."
+    }
+   ],
+   "forklaring": "Skule A: $\\frac{40}{200} = 20\\,\\%$. Skule B: $\\frac{60}{400} = 15\\,\\%$. Delen er størst på skule A."
+  },
+  {
+   "id": "d06",
+   "tema": "datasett",
+   "node": "2P/velje-diagram",
+   "del": 1,
+   "kritisk_aspekt": "Søyle samanliknar, sektor viser delar av ein heilskap, linje viser utvikling over tid.",
+   "stamme": "Du vil vise korleis skjermtida til ein elev har endra seg kvar veke gjennom eit halvt år. Kva diagram passar best?",
+   "alternativ": [
+    {
+     "tekst": "Linjediagram med veker langs aksen",
+     "rett": true
+    },
+    {
+     "tekst": "Sektordiagram med ein sektor per veke",
+     "misoppfatning": "At sektordiagram kan vise utvikling. Det viser delar av ein heilskap, ikkje korleis noko endrar seg over tid."
+    },
+    {
+     "tekst": "Søylediagram med berre snittet",
+     "misoppfatning": "At ei samla søyle viser endring. Éi søyle skjuler alle vekeverdiane og viser ingen utvikling."
+    },
+    {
+     "tekst": "Ingen diagram passar for så mange veker",
+     "misoppfatning": "At tal over tid ikkje kan teiknast. Linjediagram er laga for å vise utvikling over tid."
+    }
+   ],
+   "forklaring": "Utvikling over tid blir vist med eit linjediagram. Sektor viser delar av ein heilskap, og søyle samanliknar kategoriar."
+  },
+  {
+   "id": "d07",
+   "tema": "datasett",
+   "node": "2P/velje-diagram",
+   "del": 1,
+   "kritisk_aspekt": "Ein avkorta akse gjer små skilnader store.",
+   "stamme": "Eit søylediagram viser straumforbruk i to månader: $8\\,000$ og $8\\,200$ kWh. Den loddrette aksen startar på $7\\,900$. Søyla for $8\\,200$ ser mange gonger høgare ut. Kva er rett?",
+   "alternativ": [
+    {
+     "tekst": "Skilnaden ser større ut enn han er i røynda",
+     "rett": true
+    },
+    {
+     "tekst": "Søyla for $8\\,200$ er mange gonger høgare i røynda",
+     "misoppfatning": "At høgda på søylene viser forholdet mellom tala. Ein avkorta akse gjer at forholdet ser mykje større ut enn det er."
+    },
+    {
+     "tekst": "Skilnaden er like stor som han ser ut",
+     "misoppfatning": "At eit diagram alltid viser skilnader nøyaktig. Når aksen ikkje startar på $0$, blir skilnaden overdriven."
+    },
+    {
+     "tekst": "Tala i diagrammet må vere feil",
+     "misoppfatning": "At ulik høgd tyder at tala er feil. Tala kan stemme, men aksen er avkorta og gir eit skeivt inntrykk."
+    }
+   ],
+   "forklaring": "Skilnaden er berre $200$ kWh av $8\\,000$, altså $2{,}5\\,\\%$. Aksen startar på $7\\,900$, så skilnaden ser stor ut."
+  },
+  {
+   "id": "d08",
+   "tema": "datasett",
+   "node": "2P/presentere-funn",
+   "del": 1,
+   "kritisk_aspekt": "Konklusjonen seier berre det tala viser, ikkje kvifor.",
+   "stamme": "I ei undersøking av $100$ elevar på ein skule har dei som søv mest, høgast karakterar. Kva konklusjon følgjer av tala?",
+   "alternativ": [
+    {
+     "tekst": "Søvn og karakterar heng saman hos desse elevane",
+     "rett": true
+    },
+    {
+     "tekst": "Meir søvn gir betre karakterar for alle elevar i landet",
+     "misoppfatning": "At ein kan overføre funnet til alle. Undersøkinga gjeld berre dei $100$ elevane."
+    },
+    {
+     "tekst": "Dårlege karakterar gjer at elevane søv mindre",
+     "misoppfatning": "At ein kan seie kva som er årsaka. Tala viser ein samanheng, ikkje kva som gjer kva."
+    },
+    {
+     "tekst": "Elevane bør sove lenger for å få betre karakterar",
+     "misoppfatning": "At samanheng betyr at meir søvn gir betre karakterar. Tala viser ikkje kvifor."
+    }
+   ],
+   "forklaring": "Tala viser at søvn og karakterar følgjest ad i utvalet. Dei viser ikkje årsak, og dei gjeld ikkje alle elevar."
+  },
+  {
+   "id": "g01",
+   "tema": "geometri",
+   "node": "2P/omkrets-og-areal",
+   "del": 1,
+   "kritisk_aspekt": "Høgda står normalt på grunnlinja. Ho er ikkje den skrå sida.",
+   "stamme": "Ein trekant har grunnlinje $10$ cm. Høgda er $12$ cm, og den skrå sida er $13$ cm. Kva er arealet?",
+   "figur": {
+    "type": "trekant",
+    "alt": "Trekant med grunnlinje 10 cm, høgd 12 cm og ei skrå side på 13 cm.",
+    "maal": {
+     "grunnlinje": "10 cm",
+     "hogd": "12 cm",
+     "venstre": "13 cm"
+    }
+   },
+   "alternativ": [
+    {
+     "tekst": "$60\\ \\text{cm}^2$",
+     "rett": true
+    },
+    {
+     "tekst": "$65\\ \\text{cm}^2$",
+     "misoppfatning": "At den skrå sida er høgda. Då reknar ein $\\frac{10 \\cdot 13}{2} = 65$, men høgda står normalt på grunnlinja og er $12$ cm."
+    },
+    {
+     "tekst": "$120\\ \\text{cm}^2$",
+     "misoppfatning": "At arealet av ein trekant er grunnlinje gonga med høgd. Ein gløymer å dele på $2$: $10 \\cdot 12 = 120$."
+    },
+    {
+     "tekst": "$130\\ \\text{cm}^2$",
+     "misoppfatning": "At ein kan gonge grunnlinja med den skrå sida og ikkje dele på $2$. Høgda er $12$ cm, ikkje $13$ cm."
+    }
+   ],
+   "forklaring": "Høgda står normalt på grunnlinja og er $12$ cm. $A = \\frac{10 \\cdot 12}{2} = 60\\ \\text{cm}^2$."
+  },
+  {
+   "id": "g02",
+   "tema": "geometri",
+   "node": "2P/omkrets-og-areal",
+   "del": 1,
+   "kritisk_aspekt": "Omkrets er lengda rundt. Areal er flata inni.",
+   "stamme": "Ei tomt er eit rektangel på $12$ m $\\cdot$ $7$ m. Du skal setje opp gjerde heilt rundt. Kor mange meter gjerde trengst?",
+   "figur": {
+    "type": "rektangel",
+    "alt": "Rektangel med breidd 12 m og høgd 7 m.",
+    "maal": {
+     "breidd": "12 m",
+     "hogd": "7 m"
+    }
+   },
+   "alternativ": [
+    {
+     "tekst": "$38$ m",
+     "rett": true
+    },
+    {
+     "tekst": "$84$ m",
+     "misoppfatning": "At ein skal rekne arealet. Gjerde går rundt kanten, så ein treng omkrets: $2 \\cdot 12 + 2 \\cdot 7$."
+    },
+    {
+     "tekst": "$19$ m",
+     "misoppfatning": "At det held å leggje saman breidd og høgd. Då har ein berre halve omkretsen, for rektangelet har fire sider."
+    },
+    {
+     "tekst": "$31$ m",
+     "misoppfatning": "At ein kan hoppe over ei side. Alle fire sidene må med: $12 + 7 + 12 + 7$."
+    }
+   ],
+   "forklaring": "Gjerdet går rundt heile kanten: $O = 2 \\cdot 12 + 2 \\cdot 7 = 24 + 14 = 38$ m."
+  },
+  {
+   "id": "g03",
+   "tema": "geometri",
+   "node": "2P/samansette-figurar",
+   "del": 1,
+   "kritisk_aspekt": "Omkrets er berre kanten utanpå. Delelinjer tel ikkje.",
+   "stamme": "Ei L-forma tomt har sidene $8$ m, $6$ m, $4$ m og $3$ m, som vist. Kva er omkretsen?",
+   "figur": {
+    "type": "lform",
+    "alt": "L-form med botn 8 m, venstre side 6 m, topp 4 m og høgre side 3 m.",
+    "maal": {
+     "botn": "8 m",
+     "venstre": "6 m",
+     "topp": "4 m",
+     "hogre": "3 m"
+    }
+   },
+   "alternativ": [
+    {
+     "tekst": "$28$ m",
+     "rett": true
+    },
+    {
+     "tekst": "$32$ m",
+     "misoppfatning": "At ein tek med ei delelinje når ein deler figuren i to rektangel. Delelinja ligg inni figuren og er ikkje kant."
+    },
+    {
+     "tekst": "$21$ m",
+     "misoppfatning": "At ein berre legg saman dei fire målte sidene. Dei to sidene som ikkje er målte, $4$ m og $3$ m, må òg med."
+    },
+    {
+     "tekst": "$36$ m",
+     "misoppfatning": "At ein reknar arealet i staden for omkretsen. $8 \\cdot 6 - 4 \\cdot 3 = 36$ er arealet i kvadratmeter."
+    }
+   ],
+   "forklaring": "Kanten er $8 + 6 + 4 + 3 + 4 + 3 = 28$ m. Same svar får ein frå eit rektangel på $8 \\cdot 6$: $2 \\cdot 8 + 2 \\cdot 6 = 28$ m."
+  },
+  {
+   "id": "g04",
+   "tema": "geometri",
+   "node": "2P/sirkel",
+   "del": 1,
+   "kritisk_aspekt": "Radius er halve diameteren. Arealformelen brukar radius.",
+   "stamme": "Ein sirkel har diameter $10$ cm. Kva er arealet?",
+   "figur": {
+    "type": "sirkel",
+    "alt": "Sirkel med diameter 10 cm.",
+    "maal": {
+     "diameter": "10 cm"
+    }
+   },
+   "alternativ": [
+    {
+     "tekst": "$25\\pi\\ \\text{cm}^2$",
+     "rett": true
+    },
+    {
+     "tekst": "$100\\pi\\ \\text{cm}^2$",
+     "misoppfatning": "At ein kan setje diameteren inn i $\\pi r^2$. Då får ein $\\pi \\cdot 10^2$, men radius er $5$ cm."
+    },
+    {
+     "tekst": "$10\\pi\\ \\text{cm}^2$",
+     "misoppfatning": "At ein bruker omkretsformelen $2\\pi r$ når ein skal finne areal. Areal er $\\pi r^2$."
+    },
+    {
+     "tekst": "$5\\pi\\ \\text{cm}^2$",
+     "misoppfatning": "At ein gongar $\\pi$ med radius utan å kvadrere. Radius skal gongast med seg sjølv: $5 \\cdot 5 = 25$."
+    }
+   ],
+   "forklaring": "Radius er $5$ cm. $A = \\pi r^2 = \\pi \\cdot 5^2 = 25\\pi\\ \\text{cm}^2$."
+  },
+  {
+   "id": "g05",
+   "tema": "geometri",
+   "node": "2P/sirkel",
+   "del": 1,
+   "kritisk_aspekt": "Dobbel radius gir dobbel omkrets, men fire gonger så stort areal.",
+   "stamme": "Ein sirkel har radius $3$ cm. Ein ny sirkel har dobbel så stor radius. Kva er arealet av den nye sirkelen?",
+   "alternativ": [
+    {
+     "tekst": "$36\\pi\\ \\text{cm}^2$",
+     "rett": true
+    },
+    {
+     "tekst": "$18\\pi\\ \\text{cm}^2$",
+     "misoppfatning": "At dobbel radius gir dobbelt areal. Radius står i andre potens, så arealet blir fire gonger så stort."
+    },
+    {
+     "tekst": "$12\\pi\\ \\text{cm}^2$",
+     "misoppfatning": "At ein finn omkretsen $2\\pi \\cdot 6$ i staden for arealet. Omkretsen vaks dobbelt, men arealet vaks fire gonger."
+    },
+    {
+     "tekst": "$144\\pi\\ \\text{cm}^2$",
+     "misoppfatning": "At den nye diameteren på $12$ cm kan setjast inn i $\\pi r^2$. Den nye radien er $6$ cm."
+    }
+   ],
+   "forklaring": "Ny radius er $6$ cm. $A = \\pi \\cdot 6^2 = 36\\pi\\ \\text{cm}^2$, fire gonger så mykje som $9\\pi$."
+  },
+  {
+   "id": "g06",
+   "tema": "geometri",
+   "node": "2P/pytagoras",
+   "del": 1,
+   "kritisk_aspekt": "Ukjend hypotenus: legg saman kvadrata. Ukjend katet: trekk frå.",
+   "stamme": "Ein stige er $13$ m lang og står $5$ m frå ein vegg. Kor høgt oppe på veggen når stigen?",
+   "figur": {
+    "type": "rettvinkla",
+    "alt": "Rettvinkla trekant med vassrett katet 5 m, hypotenus 13 m og ukjend loddrett katet x.",
+    "maal": {
+     "vassrett": "5 m",
+     "hypotenus": "13 m",
+     "loddrett": "x"
+    }
+   },
+   "alternativ": [
+    {
+     "tekst": "$12$ m",
+     "rett": true
+    },
+    {
+     "tekst": "$\\sqrt{194}$ m",
+     "misoppfatning": "At ein alltid legg saman kvadrata. Her er hypotenusen kjend, så ein må trekkje $5^2$ frå $13^2$."
+    },
+    {
+     "tekst": "$8$ m",
+     "misoppfatning": "At ein kan trekkje lengdene frå kvarandre utan å kvadrere. Det er kvadrata som skal trekkjast frå: $169 - 25$."
+    },
+    {
+     "tekst": "$144$ m",
+     "misoppfatning": "At ein gløymer å ta kvadratrota til slutt. $x^2 = 144$, så $x = 12$."
+    }
+   ],
+   "forklaring": "Stigen er hypotenusen. $x^2 = 13^2 - 5^2 = 169 - 25 = 144$, så $x = 12$ m."
+  },
+  {
+   "id": "g07",
+   "tema": "geometri",
+   "node": "2P/pytagoras",
+   "del": 1,
+   "kritisk_aspekt": "Hypotenusen er den lengste sida og ligg mot den rette vinkelen.",
+   "stamme": "Ein trekant er rettvinkla og har sidene $8$ cm, $15$ cm og $17$ cm. Kva for ei likning stemmer?",
+   "alternativ": [
+    {
+     "tekst": "$8^2 + 15^2 = 17^2$",
+     "rett": true
+    },
+    {
+     "tekst": "$8^2 + 17^2 = 15^2$",
+     "misoppfatning": "At ein kan velje kva side som er hypotenus. Hypotenusen er den lengste sida, $17$ cm, og står åleine."
+    },
+    {
+     "tekst": "$15^2 + 17^2 = 8^2$",
+     "misoppfatning": "At den korte sida kan vere hypotenus. Den ligg mot den minste vinkelen, ikkje mot den rette."
+    },
+    {
+     "tekst": "$8 + 15 = 17$",
+     "misoppfatning": "At ein legg saman sidene utan å kvadrere. Då får ein $23$, ikkje $17$. Det er kvadrata som skal leggjast saman."
+    }
+   ],
+   "forklaring": "Hypotenusen er den lengste sida, $17$ cm. $8^2 + 15^2 = 64 + 225 = 289 = 17^2$."
+  },
+  {
+   "id": "g08",
+   "tema": "geometri",
+   "node": "2P/volum",
+   "del": 1,
+   "kritisk_aspekt": "Volum er arealet av grunnflata gonga med høgda.",
+   "stamme": "Ei sylinderforma boks har radius $3$ cm og høgd $10$ cm. Kva er volumet?",
+   "figur": {
+    "type": "sylinder",
+    "alt": "Sylinder med radius 3 cm og høgd 10 cm.",
+    "maal": {
+     "radius": "r = 3 cm",
+     "hogd": "10 cm"
+    }
+   },
+   "alternativ": [
+    {
+     "tekst": "$90\\pi\\ \\text{cm}^3$",
+     "rett": true
+    },
+    {
+     "tekst": "$30\\pi\\ \\text{cm}^3$",
+     "misoppfatning": "At ein kan gonge $\\pi$, radius og høgd. Grunnflata er $\\pi r^2$, og radius skal gongast med seg sjølv."
+    },
+    {
+     "tekst": "$360\\pi\\ \\text{cm}^3$",
+     "misoppfatning": "At ein bruker diameteren $6$ cm i staden for radius i grunnflata. Då blir grunnflata $\\pi \\cdot 6^2$."
+    },
+    {
+     "tekst": "$9\\pi\\ \\text{cm}^3$",
+     "misoppfatning": "At volumet er det same som grunnflata. Ein gløymer å gonge arealet av grunnflata med høgda."
+    }
+   ],
+   "forklaring": "Grunnflata er $G = \\pi \\cdot 3^2 = 9\\pi\\ \\text{cm}^2$. $V = G \\cdot h = 9\\pi \\cdot 10 = 90\\pi\\ \\text{cm}^3$."
+  },
+  {
+   "id": "g09",
+   "tema": "geometri",
+   "node": "2P/volum",
+   "del": 2,
+   "kritisk_aspekt": "Ein kubikkdesimeter er ein liter, og ein kubikkmeter er $1000$ liter.",
+   "stamme": "Eit basseng er $5$ m langt, $3$ m breitt og $1{,}2$ m djupt. Kor mange liter vatn går det i bassenget når det er fullt?",
+   "figur": {
+    "type": "prisme",
+    "alt": "Basseng som eit prisme med lengd 5 m, breidd 3 m og høgd 1,2 m.",
+    "maal": {
+     "lengd": "5 m",
+     "breidd": "3 m",
+     "hogd": "1,2 m"
+    }
+   },
+   "alternativ": [
+    {
+     "tekst": "$18\\,000$ liter",
+     "rett": true
+    },
+    {
+     "tekst": "$1\\,800$ liter",
+     "misoppfatning": "At $1\\ \\text{m}^3$ er $100$ liter fordi $1\\ \\text{m} = 100\\ \\text{cm}$. Ein kubikkmeter er $1000$ liter."
+    },
+    {
+     "tekst": "$18$ liter",
+     "misoppfatning": "At volumet i kubikkmeter er det same som talet på liter. Ein må gonge med $1000$."
+    },
+    {
+     "tekst": "$180\\,000$ liter",
+     "misoppfatning": "At $1\\ \\text{m}^3$ er $10\\,000$ liter. Ein kubikkmeter er $1000$ liter."
+    }
+   ],
+   "forklaring": "$V = 5 \\cdot 3 \\cdot 1{,}2 = 18\\ \\text{m}^3$. Sidan $1\\ \\text{m}^3 = 1000$ liter, er det $18 \\cdot 1000 = 18\\,000$ liter."
+  },
+  {
+   "id": "g10",
+   "tema": "geometri",
+   "node": "2P/kjegle-pyramide-kule",
+   "del": 1,
+   "kritisk_aspekt": "Bruk høgda rett opp, ikkje den skrå sidekanten.",
+   "stamme": "Ei kjegle har radius $3$ cm, høgd $4$ cm og sidekant $5$ cm. Volumet er $V = \\frac{\\pi r^2 h}{3}$. Kva er volumet?",
+   "figur": {
+    "type": "kjegle",
+    "alt": "Kjegle med radius 3 cm, høgd 4 cm og sidekant 5 cm.",
+    "maal": {
+     "radius": "r = 3 cm",
+     "hogd": "4 cm",
+     "sidekant": "5 cm"
+    }
+   },
+   "alternativ": [
+    {
+     "tekst": "$12\\pi\\ \\text{cm}^3$",
+     "rett": true
+    },
+    {
+     "tekst": "$15\\pi\\ \\text{cm}^3$",
+     "misoppfatning": "At sidekanten kan brukast som høgd. Høgda går rett opp frå midten av grunnflata og er $4$ cm."
+    },
+    {
+     "tekst": "$36\\pi\\ \\text{cm}^3$",
+     "misoppfatning": "At ein gløymer å dele på $3$. Då får ein volumet av ein sylinder med same grunnflate og høgd."
+    },
+    {
+     "tekst": "$4\\pi\\ \\text{cm}^3$",
+     "misoppfatning": "At ein ikkje kvadrerer radien. Grunnflata er $\\pi r^2 = 9\\pi$, ikkje $3\\pi$."
+    }
+   ],
+   "forklaring": "Bruk høgda $4$ cm. $V = \\frac{\\pi \\cdot 3^2 \\cdot 4}{3} = \\frac{36\\pi}{3} = 12\\pi\\ \\text{cm}^3$."
+  },
+  {
+   "id": "g11",
+   "tema": "geometri",
+   "node": "2P/formlikskap",
+   "del": 1,
+   "kritisk_aspekt": "Når lengdene blir gonga med $k$, blir arealet gonga med $k^2$.",
+   "stamme": "Eit rektangel er $4$ cm $\\cdot$ $5$ cm. Det blir forstørra til eit formlikt rektangel der alle lengder er gonga med $3$. Kva er arealet av det nye rektangelet?",
+   "figur": {
+    "type": "rektangel",
+    "alt": "Rektangel med breidd 4 cm og høgd 5 cm.",
+    "maal": {
+     "breidd": "4 cm",
+     "hogd": "5 cm"
+    }
+   },
+   "alternativ": [
+    {
+     "tekst": "$180\\ \\text{cm}^2$",
+     "rett": true
+    },
+    {
+     "tekst": "$60\\ \\text{cm}^2$",
+     "misoppfatning": "At arealet berre blir gonga med $3$. Begge sidene veks, så arealet blir gonga med $3^2 = 9$."
+    },
+    {
+     "tekst": "$540\\ \\text{cm}^2$",
+     "misoppfatning": "At arealet blir gonga med $3^3 = 27$. Det gjeld volum. Areal er todimensjonalt, så ein gongar med $3^2$."
+    },
+    {
+     "tekst": "$56\\ \\text{cm}^2$",
+     "misoppfatning": "At ein legg $3$ cm til kvar side i staden for å gonge. Då blir det $7 \\cdot 8 = 56$, men sidene skal gongast med $3$."
+    }
+   ],
+   "forklaring": "Ny breidd er $12$ cm og ny høgd er $15$ cm. $A = 12 \\cdot 15 = 180\\ \\text{cm}^2$, eller $20 \\cdot 3^2 = 180\\ \\text{cm}^2$."
+  },
+  {
+   "id": "g12",
+   "tema": "geometri",
+   "node": "2P/formlike-trekantar",
+   "del": 1,
+   "kritisk_aspekt": "Set opp forholdet mellom sider som svarar til kvarandre.",
+   "stamme": "Trekantane er formlike. Sidene på $4$ cm og $10$ cm svarar til kvarandre. Kor lang er sida $x$?",
+   "figur": {
+    "type": "formlike",
+    "alt": "To formlike trekantar. Den vesle har grunnlinje 4 cm og venstre side 6 cm. Den store har grunnlinje 10 cm og venstre side x.",
+    "maal": {
+     "liten_grunnlinje": "4 cm",
+     "liten_venstre": "6 cm",
+     "stor_grunnlinje": "10 cm",
+     "stor_venstre": "x"
+    }
+   },
+   "alternativ": [
+    {
+     "tekst": "$15$ cm",
+     "rett": true
+    },
+    {
+     "tekst": "$12$ cm",
+     "misoppfatning": "At ein legg til same tal i staden for å gonge med same tal. Grunnlinja er gonga med $2{,}5$, så $6$ skal òg gongast med $2{,}5$."
+    },
+    {
+     "tekst": "$\\frac{20}{3}$ cm",
+     "misoppfatning": "At ein set opp forholdet med sider som ikkje svarar til kvarandre: $\\frac{x}{10} = \\frac{4}{6}$. Grunnlinje skal mot grunnlinje."
+    },
+    {
+     "tekst": "$2{,}4$ cm",
+     "misoppfatning": "At ein snur brøken og deler i staden for å gonge. Den store trekanten er større, så $x$ må vere større enn $6$ cm."
+    }
+   ],
+   "forklaring": "Forholdet er $\\frac{10}{4} = 2{,}5$. $x = 6 \\cdot 2{,}5 = 15$ cm."
+  },
+  {
+   "id": "g13",
+   "tema": "geometri",
+   "node": "2P/maalestokk",
+   "del": 1,
+   "kritisk_aspekt": "Målestokk $1 : n$ tyder at $1$ cm på kartet er $n$ cm i røynda.",
+   "stamme": "På eit kart i målestokk $1 : 50\\,000$ er det $6$ cm mellom to stader. Kor langt er det i røynda?",
+   "alternativ": [
+    {
+     "tekst": "$3$ km",
+     "rett": true
+    },
+    {
+     "tekst": "$300$ m",
+     "misoppfatning": "At $1$ m er $1000$ cm. $6 \\cdot 50\\,000 = 300\\,000$ cm er $3000$ m, fordi $1$ m er $100$ cm."
+    },
+    {
+     "tekst": "$30$ km",
+     "misoppfatning": "At $1$ km er $10\\,000$ cm. $300\\,000$ cm er $3$ km, for $1$ km er $100\\,000$ cm."
+    },
+    {
+     "tekst": "$83$ m",
+     "misoppfatning": "At ein deler $50\\,000$ på $6$ i staden for å gonge. Kartlengda skal gongast med $50\\,000$."
+    }
+   ],
+   "forklaring": "$6 \\cdot 50\\,000 = 300\\,000$ cm. Delt på $100\\,000$ gir det $3$ km."
+  },
+  {
+   "id": "g14",
+   "tema": "geometri",
+   "node": "2P/rekne-med-maalestokk",
+   "del": 2,
+   "kritisk_aspekt": "Frå kart til røynd gongar du med $n$. Frå røynd til kart deler du på $n$.",
+   "stamme": "Ei tomt er $30$ m lang. Ho skal teiknast på ei plantekning i målestokk $1 : 200$. Kor lang blir ho på teikninga?",
+   "alternativ": [
+    {
+     "tekst": "$15$ cm",
+     "rett": true
+    },
+    {
+     "tekst": "$6\\,000$ cm",
+     "misoppfatning": "At ein gongar med $200$ når ein skal frå røynd til teikning. Då skal ein dele, for teikninga er mindre."
+    },
+    {
+     "tekst": "$0{,}15$ cm",
+     "misoppfatning": "At ein kan dele $30$ på $200$ utan å gjere om meter til centimeter. $30$ m er $3000$ cm."
+    },
+    {
+     "tekst": "$1{,}5$ cm",
+     "misoppfatning": "At $1$ m er $10$ cm. $30$ m er $3000$ cm, og $3000 : 200 = 15$."
+    }
+   ],
+   "forklaring": "$30$ m $= 3000$ cm. Frå røynd til teikning deler ein: $3000 : 200 = 15$ cm."
+  }
+ ]
+}

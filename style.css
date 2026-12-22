@@ -1,0 +1,226 @@
+/* Page styles. Colours, fonts and shape come from profil/profil.css (role tokens --t-*). */
+
+/* ===== Base ===== */
+* { box-sizing: border-box; min-width: 0; }
+html { font-size: 100%; }
+body { margin: 0; background: var(--t-bg); color: var(--t-tekst); font: 1rem/1.6 var(--t-font); overflow-x: clip; }
+::selection { background: var(--t-val); color: var(--t-paa-val); }
+h1, h2, h3 { font-family: var(--t-font-tittel); font-weight: var(--t-tittel-vekt); color: var(--t-tekst-sterk); line-height: 1.15; text-wrap: balance; letter-spacing: -.01em; }
+h1 { font-size: 1.9rem; margin: 0; }
+h2 { font-size: 1.3rem; margin: 0 0 .75rem; }
+h1:focus { outline: none; }
+a { color: var(--t-lenkje); text-decoration-color: var(--t-lenkje-strek); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+code { font-family: var(--t-font-mono); font-size: .9em; background: var(--t-roleg); border-radius: var(--t-r-sm); padding: .05em .3em; }
+.meta { font-family: var(--t-font-mono); color: var(--t-dempa); font-size: .8125rem; font-variant-numeric: tabular-nums; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.topp { border-bottom: 1px solid var(--t-kant); padding: .6rem 1.25rem; display: flex; align-items: center; flex-wrap: wrap; gap: .4rem 1rem; }
+.topp .logo { margin-left: auto; display: inline-flex; }
+.topplenkje { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+.meny { display: flex; flex-wrap: wrap; gap: 0 1.1rem; }
+.meny .topplenkje { color: var(--t-tekst-sterk); text-decoration: none; }
+.meny .topplenkje:hover { text-decoration: underline; text-decoration-color: var(--t-lenkje-strek); }
+.meny .topplenkje[aria-current="page"] { text-decoration: underline; text-decoration-color: var(--t-aksent); text-decoration-thickness: 3px; text-underline-offset: 6px; }
+@media (max-width: 560px) { .topp { padding: .3rem .9rem; } .topp .logo { display: none; } .meny { gap: 0 .8rem; } .meny .topplenkje { font-size: .9rem; } .appnamn { display: none; } }
+.merke { font-family: var(--t-font-tittel); font-weight: var(--t-tittel-vekt); color: var(--t-tekst-sterk); font-size: 1.1rem; }
+.appnamn { color: var(--t-dempa); font-size: .95rem; }
+main { max-width: 58rem; margin: 0 auto; padding: 1.5rem 1.25rem 3rem; }
+
+/* ===== Buttons ===== */
+button { font: 600 .95rem/1.2 var(--t-font); min-height: 44px; padding: .5rem 1.15rem; cursor: pointer;
+  border-radius: var(--t-r); border: 1px solid transparent; }
+button:focus-visible, a:focus-visible, summary:focus-visible { outline: 2px solid var(--t-fokus); outline-offset: 2px; }
+.primar { background: var(--t-aksent); color: var(--t-paa-aksent); }
+.primar:hover { background: var(--t-aksent-hover); }
+.sekundar { background: var(--t-flate); color: var(--t-tekst-sterk); border-color: var(--t-kant-sterk); }
+.sekundar:hover { background: var(--t-roleg); }
+.fare { background: var(--t-ov); color: var(--t-paa-aksent); }
+.liten { font-size: .875rem; padding: .4rem .85rem; }
+.lenkje { background: none; border: 0; color: var(--t-lenkje); text-decoration: underline; text-decoration-color: var(--t-lenkje-strek); text-decoration-thickness: 2px; text-underline-offset: 3px; font-weight: 600; }
+.knapperad { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.25rem; }
+.knapperad.midt { justify-content: center; }
+
+/* ===== Status signs ===== */
+.prikk { display: inline-grid; place-items: center; flex: 0 0 auto; width: 1.15rem; height: 1.15rem; border-radius: 50%;
+  font-size: .72rem; font-weight: 700; line-height: 1; color: var(--t-paa-aksent); background: var(--t-ukjend); }
+.p-heilt { background: var(--t-kan); }
+.p-truleg { background: transparent; color: var(--t-tekst); box-shadow: inset 0 0 0 2px var(--t-kan); }
+.p-delvis { background: var(--t-delvis); }
+.p-ovd { background: var(--t-kan-mjuk); color: var(--t-tekst); box-shadow: inset 0 0 0 2px var(--t-kan); }
+/* "Ikkje enno": a dark open ring, no red and no warning sign. */
+.p-ikkje { background: transparent; box-shadow: inset 0 0 0 2.5px var(--t-tekst-sterk); }
+.p-ukjend { background: transparent; box-shadow: inset 0 0 0 2px var(--t-ukjend); }
+.forklaring { display: flex; flex-wrap: wrap; gap: .4rem 1rem; list-style: none; padding: 0; margin: 0; font-size: .875rem; color: var(--t-dempa); }
+.forklaring li { display: flex; align-items: center; gap: .4rem; }
+.s-heilt { background: var(--t-kan); }
+.s-truleg { background: var(--t-kan-mjuk); box-shadow: inset 0 0 0 1px var(--t-kan); }
+.s-delvis { background: var(--t-delvis); }
+.s-ikkje { background: var(--t-ukjend); }
+.s-ukjend { background: var(--t-ukjend); }
+
+/* ===== Mind map ===== */
+.g-1 { --g: var(--t-gruppe-1); } .g-2 { --g: var(--t-gruppe-2); } .g-3 { --g: var(--t-gruppe-3); } .g-4 { --g: var(--t-gruppe-4); }
+
+/* The home map is one SVG (site/kart.js). Group colours are fills and lines, text stays dark. */
+.tankekart { padding: .5rem 0 1rem; }
+svg.kart { display: block; width: 100%; height: auto; max-height: 78vh; }
+svg.kart.smal { max-height: none; }
+.kart .omr { fill: color-mix(in srgb, var(--g) 15%, var(--t-bg)); stroke: var(--g); stroke-width: 2.5; stroke-dasharray: 9 8; stroke-linecap: round; }
+.kart .grein { fill: none; stroke: var(--g); stroke-linecap: round; }
+.kart .kvist { stroke: var(--g); stroke-width: 2; stroke-linecap: round; }
+.kart .gruppenamn rect { fill: var(--g); }
+.kart .gruppenamn text { font: 700 12.5px var(--t-font); fill: var(--t-paa-aksent); text-anchor: middle; }
+.kart .nav circle { fill: var(--t-tekst-sterk); }
+.kart .nav text { font: var(--t-tittel-vekt) 30px var(--t-font-tittel); fill: var(--t-bg); text-anchor: middle; }
+.kart .tema { cursor: pointer; }
+.kart .treff { fill: transparent; }
+.kart .rund { fill: var(--g); stroke: var(--t-bg); stroke-width: 3; transition: transform .15s; transform-box: fill-box; transform-origin: center; }
+.kart .tema:hover .rund { transform: scale(1.08); }
+.kart .tema:focus-visible { outline: none; }
+.kart .tema:focus-visible .rund { stroke: var(--t-fokus); stroke-width: 4; }
+.kart .ik { fill: none; stroke: var(--t-paa-aksent); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; color: var(--t-paa-aksent); }
+.kart .namn { font: var(--t-tittel-vekt) var(--fs, 14px) var(--t-font-tittel); fill: var(--t-tekst-sterk); text-anchor: middle;
+  paint-order: stroke; stroke: var(--t-bg); stroke-width: 4px; stroke-linejoin: round; }
+.kart .pk { stroke-width: 1.5; }
+.kart .pk-ukjend { fill: var(--t-bg); stroke: var(--t-ukjend); }
+.kart .pk-heilt { fill: var(--t-kan); stroke: var(--t-bg); }
+.kart .pk-truleg { fill: var(--t-kan-mjuk); stroke: var(--t-kan); stroke-width: 2; }
+.kart .pk-delvis { fill: var(--t-delvis); stroke: var(--t-bg); }
+.kart .pk-ovd { fill: var(--t-kan-mjuk); stroke: var(--t-kan); stroke-width: 2; }
+.kart .pk-ikkje { fill: var(--t-bg); stroke: var(--t-tekst-sterk); stroke-width: 2.5; }
+/* The next steps: the accent colour, as on the "Øv no" button. */
+.kart .pk.her { fill: var(--t-aksent); stroke: var(--t-tekst-sterk); stroke-width: 2.5; }
+.kart .pt { font: 700 var(--ps, 10px) var(--t-font); fill: var(--t-paa-aksent); text-anchor: middle; pointer-events: none; }
+.kart .pk-truleg + .pt, .kart .pk-ovd + .pt { fill: var(--t-tekst-sterk); }
+.fot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1rem; margin-top: 1.75rem;
+  padding-top: 1rem; border-top: 1px solid var(--t-kant); }
+.fot-knappar { display: flex; flex-wrap: wrap; gap: .5rem; }
+
+/* Results on the home page: what the pupil has first, then one next step. */
+.med-deg { border: 1px solid var(--t-kant); border-radius: var(--t-r); padding: 1rem 1.25rem; margin-bottom: .75rem; }
+.med-deg h2 { font-size: 1.125rem; margin: 0; }
+.med-deg h2 + .nodar { margin-top: .6rem; }
+.talmerke { display: inline-flex; align-items: center; padding: .45rem .85rem; font-size: .925rem; border-radius: var(--t-r-pill); background: var(--t-roleg); }
+.neste-steg { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1rem; padding: 1rem 1.25rem; margin-bottom: .5rem;
+  background: var(--t-aksent-mjuk); border: 2px solid var(--t-aksent); border-radius: var(--t-r); }
+.neste-steg h2 { font-size: 1.25rem; margin: 0; }
+.neste-merke { margin: 0 0 .15rem; font-size: .875rem; color: var(--t-dempa); }
+.fleire { margin-bottom: 1rem; }
+.fleire summary { cursor: pointer; font-weight: 600; min-height: 44px; display: flex; align-items: center; }
+.knapp { display: inline-flex; align-items: center; min-height: 44px; padding: .5rem 1.15rem; border-radius: var(--t-r); font: 600 .95rem/1.2 var(--t-font); text-decoration: none; }
+.emo { font-style: normal; }
+.nodar { display: flex; flex-wrap: wrap; gap: .4rem; }
+.node { position: relative; display: inline-flex; align-items: center; gap: .5rem; padding: .45rem .85rem; font-weight: 400; font-size: .925rem;
+  text-align: left; background: var(--t-flate); color: var(--t-tekst); border: 1px solid var(--t-kant-sterk); border-radius: var(--t-r-pill); }
+.node:hover { background: var(--t-roleg); }
+.n-heilt { background: var(--t-kan-mjuk); border-color: transparent; }
+.n-truleg { border-color: var(--t-kan); border-style: dashed; }
+.n-delvis { background: var(--t-delvis-mjuk); border-color: transparent; }
+.n-ovd { background: var(--t-kan-mjuk); border-color: var(--t-kan); }
+.n-ikkje { border-color: var(--t-tekst-sterk); }
+.node.start-her { box-shadow: 0 0 0 2px var(--t-aksent); }
+
+/* topic map */
+.tilbake { display: inline-flex; align-items: center; min-height: 44px; color: var(--t-lenkje); text-decoration: none; font-weight: 600; }
+.tilbake:hover { text-decoration: underline; }
+.klynge-topp { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1rem; margin: .25rem 0 0; }
+.klynge-topp .ikon { display: grid; place-items: center; flex: 0 0 auto; width: 4.5rem; height: 4.5rem; border-radius: 50%; background: var(--g); color: var(--t-paa-aksent); }
+.klynge-topp .ikon svg { width: 44px; height: 44px; }
+.klynge-tittel { flex: 1 1 10rem; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .6rem; }
+.klynge-tittel h1 { flex-basis: 100%; margin: 0; }
+.gruppemerke { background: var(--g); color: var(--t-paa-aksent); border-radius: var(--t-r-pill); padding: 0 .6rem; font-size: .8125rem; font-weight: 700; }
+/* The topic page: a stem down from the icon, with a twig to each thing to know. */
+.kvister { list-style: none; max-width: 36rem; margin: 0 0 1.5rem 2.1rem; padding: .75rem 0 0; }
+.kvister li { position: relative; padding: .3rem 0 .3rem 2.1rem; }
+.kvister li::before { content: ""; position: absolute; left: 0; top: 0; width: 1.6rem; height: 50%; border-left: 4px solid var(--g); border-bottom: 4px solid var(--g); border-bottom-left-radius: 1.3rem; }
+.kvister li:not(:last-child)::after { content: ""; position: absolute; left: 0; top: 0; bottom: 0; border-left: 4px solid var(--g); }
+.kvister .node { display: flex; width: 100%; text-align: left; min-height: 2.75rem; font-size: 1rem; }
+
+/* ===== Question ===== */
+.sporsmal { max-width: 42rem; margin: 0 auto; }
+.status { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+.stamme { font-family: var(--t-font); font-weight: 600; font-size: 1.2rem; line-height: 1.5; letter-spacing: 0; }
+.alternativ { display: grid; gap: .5rem; margin-top: 1.25rem; }
+.alt { display: flex; align-items: center; gap: .9rem; text-align: left; width: 100%; min-height: 52px; padding: .7rem 1rem;
+  background: var(--t-flate); color: var(--t-tekst); border: 1px solid var(--t-kant-sterk); font-weight: 400; line-height: 1.5; }
+.alt:hover { background: var(--t-roleg); }
+.alt[aria-pressed="true"] { border-color: var(--t-aksent); background: var(--t-aksent-mjuk); }
+.bokstav { font: 600 .8125rem/1 var(--t-font-mono); flex: 0 0 auto; width: 1.75rem; height: 1.75rem; display: grid; place-items: center;
+  border-radius: var(--t-r-sm); background: var(--t-roleg); color: var(--t-tekst-sterk); }
+.alt[aria-pressed="true"] .bokstav { background: var(--t-aksent); color: var(--t-paa-aksent); }
+.sikkerheit:not([hidden]) { display: flex; gap: .5rem; margin-top: 1rem; }
+.sikkerheit button { flex: 1; }
+/* "Not learnt yet" is an ordinary answer, as easy to pick as the others. */
+.veit-ikkje { display: block; width: 100%; margin-top: .5rem; font-weight: 400; }
+.framdrift-rad { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .75rem; }
+.porsjonsprikkar { display: inline-flex; gap: .3rem; }
+.porsjonsprikkar i { width: .6rem; height: .6rem; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--t-ukjend); }
+.porsjonsprikkar .gjort { background: var(--t-kan); box-shadow: none; }
+.porsjonsprikkar .no { background: var(--t-aksent); box-shadow: inset 0 0 0 1.5px var(--t-tekst-sterk); }
+.pause { text-align: center; }
+.pause .knapperad { justify-content: center; }
+.porsjon { display: flex; flex-direction: column; align-items: center; gap: .35rem; text-align: center; }
+.porsjon .primar { font-size: 1.05rem; padding: .7rem 1.4rem; }
+.porsjon .meta { margin: 0; font-family: var(--t-font); font-size: .875rem; }
+.tabellramme { overflow-x: auto; border: 1px solid var(--t-kant-sterk); border-radius: var(--t-r); margin: 1rem 0; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+th, td { padding: .5rem .75rem; text-align: center; border-left: 1px solid var(--t-kant); }
+thead th { background: var(--t-roleg); font-weight: 600; color: var(--t-tekst-sterk); }
+tbody th { text-align: left; font-weight: 600; }
+tr > :first-child { border-left: 0; }
+tbody tr { border-top: 1px solid var(--t-kant); }
+.kode { background: var(--t-roleg); border: 1px solid var(--t-kant); border-radius: var(--t-r); padding: .9rem 1.1rem; overflow-x: auto; font: .9rem/1.55 var(--t-font-mono); }
+.kode code { background: none; padding: 0; }
+
+/* ===== Dialog ===== */
+dialog { border: 1px solid var(--t-kant); border-radius: var(--t-r-lg); padding: 1.5rem; width: min(36rem, calc(100vw - 1.5rem));
+  max-height: calc(100vh - 2rem); background: var(--t-flate); color: var(--t-tekst); box-shadow: var(--t-skugge-dialog); }
+dialog::backdrop { background: rgba(30, 30, 28, .45); }
+.dialog-topp { display: flex; align-items: flex-start; gap: 1rem; }
+.dialog-topp h2 { margin: 0 auto .5rem 0; }
+.lukk { background: none; border: 0; min-width: 44px; padding: 0; font-size: 1.6rem; line-height: 1; color: var(--t-dempa); }
+.status-merke { display: flex; align-items: center; gap: .45rem; font-size: .9rem; color: var(--t-dempa); margin: 0 0 .75rem; }
+.merknad { background: var(--t-roleg); border-left: 4px solid var(--t-kant-sterk); border-radius: var(--t-r); padding: .75rem 1rem; margin: .75rem 0; }
+.byggjer { margin: .5rem 0; }
+dialog details { margin-top: .5rem; }
+dialog summary { cursor: pointer; color: var(--t-lenkje); font-weight: 600; min-height: 44px; display: flex; align-items: center; }
+dialog details p { margin: .4rem 0; }
+.svar { border-top: 1px solid var(--t-kant); padding-top: .5rem; margin-top: .5rem; }
+.forklaring-tekst { color: var(--t-dempa); }
+
+/* ===== Small screens ===== */
+@media (max-width: 40rem) {
+  main { padding: 1rem .75rem 2.5rem; }
+  h1 { font-size: 1.6rem; }
+}
+@media (prefers-reduced-motion: reduce) { .kart .rund { transition: none; } }
+@media print {
+  body { background: #fff; color: #000; }
+  .knapperad, .fot-knappar, .topp { display: none; }
+}
+
+/* Result code the pupil shares with the teacher */
+.delkode { display: block; margin-top: .75rem; padding: .6rem .75rem; border: 1px solid var(--t-kant-sterk); border-radius: var(--t-r);
+  background: var(--t-roleg); font: .875rem/1.5 var(--t-font-mono); overflow-wrap: anywhere; user-select: all; }
+.botn { max-width: 58rem; margin: 0 auto; padding: 0 1.25rem 2rem; font-size: .875rem; }
+.botn a { display: inline-flex; align-items: center; min-height: 44px; }
+@media print { .botn { display: none; } }
+
+/* Figures in tasks (site/figur.js). Profile colours are fills; lines and labels use the text colour. */
+.figur { display: block; width: 100%; max-width: 22rem; height: auto; margin: .25rem 0; }
+.figur .f-flate { fill: var(--t-aksent-mjuk); stroke: var(--t-tekst-sterk); stroke-width: 2; stroke-linejoin: round; }
+.figur .f-strek { fill: none; stroke: var(--t-tekst-sterk); stroke-width: 1.5; }
+.figur .f-hjelp { fill: none; stroke: var(--t-dempa); stroke-width: 1.5; stroke-dasharray: 5 4; }
+.figur .f-punkt { fill: var(--t-tekst-sterk); }
+.figur text { fill: var(--t-tekst-sterk); font: 500 13px var(--t-font-mono); }
+.figur-data { max-width: 26rem; }
+.figur .f-rute { stroke: var(--t-kant); stroke-width: 1; }
+.figur .f-akse { stroke: var(--t-tekst-sterk); stroke-width: 1.5; }
+.figur .f-pilspiss { fill: var(--t-tekst-sterk); }
+.figur .f-kurve { fill: none; stroke: var(--t-tekst-sterk); stroke-width: 2.5; stroke-linejoin: round; }
+.figur .f-namn { font-weight: 700; font-style: italic; font-family: var(--t-font); font-size: 15px; }
+.figur .f-soyle { stroke: var(--t-tekst-sterk); stroke-width: 1.5; }
+.figur .f-s1 { fill: var(--t-gruppe-1); }
+.figur .f-s2 { fill: var(--t-gruppe-2); }
+.figur .f-s3 { fill: var(--t-gruppe-3); }
+.figur-data text { font-size: 11px; }

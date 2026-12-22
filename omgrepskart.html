@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="nn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2P: omgrepskart</title>
+  <meta name="claude:search" content="Teikna omgrepskart over matematikk 2P på nynorsk. Omgrepa ligg i åtte fargelagde tema rundt forkunnskapane frå 1P. Kartet viser kva eleven har kartlagt og øvd, kva kvart omgrep byggjer på, og lenkjer til kartlegging og trening.">
+  <link rel="preload" href="fontar/excalifont.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="profil/profil.css">
+  <link rel="stylesheet" href="omgrepskart.css">
+  <script defer src="vendor/katex/katex.min.js"></script>
+  <script defer src="vendor/katex/contrib/auto-render.min.js"></script>
+  <script type="module" src="omgrepskart.js"></script>
+</head>
+<body>
+<header class="sh">
+  <span class="merke">2P</span>
+  <nav class="meny" aria-label="Sider">
+    <a href="./">Kartlegging</a>
+    <a href="omgrepskart.html" aria-current="page">Omgrepskart</a>
+    <a href="tren.html">Tren til eksamen</a>
+  </nav>
+  <span class="logo"><img class="v-logo v-logo-lys" src="profil/logo-nettskulen-vestland.svg" alt="Nettskulen Vestland"><img class="v-logo v-logo-mork" src="profil/logo-nettskulen-vestland-kvit.svg" alt="Nettskulen Vestland"></span>
+</header>
+<div id="flate">
+  <svg id="kart" class="mk" aria-label="Kart over 2P: omgrep i ni område"><g id="verd"></g></svg>
+  <div class="kn"><button id="inn" aria-label="Zoom inn">+</button><button id="utz" aria-label="Zoom ut">&minus;</button><button id="heile" aria-label="Heile kartet" title="Heile kartet">Heile kartet</button><button id="mk" aria-pressed="true" aria-label="Mi kartlegging" title="Mi kartlegging: vis statusfargane">Mi kartlegging</button><button id="kj" aria-pressed="false">Berre kjernen</button><button id="web" aria-pressed="false">Alle koplingar</button></div>
+  <button id="opna" hidden>Vis panelet</button>
+</div>
+<aside id="pan" aria-label="Forklaring">
+  <div class="sok"><input id="sok" type="search" placeholder="Søk etter eit omgrep" aria-label="Søk etter eit omgrep" autocomplete="off"><button id="lukk">Gøym</button></div>
+  <div id="inh" tabindex="-1" aria-live="polite"></div>
+</aside>
+</body>
+</html>
