@@ -246,21 +246,22 @@ function teiknNode(tilTopp = false) {
     ["generalisering", "Prøv fleire", "Alt anna er ulikt"],
     ["fusjon", "Eksamen", "Som på eksamen"],
   ].filter(([t]) => steg.some((s) => s.type === t));
-  const stegrad = typar
-    .map(
-      ([t, namn, under], n) =>
-        `<button class="stegknapp" data-h="type:${t}"${no.type === t ? ' aria-current="step"' : ""}><small>Steg ${n + 1}</small><b>${namn}</b><small>${under}</small></button>`,
-    )
+  const nr = typar.findIndex(([t]) => t === no.type);
+  // The task comes first: one slim line above it, and the way to other steps as small links below.
+  const hopp = typar
+    .filter(([t]) => t !== no.type)
+    .map(([t, namn]) => `<button class="lenkjeknapp" data-h="type:${t}">${namn}</button>`)
     .join("");
   let innhald = "";
   if (no.type === "kontrast") innhald = kontrastHtml();
   else if (no.type === "generalisering") innhald = generaliseringHtml();
   else innhald = fusjonHtml();
   teikn(
-    `<a class="tilbake" href="${temaHash(tema)}">← ${esc(tema.namn)}</a>
-    <div class="tren-topp"><div><p class="meta">${esc(tema.namn)}</p><h1>${esc(nodenamn(node))}</h1></div>
-      <p class="status-merke">${prikk(visstatus(node))} ${ETIKETT[visstatus(node)]}</p></div>
-    <div class="stegrad">${stegrad}</div>${innhald}`,
+    `<div class="oppg-topp"><a class="tilbake" href="${temaHash(tema)}" aria-label="Tilbake til ${esc(tema.namn)}">←</a>
+      <h1 class="oppg-tittel">${esc(nodenamn(node))}</h1>
+      <span class="sr">${typar[nr][1]}, steg ${nr + 1} av ${typar.length}</span></div>
+    ${innhald}
+    ${hopp ? `<p class="steghopp"><span>Hopp til</span>${hopp}</p>` : ""}`,
     tilTopp,
   );
 }
@@ -301,14 +302,13 @@ function kontrastHtml() {
   // Same wording but another table, figure or code: keep the solved one open, so the pupil can compare.
   const anna = n > 0 && n < k.par.length && k.par[n - 1].stamme === k.par[n].stamme
     ? [["tabell", "Tabellen er ny"], ["figur", "Figuren er ny"], ["kode", "Koden er ny"]].find(([f]) => k.par[n][f])?.[1] : null;
-  const spor = loyste.length ? `<p class="grep-nr">Du løyste nett</p>${loyste.map((q) => sporHtml(q, Boolean(anna))).join("")}` : "";
+  const spor = loyste.length ? `${loyste.map((q) => sporHtml(q, Boolean(anna))).join("")}` : "";
   if (n < k.par.length) {
     const q = k.par[n];
     const deler = n > 0 ? merkNytt(k.par[n - 1].stamme, q.stamme) : null;
-    const merkt = deler?.some((d) => d.ny);
     const stamme = deler ? deler.map((d) => (d.ny ? `<mark class="nytt">${tekst(d.t)}</mark>` : tekst(d.t))).join("") : null;
     return `${spor}${n > 0 ? `<p class="leietekst">${tekst(k.leietekst)}</p>` : ""}
-      ${oppgaveHtml(q, vis.svar, { brei: true, stamme, over: merkt ? "Dette er bytt" : anna })}
+      ${oppgaveHtml(q, vis.svar, { brei: true, stamme, over: anna })}
       <div class="steg-fot">${prikkar(k.par.length + 1, n, erRett(q, vis.svar))}${erRett(q, vis.svar) ? framover() : ""}</div>`;
   }
   const valt = vis.kvifor[s.aspekt];
